@@ -36,6 +36,9 @@ public:
     /// Put the catalog's defs into Content, then resolve (drop invalid materials and pieces, each with a log line).
     Result<bool> load(const Catalog &catalog);
 
+    /// Replace one kit's def in Content.kits (a styled build swaps the resolved def in, then the original back).
+    void set_kit(const std::string &id, const nlohmann::json &def);
+
     lua_State *state() { return L_; }
     const std::vector<std::string> &log() const { return log_; }
 

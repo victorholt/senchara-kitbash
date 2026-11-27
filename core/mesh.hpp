@@ -28,6 +28,7 @@ struct MeshNode {
 
 struct MeshData {
     std::string kit_id, variant, output_path;   // output_path: the kit's `outputs[variant]`, mod-relative
+    std::string style;                          // the style pack it was built with ("" = none)
     int triangles = 0;
     std::vector<Surface> surfaces;
     std::vector<MeshNode> nodes;
@@ -40,11 +41,16 @@ class Builder {
 public:
     static Result<Builder> open(const std::vector<std::string> &data_dirs, const std::string &lua_dir = "");
     /// Every output of `kit_id` (a template has none). The error names the kit and each positioned problem.
-    Result<std::vector<MeshData>> build(const std::string &kit_id);
+    /// `style_id`: the style pack that supplies the kit's abstract parts (core/styles.hpp); required when the kit
+    /// needs_style(), ignored (but still checked to exist) when it does not.
+    Result<std::vector<MeshData>> build(const std::string &kit_id, const std::string &style_id = "");
+    /// True when `kit_id` has abstract parts or `{style}` outputs (false for an unknown id).
+    bool needs_style(const std::string &kit_id) const;
     const Catalog &catalog() const { return catalog_; }
     const std::vector<std::string> &log() const { return host_->log(); }
 
 private:
+    Result<std::vector<MeshData>> build_resolved(const std::string &kit_id, const std::string &style_id);
     Catalog catalog_;
     std::unique_ptr<LuaHost> host_;
 };

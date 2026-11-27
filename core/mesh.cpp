@@ -1,4 +1,5 @@
 #include "core/mesh.hpp"
+#include "core/styles.hpp"
 
 extern "C" {
 #include <lauxlib.h>
@@ -91,7 +92,30 @@ Result<Builder> Builder::open(const std::vector<std::string> &data_dirs, const s
     return Result<Builder>::ok(std::move(b));
 }
 
-Result<std::vector<MeshData>> Builder::build(const std::string &kit_id) {
+bool Builder::needs_style(const std::string &kit_id) const {
+    auto it = catalog_.kits.find(kit_id);
+    return it != catalog_.kits.end() && kitbash::needs_style(it->second.def);
+}
+
+Result<std::vector<MeshData>> Builder::build(const std::string &kit_id, const std::string &style_id) {
+    using R = Result<std::vector<MeshData>>;
+    const CatalogEntry *style = nullptr;
+    if (!style_id.empty()) {
+        auto st = catalog_.styles.find(style_id);
+        if (st == catalog_.styles.end()) return R::fail("unknown style " + style_id);
+        style = &st->second;
+    }
+    auto kit = catalog_.kits.find(kit_id);
+    if (kit == catalog_.kits.end() || !kitbash::needs_style(kit->second.def)) return build_resolved(kit_id, "");
+    auto def = apply_style(kit->second.def, kit_id, style);
+    if (!def) return R::fail(def.error());
+    host_->set_kit(kit_id, def.value());
+    auto out = build_resolved(kit_id, style_id);
+    host_->set_kit(kit_id, kit->second.def);
+    return out;
+}
+
+Result<std::vector<MeshData>> Builder::build_resolved(const std::string &kit_id, const std::string &style_id) {
     using R = Result<std::vector<MeshData>>;
     lua_State *L = host_->state();
     if (auto r = call(L, "KitHost", "build", kit_id); !r) return R::fail("kit " + kit_id + ": " + r.error());
@@ -113,6 +137,7 @@ Result<std::vector<MeshData>> Builder::build(const std::string &kit_id) {
         const int o = lua_gettop(L);
         MeshData m;
         m.kit_id = kit_id;
+        m.style = style_id;
         m.variant = str_field(L, o, "variant");
         m.output_path = str_field(L, o, "path");
         raw_field(L, o, "triangles");

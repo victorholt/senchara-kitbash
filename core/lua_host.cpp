@@ -157,6 +157,15 @@ Result<std::unique_ptr<LuaHost>> LuaHost::open(const std::string &lua_dir) {
     return R::ok(std::move(h));
 }
 
+void LuaHost::set_kit(const std::string &id, const nlohmann::json &def) {
+    lua_getglobal(L_, "Content");
+    lua_getfield(L_, -1, "kits");
+    lua_getfield(L_, -1, "_set");
+    push_json(L_, def);
+    lua_setfield(L_, -2, id.c_str());
+    lua_pop(L_, 3);
+}
+
 LuaHost::~LuaHost() {
     if (L_) lua_close(L_);
 }

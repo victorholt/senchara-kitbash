@@ -1,5 +1,5 @@
 // catalog.hpp -- the kit content under one or more data dirs: `<dir>/kits`, `<dir>/kit_pieces`, `<dir>/kit_materials`,
-// one JSON def per `*.json` file. Later dirs override earlier ones by id (a mod over core); within a dir files load in
+// `<dir>/styles` (style packs, core/styles.hpp), one JSON def per `*.json` file. Later dirs override earlier ones by id (a mod over core); within a dir files load in
 // name order, so the later name wins on every machine. Each def is tagged `_source_mod` = its dir's folder name.
 // JSON rules (senchara's ContentJson): a `null` object value deletes the key; a `null` inside an array refuses the file
 // (it would shift the later elements). A refused or unreadable file is a warning, not a failure.
@@ -21,7 +21,7 @@ struct CatalogEntry {
 };
 
 struct Catalog {
-    std::map<std::string, CatalogEntry> kits, pieces, materials;
+    std::map<std::string, CatalogEntry> kits, pieces, materials, styles;
     std::vector<std::string> warnings;
 
     /// Fails only when a data dir does not exist.

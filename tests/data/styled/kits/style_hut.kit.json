@@ -1,0 +1,15 @@
+{
+  "format": "kit",
+  "version": 1,
+  "id": "styled:hut",
+  "category": "Buildings",
+  "parts": [
+    { "id": "back", "part": "wall", "at": [1, 0, 0.1] },
+    { "id": "front", "part": "wall", "at": [1, 0, 1.9], "params": { "size": [2, 2.4, 0.1] } },
+    { "id": "roof", "part": "roof", "at": [1, 2.4, 1] },
+    { "id": "door", "part": "door", "at": [1, 0, 1.98], "material": "core:red_paint" },
+    { "id": "step", "primitive": "core:box", "params": { "size": [1, 0.1, 0.3] }, "material": "core:field_stone", "at": [1, 0, 2.2] }
+  ],
+  "variants": { "open": { "remove": ["door"] } },
+  "outputs": { "base": "assets/kit/styled/hut_{style}.glb", "open": "assets/kit/styled/hut_open_{style}.glb" }
+}

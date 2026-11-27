@@ -1,0 +1,11 @@
+{
+  "format": "style",
+  "version": 1,
+  "id": "core:plain_timber",
+  "label": "Plain timber (test pack)",
+  "parts": {
+    "wall": { "primitive": "core:box", "params": { "size": [2, 2.4, 0.15] }, "material": "core:oak_plank" },
+    "roof": { "primitive": "core:box", "params": { "size": [2.2, 0.2, 2.2], "bevel": 0.02 }, "material": "core:roof_tile" },
+    "door": { "primitive": "core:box", "params": { "size": [0.8, 1.8, 0.05] }, "material": "core:oak_beam" }
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "format": "style",
+  "version": 1,
+  "id": "core:plain_stone",
+  "label": "Plain stone (test pack)",
+  "parts": {
+    "wall": { "primitive": "core:box", "params": { "size": [2, 2.4, 0.3], "bevel": 0.03 }, "material": "core:grey_stone" },
+    "roof": { "primitive": "core:box", "params": { "size": [2.2, 0.2, 2.2] }, "material": "core:roof_slate" },
+    "door": { "primitive": "core:box", "params": { "size": [0.8, 1.8, 0.05] }, "material": "core:dark_oak" }
+  }
+}

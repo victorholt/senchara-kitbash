@@ -13,9 +13,9 @@ the glue it took from the game's runtime is replaced by a small host API (`core/
 
 - `core/` -- the library (`kitbash_core`): Lua host, catalog, mesh build, GLB writer.
 - `lua/` -- the builder (from senchara, unchanged where possible).
-- `data/core/` -- kits, pieces and kit materials.
+- `data/core/` -- kits, pieces, kit materials and style packs (`styles/`, see `docs/style-packs.md`).
 - `cli/` -- the `kitbash` command line tool.
-- `tests/` -- one executable per `tests/<area>_tests.cpp`.
+- `tests/` -- one executable per `tests/<area>_tests.cpp`; `tests/data/` holds fixture data dirs.
 - `docs/format.md` -- the kit format; `docs/LESSONS.md` -- the ledger.
 
 ## Build
