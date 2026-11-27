@@ -126,3 +126,6 @@ Inventory by grep over the 16 copied Lua files (no `require`: senchara's boot `d
   otherwise two walls ran side by side along a coast.
 - Large baselines (an 18 x 14 inn) often find no room within their own ring between ring streets: they fall back to a
   later ring, then to a road outside the walls, and `GrownTown::missing` says when even that fails.
+- Tapestry's game compiles only `core/catalog.cpp` and `core/plans.cpp` (game/CMakeLists.txt there): the layout
+  parser lives in plans.cpp so `load_plans` links without `town_layout.cpp` (proved by linking a `load_plans` caller
+  against those two files alone). Growing a town needs `town_layout.cpp` added there, with `-ffp-contract=off`.
