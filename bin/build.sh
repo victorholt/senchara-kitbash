@@ -76,6 +76,10 @@ PY
     }
     shot wall --kit=core:wood_wall
     shot plan --plan=core:hamlet_crossroads --style=core:plain_timber
+    # the MCP server, driven through its real stdio transport (judged by its RESULT line, not its exit code)
+    mcp_out="$("$ROOT/bin/app.sh" --mcp-check 2>&1 || true)"
+    if grep -q 'RESULT: OK' <<<"$mcp_out"; then echo "kit_app mcp: $(grep 'RESULT:' <<<"$mcp_out" | tail -1)"
+    else echo "kit_app mcp: FAILED"; tail -15 <<<"$mcp_out"; bad=1; fi
     cp "$ABUILD/project.godot.keep" "$P/project.godot"
     exit $bad
 fi
