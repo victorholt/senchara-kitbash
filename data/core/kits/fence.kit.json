@@ -1,0 +1,297 @@
+{
+  "category": "Fences",
+  "connections": {
+    "0": {
+      "rotation": 0,
+      "variant": "straight"
+    },
+    "1": {
+      "rotation": 3,
+      "variant": "end"
+    },
+    "10": {
+      "rotation": 0,
+      "variant": "straight"
+    },
+    "11": {
+      "rotation": 2,
+      "variant": "t"
+    },
+    "12": {
+      "rotation": 1,
+      "variant": "corner"
+    },
+    "13": {
+      "rotation": 1,
+      "variant": "t"
+    },
+    "14": {
+      "rotation": 0,
+      "variant": "t"
+    },
+    "15": {
+      "rotation": 0,
+      "variant": "cross"
+    },
+    "2": {
+      "rotation": 0,
+      "variant": "end"
+    },
+    "3": {
+      "rotation": 3,
+      "variant": "corner"
+    },
+    "4": {
+      "rotation": 1,
+      "variant": "end"
+    },
+    "5": {
+      "rotation": 1,
+      "variant": "straight"
+    },
+    "6": {
+      "rotation": 0,
+      "variant": "corner"
+    },
+    "7": {
+      "rotation": 3,
+      "variant": "t"
+    },
+    "8": {
+      "rotation": 2,
+      "variant": "end"
+    },
+    "9": {
+      "rotation": 2,
+      "variant": "corner"
+    }
+  },
+  "format": "kit",
+  "id": "core:fence",
+  "params": {
+    "hardware": {
+      "default": "core:dark_iron",
+      "doc": "the gate hinges and latch",
+      "type": "string"
+    },
+    "height": {
+      "default": 1.0,
+      "doc": "post height, under its cap",
+      "min": 0.4,
+      "type": "number"
+    },
+    "leaf": {
+      "default": "core:oak_plank",
+      "doc": "the gate leaf",
+      "type": "string"
+    },
+    "post": {
+      "default": "core:oak_beam",
+      "type": "string"
+    },
+    "post_width": {
+      "default": 0.13,
+      "min": 0.02,
+      "type": "number"
+    },
+    "rail": {
+      "default": "core:oak_plank",
+      "type": "string"
+    },
+    "rail_height": {
+      "default": 0.13,
+      "min": 0.01,
+      "type": "number"
+    },
+    "rail_high": {
+      "default": 0.74,
+      "min": 0.05,
+      "type": "number"
+    },
+    "rail_low": {
+      "default": 0.36,
+      "min": 0.0,
+      "type": "number"
+    },
+    "rail_thickness": {
+      "default": 0.045,
+      "min": 0.01,
+      "type": "number"
+    }
+  },
+  "parts": [
+    {
+      "at": [
+        0.5,
+        0,
+        0.5
+      ],
+      "id": "post",
+      "material": "$post",
+      "params": {
+        "bevel": 0.015,
+        "size": [
+          "$post_width",
+          "$height",
+          "$post_width"
+        ]
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        0.5,
+        "$height",
+        0.5
+      ],
+      "id": "cap",
+      "material": "$post",
+      "params": {
+        "height": 0.05,
+        "radius": "$post_width*0.75",
+        "top_radius": 0.01
+      },
+      "piece": "core:pyramid_cap"
+    },
+    {
+      "at": [
+        0.5,
+        0,
+        0.5
+      ],
+      "id": "arm_n",
+      "material": "$rail",
+      "params": {
+        "high": "$rail_high",
+        "length": 0.5,
+        "low": "$rail_low",
+        "rail_height": "$rail_height",
+        "rail_thickness": "$rail_thickness"
+      },
+      "piece": "core:fence_rails",
+      "rot": [
+        0,
+        90,
+        0
+      ]
+    },
+    {
+      "at": [
+        0.5,
+        0,
+        0.5
+      ],
+      "id": "arm_e",
+      "material": "$rail",
+      "params": {
+        "high": "$rail_high",
+        "length": 0.5,
+        "low": "$rail_low",
+        "rail_height": "$rail_height",
+        "rail_thickness": "$rail_thickness"
+      },
+      "piece": "core:fence_rails"
+    },
+    {
+      "at": [
+        0.5,
+        0,
+        0.5
+      ],
+      "id": "arm_s",
+      "material": "$rail",
+      "params": {
+        "high": "$rail_high",
+        "length": 0.5,
+        "low": "$rail_low",
+        "rail_height": "$rail_height",
+        "rail_thickness": "$rail_thickness"
+      },
+      "piece": "core:fence_rails",
+      "rot": [
+        0,
+        -90,
+        0
+      ]
+    },
+    {
+      "at": [
+        0.5,
+        0,
+        0.5
+      ],
+      "id": "arm_w",
+      "material": "$rail",
+      "params": {
+        "high": "$rail_high",
+        "length": 0.5,
+        "low": "$rail_low",
+        "rail_height": "$rail_height",
+        "rail_thickness": "$rail_thickness"
+      },
+      "piece": "core:fence_rails",
+      "rot": [
+        0,
+        180,
+        0
+      ]
+    }
+  ],
+  "variants": {
+    "corner": {
+      "remove": [
+        "arm_n",
+        "arm_w"
+      ]
+    },
+    "cross": {},
+    "end": {
+      "remove": [
+        "arm_n",
+        "arm_s",
+        "arm_w"
+      ]
+    },
+    "gate": {
+      "add": [
+        {
+          "at": [
+            0,
+            0,
+            0.5
+          ],
+          "id": "gate",
+          "params": {
+            "hardware": "$hardware",
+            "leaf": "$leaf",
+            "post": "$post",
+            "post_height": "$height+0.12",
+            "post_width": "$post_width+0.01",
+            "rail": "$rail"
+          },
+          "piece": "core:fence_gate"
+        }
+      ],
+      "remove": [
+        "post",
+        "cap",
+        "arm_n",
+        "arm_e",
+        "arm_s",
+        "arm_w"
+      ]
+    },
+    "straight": {
+      "remove": [
+        "arm_n",
+        "arm_s"
+      ]
+    },
+    "t": {
+      "remove": [
+        "arm_n"
+      ]
+    }
+  },
+  "version": 1
+}

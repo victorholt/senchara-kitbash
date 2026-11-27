@@ -1,0 +1,28 @@
+{
+  "category": "Bridges",
+  "format": "kit",
+  "id": "core:stone_bridge_span",
+  "outputs": {
+    "end": "assets/kit/stone_bridge_span_end.glb",
+    "end_n": "assets/kit/stone_bridge_span_end_n.glb",
+    "end_ns": "assets/kit/stone_bridge_span_end_ns.glb",
+    "end_s": "assets/kit/stone_bridge_span_end_s.glb",
+    "isolated": "assets/kit/stone_bridge_span_isolated.glb",
+    "isolated_n": "assets/kit/stone_bridge_span_isolated_n.glb",
+    "isolated_ns": "assets/kit/stone_bridge_span_isolated_ns.glb",
+    "isolated_s": "assets/kit/stone_bridge_span_isolated_s.glb",
+    "middle": "assets/kit/stone_bridge_span_middle.glb",
+    "middle_n": "assets/kit/stone_bridge_span_middle_n.glb",
+    "middle_ns": "assets/kit/stone_bridge_span_middle_ns.glb",
+    "middle_s": "assets/kit/stone_bridge_span_middle_s.glb"
+  },
+  "params": {
+    "deck_material": "core:flagstone_painted",
+    "rise": 1.15,
+    "span": 6.0,
+    "spring_y": -1.55,
+    "support_depth": 3.8
+  },
+  "template": "core:stone_span",
+  "version": 1
+}

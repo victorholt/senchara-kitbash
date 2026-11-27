@@ -1,0 +1,8 @@
+{ "format": "kit_material", "version": 1, "id": "core:crystal_soft", "texel_density": 256, "roughness": 0.2, "emission": 0.12,
+  "recipe": {
+    "nodes": {
+      "facets":  { "node": "core:noise", "params": { "scale": [2, 4], "octaves": 2, "persistence": 0.4, "seed": 45 } },
+      "crystal": { "node": "core:color_ramp", "input": "facets", "params": { "stops": ["#1aa9c4", "#2fc6dc", "#6ee0ee"] } }
+    },
+    "output": { "albedo": "crystal" } },
+  "outputs": { "albedo": "assets/kit_materials/crystal_soft.png" } }

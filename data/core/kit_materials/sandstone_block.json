@@ -1,0 +1,12 @@
+{ "format": "kit_material", "version": 1, "id": "core:sandstone_block", "texel_density": 256, "roughness": 0.92,
+  "recipe": {
+    "nodes": {
+      "blocks": { "node": "core:planks", "params": { "rows": 8, "segments": 4, "gap": 0.07, "stagger": 0.5, "variation": 0.35, "seed": 31 } },
+      "worn":   { "node": "core:edge_wear", "input": "blocks", "params": { "width": 5, "amount": 0.35 } },
+      "stone":  { "node": "core:color_ramp", "input": "worn", "params": { "stops": ["#6e5a45", "#a8875f", "#c49c68", "#d6b27a", "#e2c48e"] } },
+      "grit":   { "node": "core:noise", "params": { "scale": [16, 16], "octaves": 4, "persistence": 0.6, "seed": 32 } },
+      "speck":  { "node": "core:color_ramp", "input": "grit", "params": { "stops": ["#c9bcaa", "#f2ebe0", "#ffffff"] } },
+      "out":    { "node": "core:blend", "inputs": ["stone", "speck"], "params": { "mode": "multiply", "amount": 1 } }
+    },
+    "output": { "albedo": "out" } },
+  "outputs": { "albedo": "assets/kit_materials/sandstone_block.png" } }

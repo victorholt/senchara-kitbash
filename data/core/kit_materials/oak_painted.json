@@ -1,0 +1,8 @@
+{
+  "format": "kit_material",
+  "id": "core:oak_painted",
+  "image": "assets/kit_materials/oak_painted.png",
+  "roughness": 0.8,
+  "texel_density": 800,
+  "version": 1
+}

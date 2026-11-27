@@ -1,0 +1,1310 @@
+{
+  "category": "Metal",
+  "format": "kit_piece",
+  "id": "core:lamp_column",
+  "label": "Lamp column",
+  "parts": [
+    {
+      "at": [
+        0,
+        0.0,
+        0
+      ],
+      "id": "base_1",
+      "material": "core:iron_painted",
+      "params": {
+        "bevel": 0.025,
+        "size": [
+          0.42,
+          0.17,
+          0.42
+        ],
+        "smooth": true
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        0,
+        0.15,
+        0
+      ],
+      "id": "base_band",
+      "material": "core:brass_painted",
+      "params": {
+        "bevel": 0.012,
+        "size": [
+          0.44,
+          0.045,
+          0.44
+        ],
+        "smooth": true
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        0.19,
+        0.06,
+        0.19
+      ],
+      "id": "base_stud0",
+      "material": "core:brass_painted",
+      "params": {
+        "profile": [
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0217,
+            0.0125
+          ],
+          [
+            0.0217,
+            0.0375
+          ],
+          [
+            0.0,
+            0.05
+          ]
+        ],
+        "sides": 6,
+        "smooth": true
+      },
+      "primitive": "core:lathe"
+    },
+    {
+      "at": [
+        0.19,
+        0.06,
+        -0.19
+      ],
+      "id": "base_stud1",
+      "material": "core:brass_painted",
+      "params": {
+        "profile": [
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0217,
+            0.0125
+          ],
+          [
+            0.0217,
+            0.0375
+          ],
+          [
+            0.0,
+            0.05
+          ]
+        ],
+        "sides": 6,
+        "smooth": true
+      },
+      "primitive": "core:lathe"
+    },
+    {
+      "at": [
+        -0.19,
+        0.06,
+        0.19
+      ],
+      "id": "base_stud2",
+      "material": "core:brass_painted",
+      "params": {
+        "profile": [
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0217,
+            0.0125
+          ],
+          [
+            0.0217,
+            0.0375
+          ],
+          [
+            0.0,
+            0.05
+          ]
+        ],
+        "sides": 6,
+        "smooth": true
+      },
+      "primitive": "core:lathe"
+    },
+    {
+      "at": [
+        -0.19,
+        0.06,
+        -0.19
+      ],
+      "id": "base_stud3",
+      "material": "core:brass_painted",
+      "params": {
+        "profile": [
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0217,
+            0.0125
+          ],
+          [
+            0.0217,
+            0.0375
+          ],
+          [
+            0.0,
+            0.05
+          ]
+        ],
+        "sides": 6,
+        "smooth": true
+      },
+      "primitive": "core:lathe"
+    },
+    {
+      "at": [
+        0,
+        0.195,
+        0
+      ],
+      "id": "base_2",
+      "material": "core:iron_painted",
+      "params": {
+        "bevel": 0.02,
+        "size": [
+          0.3,
+          0.12,
+          0.3
+        ],
+        "smooth": true
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        0,
+        0.315,
+        0
+      ],
+      "id": "plinth",
+      "material": "core:iron_painted",
+      "params": {
+        "height": 0.14,
+        "radius": 0.2,
+        "sides": 4,
+        "smooth": true,
+        "top_radius": 0.09
+      },
+      "primitive": "core:cylinder",
+      "rot": [
+        0,
+        45,
+        0
+      ]
+    },
+    {
+      "at": [
+        0,
+        0.44,
+        0
+      ],
+      "id": "ring_base",
+      "material": "core:brass_painted",
+      "params": {
+        "height": 0.05,
+        "radius": 0.07,
+        "sides": 10,
+        "smooth": true
+      },
+      "primitive": "core:cylinder"
+    },
+    {
+      "at": [
+        0,
+        0.48,
+        0
+      ],
+      "id": "column",
+      "material": "core:iron_painted",
+      "params": {
+        "height": 1.2,
+        "radius": 0.042,
+        "sides": 10,
+        "smooth": true
+      },
+      "primitive": "core:cylinder"
+    },
+    {
+      "at": [
+        0,
+        0.78,
+        0
+      ],
+      "id": "collar0_0",
+      "material": "core:brass_painted",
+      "params": {
+        "height": 0.03,
+        "radius": 0.058,
+        "sides": 10,
+        "smooth": true
+      },
+      "primitive": "core:cylinder"
+    },
+    {
+      "at": [
+        0,
+        0.845,
+        0
+      ],
+      "id": "collar0_1",
+      "material": "core:brass_painted",
+      "params": {
+        "height": 0.03,
+        "radius": 0.058,
+        "sides": 10,
+        "smooth": true
+      },
+      "primitive": "core:cylinder"
+    },
+    {
+      "at": [
+        0,
+        0.81,
+        0
+      ],
+      "id": "collar0_core",
+      "material": "core:iron_painted",
+      "params": {
+        "height": 0.035,
+        "radius": 0.05,
+        "sides": 10,
+        "smooth": true
+      },
+      "primitive": "core:cylinder"
+    },
+    {
+      "at": [
+        0,
+        1.08,
+        0
+      ],
+      "id": "collar1_0",
+      "material": "core:brass_painted",
+      "params": {
+        "height": 0.03,
+        "radius": 0.058,
+        "sides": 10,
+        "smooth": true
+      },
+      "primitive": "core:cylinder"
+    },
+    {
+      "at": [
+        0,
+        1.145,
+        0
+      ],
+      "id": "collar1_1",
+      "material": "core:brass_painted",
+      "params": {
+        "height": 0.03,
+        "radius": 0.058,
+        "sides": 10,
+        "smooth": true
+      },
+      "primitive": "core:cylinder"
+    },
+    {
+      "at": [
+        0,
+        1.11,
+        0
+      ],
+      "id": "collar1_core",
+      "material": "core:iron_painted",
+      "params": {
+        "height": 0.035,
+        "radius": 0.05,
+        "sides": 10,
+        "smooth": true
+      },
+      "primitive": "core:cylinder"
+    },
+    {
+      "at": [
+        0,
+        1.38,
+        0
+      ],
+      "id": "collar2_0",
+      "material": "core:brass_painted",
+      "params": {
+        "height": 0.03,
+        "radius": 0.058,
+        "sides": 10,
+        "smooth": true
+      },
+      "primitive": "core:cylinder"
+    },
+    {
+      "at": [
+        0,
+        1.445,
+        0
+      ],
+      "id": "collar2_1",
+      "material": "core:brass_painted",
+      "params": {
+        "height": 0.03,
+        "radius": 0.058,
+        "sides": 10,
+        "smooth": true
+      },
+      "primitive": "core:cylinder"
+    },
+    {
+      "at": [
+        0,
+        1.41,
+        0
+      ],
+      "id": "collar2_core",
+      "material": "core:iron_painted",
+      "params": {
+        "height": 0.035,
+        "radius": 0.05,
+        "sides": 10,
+        "smooth": true
+      },
+      "primitive": "core:cylinder"
+    },
+    {
+      "at": [
+        0,
+        1.6,
+        0
+      ],
+      "id": "ring_top",
+      "material": "core:brass_painted",
+      "params": {
+        "height": 0.05,
+        "radius": 0.06,
+        "sides": 10,
+        "smooth": true
+      },
+      "primitive": "core:cylinder"
+    },
+    {
+      "at": [
+        0,
+        1.65,
+        0
+      ],
+      "id": "saddle",
+      "material": "core:iron_painted",
+      "params": {
+        "bevel": 0.015,
+        "size": [
+          0.12,
+          0.12,
+          0.12
+        ],
+        "smooth": true
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        0.09,
+        1.7,
+        0.0
+      ],
+      "id": "scroll_arm0",
+      "material": "core:iron_painted",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.14,
+          0.026,
+          0.026
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        0.22,
+        1.655,
+        0
+      ],
+      "id": "curl0_0",
+      "material": "core:iron_painted",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.049,
+          0.024,
+          0.026
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        0,
+        90.0
+      ]
+    },
+    {
+      "at": [
+        0.2024,
+        1.6974,
+        0
+      ],
+      "id": "curl0_1",
+      "material": "core:iron_painted",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.049,
+          0.024,
+          0.026
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        0,
+        135.0
+      ]
+    },
+    {
+      "at": [
+        0.16,
+        1.715,
+        0
+      ],
+      "id": "curl0_2",
+      "material": "core:iron_painted",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.049,
+          0.024,
+          0.026
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        0,
+        180.0
+      ]
+    },
+    {
+      "at": [
+        0.1176,
+        1.6974,
+        0
+      ],
+      "id": "curl0_3",
+      "material": "core:iron_painted",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.049,
+          0.024,
+          0.026
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        0,
+        225.0
+      ]
+    },
+    {
+      "at": [
+        0.1,
+        1.655,
+        0
+      ],
+      "id": "curl0_4",
+      "material": "core:iron_painted",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.049,
+          0.024,
+          0.026
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        0,
+        270.0
+      ]
+    },
+    {
+      "at": [
+        0.1176,
+        1.6126,
+        0
+      ],
+      "id": "curl0_5",
+      "material": "core:iron_painted",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.049,
+          0.024,
+          0.026
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        0,
+        315.0
+      ]
+    },
+    {
+      "at": [
+        0.16,
+        1.595,
+        0
+      ],
+      "id": "curl0_6",
+      "material": "core:iron_painted",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.049,
+          0.024,
+          0.026
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        0,
+        360.0
+      ]
+    },
+    {
+      "at": [
+        0.2024,
+        1.6126,
+        0
+      ],
+      "id": "curl0_7",
+      "material": "core:iron_painted",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.049,
+          0.024,
+          0.026
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        0,
+        405.0
+      ]
+    },
+    {
+      "at": [
+        -0.09,
+        1.7,
+        0.0
+      ],
+      "id": "scroll_arm1",
+      "material": "core:iron_painted",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.14,
+          0.026,
+          0.026
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        -0.1,
+        1.655,
+        0
+      ],
+      "id": "curl1_0",
+      "material": "core:iron_painted",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.049,
+          0.024,
+          0.026
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        0,
+        90.0
+      ]
+    },
+    {
+      "at": [
+        -0.1176,
+        1.6974,
+        0
+      ],
+      "id": "curl1_1",
+      "material": "core:iron_painted",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.049,
+          0.024,
+          0.026
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        0,
+        135.0
+      ]
+    },
+    {
+      "at": [
+        -0.16,
+        1.715,
+        0
+      ],
+      "id": "curl1_2",
+      "material": "core:iron_painted",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.049,
+          0.024,
+          0.026
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        0,
+        180.0
+      ]
+    },
+    {
+      "at": [
+        -0.2024,
+        1.6974,
+        0
+      ],
+      "id": "curl1_3",
+      "material": "core:iron_painted",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.049,
+          0.024,
+          0.026
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        0,
+        225.0
+      ]
+    },
+    {
+      "at": [
+        -0.22,
+        1.655,
+        0
+      ],
+      "id": "curl1_4",
+      "material": "core:iron_painted",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.049,
+          0.024,
+          0.026
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        0,
+        270.0
+      ]
+    },
+    {
+      "at": [
+        -0.2024,
+        1.6126,
+        0
+      ],
+      "id": "curl1_5",
+      "material": "core:iron_painted",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.049,
+          0.024,
+          0.026
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        0,
+        315.0
+      ]
+    },
+    {
+      "at": [
+        -0.16,
+        1.595,
+        0
+      ],
+      "id": "curl1_6",
+      "material": "core:iron_painted",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.049,
+          0.024,
+          0.026
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        0,
+        360.0
+      ]
+    },
+    {
+      "at": [
+        -0.1176,
+        1.6126,
+        0
+      ],
+      "id": "curl1_7",
+      "material": "core:iron_painted",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.049,
+          0.024,
+          0.026
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        0,
+        405.0
+      ]
+    },
+    {
+      "at": [
+        0.0,
+        1.7,
+        0.09
+      ],
+      "id": "scroll_arm2",
+      "material": "core:iron_painted",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.026,
+          0.026,
+          0.14
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        0,
+        1.715,
+        0.16
+      ],
+      "id": "curl2_0",
+      "material": "core:iron_painted",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.026,
+          0.024,
+          0.049
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        0.0,
+        0,
+        0
+      ]
+    },
+    {
+      "at": [
+        0,
+        1.6974,
+        0.2024
+      ],
+      "id": "curl2_1",
+      "material": "core:iron_painted",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.026,
+          0.024,
+          0.049
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        45.0,
+        0,
+        0
+      ]
+    },
+    {
+      "at": [
+        0,
+        1.655,
+        0.22
+      ],
+      "id": "curl2_2",
+      "material": "core:iron_painted",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.026,
+          0.024,
+          0.049
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        90.0,
+        0,
+        0
+      ]
+    },
+    {
+      "at": [
+        0,
+        1.6126,
+        0.2024
+      ],
+      "id": "curl2_3",
+      "material": "core:iron_painted",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.026,
+          0.024,
+          0.049
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        135.0,
+        0,
+        0
+      ]
+    },
+    {
+      "at": [
+        0,
+        1.595,
+        0.16
+      ],
+      "id": "curl2_4",
+      "material": "core:iron_painted",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.026,
+          0.024,
+          0.049
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        180.0,
+        0,
+        0
+      ]
+    },
+    {
+      "at": [
+        0,
+        1.6126,
+        0.1176
+      ],
+      "id": "curl2_5",
+      "material": "core:iron_painted",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.026,
+          0.024,
+          0.049
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        225.0,
+        0,
+        0
+      ]
+    },
+    {
+      "at": [
+        0,
+        1.655,
+        0.1
+      ],
+      "id": "curl2_6",
+      "material": "core:iron_painted",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.026,
+          0.024,
+          0.049
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        270.0,
+        0,
+        0
+      ]
+    },
+    {
+      "at": [
+        0,
+        1.6974,
+        0.1176
+      ],
+      "id": "curl2_7",
+      "material": "core:iron_painted",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.026,
+          0.024,
+          0.049
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        315.0,
+        0,
+        0
+      ]
+    },
+    {
+      "at": [
+        0.0,
+        1.7,
+        -0.09
+      ],
+      "id": "scroll_arm3",
+      "material": "core:iron_painted",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.026,
+          0.026,
+          0.14
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        0,
+        1.715,
+        -0.16
+      ],
+      "id": "curl3_0",
+      "material": "core:iron_painted",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.026,
+          0.024,
+          0.049
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        0.0,
+        0,
+        0
+      ]
+    },
+    {
+      "at": [
+        0,
+        1.6974,
+        -0.1176
+      ],
+      "id": "curl3_1",
+      "material": "core:iron_painted",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.026,
+          0.024,
+          0.049
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        45.0,
+        0,
+        0
+      ]
+    },
+    {
+      "at": [
+        0,
+        1.655,
+        -0.1
+      ],
+      "id": "curl3_2",
+      "material": "core:iron_painted",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.026,
+          0.024,
+          0.049
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        90.0,
+        0,
+        0
+      ]
+    },
+    {
+      "at": [
+        0,
+        1.6126,
+        -0.1176
+      ],
+      "id": "curl3_3",
+      "material": "core:iron_painted",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.026,
+          0.024,
+          0.049
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        135.0,
+        0,
+        0
+      ]
+    },
+    {
+      "at": [
+        0,
+        1.595,
+        -0.16
+      ],
+      "id": "curl3_4",
+      "material": "core:iron_painted",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.026,
+          0.024,
+          0.049
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        180.0,
+        0,
+        0
+      ]
+    },
+    {
+      "at": [
+        0,
+        1.6126,
+        -0.2024
+      ],
+      "id": "curl3_5",
+      "material": "core:iron_painted",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.026,
+          0.024,
+          0.049
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        225.0,
+        0,
+        0
+      ]
+    },
+    {
+      "at": [
+        0,
+        1.655,
+        -0.22
+      ],
+      "id": "curl3_6",
+      "material": "core:iron_painted",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.026,
+          0.024,
+          0.049
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        270.0,
+        0,
+        0
+      ]
+    },
+    {
+      "at": [
+        0,
+        1.6974,
+        -0.2024
+      ],
+      "id": "curl3_7",
+      "material": "core:iron_painted",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.026,
+          0.024,
+          0.049
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        315.0,
+        0,
+        0
+      ]
+    },
+    {
+      "at": [
+        0,
+        1.72,
+        0
+      ],
+      "id": "top",
+      "material": "core:brass_painted",
+      "params": {
+        "bevel": 0.01,
+        "size": [
+          0.18,
+          0.05,
+          0.18
+        ],
+        "smooth": true
+      },
+      "primitive": "core:box"
+    }
+  ],
+  "sockets": [
+    {
+      "at": [
+        0,
+        0,
+        0
+      ],
+      "facing": "-y",
+      "id": "base"
+    },
+    {
+      "at": [
+        0,
+        1.77,
+        0
+      ],
+      "facing": "+y",
+      "id": "top"
+    }
+  ],
+  "version": 1
+}

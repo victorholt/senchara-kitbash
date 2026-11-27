@@ -1,0 +1,178 @@
+{
+  "category": "Walls",
+  "format": "kit_piece",
+  "id": "core:wall_arm",
+  "label": "Wall arm",
+  "params": {
+    "footing": {
+      "default": "core:quarry_stone",
+      "doc": "the stone footing course and post plinths",
+      "type": "string"
+    },
+    "footing_height": {
+      "default": 0.26,
+      "doc": "height of the stone footing course under the sill",
+      "max": 0.8,
+      "min": 0.02,
+      "type": "number"
+    },
+    "frame": {
+      "default": "core:oak_beam",
+      "type": "string"
+    },
+    "height": {
+      "default": 3.4,
+      "min": 0.5,
+      "type": "number"
+    },
+    "length": {
+      "default": 0.5,
+      "doc": "0.5 = cell centre to cell edge, along +X from the joint",
+      "min": 0.05,
+      "type": "number"
+    },
+    "panel": {
+      "default": "core:oak_plank",
+      "doc": "the infill (boards or plaster): one textured slab",
+      "type": "string"
+    },
+    "panel_thickness": {
+      "default": 0.16,
+      "min": 0.01,
+      "type": "number"
+    },
+    "planks": {
+      "default": 1,
+      "doc": "horizontal board boxes in the infill; 1 (default) = one slab whose boards are the texture",
+      "max": 64,
+      "min": 1,
+      "type": "int"
+    },
+    "rail": {
+      "default": 0.2,
+      "min": 0.02,
+      "type": "number"
+    },
+    "thickness": {
+      "default": 0.22,
+      "min": 0.02,
+      "type": "number"
+    }
+  },
+  "parts": [
+    {
+      "at": [
+        "$length*0.25",
+        0,
+        0
+      ],
+      "id": "foot_a",
+      "material": "$footing",
+      "params": {
+        "size": [
+          "$length*0.5-0.016",
+          "$footing_height",
+          "$thickness+0.06"
+        ],
+        "smooth": true,
+        "wobble": 0.016
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        "$length*0.75",
+        0,
+        0
+      ],
+      "id": "foot_b",
+      "material": "$footing",
+      "params": {
+        "size": [
+          "$length*0.5-0.016",
+          "$footing_height*0.88",
+          "$thickness+0.05"
+        ],
+        "smooth": true,
+        "wobble": 0.016
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        "$length*0.5",
+        "$footing_height",
+        0
+      ],
+      "id": "sill",
+      "material": "$frame",
+      "params": {
+        "size": [
+          "$length",
+          "$rail*0.8",
+          "$thickness"
+        ],
+        "smooth": true
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        0,
+        "$footing_height+$rail*0.8",
+        0
+      ],
+      "generator": "core:plank_wall",
+      "id": "boards",
+      "material": "$panel",
+      "params": {
+        "bevel": 0,
+        "gap": 0.012,
+        "height": "$height-$footing_height-$rail*1.8",
+        "length": "$length",
+        "planks": "$planks",
+        "thickness": "$panel_thickness",
+        "wobble": 0
+      }
+    },
+    {
+      "at": [
+        "$length*0.5",
+        "$height-$rail",
+        0
+      ],
+      "id": "top",
+      "material": "$frame",
+      "params": {
+        "size": [
+          "$length",
+          "$rail",
+          "$thickness+0.04"
+        ],
+        "smooth": true
+      },
+      "primitive": "core:box"
+    }
+  ],
+  "sockets": [
+    {
+      "at": [
+        0,
+        0,
+        0
+      ],
+      "facing": "-x",
+      "id": "joint"
+    },
+    {
+      "at": [
+        "$length",
+        0,
+        0
+      ],
+      "facing": "+x",
+      "id": "edge"
+    }
+  ],
+  "version": 1
+}

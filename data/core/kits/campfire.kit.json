@@ -1,0 +1,1011 @@
+{
+  "category": "Lighting",
+  "format": "kit",
+  "id": "core:campfire",
+  "outputs": {
+    "base": "assets/kit/campfire.glb"
+  },
+  "parts": [
+    {
+      "at": [
+        0.5,
+        0,
+        0.5
+      ],
+      "id": "ash",
+      "material": "core:soft_stone",
+      "params": {
+        "height": 0.035,
+        "radius": 0.32,
+        "sides": 14,
+        "smooth": true
+      },
+      "primitive": "core:cylinder"
+    },
+    {
+      "at": [
+        0.58,
+        0.02,
+        0.5
+      ],
+      "id": "coal_0",
+      "material": "core:ember",
+      "params": {
+        "profile": [
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.039,
+            0.0225
+          ],
+          [
+            0.039,
+            0.0675
+          ],
+          [
+            0.0,
+            0.09
+          ]
+        ],
+        "sides": 6,
+        "smooth": true
+      },
+      "primitive": "core:lathe"
+    },
+    {
+      "at": [
+        0.5513,
+        0.02,
+        0.641
+      ],
+      "id": "coal_1",
+      "material": "core:ember",
+      "params": {
+        "profile": [
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.039,
+            0.0225
+          ],
+          [
+            0.039,
+            0.0675
+          ],
+          [
+            0.0,
+            0.09
+          ]
+        ],
+        "sides": 6,
+        "smooth": true
+      },
+      "primitive": "core:lathe"
+    },
+    {
+      "at": [
+        0.4234,
+        0.02,
+        0.5643
+      ],
+      "id": "coal_2",
+      "material": "core:ember",
+      "params": {
+        "profile": [
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.039,
+            0.0225
+          ],
+          [
+            0.039,
+            0.0675
+          ],
+          [
+            0.0,
+            0.09
+          ]
+        ],
+        "sides": 6,
+        "smooth": true
+      },
+      "primitive": "core:lathe"
+    },
+    {
+      "at": [
+        0.3607,
+        0.02,
+        0.4025
+      ],
+      "id": "coal_3",
+      "material": "core:ember",
+      "params": {
+        "profile": [
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.039,
+            0.0225
+          ],
+          [
+            0.039,
+            0.0675
+          ],
+          [
+            0.0,
+            0.09
+          ]
+        ],
+        "sides": 6,
+        "smooth": true
+      },
+      "primitive": "core:lathe"
+    },
+    {
+      "at": [
+        0.5239,
+        0.02,
+        0.4342
+      ],
+      "id": "coal_4",
+      "material": "core:ember",
+      "params": {
+        "profile": [
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.039,
+            0.0225
+          ],
+          [
+            0.039,
+            0.0675
+          ],
+          [
+            0.0,
+            0.09
+          ]
+        ],
+        "sides": 6,
+        "smooth": true
+      },
+      "primitive": "core:lathe"
+    },
+    {
+      "at": [
+        0.6638,
+        0.02,
+        0.6147
+      ],
+      "id": "coal_5",
+      "material": "core:ember",
+      "params": {
+        "profile": [
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.039,
+            0.0225
+          ],
+          [
+            0.039,
+            0.0675
+          ],
+          [
+            0.0,
+            0.09
+          ]
+        ],
+        "sides": 6,
+        "smooth": true
+      },
+      "primitive": "core:lathe"
+    },
+    {
+      "at": [
+        0.28,
+        0.02,
+        0.5
+      ],
+      "id": "coal_6",
+      "material": "core:ember",
+      "params": {
+        "profile": [
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.039,
+            0.0225
+          ],
+          [
+            0.039,
+            0.0675
+          ],
+          [
+            0.0,
+            0.09
+          ]
+        ],
+        "sides": 6,
+        "smooth": true
+      },
+      "primitive": "core:lathe"
+    },
+    {
+      "at": [
+        0.4179,
+        0.02,
+        0.2745
+      ],
+      "id": "coal_7",
+      "material": "core:ember",
+      "params": {
+        "profile": [
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.039,
+            0.0225
+          ],
+          [
+            0.039,
+            0.0675
+          ],
+          [
+            0.0,
+            0.09
+          ]
+        ],
+        "sides": 6,
+        "smooth": true
+      },
+      "primitive": "core:lathe"
+    },
+    {
+      "at": [
+        0.4316,
+        0.02,
+        0.6879
+      ],
+      "id": "coal_8",
+      "material": "core:ember",
+      "params": {
+        "profile": [
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.039,
+            0.0225
+          ],
+          [
+            0.039,
+            0.0675
+          ],
+          [
+            0.0,
+            0.09
+          ]
+        ],
+        "sides": 6,
+        "smooth": true
+      },
+      "primitive": "core:lathe"
+    },
+    {
+      "at": [
+        0.8479,
+        0.016,
+        0.5705
+      ],
+      "id": "stone_0",
+      "material": "core:stone_painted",
+      "params": {
+        "bevel": 0.085,
+        "size": [
+          0.225,
+          0.195,
+          0.25
+        ],
+        "smooth": true,
+        "wobble": 0.016
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        -20.459,
+        0
+      ]
+    },
+    {
+      "at": [
+        0.7632,
+        0.016,
+        0.7558
+      ],
+      "id": "stone_1",
+      "material": "core:stone_painted",
+      "params": {
+        "bevel": 0.0714,
+        "size": [
+          0.189,
+          0.1638,
+          0.21
+        ],
+        "smooth": true,
+        "wobble": 0.016
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        -44.186,
+        0
+      ]
+    },
+    {
+      "at": [
+        0.5804,
+        0.016,
+        0.8458
+      ],
+      "id": "stone_2",
+      "material": "core:stone_painted",
+      "params": {
+        "bevel": 0.0816,
+        "size": [
+          0.216,
+          0.1872,
+          0.24
+        ],
+        "smooth": true,
+        "wobble": 0.016
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        -67.914,
+        0
+      ]
+    },
+    {
+      "at": [
+        0.3766,
+        0.016,
+        0.8456
+      ],
+      "id": "stone_3",
+      "material": "core:stone_painted",
+      "params": {
+        "bevel": 0.068,
+        "size": [
+          0.18,
+          0.156,
+          0.2
+        ],
+        "smooth": true,
+        "wobble": 0.016
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        -118.641,
+        0
+      ]
+    },
+    {
+      "at": [
+        0.2189,
+        0.016,
+        0.7168
+      ],
+      "id": "stone_4",
+      "material": "core:stone_painted",
+      "params": {
+        "bevel": 0.0884,
+        "size": [
+          0.234,
+          0.2028,
+          0.26
+        ],
+        "smooth": true,
+        "wobble": 0.016
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        -142.368,
+        0
+      ]
+    },
+    {
+      "at": [
+        0.1343,
+        0.016,
+        0.5314
+      ],
+      "id": "stone_5",
+      "material": "core:stone_painted",
+      "params": {
+        "bevel": 0.0748,
+        "size": [
+          0.198,
+          0.1716,
+          0.22
+        ],
+        "smooth": true,
+        "wobble": 0.016
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        -166.096,
+        0
+      ]
+    },
+    {
+      "at": [
+        0.186,
+        0.016,
+        0.3343
+      ],
+      "id": "stone_6",
+      "material": "core:stone_painted",
+      "params": {
+        "bevel": 0.0816,
+        "size": [
+          0.216,
+          0.1872,
+          0.24
+        ],
+        "smooth": true,
+        "wobble": 0.016
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        -216.823,
+        0
+      ]
+    },
+    {
+      "at": [
+        0.3196,
+        0.016,
+        0.1804
+      ],
+      "id": "stone_7",
+      "material": "core:stone_painted",
+      "params": {
+        "bevel": 0.068,
+        "size": [
+          0.18,
+          0.156,
+          0.2
+        ],
+        "smooth": true,
+        "wobble": 0.016
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        -240.55,
+        0
+      ]
+    },
+    {
+      "at": [
+        0.5203,
+        0.016,
+        0.1456
+      ],
+      "id": "stone_8",
+      "material": "core:stone_painted",
+      "params": {
+        "bevel": 0.085,
+        "size": [
+          0.225,
+          0.195,
+          0.25
+        ],
+        "smooth": true,
+        "wobble": 0.016
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        -264.277,
+        0
+      ]
+    },
+    {
+      "at": [
+        0.7157,
+        0.016,
+        0.2031
+      ],
+      "id": "stone_9",
+      "material": "core:stone_painted",
+      "params": {
+        "bevel": 0.0748,
+        "size": [
+          0.198,
+          0.1716,
+          0.22
+        ],
+        "smooth": true,
+        "wobble": 0.016
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        -315.005,
+        0
+      ]
+    },
+    {
+      "at": [
+        0.8308,
+        0.016,
+        0.3712
+      ],
+      "id": "stone_10",
+      "material": "core:stone_painted",
+      "params": {
+        "bevel": 0.0782,
+        "size": [
+          0.207,
+          0.1794,
+          0.23
+        ],
+        "smooth": true,
+        "wobble": 0.016
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        -338.732,
+        0
+      ]
+    },
+    {
+      "at": [
+        0.6755,
+        0.06,
+        0.5959
+      ],
+      "id": "log_0",
+      "material": "core:bark",
+      "params": {
+        "height": 0.44,
+        "radius": 0.055,
+        "sides": 8,
+        "smooth": true
+      },
+      "primitive": "core:cylinder",
+      "rot": [
+        40,
+        -118.648,
+        0
+      ]
+    },
+    {
+      "at": [
+        0.686,
+        0.052,
+        0.6016
+      ],
+      "id": "log_end_0",
+      "material": "core:pale_wood",
+      "params": {
+        "height": 0.02,
+        "radius": 0.05,
+        "sides": 8,
+        "smooth": true
+      },
+      "primitive": "core:cylinder",
+      "rot": [
+        40,
+        -118.648,
+        0
+      ]
+    },
+    {
+      "at": [
+        0.463,
+        0.06,
+        0.6966
+      ],
+      "id": "log_1",
+      "material": "core:bark",
+      "params": {
+        "height": 0.44,
+        "radius": 0.055,
+        "sides": 8,
+        "smooth": true
+      },
+      "primitive": "core:cylinder",
+      "rot": [
+        40,
+        169.352,
+        0
+      ]
+    },
+    {
+      "at": [
+        0.4608,
+        0.052,
+        0.7083
+      ],
+      "id": "log_end_1",
+      "material": "core:pale_wood",
+      "params": {
+        "height": 0.02,
+        "radius": 0.05,
+        "sides": 8,
+        "smooth": true
+      },
+      "primitive": "core:cylinder",
+      "rot": [
+        40,
+        169.352,
+        0
+      ]
+    },
+    {
+      "at": [
+        0.3016,
+        0.06,
+        0.5256
+      ],
+      "id": "log_2",
+      "material": "core:bark",
+      "params": {
+        "height": 0.44,
+        "radius": 0.055,
+        "sides": 8,
+        "smooth": true
+      },
+      "primitive": "core:cylinder",
+      "rot": [
+        40,
+        97.352,
+        0
+      ]
+    },
+    {
+      "at": [
+        0.2897,
+        0.052,
+        0.5271
+      ],
+      "id": "log_end_2",
+      "material": "core:pale_wood",
+      "params": {
+        "height": 0.02,
+        "radius": 0.05,
+        "sides": 8,
+        "smooth": true
+      },
+      "primitive": "core:cylinder",
+      "rot": [
+        40,
+        97.352,
+        0
+      ]
+    },
+    {
+      "at": [
+        0.4144,
+        0.06,
+        0.3193
+      ],
+      "id": "log_3",
+      "material": "core:bark",
+      "params": {
+        "height": 0.44,
+        "radius": 0.055,
+        "sides": 8,
+        "smooth": true
+      },
+      "primitive": "core:cylinder",
+      "rot": [
+        40,
+        25.352,
+        0
+      ]
+    },
+    {
+      "at": [
+        0.4092,
+        0.052,
+        0.3084
+      ],
+      "id": "log_end_3",
+      "material": "core:pale_wood",
+      "params": {
+        "height": 0.02,
+        "radius": 0.05,
+        "sides": 8,
+        "smooth": true
+      },
+      "primitive": "core:cylinder",
+      "rot": [
+        40,
+        25.352,
+        0
+      ]
+    },
+    {
+      "at": [
+        0.6454,
+        0.06,
+        0.3627
+      ],
+      "id": "log_4",
+      "material": "core:bark",
+      "params": {
+        "height": 0.44,
+        "radius": 0.055,
+        "sides": 8,
+        "smooth": true
+      },
+      "primitive": "core:cylinder",
+      "rot": [
+        40,
+        -46.648,
+        0
+      ]
+    },
+    {
+      "at": [
+        0.6542,
+        0.052,
+        0.3545
+      ],
+      "id": "log_end_4",
+      "material": "core:pale_wood",
+      "params": {
+        "height": 0.02,
+        "radius": 0.05,
+        "sides": 8,
+        "smooth": true
+      },
+      "primitive": "core:cylinder",
+      "rot": [
+        40,
+        -46.648,
+        0
+      ]
+    },
+    {
+      "at": [
+        0.07,
+        0,
+        0.5
+      ],
+      "id": "stake_0",
+      "material": "core:iron_painted",
+      "params": {
+        "bevel": 0.008,
+        "size": [
+          0.045,
+          0.5,
+          0.045
+        ],
+        "smooth": true
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        0.07,
+        0.38,
+        0.5
+      ],
+      "id": "stake_band_0",
+      "material": "core:iron_painted",
+      "params": {
+        "bevel": 0.008,
+        "size": [
+          0.06,
+          0.04,
+          0.06
+        ],
+        "smooth": true
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        0.07,
+        0.5,
+        0.5
+      ],
+      "id": "fork_base_0",
+      "material": "core:iron_painted",
+      "params": {
+        "bevel": 0.008,
+        "size": [
+          0.045,
+          0.04,
+          0.12
+        ],
+        "smooth": true
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        0.07,
+        0.52,
+        0.455
+      ],
+      "id": "fork_0_0",
+      "material": "core:iron_painted",
+      "params": {
+        "bevel": 0.006,
+        "size": [
+          0.04,
+          0.1,
+          0.03
+        ],
+        "smooth": true
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        0.07,
+        0.52,
+        0.545
+      ],
+      "id": "fork_0_1",
+      "material": "core:iron_painted",
+      "params": {
+        "bevel": 0.006,
+        "size": [
+          0.04,
+          0.1,
+          0.03
+        ],
+        "smooth": true
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        0.93,
+        0,
+        0.5
+      ],
+      "id": "stake_1",
+      "material": "core:iron_painted",
+      "params": {
+        "bevel": 0.008,
+        "size": [
+          0.045,
+          0.5,
+          0.045
+        ],
+        "smooth": true
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        0.93,
+        0.38,
+        0.5
+      ],
+      "id": "stake_band_1",
+      "material": "core:iron_painted",
+      "params": {
+        "bevel": 0.008,
+        "size": [
+          0.06,
+          0.04,
+          0.06
+        ],
+        "smooth": true
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        0.93,
+        0.5,
+        0.5
+      ],
+      "id": "fork_base_1",
+      "material": "core:iron_painted",
+      "params": {
+        "bevel": 0.008,
+        "size": [
+          0.045,
+          0.04,
+          0.12
+        ],
+        "smooth": true
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        0.93,
+        0.52,
+        0.455
+      ],
+      "id": "fork_1_0",
+      "material": "core:iron_painted",
+      "params": {
+        "bevel": 0.006,
+        "size": [
+          0.04,
+          0.1,
+          0.03
+        ],
+        "smooth": true
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        0.93,
+        0.52,
+        0.545
+      ],
+      "id": "fork_1_1",
+      "material": "core:iron_painted",
+      "params": {
+        "bevel": 0.006,
+        "size": [
+          0.04,
+          0.1,
+          0.03
+        ],
+        "smooth": true
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        0.03,
+        0.545,
+        0.5
+      ],
+      "id": "spit",
+      "material": "core:iron_painted",
+      "params": {
+        "height": 0.94,
+        "radius": 0.018,
+        "sides": 6,
+        "smooth": true
+      },
+      "primitive": "core:cylinder",
+      "rot": [
+        0,
+        0,
+        -90
+      ]
+    }
+  ],
+  "version": 1
+}

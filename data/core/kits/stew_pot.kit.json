@@ -1,0 +1,857 @@
+{
+  "category": "Camp",
+  "format": "kit",
+  "id": "core:stew_pot",
+  "outputs": {
+    "base": "assets/kit/stew_pot.glb"
+  },
+  "parts": [
+    {
+      "at": [
+        0.5,
+        0,
+        0.5
+      ],
+      "id": "ash",
+      "material": "core:tunnel_dark",
+      "params": {
+        "height": 0.02,
+        "radius": 0.3,
+        "sides": 12,
+        "smooth": true
+      },
+      "primitive": "core:cylinder"
+    },
+    {
+      "at": [
+        0.5,
+        0,
+        0.5
+      ],
+      "id": "dirt",
+      "material": "core:bark",
+      "params": {
+        "height": 0.012,
+        "radius": 0.47,
+        "sides": 14,
+        "smooth": true
+      },
+      "primitive": "core:cylinder"
+    },
+    {
+      "at": [
+        0.87,
+        0,
+        0.5
+      ],
+      "id": "stone0",
+      "material": "core:field_stone",
+      "params": {
+        "bevel": 0.045,
+        "size": [
+          0.15,
+          0.11,
+          0.13
+        ],
+        "smooth": true
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        90.0,
+        0
+      ]
+    },
+    {
+      "at": [
+        0.7834,
+        0,
+        0.7378
+      ],
+      "id": "stone1",
+      "material": "core:field_stone",
+      "params": {
+        "bevel": 0.045,
+        "size": [
+          0.18,
+          0.13,
+          0.13
+        ],
+        "smooth": true
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        50.0,
+        0
+      ]
+    },
+    {
+      "at": [
+        0.5642,
+        0,
+        0.8644
+      ],
+      "id": "stone2",
+      "material": "core:field_stone",
+      "params": {
+        "bevel": 0.045,
+        "size": [
+          0.21,
+          0.11,
+          0.13
+        ],
+        "smooth": true
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        10.0,
+        0
+      ]
+    },
+    {
+      "at": [
+        0.315,
+        0,
+        0.8204
+      ],
+      "id": "stone3",
+      "material": "core:field_stone",
+      "params": {
+        "bevel": 0.045,
+        "size": [
+          0.15,
+          0.13,
+          0.13
+        ],
+        "smooth": true
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        -30.0,
+        0
+      ]
+    },
+    {
+      "at": [
+        0.1523,
+        0,
+        0.6265
+      ],
+      "id": "stone4",
+      "material": "core:field_stone",
+      "params": {
+        "bevel": 0.045,
+        "size": [
+          0.18,
+          0.11,
+          0.13
+        ],
+        "smooth": true
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        -70.0,
+        0
+      ]
+    },
+    {
+      "at": [
+        0.1523,
+        0,
+        0.3735
+      ],
+      "id": "stone5",
+      "material": "core:field_stone",
+      "params": {
+        "bevel": 0.045,
+        "size": [
+          0.21,
+          0.13,
+          0.13
+        ],
+        "smooth": true
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        -110.0,
+        0
+      ]
+    },
+    {
+      "at": [
+        0.315,
+        0,
+        0.1796
+      ],
+      "id": "stone6",
+      "material": "core:field_stone",
+      "params": {
+        "bevel": 0.045,
+        "size": [
+          0.15,
+          0.11,
+          0.13
+        ],
+        "smooth": true
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        -150.0,
+        0
+      ]
+    },
+    {
+      "at": [
+        0.5642,
+        0,
+        0.1356
+      ],
+      "id": "stone7",
+      "material": "core:field_stone",
+      "params": {
+        "bevel": 0.045,
+        "size": [
+          0.18,
+          0.13,
+          0.13
+        ],
+        "smooth": true
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        -190.0,
+        0
+      ]
+    },
+    {
+      "at": [
+        0.7834,
+        0,
+        0.2622
+      ],
+      "id": "stone8",
+      "material": "core:field_stone",
+      "params": {
+        "bevel": 0.045,
+        "size": [
+          0.21,
+          0.11,
+          0.13
+        ],
+        "smooth": true
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        -230.0,
+        0
+      ]
+    },
+    {
+      "at": [
+        0.4453,
+        0.04,
+        0.3496
+      ],
+      "id": "log0",
+      "material": "core:workshop_oak",
+      "params": {
+        "height": 0.32,
+        "radius": 0.04,
+        "sides": 6,
+        "smooth": true
+      },
+      "primitive": "core:cylinder",
+      "rot": [
+        90,
+        20,
+        0
+      ]
+    },
+    {
+      "at": [
+        0.3424,
+        0.06,
+        0.4722
+      ],
+      "id": "log1",
+      "material": "core:workshop_oak",
+      "params": {
+        "height": 0.32,
+        "radius": 0.04,
+        "sides": 6,
+        "smooth": true
+      },
+      "primitive": "core:cylinder",
+      "rot": [
+        90,
+        80,
+        0
+      ]
+    },
+    {
+      "at": [
+        0.3972,
+        0.04,
+        0.6226
+      ],
+      "id": "log2",
+      "material": "core:workshop_oak",
+      "params": {
+        "height": 0.32,
+        "radius": 0.04,
+        "sides": 6,
+        "smooth": true
+      },
+      "primitive": "core:cylinder",
+      "rot": [
+        90,
+        140,
+        0
+      ]
+    },
+    {
+      "at": [
+        0.5547,
+        0.06,
+        0.6504
+      ],
+      "id": "log3",
+      "material": "core:workshop_oak",
+      "params": {
+        "height": 0.32,
+        "radius": 0.04,
+        "sides": 6,
+        "smooth": true
+      },
+      "primitive": "core:cylinder",
+      "rot": [
+        90,
+        200,
+        0
+      ]
+    },
+    {
+      "at": [
+        0.45,
+        0.03,
+        0.52
+      ],
+      "id": "coal0",
+      "material": "core:ember",
+      "params": {
+        "bevel": 0.015,
+        "size": [
+          0.09,
+          0.06,
+          0.08
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "at": [
+        0.56,
+        0.03,
+        0.46
+      ],
+      "id": "coal1",
+      "material": "core:ember",
+      "params": {
+        "bevel": 0.015,
+        "size": [
+          0.09,
+          0.06,
+          0.08
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        40,
+        0
+      ]
+    },
+    {
+      "at": [
+        0.5,
+        0.03,
+        0.58
+      ],
+      "id": "coal2",
+      "material": "core:ember",
+      "params": {
+        "bevel": 0.015,
+        "size": [
+          0.09,
+          0.06,
+          0.08
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        80,
+        0
+      ]
+    },
+    {
+      "at": [
+        0.42,
+        0.03,
+        0.42
+      ],
+      "id": "coal3",
+      "material": "core:ember",
+      "params": {
+        "bevel": 0.015,
+        "size": [
+          0.09,
+          0.06,
+          0.08
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        20,
+        0
+      ]
+    },
+    {
+      "at": [
+        0.6,
+        0.03,
+        0.56
+      ],
+      "id": "coal4",
+      "material": "core:ember",
+      "params": {
+        "bevel": 0.015,
+        "size": [
+          0.09,
+          0.06,
+          0.08
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        60,
+        0
+      ]
+    },
+    {
+      "at": [
+        0.9203,
+        0,
+        0.63
+      ],
+      "id": "branch0",
+      "material": "core:workshop_oak",
+      "params": {
+        "height": 1.4169,
+        "radius": 0.035,
+        "sides": 7,
+        "smooth": true,
+        "top_radius": 0.025
+      },
+      "primitive": "core:cylinder",
+      "rot": [
+        19.832,
+        -107.189,
+        0
+      ]
+    },
+    {
+      "at": [
+        0.1772,
+        0,
+        0.799
+      ],
+      "id": "branch1",
+      "material": "core:workshop_oak",
+      "params": {
+        "height": 1.4169,
+        "radius": 0.035,
+        "sides": 7,
+        "smooth": true,
+        "top_radius": 0.025
+      },
+      "primitive": "core:cylinder",
+      "rot": [
+        19.832,
+        132.811,
+        0
+      ]
+    },
+    {
+      "at": [
+        0.4024,
+        0,
+        0.071
+      ],
+      "id": "branch2",
+      "material": "core:workshop_oak",
+      "params": {
+        "height": 1.4169,
+        "radius": 0.035,
+        "sides": 7,
+        "smooth": true,
+        "top_radius": 0.025
+      },
+      "primitive": "core:cylinder",
+      "rot": [
+        19.832,
+        12.811,
+        0
+      ]
+    },
+    {
+      "at": [
+        0.5,
+        1.12,
+        0.5
+      ],
+      "id": "lashing",
+      "material": "core:rope",
+      "params": {
+        "height": 0.12,
+        "radius": 0.065,
+        "sides": 8,
+        "smooth": true
+      },
+      "primitive": "core:cylinder"
+    },
+    {
+      "at": [
+        0.5,
+        1.15,
+        0.5
+      ],
+      "id": "lashing_b",
+      "material": "core:rope",
+      "params": {
+        "height": 0.03,
+        "radius": 0.075,
+        "sides": 8,
+        "smooth": true
+      },
+      "primitive": "core:cylinder"
+    },
+    {
+      "at": [
+        0.5,
+        1.07,
+        0.5
+      ],
+      "id": "link0",
+      "material": "core:iron_worn",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.008,
+          0.08,
+          0.03
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        0.5,
+        0.995,
+        0.5
+      ],
+      "id": "link1",
+      "material": "core:iron_worn",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.03,
+          0.08,
+          0.008
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        0.5,
+        0.92,
+        0.5
+      ],
+      "id": "link2",
+      "material": "core:iron_worn",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.008,
+          0.08,
+          0.03
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        0.5,
+        0.845,
+        0.5
+      ],
+      "id": "link3",
+      "material": "core:iron_worn",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.03,
+          0.08,
+          0.008
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        0.5,
+        0.77,
+        0.5
+      ],
+      "id": "link4",
+      "material": "core:iron_worn",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.008,
+          0.08,
+          0.03
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        0.5,
+        0.695,
+        0.5
+      ],
+      "id": "link5",
+      "material": "core:iron_worn",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.03,
+          0.08,
+          0.008
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        0.5,
+        0.28,
+        0.5
+      ],
+      "id": "pot",
+      "material": "core:cast_iron",
+      "params": {
+        "profile": [
+          [
+            0.0,
+            0
+          ],
+          [
+            0.1,
+            0.01
+          ],
+          [
+            0.17,
+            0.06
+          ],
+          [
+            0.2,
+            0.14
+          ],
+          [
+            0.19,
+            0.22
+          ],
+          [
+            0.16,
+            0.26
+          ],
+          [
+            0.17,
+            0.28
+          ],
+          [
+            0.15,
+            0.28
+          ],
+          [
+            0.0,
+            0.27
+          ]
+        ],
+        "sides": 14,
+        "smooth": true
+      },
+      "primitive": "core:lathe"
+    },
+    {
+      "at": [
+        0.5,
+        0.548,
+        0.5
+      ],
+      "id": "stew",
+      "material": "core:leather",
+      "params": {
+        "height": 0.01,
+        "radius": 0.15,
+        "sides": 12,
+        "smooth": true
+      },
+      "primitive": "core:cylinder"
+    },
+    {
+      "at": [
+        0.33,
+        0.5,
+        0.5
+      ],
+      "id": "lug0",
+      "material": "core:iron_worn",
+      "params": {
+        "height": 0.04,
+        "radius": 0.025,
+        "sides": 6,
+        "smooth": true
+      },
+      "primitive": "core:cylinder",
+      "rot": [
+        0,
+        0,
+        90
+      ]
+    },
+    {
+      "at": [
+        0.41,
+        0.62,
+        0.5
+      ],
+      "id": "bail0",
+      "material": "core:iron_worn",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.012,
+          0.2,
+          0.012
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        0,
+        -60
+      ]
+    },
+    {
+      "at": [
+        0.67,
+        0.5,
+        0.5
+      ],
+      "id": "lug1",
+      "material": "core:iron_worn",
+      "params": {
+        "height": 0.04,
+        "radius": 0.025,
+        "sides": 6,
+        "smooth": true
+      },
+      "primitive": "core:cylinder",
+      "rot": [
+        0,
+        0,
+        90
+      ]
+    },
+    {
+      "at": [
+        0.59,
+        0.62,
+        0.5
+      ],
+      "id": "bail1",
+      "material": "core:iron_worn",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.012,
+          0.2,
+          0.012
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        0,
+        60
+      ]
+    },
+    {
+      "at": [
+        0.58,
+        0.56,
+        0.47
+      ],
+      "id": "ladle_handle",
+      "material": "core:pale_wood",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.012,
+          0.3,
+          0.02
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        20,
+        0,
+        -25
+      ]
+    }
+  ],
+  "version": 1
+}

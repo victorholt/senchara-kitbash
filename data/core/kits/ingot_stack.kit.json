@@ -1,0 +1,319 @@
+{
+  "category": "Props",
+  "format": "kit",
+  "id": "core:ingot_stack",
+  "outputs": {
+    "base": "assets/kit/ingot_stack.glb"
+  },
+  "parts": [
+    {
+      "at": [
+        -0.108,
+        0,
+        0
+      ],
+      "id": "bar0",
+      "material": "core:forged_steel",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.1,
+          0.0385,
+          0.36
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        -0.108,
+        0.0365,
+        0
+      ],
+      "id": "bar0_top",
+      "material": "core:steel",
+      "params": {
+        "bevel": 0.008,
+        "size": [
+          0.078,
+          0.0185,
+          0.338
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        -0.108,
+        0.053,
+        0.12
+      ],
+      "id": "stamp0",
+      "material": "core:gunmetal",
+      "params": {
+        "height": 0.004,
+        "radius": 0.02,
+        "sides": 8,
+        "smooth": false
+      },
+      "primitive": "core:cylinder"
+    },
+    {
+      "at": [
+        0.0,
+        0,
+        0
+      ],
+      "id": "bar1",
+      "material": "core:forged_steel",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.1,
+          0.0385,
+          0.36
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        0.0,
+        0.0365,
+        0
+      ],
+      "id": "bar1_top",
+      "material": "core:steel",
+      "params": {
+        "bevel": 0.008,
+        "size": [
+          0.078,
+          0.0185,
+          0.338
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        0.108,
+        0,
+        0
+      ],
+      "id": "bar2",
+      "material": "core:forged_steel",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.1,
+          0.0385,
+          0.36
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        0.108,
+        0.0365,
+        0
+      ],
+      "id": "bar2_top",
+      "material": "core:steel",
+      "params": {
+        "bevel": 0.008,
+        "size": [
+          0.078,
+          0.0185,
+          0.338
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        0.108,
+        0.053,
+        0.12
+      ],
+      "id": "stamp2",
+      "material": "core:gunmetal",
+      "params": {
+        "height": 0.004,
+        "radius": 0.02,
+        "sides": 8,
+        "smooth": false
+      },
+      "primitive": "core:cylinder"
+    },
+    {
+      "at": [
+        0,
+        0.055,
+        -0.065
+      ],
+      "id": "bar3",
+      "material": "core:forged_steel",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.3096,
+          0.0385,
+          0.1
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        0,
+        0.0915,
+        -0.065
+      ],
+      "id": "bar3_top",
+      "material": "core:steel",
+      "params": {
+        "bevel": 0.008,
+        "size": [
+          0.2876,
+          0.0185,
+          0.078
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        0.0848,
+        0.108,
+        -0.065
+      ],
+      "id": "stamp3",
+      "material": "core:gunmetal",
+      "params": {
+        "height": 0.004,
+        "radius": 0.02,
+        "sides": 8,
+        "smooth": false
+      },
+      "primitive": "core:cylinder"
+    },
+    {
+      "at": [
+        0,
+        0.055,
+        0.065
+      ],
+      "id": "bar4",
+      "material": "core:forged_steel",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.3096,
+          0.0385,
+          0.1
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        0,
+        0.0915,
+        0.065
+      ],
+      "id": "bar4_top",
+      "material": "core:steel",
+      "params": {
+        "bevel": 0.008,
+        "size": [
+          0.2876,
+          0.0185,
+          0.078
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        0.0848,
+        0.108,
+        0.065
+      ],
+      "id": "stamp4",
+      "material": "core:gunmetal",
+      "params": {
+        "height": 0.004,
+        "radius": 0.02,
+        "sides": 8,
+        "smooth": false
+      },
+      "primitive": "core:cylinder"
+    },
+    {
+      "at": [
+        0,
+        0.11,
+        0
+      ],
+      "id": "bar5",
+      "material": "core:forged_steel",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.1,
+          0.0385,
+          0.252
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        0,
+        0.1465,
+        0
+      ],
+      "id": "bar5_top",
+      "material": "core:steel",
+      "params": {
+        "bevel": 0.008,
+        "size": [
+          0.078,
+          0.0185,
+          0.23
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        0,
+        0.163,
+        0
+      ],
+      "id": "stamp5",
+      "material": "core:gunmetal",
+      "params": {
+        "height": 0.004,
+        "radius": 0.022,
+        "sides": 8,
+        "smooth": false
+      },
+      "primitive": "core:cylinder"
+    }
+  ],
+  "version": 1
+}

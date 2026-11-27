@@ -1,0 +1,85 @@
+{
+  "category": "Stone",
+  "format": "kit_piece",
+  "id": "core:parapet",
+  "label": "Parapet with coping",
+  "params": {
+    "length": {
+      "default": 4.0,
+      "min": 0.05,
+      "type": "number"
+    }
+  },
+  "parts": [
+    {
+      "id": "wall",
+      "material": "core:sandstone_block",
+      "params": {
+        "bevel": 0.02,
+        "size": [
+          "$length",
+          0.75,
+          0.3
+        ]
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        0,
+        0.75,
+        0
+      ],
+      "id": "coping",
+      "material": "core:sandstone_dressed",
+      "params": {
+        "bevel": 0.02,
+        "size": [
+          "$length",
+          0.08,
+          0.38
+        ]
+      },
+      "primitive": "core:box"
+    }
+  ],
+  "sockets": [
+    {
+      "at": [
+        0,
+        0,
+        0
+      ],
+      "facing": "-y",
+      "id": "base"
+    },
+    {
+      "at": [
+        0,
+        0.83,
+        0
+      ],
+      "facing": "+y",
+      "id": "top"
+    },
+    {
+      "at": [
+        "-$length/2",
+        0,
+        0
+      ],
+      "facing": "-x",
+      "id": "start"
+    },
+    {
+      "at": [
+        "$length/2",
+        0,
+        0
+      ],
+      "facing": "+x",
+      "id": "end"
+    }
+  ],
+  "version": 1
+}

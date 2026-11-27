@@ -1,0 +1,302 @@
+{
+  "category": "Floors & Paths",
+  "connections": {
+    "0": {
+      "rotation": 0,
+      "variant": "m0"
+    },
+    "1": {
+      "rotation": 0,
+      "variant": "m1"
+    },
+    "10": {
+      "rotation": 0,
+      "variant": "m10"
+    },
+    "11": {
+      "rotation": 0,
+      "variant": "m11"
+    },
+    "12": {
+      "rotation": 0,
+      "variant": "m12"
+    },
+    "13": {
+      "rotation": 0,
+      "variant": "m13"
+    },
+    "14": {
+      "rotation": 0,
+      "variant": "m14"
+    },
+    "15": {
+      "rotation": 0,
+      "variant": "m15"
+    },
+    "2": {
+      "rotation": 0,
+      "variant": "m2"
+    },
+    "3": {
+      "rotation": 0,
+      "variant": "m3"
+    },
+    "4": {
+      "rotation": 0,
+      "variant": "m4"
+    },
+    "5": {
+      "rotation": 0,
+      "variant": "m5"
+    },
+    "6": {
+      "rotation": 0,
+      "variant": "m6"
+    },
+    "7": {
+      "rotation": 0,
+      "variant": "m7"
+    },
+    "8": {
+      "rotation": 0,
+      "variant": "m8"
+    },
+    "9": {
+      "rotation": 0,
+      "variant": "m9"
+    }
+  },
+  "format": "kit",
+  "id": "core:edged_floor",
+  "params": {
+    "edge": {
+      "default": "core:kerb_stone",
+      "doc": "the edge stones' kit material",
+      "type": "string"
+    },
+    "edge_depth": {
+      "default": 0.17,
+      "doc": "the edge row's width across the side",
+      "max": 0.45,
+      "min": 0.04,
+      "type": "number"
+    },
+    "edge_height": {
+      "default": 0.075,
+      "doc": "the tallest edge stone",
+      "max": 0.3,
+      "min": 0.01,
+      "type": "number"
+    },
+    "edge_out": {
+      "default": 0.03,
+      "doc": "metres the row reaches past the cell edge (hides the cut)",
+      "max": 0.1,
+      "min": 0,
+      "type": "number"
+    },
+    "slab": {
+      "default": true,
+      "doc": "draw the 1 x 0.03 x 1 slab (false: a painted road's edge only)",
+      "type": "bool"
+    },
+    "surface": {
+      "default": "core:flagstone",
+      "doc": "the slab's kit material",
+      "type": "string"
+    }
+  },
+  "parts": [
+    {
+      "at": [
+        0.5,
+        0,
+        0.5
+      ],
+      "id": "slab",
+      "if": "$slab",
+      "material": "$surface",
+      "params": {
+        "bevel": 0.004,
+        "size": [
+          1,
+          0.03,
+          1
+        ]
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        0,
+        0,
+        "$edge_depth/2-$edge_out"
+      ],
+      "id": "edge_n",
+      "material": "$edge",
+      "params": {
+        "depth": "$edge_depth",
+        "height": "$edge_height"
+      },
+      "piece": "core:edge_stones",
+      "rot": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "at": [
+        "1-$edge_depth/2+$edge_out",
+        0,
+        0
+      ],
+      "id": "edge_e",
+      "material": "$edge",
+      "params": {
+        "depth": "$edge_depth",
+        "height": "$edge_height"
+      },
+      "piece": "core:edge_stones",
+      "rot": [
+        0,
+        -90,
+        0
+      ]
+    },
+    {
+      "at": [
+        1,
+        0,
+        "1-$edge_depth/2+$edge_out"
+      ],
+      "id": "edge_s",
+      "material": "$edge",
+      "params": {
+        "depth": "$edge_depth",
+        "height": "$edge_height"
+      },
+      "piece": "core:edge_stones",
+      "rot": [
+        0,
+        180,
+        0
+      ]
+    },
+    {
+      "at": [
+        "$edge_depth/2-$edge_out",
+        0,
+        1
+      ],
+      "id": "edge_w",
+      "material": "$edge",
+      "params": {
+        "depth": "$edge_depth",
+        "height": "$edge_height"
+      },
+      "piece": "core:edge_stones",
+      "rot": [
+        0,
+        90,
+        0
+      ]
+    }
+  ],
+  "variants": {
+    "m0": {},
+    "m1": {
+      "remove": [
+        "edge_n"
+      ]
+    },
+    "m10": {
+      "remove": [
+        "edge_e",
+        "edge_w"
+      ]
+    },
+    "m11": {
+      "remove": [
+        "edge_n",
+        "edge_e",
+        "edge_w"
+      ]
+    },
+    "m12": {
+      "remove": [
+        "edge_s",
+        "edge_w"
+      ]
+    },
+    "m13": {
+      "remove": [
+        "edge_n",
+        "edge_s",
+        "edge_w"
+      ]
+    },
+    "m14": {
+      "remove": [
+        "edge_e",
+        "edge_s",
+        "edge_w"
+      ]
+    },
+    "m15": {
+      "remove": [
+        "edge_n",
+        "edge_e",
+        "edge_s",
+        "edge_w"
+      ]
+    },
+    "m2": {
+      "remove": [
+        "edge_e"
+      ]
+    },
+    "m3": {
+      "remove": [
+        "edge_n",
+        "edge_e"
+      ]
+    },
+    "m4": {
+      "remove": [
+        "edge_s"
+      ]
+    },
+    "m5": {
+      "remove": [
+        "edge_n",
+        "edge_s"
+      ]
+    },
+    "m6": {
+      "remove": [
+        "edge_e",
+        "edge_s"
+      ]
+    },
+    "m7": {
+      "remove": [
+        "edge_n",
+        "edge_e",
+        "edge_s"
+      ]
+    },
+    "m8": {
+      "remove": [
+        "edge_w"
+      ]
+    },
+    "m9": {
+      "remove": [
+        "edge_n",
+        "edge_w"
+      ]
+    }
+  },
+  "version": 1
+}

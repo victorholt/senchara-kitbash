@@ -1,0 +1,215 @@
+{
+  "category": "Vehicles",
+  "format": "kit_piece",
+  "id": "core:steamboat_canopy",
+  "label": "Steamboat: Canvas Canopy (B10)",
+  "params": {
+    "height": {
+      "default": 1.85,
+      "doc": "height of the canvas above the deck (m)",
+      "max": 4,
+      "min": 0.5,
+      "type": "number"
+    },
+    "length": {
+      "default": 2.8,
+      "doc": "canopy length along +X (m)",
+      "max": 8,
+      "min": 0.5,
+      "type": "number"
+    },
+    "width": {
+      "default": 2.8,
+      "doc": "canopy width (m)",
+      "max": 8,
+      "min": 0.5,
+      "type": "number"
+    }
+  },
+  "parts": [
+    {
+      "at": [
+        0.1,
+        0,
+        "$width*0.5-0.1"
+      ],
+      "id": "post_1",
+      "material": "core:warm_iron",
+      "params": {
+        "size": [
+          0.09,
+          "$height",
+          0.09
+        ]
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        0.1,
+        0,
+        "-$width*0.5+0.1"
+      ],
+      "id": "post_2",
+      "material": "core:warm_iron",
+      "params": {
+        "size": [
+          0.09,
+          "$height",
+          0.09
+        ]
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        "$length-0.1",
+        0,
+        "$width*0.5-0.1"
+      ],
+      "id": "post_3",
+      "material": "core:warm_iron",
+      "params": {
+        "size": [
+          0.09,
+          "$height",
+          0.09
+        ]
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        "$length-0.1",
+        0,
+        "-$width*0.5+0.1"
+      ],
+      "id": "post_4",
+      "material": "core:warm_iron",
+      "params": {
+        "size": [
+          0.09,
+          "$height",
+          0.09
+        ]
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        "$length*0.5",
+        "$height",
+        0
+      ],
+      "id": "canvas",
+      "material": "core:awning_ochre",
+      "params": {
+        "bevel": 0.07,
+        "size": [
+          "$length+0.16",
+          0.16,
+          "$width+0.12"
+        ],
+        "smooth": true
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        "$length*0.5",
+        "$height-0.14",
+        0
+      ],
+      "id": "hem",
+      "material": "core:awning_ochre",
+      "params": {
+        "size": [
+          "$length+0.2",
+          0.16,
+          "$width+0.16"
+        ]
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        0.1,
+        "$height-0.06",
+        "$width*0.5-0.1"
+      ],
+      "id": "cap_1",
+      "material": "core:brass_painted",
+      "params": {
+        "size": [
+          0.14,
+          0.12,
+          0.14
+        ]
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        0.1,
+        "$height-0.06",
+        "-$width*0.5+0.1"
+      ],
+      "id": "cap_2",
+      "material": "core:brass_painted",
+      "params": {
+        "size": [
+          0.14,
+          0.12,
+          0.14
+        ]
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        "$length-0.1",
+        "$height-0.06",
+        "$width*0.5-0.1"
+      ],
+      "id": "cap_3",
+      "material": "core:brass_painted",
+      "params": {
+        "size": [
+          0.14,
+          0.12,
+          0.14
+        ]
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        "$length-0.1",
+        "$height-0.06",
+        "-$width*0.5+0.1"
+      ],
+      "id": "cap_4",
+      "material": "core:brass_painted",
+      "params": {
+        "size": [
+          0.14,
+          0.12,
+          0.14
+        ]
+      },
+      "primitive": "core:box"
+    }
+  ],
+  "sockets": [
+    {
+      "at": [
+        0,
+        0,
+        0
+      ],
+      "facing": "-y",
+      "id": "base"
+    }
+  ],
+  "version": 1
+}

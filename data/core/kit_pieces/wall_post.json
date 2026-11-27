@@ -1,0 +1,156 @@
+{
+  "category": "Walls",
+  "format": "kit_piece",
+  "id": "core:wall_post",
+  "label": "Wall post",
+  "params": {
+    "footing": {
+      "default": "core:quarry_stone",
+      "doc": "the stone footing course and post plinths",
+      "type": "string"
+    },
+    "footing_height": {
+      "default": 0.26,
+      "doc": "height of the stone footing course under the sill",
+      "max": 0.8,
+      "min": 0.02,
+      "type": "number"
+    },
+    "frame": {
+      "default": "core:oak_beam",
+      "type": "string"
+    },
+    "hardware": {
+      "default": "core:dark_iron",
+      "type": "string"
+    },
+    "height": {
+      "default": 3.4,
+      "min": 0.5,
+      "type": "number"
+    },
+    "rail": {
+      "default": 0.2,
+      "doc": "the top beam it crosses (the upper iron band wraps the crossing)",
+      "min": 0.02,
+      "type": "number"
+    },
+    "width": {
+      "default": 0.28,
+      "min": 0.02,
+      "type": "number"
+    }
+  },
+  "parts": [
+    {
+      "at": [
+        0,
+        0,
+        0
+      ],
+      "id": "plinth",
+      "material": "$footing",
+      "params": {
+        "size": [
+          "$width+0.06",
+          "$footing_height+0.03",
+          "$width+0.06"
+        ],
+        "smooth": true,
+        "wobble": 0.014
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        0,
+        "$footing_height+0.03",
+        0
+      ],
+      "id": "post",
+      "material": "$frame",
+      "params": {
+        "bevel": 0.03,
+        "size": [
+          "$width",
+          "$height-$footing_height+0.05",
+          "$width"
+        ]
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        0,
+        "$height+0.08",
+        0
+      ],
+      "id": "cap",
+      "material": "$frame",
+      "params": {
+        "size": [
+          "$width+0.08",
+          0.1,
+          "$width+0.08"
+        ],
+        "smooth": true
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        0,
+        "$footing_height+0.05",
+        0
+      ],
+      "id": "band_lo",
+      "material": "$hardware",
+      "params": {
+        "size": [
+          "$width+0.03",
+          0.18,
+          "$width+0.03"
+        ]
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        0,
+        "$height-$rail-0.1",
+        0
+      ],
+      "id": "band_hi",
+      "material": "$hardware",
+      "params": {
+        "size": [
+          "$width+0.04",
+          "$rail+0.18",
+          "$width+0.04"
+        ]
+      },
+      "primitive": "core:box"
+    }
+  ],
+  "sockets": [
+    {
+      "at": [
+        0,
+        0,
+        0
+      ],
+      "facing": "-y",
+      "id": "base"
+    },
+    {
+      "at": [
+        0,
+        "$height",
+        0
+      ],
+      "facing": "+y",
+      "id": "top"
+    }
+  ],
+  "version": 1
+}

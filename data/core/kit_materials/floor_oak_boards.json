@@ -1,0 +1,2 @@
+{ "format": "kit_material", "version": 1, "id": "core:floor_oak_boards", "texel_density": 512, "roughness": 0.85,
+  "image": "assets/kit_materials/oak_boards.png", "tint": "#a89a8c" }

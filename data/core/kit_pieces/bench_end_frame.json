@@ -1,0 +1,211 @@
+{
+  "category": "Metal",
+  "format": "kit_piece",
+  "id": "core:bench_end_frame",
+  "label": "Bench end frame",
+  "parts": [
+    {
+      "id": "skid",
+      "material": "core:dark_iron",
+      "params": {
+        "bevel": 0.015,
+        "size": [
+          0.11,
+          0.05,
+          0.6
+        ]
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        0,
+        0,
+        0.31
+      ],
+      "id": "foot_cap_f",
+      "material": "core:brass",
+      "params": {
+        "bevel": 0.012,
+        "size": [
+          0.13,
+          0.06,
+          0.04
+        ]
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        0,
+        0,
+        -0.31
+      ],
+      "id": "foot_cap_b",
+      "material": "core:brass",
+      "params": {
+        "bevel": 0.012,
+        "size": [
+          0.13,
+          0.06,
+          0.04
+        ]
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        0,
+        0.05,
+        0.24
+      ],
+      "id": "front_leg",
+      "material": "core:dark_iron",
+      "params": {
+        "bevel": 0.015,
+        "size": [
+          0.08,
+          0.66,
+          0.08
+        ]
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        0,
+        0.05,
+        -0.24
+      ],
+      "id": "back_leg",
+      "material": "core:dark_iron",
+      "params": {
+        "bevel": 0.015,
+        "size": [
+          0.08,
+          0.4,
+          0.08
+        ]
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        0,
+        0.36,
+        0
+      ],
+      "id": "rail",
+      "material": "core:dark_iron",
+      "params": {
+        "bevel": 0.012,
+        "size": [
+          0.08,
+          0.06,
+          0.56
+        ]
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        0,
+        0.45,
+        -0.24
+      ],
+      "id": "upright",
+      "material": "core:dark_iron",
+      "params": {
+        "bevel": 0.015,
+        "size": [
+          0.08,
+          0.5,
+          0.08
+        ]
+      },
+      "primitive": "core:box",
+      "rot": [
+        -12,
+        0,
+        0
+      ]
+    },
+    {
+      "at": [
+        0,
+        0.939,
+        -0.344
+      ],
+      "id": "upright_cap",
+      "material": "core:brass",
+      "params": {
+        "bevel": 0.015,
+        "size": [
+          0.11,
+          0.05,
+          0.11
+        ]
+      },
+      "primitive": "core:box",
+      "rot": [
+        -12,
+        0,
+        0
+      ]
+    },
+    {
+      "at": [
+        0,
+        0.66,
+        0.02
+      ],
+      "id": "arm",
+      "material": "core:dark_iron",
+      "params": {
+        "bevel": 0.015,
+        "size": [
+          0.1,
+          0.05,
+          0.6
+        ]
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        0,
+        0.71,
+        0.24
+      ],
+      "id": "arm_cap",
+      "material": "core:brass",
+      "params": {
+        "height": 0.06,
+        "radius": 0.08,
+        "top_radius": 0.025
+      },
+      "piece": "core:pyramid_cap"
+    }
+  ],
+  "sockets": [
+    {
+      "at": [
+        0,
+        0,
+        0
+      ],
+      "facing": "-y",
+      "id": "base"
+    },
+    {
+      "at": [
+        0,
+        0.42,
+        0
+      ],
+      "facing": "+y",
+      "id": "seat"
+    }
+  ],
+  "version": 1
+}

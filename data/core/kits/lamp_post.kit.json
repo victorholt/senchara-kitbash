@@ -1,0 +1,71 @@
+{
+  "category": "Lighting",
+  "format": "kit",
+  "id": "core:lamp_post",
+  "outputs": {
+    "base": "assets/kit/lamp_post.glb"
+  },
+  "particles": [
+    {
+      "at": [
+        0,
+        0.23,
+        0
+      ],
+      "id": "core:lamp_motes",
+      "socket": "head.base",
+      "when": "night"
+    },
+    {
+      "at": [
+        0,
+        0.43,
+        0
+      ],
+      "id": "core:lamp_moths",
+      "name": "moths",
+      "socket": "head.base",
+      "when": "night"
+    }
+  ],
+  "parts": [
+    {
+      "at": [
+        0.5,
+        0,
+        0.5
+      ],
+      "id": "footing",
+      "material": "core:cobble_warm",
+      "params": {
+        "bevel": 0.02,
+        "size": [
+          0.7,
+          0.06,
+          0.7
+        ],
+        "smooth": true
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        0.5,
+        0.0,
+        0.5
+      ],
+      "id": "column",
+      "piece": "core:lamp_column"
+    },
+    {
+      "at": [
+        0.5,
+        1.77,
+        0.5
+      ],
+      "id": "head",
+      "piece": "core:lantern_head"
+    }
+  ],
+  "version": 1
+}

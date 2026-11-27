@@ -1,0 +1,879 @@
+{
+  "category": "Furniture",
+  "format": "kit",
+  "id": "core:potted_plant",
+  "outputs": {
+    "base": "assets/kit/potted_plant.glb"
+  },
+  "parts": [
+    {
+      "at": [
+        0.5,
+        0,
+        0.5
+      ],
+      "id": "pot",
+      "material": "core:leather",
+      "params": {
+        "profile": [
+          [
+            0.13,
+            0
+          ],
+          [
+            0.15,
+            0.02
+          ],
+          [
+            0.18,
+            0.24
+          ],
+          [
+            0.19,
+            0.26
+          ]
+        ],
+        "sides": 14,
+        "smooth": true
+      },
+      "primitive": "core:lathe"
+    },
+    {
+      "at": [
+        0.5,
+        0.1,
+        0.5
+      ],
+      "id": "band",
+      "material": "core:canvas",
+      "params": {
+        "profile": [
+          [
+            0.163,
+            0
+          ],
+          [
+            0.172,
+            0.0
+          ],
+          [
+            0.178,
+            0.08
+          ],
+          [
+            0.169,
+            0.08
+          ]
+        ],
+        "sides": 14,
+        "smooth": true
+      },
+      "primitive": "core:lathe"
+    },
+    {
+      "at": [
+        0.6586,
+        0.125,
+        0.5764
+      ],
+      "id": "band_leaf0",
+      "material": "core:leaf",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.05,
+          0.03,
+          0.01
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        64.286,
+        0
+      ]
+    },
+    {
+      "at": [
+        0.5392,
+        0.125,
+        0.6716
+      ],
+      "id": "band_leaf1",
+      "material": "core:leaf",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.05,
+          0.03,
+          0.01
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        12.857,
+        0
+      ]
+    },
+    {
+      "at": [
+        0.3903,
+        0.125,
+        0.6376
+      ],
+      "id": "band_leaf2",
+      "material": "core:leaf",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.05,
+          0.03,
+          0.01
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        -38.571,
+        0
+      ]
+    },
+    {
+      "at": [
+        0.324,
+        0.125,
+        0.5
+      ],
+      "id": "band_leaf3",
+      "material": "core:leaf",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.05,
+          0.03,
+          0.01
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        -90.0,
+        0
+      ]
+    },
+    {
+      "at": [
+        0.3903,
+        0.125,
+        0.3624
+      ],
+      "id": "band_leaf4",
+      "material": "core:leaf",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.05,
+          0.03,
+          0.01
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        -141.429,
+        0
+      ]
+    },
+    {
+      "at": [
+        0.5392,
+        0.125,
+        0.3284
+      ],
+      "id": "band_leaf5",
+      "material": "core:leaf",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.05,
+          0.03,
+          0.01
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        -192.857,
+        0
+      ]
+    },
+    {
+      "at": [
+        0.6586,
+        0.125,
+        0.4236
+      ],
+      "id": "band_leaf6",
+      "material": "core:leaf",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.05,
+          0.03,
+          0.01
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        -244.286,
+        0
+      ]
+    },
+    {
+      "at": [
+        0.5,
+        0.25,
+        0.5
+      ],
+      "id": "rim",
+      "material": "core:leather",
+      "params": {
+        "profile": [
+          [
+            0.18,
+            0
+          ],
+          [
+            0.215,
+            0.005
+          ],
+          [
+            0.215,
+            0.06
+          ],
+          [
+            0.17,
+            0.065
+          ]
+        ],
+        "sides": 14,
+        "smooth": true
+      },
+      "primitive": "core:lathe"
+    },
+    {
+      "at": [
+        0.5,
+        0.27,
+        0.5
+      ],
+      "id": "soil",
+      "material": "core:dark_oak",
+      "params": {
+        "height": 0.03,
+        "radius": 0.18,
+        "sides": 12,
+        "smooth": true
+      },
+      "primitive": "core:cylinder"
+    },
+    {
+      "at": [
+        0.5,
+        0.28,
+        0.5
+      ],
+      "id": "leaf_0",
+      "material": "core:leaf",
+      "params": {
+        "profile": [
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0571,
+            0.0457
+          ],
+          [
+            0.1086,
+            0.1371
+          ],
+          [
+            0.0971,
+            0.2286
+          ],
+          [
+            0.0,
+            0.32
+          ]
+        ],
+        "sides": 6,
+        "smooth": true,
+        "squash": 0.16
+      },
+      "primitive": "core:lathe",
+      "rot": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "at": [
+        0.5035,
+        0.28,
+        0.5398
+      ],
+      "id": "leaf_1",
+      "material": "core:leaf",
+      "params": {
+        "profile": [
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0536,
+            0.0429
+          ],
+          [
+            0.1018,
+            0.1286
+          ],
+          [
+            0.0911,
+            0.2143
+          ],
+          [
+            0.0,
+            0.3
+          ]
+        ],
+        "sides": 6,
+        "smooth": true,
+        "squash": 0.16
+      },
+      "primitive": "core:lathe",
+      "rot": [
+        20,
+        5,
+        0
+      ]
+    },
+    {
+      "at": [
+        0.5,
+        0.28,
+        0.54
+      ],
+      "id": "leaf_2",
+      "material": "core:leaf",
+      "params": {
+        "profile": [
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.05,
+            0.04
+          ],
+          [
+            0.095,
+            0.12
+          ],
+          [
+            0.085,
+            0.2
+          ],
+          [
+            0.0,
+            0.28
+          ]
+        ],
+        "sides": 6,
+        "smooth": true,
+        "squash": 0.16
+      },
+      "primitive": "core:lathe",
+      "rot": [
+        45,
+        0.0,
+        0
+      ]
+    },
+    {
+      "at": [
+        0.5313,
+        0.28,
+        0.5249
+      ],
+      "id": "leaf_3",
+      "material": "core:leaf",
+      "params": {
+        "profile": [
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.05,
+            0.04
+          ],
+          [
+            0.095,
+            0.12
+          ],
+          [
+            0.085,
+            0.2
+          ],
+          [
+            0.0,
+            0.28
+          ]
+        ],
+        "sides": 6,
+        "smooth": true,
+        "squash": 0.16
+      },
+      "primitive": "core:lathe",
+      "rot": [
+        45,
+        51.429,
+        0
+      ]
+    },
+    {
+      "at": [
+        0.539,
+        0.28,
+        0.4911
+      ],
+      "id": "leaf_4",
+      "material": "core:leaf",
+      "params": {
+        "profile": [
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.05,
+            0.04
+          ],
+          [
+            0.095,
+            0.12
+          ],
+          [
+            0.085,
+            0.2
+          ],
+          [
+            0.0,
+            0.28
+          ]
+        ],
+        "sides": 6,
+        "smooth": true,
+        "squash": 0.16
+      },
+      "primitive": "core:lathe",
+      "rot": [
+        45,
+        102.857,
+        0
+      ]
+    },
+    {
+      "at": [
+        0.5174,
+        0.28,
+        0.464
+      ],
+      "id": "leaf_5",
+      "material": "core:leaf",
+      "params": {
+        "profile": [
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.05,
+            0.04
+          ],
+          [
+            0.095,
+            0.12
+          ],
+          [
+            0.085,
+            0.2
+          ],
+          [
+            0.0,
+            0.28
+          ]
+        ],
+        "sides": 6,
+        "smooth": true,
+        "squash": 0.16
+      },
+      "primitive": "core:lathe",
+      "rot": [
+        45,
+        154.286,
+        0
+      ]
+    },
+    {
+      "at": [
+        0.4826,
+        0.28,
+        0.464
+      ],
+      "id": "leaf_6",
+      "material": "core:leaf",
+      "params": {
+        "profile": [
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.05,
+            0.04
+          ],
+          [
+            0.095,
+            0.12
+          ],
+          [
+            0.085,
+            0.2
+          ],
+          [
+            0.0,
+            0.28
+          ]
+        ],
+        "sides": 6,
+        "smooth": true,
+        "squash": 0.16
+      },
+      "primitive": "core:lathe",
+      "rot": [
+        45,
+        205.714,
+        0
+      ]
+    },
+    {
+      "at": [
+        0.461,
+        0.28,
+        0.4911
+      ],
+      "id": "leaf_7",
+      "material": "core:leaf",
+      "params": {
+        "profile": [
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.05,
+            0.04
+          ],
+          [
+            0.095,
+            0.12
+          ],
+          [
+            0.085,
+            0.2
+          ],
+          [
+            0.0,
+            0.28
+          ]
+        ],
+        "sides": 6,
+        "smooth": true,
+        "squash": 0.16
+      },
+      "primitive": "core:lathe",
+      "rot": [
+        45,
+        257.143,
+        0
+      ]
+    },
+    {
+      "at": [
+        0.4687,
+        0.28,
+        0.5249
+      ],
+      "id": "leaf_8",
+      "material": "core:leaf",
+      "params": {
+        "profile": [
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.05,
+            0.04
+          ],
+          [
+            0.095,
+            0.12
+          ],
+          [
+            0.085,
+            0.2
+          ],
+          [
+            0.0,
+            0.28
+          ]
+        ],
+        "sides": 6,
+        "smooth": true,
+        "squash": 0.16
+      },
+      "primitive": "core:lathe",
+      "rot": [
+        45,
+        308.571,
+        0
+      ]
+    },
+    {
+      "at": [
+        0.52,
+        0.28,
+        0.5346
+      ],
+      "id": "leaf_9",
+      "material": "core:leaf",
+      "params": {
+        "profile": [
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0446,
+            0.0357
+          ],
+          [
+            0.0848,
+            0.1071
+          ],
+          [
+            0.0759,
+            0.1786
+          ],
+          [
+            0.0,
+            0.25
+          ]
+        ],
+        "sides": 6,
+        "smooth": true,
+        "squash": 0.16
+      },
+      "primitive": "core:lathe",
+      "rot": [
+        72,
+        30.0,
+        0
+      ]
+    },
+    {
+      "at": [
+        0.5391,
+        0.28,
+        0.4917
+      ],
+      "id": "leaf_10",
+      "material": "core:leaf",
+      "params": {
+        "profile": [
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0446,
+            0.0357
+          ],
+          [
+            0.0848,
+            0.1071
+          ],
+          [
+            0.0759,
+            0.1786
+          ],
+          [
+            0.0,
+            0.25
+          ]
+        ],
+        "sides": 6,
+        "smooth": true,
+        "squash": 0.16
+      },
+      "primitive": "core:lathe",
+      "rot": [
+        72,
+        102.0,
+        0
+      ]
+    },
+    {
+      "at": [
+        0.5042,
+        0.28,
+        0.4602
+      ],
+      "id": "leaf_11",
+      "material": "core:leaf",
+      "params": {
+        "profile": [
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0446,
+            0.0357
+          ],
+          [
+            0.0848,
+            0.1071
+          ],
+          [
+            0.0759,
+            0.1786
+          ],
+          [
+            0.0,
+            0.25
+          ]
+        ],
+        "sides": 6,
+        "smooth": true,
+        "squash": 0.16
+      },
+      "primitive": "core:lathe",
+      "rot": [
+        72,
+        174.0,
+        0
+      ]
+    },
+    {
+      "at": [
+        0.4635,
+        0.28,
+        0.4837
+      ],
+      "id": "leaf_12",
+      "material": "core:leaf",
+      "params": {
+        "profile": [
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0446,
+            0.0357
+          ],
+          [
+            0.0848,
+            0.1071
+          ],
+          [
+            0.0759,
+            0.1786
+          ],
+          [
+            0.0,
+            0.25
+          ]
+        ],
+        "sides": 6,
+        "smooth": true,
+        "squash": 0.16
+      },
+      "primitive": "core:lathe",
+      "rot": [
+        72,
+        246.0,
+        0
+      ]
+    },
+    {
+      "at": [
+        0.4732,
+        0.28,
+        0.5297
+      ],
+      "id": "leaf_13",
+      "material": "core:leaf",
+      "params": {
+        "profile": [
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0446,
+            0.0357
+          ],
+          [
+            0.0848,
+            0.1071
+          ],
+          [
+            0.0759,
+            0.1786
+          ],
+          [
+            0.0,
+            0.25
+          ]
+        ],
+        "sides": 6,
+        "smooth": true,
+        "squash": 0.16
+      },
+      "primitive": "core:lathe",
+      "rot": [
+        72,
+        318.0,
+        0
+      ]
+    }
+  ],
+  "version": 1
+}

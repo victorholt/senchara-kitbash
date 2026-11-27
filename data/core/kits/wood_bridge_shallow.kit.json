@@ -1,0 +1,27 @@
+{
+  "category": "Bridges",
+  "format": "kit",
+  "id": "core:wood_bridge_shallow",
+  "outputs": {
+    "end": "assets/kit/wood_bridge_shallow_end.glb",
+    "end_n": "assets/kit/wood_bridge_shallow_end_n.glb",
+    "end_ns": "assets/kit/wood_bridge_shallow_end_ns.glb",
+    "end_s": "assets/kit/wood_bridge_shallow_end_s.glb",
+    "isolated": "assets/kit/wood_bridge_shallow_isolated.glb",
+    "isolated_n": "assets/kit/wood_bridge_shallow_isolated_n.glb",
+    "isolated_ns": "assets/kit/wood_bridge_shallow_isolated_ns.glb",
+    "isolated_s": "assets/kit/wood_bridge_shallow_isolated_s.glb",
+    "middle": "assets/kit/wood_bridge_shallow_middle.glb",
+    "middle_n": "assets/kit/wood_bridge_shallow_middle_n.glb",
+    "middle_ns": "assets/kit/wood_bridge_shallow_middle_ns.glb",
+    "middle_s": "assets/kit/wood_bridge_shallow_middle_s.glb"
+  },
+  "params": {
+    "brace_angle": 38.0,
+    "brace_drop": 0.25,
+    "brace_length": 0.4061,
+    "support_depth": 0.55
+  },
+  "template": "core:plank_bridge",
+  "version": 1
+}

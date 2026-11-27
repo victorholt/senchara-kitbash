@@ -1,0 +1,8 @@
+{
+  "format": "kit_material",
+  "id": "core:sandstone_painted",
+  "image": "assets/kit_materials/sandstone_painted.png",
+  "roughness": 0.88,
+  "texel_density": 256,
+  "version": 1
+}

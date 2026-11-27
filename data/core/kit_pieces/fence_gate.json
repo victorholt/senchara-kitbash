@@ -1,0 +1,120 @@
+{
+  "category": "Fences",
+  "format": "kit_piece",
+  "id": "core:fence_gate",
+  "label": "Fence gate",
+  "params": {
+    "hardware": {
+      "default": "core:dark_iron",
+      "type": "string"
+    },
+    "leaf": {
+      "default": "core:oak_plank",
+      "type": "string"
+    },
+    "post": {
+      "default": "core:oak_beam",
+      "type": "string"
+    },
+    "post_height": {
+      "default": 1.12,
+      "min": 0.98,
+      "type": "number"
+    },
+    "post_width": {
+      "default": 0.13,
+      "max": 0.15,
+      "min": 0.04,
+      "type": "number"
+    },
+    "rail": {
+      "default": "core:oak_plank",
+      "doc": "the leaf's Z-brace rails",
+      "type": "string"
+    }
+  },
+  "parts": [
+    {
+      "at": [
+        0.075,
+        0,
+        0
+      ],
+      "id": "post_a",
+      "material": "$post",
+      "params": {
+        "bevel": 0.015,
+        "size": [
+          "$post_width",
+          "$post_height",
+          "$post_width"
+        ]
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        0.925,
+        0,
+        0
+      ],
+      "id": "post_b",
+      "material": "$post",
+      "params": {
+        "bevel": 0.015,
+        "size": [
+          "$post_width",
+          "$post_height",
+          "$post_width"
+        ]
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        0.075,
+        "$post_height",
+        0
+      ],
+      "id": "cap_a",
+      "material": "$post",
+      "params": {
+        "height": 0.07,
+        "radius": 0.1,
+        "top_radius": 0.01
+      },
+      "piece": "core:pyramid_cap"
+    },
+    {
+      "at": [
+        0.925,
+        "$post_height",
+        0
+      ],
+      "id": "cap_b",
+      "material": "$post",
+      "params": {
+        "height": 0.07,
+        "radius": 0.1,
+        "top_radius": 0.01
+      },
+      "piece": "core:pyramid_cap"
+    },
+    {
+      "at": [
+        0.16,
+        0,
+        0
+      ],
+      "id": "leaf",
+      "node": "door_leaf",
+      "params": {
+        "frame": "$rail",
+        "hardware": "$hardware",
+        "leaf": "$leaf"
+      },
+      "piece": "core:fence_gate_leaf"
+    }
+  ],
+  "version": 1
+}

@@ -1,0 +1,996 @@
+{
+  "category": "Workstations",
+  "format": "kit",
+  "id": "core:dewcrock_cooler",
+  "outputs": {
+    "base": "assets/kit/dewcrock_cooler.glb"
+  },
+  "parts": [
+    {
+      "at": [
+        0.5,
+        0,
+        0.5
+      ],
+      "id": "base",
+      "material": "core:workshop_walnut",
+      "params": {
+        "bevel": 0.015,
+        "size": [
+          0.94,
+          0.07,
+          0.94
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        0.2,
+        0.07,
+        0.5
+      ],
+      "id": "base_board0",
+      "material": "core:workshop_oak",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.28,
+          0.012,
+          0.9
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        0.5,
+        0.07,
+        0.5
+      ],
+      "id": "base_board1",
+      "material": "core:workshop_oak",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.28,
+          0.012,
+          0.9
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        0.8,
+        0.07,
+        0.5
+      ],
+      "id": "base_board2",
+      "material": "core:workshop_oak",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.28,
+          0.012,
+          0.9
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        0.08,
+        0.0,
+        0.08
+      ],
+      "id": "post0",
+      "material": "core:workshop_oak",
+      "params": {
+        "bevel": 0.015,
+        "size": [
+          0.1,
+          0.72,
+          0.1
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        0.92,
+        0.0,
+        0.08
+      ],
+      "id": "post1",
+      "material": "core:workshop_oak",
+      "params": {
+        "bevel": 0.015,
+        "size": [
+          0.1,
+          0.72,
+          0.1
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        0.08,
+        0.0,
+        0.92
+      ],
+      "id": "post2",
+      "material": "core:workshop_oak",
+      "params": {
+        "bevel": 0.015,
+        "size": [
+          0.1,
+          0.72,
+          0.1
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        0.92,
+        0.0,
+        0.92
+      ],
+      "id": "post3",
+      "material": "core:workshop_oak",
+      "params": {
+        "bevel": 0.015,
+        "size": [
+          0.1,
+          0.72,
+          0.1
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        0.5,
+        0.62,
+        0.08
+      ],
+      "id": "rail0",
+      "material": "core:workshop_oak",
+      "params": {
+        "bevel": 0.01,
+        "size": [
+          0.86,
+          0.08,
+          0.07
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        0.08,
+        0.62,
+        0.5
+      ],
+      "id": "side_rail0",
+      "material": "core:workshop_oak",
+      "params": {
+        "bevel": 0.01,
+        "size": [
+          0.07,
+          0.08,
+          0.86
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        0.92,
+        0.62,
+        0.5
+      ],
+      "id": "side_rail1",
+      "material": "core:workshop_oak",
+      "params": {
+        "bevel": 0.01,
+        "size": [
+          0.07,
+          0.08,
+          0.86
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        0.5,
+        0.7,
+        0.5
+      ],
+      "id": "deck_frame",
+      "material": "core:workshop_walnut",
+      "params": {
+        "bevel": 0.012,
+        "size": [
+          0.96,
+          0.05,
+          0.96
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        0.5,
+        0.75,
+        0.13
+      ],
+      "id": "slat0",
+      "material": "core:workshop_oak",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.9,
+          0.025,
+          0.11
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        0.5,
+        0.75,
+        0.278
+      ],
+      "id": "slat1",
+      "material": "core:workshop_oak",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.9,
+          0.025,
+          0.11
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        0.5,
+        0.75,
+        0.426
+      ],
+      "id": "slat2",
+      "material": "core:workshop_oak",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.9,
+          0.025,
+          0.11
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        0.5,
+        0.75,
+        0.574
+      ],
+      "id": "slat3",
+      "material": "core:workshop_oak",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.9,
+          0.025,
+          0.11
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        0.5,
+        0.75,
+        0.722
+      ],
+      "id": "slat4",
+      "material": "core:workshop_oak",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.9,
+          0.025,
+          0.11
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        0.5,
+        0.75,
+        0.87
+      ],
+      "id": "slat5",
+      "material": "core:workshop_oak",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.9,
+          0.025,
+          0.11
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        0.28,
+        0.082,
+        0.32
+      ],
+      "id": "crock0",
+      "material": "core:sandstone_block",
+      "params": {
+        "profile": [
+          [
+            0.1,
+            0
+          ],
+          [
+            0.15,
+            0.06
+          ],
+          [
+            0.17,
+            0.2
+          ],
+          [
+            0.15,
+            0.38
+          ],
+          [
+            0.1,
+            0.43
+          ],
+          [
+            0.1,
+            0.46
+          ],
+          [
+            0.0,
+            0.46
+          ]
+        ],
+        "sides": 12,
+        "smooth": true
+      },
+      "primitive": "core:lathe"
+    },
+    {
+      "at": [
+        0.28,
+        0.182,
+        0.32
+      ],
+      "id": "crock0_band0",
+      "material": "core:copper_riveted",
+      "params": {
+        "height": 0.03,
+        "radius": 0.168,
+        "sides": 12,
+        "smooth": true
+      },
+      "primitive": "core:cylinder"
+    },
+    {
+      "at": [
+        0.28,
+        0.402,
+        0.32
+      ],
+      "id": "crock0_band1",
+      "material": "core:copper_riveted",
+      "params": {
+        "height": 0.03,
+        "radius": 0.168,
+        "sides": 12,
+        "smooth": true
+      },
+      "primitive": "core:cylinder"
+    },
+    {
+      "at": [
+        0.28,
+        0.542,
+        0.32
+      ],
+      "id": "crock0_lid",
+      "material": "core:copper",
+      "params": {
+        "height": 0.03,
+        "radius": 0.11,
+        "sides": 10,
+        "smooth": true
+      },
+      "primitive": "core:cylinder"
+    },
+    {
+      "at": [
+        0.28,
+        0.572,
+        0.32
+      ],
+      "id": "crock0_knob",
+      "material": "core:copper",
+      "params": {
+        "height": 0.03,
+        "radius": 0.03,
+        "sides": 6,
+        "smooth": true
+      },
+      "primitive": "core:cylinder"
+    },
+    {
+      "at": [
+        0.7,
+        0.082,
+        0.33
+      ],
+      "id": "crock1",
+      "material": "core:sandstone_block",
+      "params": {
+        "profile": [
+          [
+            0.095,
+            0
+          ],
+          [
+            0.1425,
+            0.06
+          ],
+          [
+            0.1615,
+            0.2
+          ],
+          [
+            0.1425,
+            0.38
+          ],
+          [
+            0.095,
+            0.43
+          ],
+          [
+            0.095,
+            0.46
+          ],
+          [
+            0.0,
+            0.46
+          ]
+        ],
+        "sides": 12,
+        "smooth": true
+      },
+      "primitive": "core:lathe"
+    },
+    {
+      "at": [
+        0.7,
+        0.177,
+        0.33
+      ],
+      "id": "crock1_band0",
+      "material": "core:copper_riveted",
+      "params": {
+        "height": 0.03,
+        "radius": 0.1596,
+        "sides": 12,
+        "smooth": true
+      },
+      "primitive": "core:cylinder"
+    },
+    {
+      "at": [
+        0.7,
+        0.386,
+        0.33
+      ],
+      "id": "crock1_band1",
+      "material": "core:copper_riveted",
+      "params": {
+        "height": 0.03,
+        "radius": 0.1596,
+        "sides": 12,
+        "smooth": true
+      },
+      "primitive": "core:cylinder"
+    },
+    {
+      "at": [
+        0.7,
+        0.519,
+        0.33
+      ],
+      "id": "crock1_lid",
+      "material": "core:copper",
+      "params": {
+        "height": 0.03,
+        "radius": 0.1045,
+        "sides": 10,
+        "smooth": true
+      },
+      "primitive": "core:cylinder"
+    },
+    {
+      "at": [
+        0.7,
+        0.549,
+        0.33
+      ],
+      "id": "crock1_knob",
+      "material": "core:copper",
+      "params": {
+        "height": 0.03,
+        "radius": 0.03,
+        "sides": 6,
+        "smooth": true
+      },
+      "primitive": "core:cylinder"
+    },
+    {
+      "at": [
+        0.5,
+        0.082,
+        0.7
+      ],
+      "id": "crock2",
+      "material": "core:sandstone_block",
+      "params": {
+        "profile": [
+          [
+            0.105,
+            0
+          ],
+          [
+            0.1575,
+            0.06
+          ],
+          [
+            0.1785,
+            0.2
+          ],
+          [
+            0.1575,
+            0.38
+          ],
+          [
+            0.105,
+            0.43
+          ],
+          [
+            0.105,
+            0.46
+          ],
+          [
+            0.0,
+            0.46
+          ]
+        ],
+        "sides": 12,
+        "smooth": true
+      },
+      "primitive": "core:lathe"
+    },
+    {
+      "at": [
+        0.5,
+        0.187,
+        0.7
+      ],
+      "id": "crock2_band0",
+      "material": "core:copper_riveted",
+      "params": {
+        "height": 0.03,
+        "radius": 0.1764,
+        "sides": 12,
+        "smooth": true
+      },
+      "primitive": "core:cylinder"
+    },
+    {
+      "at": [
+        0.5,
+        0.418,
+        0.7
+      ],
+      "id": "crock2_band1",
+      "material": "core:copper_riveted",
+      "params": {
+        "height": 0.03,
+        "radius": 0.1764,
+        "sides": 12,
+        "smooth": true
+      },
+      "primitive": "core:cylinder"
+    },
+    {
+      "at": [
+        0.5,
+        0.565,
+        0.7
+      ],
+      "id": "crock2_lid",
+      "material": "core:copper",
+      "params": {
+        "height": 0.03,
+        "radius": 0.1155,
+        "sides": 10,
+        "smooth": true
+      },
+      "primitive": "core:cylinder"
+    },
+    {
+      "at": [
+        0.5,
+        0.595,
+        0.7
+      ],
+      "id": "crock2_knob",
+      "material": "core:copper",
+      "params": {
+        "height": 0.03,
+        "radius": 0.03,
+        "sides": 6,
+        "smooth": true
+      },
+      "primitive": "core:cylinder"
+    },
+    {
+      "at": [
+        0.44,
+        0.775,
+        0.5
+      ],
+      "id": "rad_base",
+      "material": "core:copper_riveted",
+      "params": {
+        "bevel": 0.01,
+        "size": [
+          0.72,
+          0.05,
+          0.6
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        0.14,
+        0.825,
+        0.5
+      ],
+      "id": "fin0",
+      "material": "core:copper_riveted",
+      "params": {
+        "bevel": 0.006,
+        "size": [
+          0.03,
+          0.26,
+          0.52
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        0.215,
+        0.825,
+        0.5
+      ],
+      "id": "fin1",
+      "material": "core:copper_riveted",
+      "params": {
+        "bevel": 0.006,
+        "size": [
+          0.03,
+          0.26,
+          0.52
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        0.29,
+        0.825,
+        0.5
+      ],
+      "id": "fin2",
+      "material": "core:copper_riveted",
+      "params": {
+        "bevel": 0.006,
+        "size": [
+          0.03,
+          0.26,
+          0.52
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        0.365,
+        0.825,
+        0.5
+      ],
+      "id": "fin3",
+      "material": "core:copper_riveted",
+      "params": {
+        "bevel": 0.006,
+        "size": [
+          0.03,
+          0.26,
+          0.52
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        0.44,
+        0.825,
+        0.5
+      ],
+      "id": "fin4",
+      "material": "core:copper_riveted",
+      "params": {
+        "bevel": 0.006,
+        "size": [
+          0.03,
+          0.26,
+          0.52
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        0.515,
+        0.825,
+        0.5
+      ],
+      "id": "fin5",
+      "material": "core:copper_riveted",
+      "params": {
+        "bevel": 0.006,
+        "size": [
+          0.03,
+          0.26,
+          0.52
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        0.59,
+        0.825,
+        0.5
+      ],
+      "id": "fin6",
+      "material": "core:copper_riveted",
+      "params": {
+        "bevel": 0.006,
+        "size": [
+          0.03,
+          0.26,
+          0.52
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        0.665,
+        0.825,
+        0.5
+      ],
+      "id": "fin7",
+      "material": "core:copper_riveted",
+      "params": {
+        "bevel": 0.006,
+        "size": [
+          0.03,
+          0.26,
+          0.52
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        0.74,
+        0.825,
+        0.5
+      ],
+      "id": "fin8",
+      "material": "core:copper_riveted",
+      "params": {
+        "bevel": 0.006,
+        "size": [
+          0.03,
+          0.26,
+          0.52
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        0.86,
+        0.775,
+        0.2
+      ],
+      "id": "tank",
+      "material": "core:copper_riveted",
+      "params": {
+        "height": 0.2,
+        "radius": 0.11,
+        "sides": 12,
+        "smooth": true
+      },
+      "primitive": "core:cylinder"
+    },
+    {
+      "at": [
+        0.86,
+        0.975,
+        0.2
+      ],
+      "id": "tank_dome",
+      "material": "core:copper_riveted",
+      "params": {
+        "profile": [
+          [
+            0.11,
+            0
+          ],
+          [
+            0.08,
+            0.06
+          ],
+          [
+            0.0,
+            0.08
+          ]
+        ],
+        "sides": 12,
+        "smooth": true
+      },
+      "primitive": "core:lathe"
+    },
+    {
+      "at": [
+        0.86,
+        1.045,
+        0.2
+      ],
+      "id": "tank_cap",
+      "material": "core:brass_painted",
+      "params": {
+        "height": 0.05,
+        "radius": 0.025,
+        "sides": 6,
+        "smooth": true
+      },
+      "primitive": "core:cylinder"
+    },
+    {
+      "at": [
+        0.86,
+        0.835,
+        0.2
+      ],
+      "id": "drip_out",
+      "material": "core:copper",
+      "params": {
+        "height": 0.2,
+        "radius": 0.022,
+        "sides": 6,
+        "smooth": true
+      },
+      "primitive": "core:cylinder",
+      "rot": [
+        90,
+        0,
+        0
+      ]
+    },
+    {
+      "at": [
+        0.97,
+        0.12,
+        0.4
+      ],
+      "id": "drip_pipe",
+      "material": "core:copper",
+      "params": {
+        "height": 0.715,
+        "radius": 0.022,
+        "sides": 6,
+        "smooth": true
+      },
+      "primitive": "core:cylinder"
+    },
+    {
+      "at": [
+        0.97,
+        0.815,
+        0.4
+      ],
+      "id": "drip_elbow",
+      "material": "core:brass_painted",
+      "params": {
+        "height": 0.05,
+        "radius": 0.03,
+        "sides": 6,
+        "smooth": true
+      },
+      "primitive": "core:cylinder"
+    },
+    {
+      "at": [
+        0.97,
+        0.08,
+        0.4
+      ],
+      "id": "drip_spout",
+      "material": "core:brass_painted",
+      "params": {
+        "height": 0.05,
+        "radius": 0.03,
+        "sides": 6,
+        "smooth": true
+      },
+      "primitive": "core:cylinder"
+    }
+  ],
+  "version": 1
+}

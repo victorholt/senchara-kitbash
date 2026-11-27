@@ -1,0 +1,2 @@
+{ "format": "kit_material", "version": 1, "id": "core:camp_canvas", "texel_density": 256, "roughness": 0.9,
+  "image": "assets/kit_materials/camp_canvas.png" }

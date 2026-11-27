@@ -1,0 +1,1382 @@
+{
+  "category": "Bridges",
+  "connections": {
+    "0": {
+      "rotation": 0,
+      "sides": {
+        "1": "isolated_n",
+        "4": "isolated_s",
+        "5": "isolated_ns"
+      },
+      "variant": "isolated"
+    },
+    "1": {
+      "rotation": 3,
+      "sides": {
+        "1": "end_n",
+        "4": "end_s",
+        "5": "end_ns"
+      },
+      "variant": "end"
+    },
+    "10": {
+      "rotation": 0,
+      "sides": {
+        "1": "middle_n",
+        "4": "middle_s",
+        "5": "middle_ns"
+      },
+      "variant": "middle"
+    },
+    "11": {
+      "rotation": 0,
+      "sides": {
+        "1": "middle_n",
+        "4": "middle_s",
+        "5": "middle_ns"
+      },
+      "variant": "middle"
+    },
+    "12": {
+      "rotation": 0,
+      "sides": {
+        "1": "middle_n",
+        "4": "middle_s",
+        "5": "middle_ns"
+      },
+      "variant": "middle"
+    },
+    "13": {
+      "rotation": 0,
+      "sides": {
+        "1": "middle_n",
+        "4": "middle_s",
+        "5": "middle_ns"
+      },
+      "variant": "middle"
+    },
+    "14": {
+      "rotation": 0,
+      "sides": {
+        "1": "middle_n",
+        "4": "middle_s",
+        "5": "middle_ns"
+      },
+      "variant": "middle"
+    },
+    "15": {
+      "rotation": 0,
+      "sides": {
+        "1": "middle_n",
+        "4": "middle_s",
+        "5": "middle_ns"
+      },
+      "variant": "middle"
+    },
+    "2": {
+      "rotation": 0,
+      "sides": {
+        "1": "end_n",
+        "4": "end_s",
+        "5": "end_ns"
+      },
+      "variant": "end"
+    },
+    "3": {
+      "rotation": 0,
+      "sides": {
+        "1": "middle_n",
+        "4": "middle_s",
+        "5": "middle_ns"
+      },
+      "variant": "middle"
+    },
+    "4": {
+      "rotation": 1,
+      "sides": {
+        "1": "end_n",
+        "4": "end_s",
+        "5": "end_ns"
+      },
+      "variant": "end"
+    },
+    "5": {
+      "rotation": 1,
+      "sides": {
+        "1": "middle_n",
+        "4": "middle_s",
+        "5": "middle_ns"
+      },
+      "variant": "middle"
+    },
+    "6": {
+      "rotation": 0,
+      "sides": {
+        "1": "middle_n",
+        "4": "middle_s",
+        "5": "middle_ns"
+      },
+      "variant": "middle"
+    },
+    "7": {
+      "rotation": 0,
+      "sides": {
+        "1": "middle_n",
+        "4": "middle_s",
+        "5": "middle_ns"
+      },
+      "variant": "middle"
+    },
+    "8": {
+      "rotation": 2,
+      "sides": {
+        "1": "end_n",
+        "4": "end_s",
+        "5": "end_ns"
+      },
+      "variant": "end"
+    },
+    "9": {
+      "rotation": 0,
+      "sides": {
+        "1": "middle_n",
+        "4": "middle_s",
+        "5": "middle_ns"
+      },
+      "variant": "middle"
+    }
+  },
+  "format": "kit",
+  "id": "core:plank_bridge",
+  "params": {
+    "brace": {
+      "default": "core:oak_painted",
+      "doc": "the X braces' kit material (lighter than the frame: they catch the light)",
+      "type": "string"
+    },
+    "brace_angle": {
+      "default": 54.58,
+      "doc": "degrees from horizontal: atan(brace_drop / 0.32)",
+      "max": 89,
+      "min": 0,
+      "type": "number"
+    },
+    "brace_drop": {
+      "default": 0.45,
+      "doc": "vertical extent of each X brace, from 0.25 m under the deck",
+      "max": 3.5,
+      "min": 0.05,
+      "type": "number"
+    },
+    "brace_length": {
+      "default": 0.5522,
+      "doc": "sqrt(0.1024 + brace_drop^2): pile to pile, 0.32 m apart along X",
+      "min": 0.1,
+      "type": "number"
+    },
+    "deck": {
+      "default": "core:workshop_oak",
+      "doc": "the deck planks' kit material",
+      "type": "string"
+    },
+    "frame": {
+      "default": "core:oak_beam",
+      "doc": "stringers, railings, piles and bracing",
+      "type": "string"
+    },
+    "support_depth": {
+      "default": 1.35,
+      "doc": "metres the piles reach below the deck (Y0): at least the deepest bed this tier serves",
+      "max": 4.0,
+      "min": 0.3,
+      "type": "number"
+    }
+  },
+  "parts": [
+    {
+      "at": [
+        0.5,
+        -0.17,
+        0.07
+      ],
+      "id": "stringer_n",
+      "material": "$frame",
+      "params": {
+        "size": [
+          1.0,
+          0.16,
+          0.12
+        ]
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        0.5,
+        -0.17,
+        0.93
+      ],
+      "id": "stringer_s",
+      "material": "$frame",
+      "params": {
+        "size": [
+          1.0,
+          0.16,
+          0.12
+        ]
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        0.125,
+        -0.010000000000000009,
+        0.5
+      ],
+      "id": "plank_0",
+      "material": "$deck",
+      "params": {
+        "length": 0.96,
+        "thickness": 0.07,
+        "width": 0.232
+      },
+      "piece": "core:plank_slat",
+      "rot": [
+        0,
+        90,
+        0
+      ]
+    },
+    {
+      "at": [
+        0.375,
+        -0.010000000000000009,
+        0.5
+      ],
+      "id": "plank_1",
+      "material": "$deck",
+      "params": {
+        "length": 0.96,
+        "thickness": 0.07,
+        "width": 0.232
+      },
+      "piece": "core:plank_slat",
+      "rot": [
+        0,
+        90,
+        0
+      ]
+    },
+    {
+      "at": [
+        0.625,
+        -0.010000000000000009,
+        0.5
+      ],
+      "id": "plank_2",
+      "material": "$deck",
+      "params": {
+        "length": 0.96,
+        "thickness": 0.07,
+        "width": 0.232
+      },
+      "piece": "core:plank_slat",
+      "rot": [
+        0,
+        90,
+        0
+      ]
+    },
+    {
+      "at": [
+        0.875,
+        -0.010000000000000009,
+        0.5
+      ],
+      "id": "plank_3",
+      "material": "$deck",
+      "params": {
+        "length": 0.96,
+        "thickness": 0.07,
+        "width": 0.232
+      },
+      "piece": "core:plank_slat",
+      "rot": [
+        0,
+        90,
+        0
+      ]
+    },
+    {
+      "at": [
+        0.5,
+        0.06,
+        0.06
+      ],
+      "id": "rail_post_n",
+      "material": "$frame",
+      "params": {
+        "bevel": 0.012,
+        "size": [
+          0.1,
+          0.98,
+          0.1
+        ]
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        0.5,
+        0.94,
+        0.06
+      ],
+      "id": "top_rail_n",
+      "material": "$frame",
+      "params": {
+        "size": [
+          1.0,
+          0.1,
+          0.1
+        ]
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        0.5,
+        0.55,
+        0.06
+      ],
+      "id": "mid_rail_n",
+      "material": "$frame",
+      "params": {
+        "size": [
+          1.0,
+          0.07,
+          0.06
+        ]
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        0.5,
+        0.06,
+        0.94
+      ],
+      "id": "rail_post_s",
+      "material": "$frame",
+      "params": {
+        "bevel": 0.012,
+        "size": [
+          0.1,
+          0.98,
+          0.1
+        ]
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        0.5,
+        0.94,
+        0.94
+      ],
+      "id": "top_rail_s",
+      "material": "$frame",
+      "params": {
+        "size": [
+          1.0,
+          0.1,
+          0.1
+        ]
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        0.5,
+        0.55,
+        0.94
+      ],
+      "id": "mid_rail_s",
+      "material": "$frame",
+      "params": {
+        "size": [
+          1.0,
+          0.07,
+          0.06
+        ]
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        0.34,
+        "0-$support_depth",
+        0.1
+      ],
+      "id": "pile_n",
+      "material": "$frame",
+      "params": {
+        "size": [
+          0.13,
+          "$support_depth-0.17",
+          0.13
+        ]
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        0.66,
+        "0-$support_depth",
+        0.1
+      ],
+      "id": "pile_n_b",
+      "material": "$frame",
+      "params": {
+        "size": [
+          0.13,
+          "$support_depth-0.17",
+          0.13
+        ]
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        0.5,
+        "0-0.25-$brace_drop/2",
+        0.03
+      ],
+      "id": "brace_n_a",
+      "material": "$brace",
+      "params": {
+        "size": [
+          "$brace_length",
+          0.09,
+          0.04
+        ]
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        0,
+        "$brace_angle"
+      ]
+    },
+    {
+      "at": [
+        0.5,
+        "0-0.25-$brace_drop/2",
+        0.03
+      ],
+      "id": "brace_n_b",
+      "material": "$brace",
+      "params": {
+        "size": [
+          "$brace_length",
+          0.09,
+          0.04
+        ]
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        0,
+        "0-$brace_angle"
+      ]
+    },
+    {
+      "at": [
+        0.34,
+        "0-$support_depth",
+        0.9
+      ],
+      "id": "pile_s",
+      "material": "$frame",
+      "params": {
+        "size": [
+          0.13,
+          "$support_depth-0.17",
+          0.13
+        ]
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        0.66,
+        "0-$support_depth",
+        0.9
+      ],
+      "id": "pile_s_b",
+      "material": "$frame",
+      "params": {
+        "size": [
+          0.13,
+          "$support_depth-0.17",
+          0.13
+        ]
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        0.5,
+        "0-0.25-$brace_drop/2",
+        0.97
+      ],
+      "id": "brace_s_a",
+      "material": "$brace",
+      "params": {
+        "size": [
+          "$brace_length",
+          0.09,
+          0.04
+        ]
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        0,
+        "$brace_angle"
+      ]
+    },
+    {
+      "at": [
+        0.5,
+        "0-0.25-$brace_drop/2",
+        0.97
+      ],
+      "id": "brace_s_b",
+      "material": "$brace",
+      "params": {
+        "size": [
+          "$brace_length",
+          0.09,
+          0.04
+        ]
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        0,
+        "0-$brace_angle"
+      ]
+    },
+    {
+      "at": [
+        0.5,
+        -0.33,
+        0.5
+      ],
+      "id": "cap_beam",
+      "material": "$frame",
+      "params": {
+        "size": [
+          0.46,
+          0.16,
+          1.0
+        ]
+      },
+      "primitive": "core:box"
+    }
+  ],
+  "variants": {
+    "end": {
+      "add": [
+        {
+          "at": [
+            0.12,
+            -0.17,
+            0.12
+          ],
+          "id": "end_post_w_n",
+          "material": "$frame",
+          "params": {
+            "bevel": 0.02,
+            "size": [
+              0.2,
+              1.33,
+              0.2
+            ]
+          },
+          "primitive": "core:box"
+        },
+        {
+          "at": [
+            0.12,
+            1.1,
+            0.12
+          ],
+          "id": "end_collar_w_n",
+          "material": "$frame",
+          "params": {
+            "bevel": 0.012,
+            "size": [
+              0.24,
+              0.06,
+              0.24
+            ]
+          },
+          "primitive": "core:box"
+        },
+        {
+          "at": [
+            0.12,
+            1.16,
+            0.12
+          ],
+          "id": "end_cap_w_n",
+          "material": "$frame",
+          "params": {
+            "height": 0.16,
+            "radius": 0.17,
+            "top_radius": 0.02
+          },
+          "piece": "core:pyramid_cap"
+        },
+        {
+          "at": [
+            0.12,
+            -0.17,
+            0.88
+          ],
+          "id": "end_post_w_s",
+          "material": "$frame",
+          "params": {
+            "bevel": 0.02,
+            "size": [
+              0.2,
+              1.33,
+              0.2
+            ]
+          },
+          "primitive": "core:box"
+        },
+        {
+          "at": [
+            0.12,
+            1.1,
+            0.88
+          ],
+          "id": "end_collar_w_s",
+          "material": "$frame",
+          "params": {
+            "bevel": 0.012,
+            "size": [
+              0.24,
+              0.06,
+              0.24
+            ]
+          },
+          "primitive": "core:box"
+        },
+        {
+          "at": [
+            0.12,
+            1.16,
+            0.88
+          ],
+          "id": "end_cap_w_s",
+          "material": "$frame",
+          "params": {
+            "height": 0.16,
+            "radius": 0.17,
+            "top_radius": 0.02
+          },
+          "piece": "core:pyramid_cap"
+        }
+      ]
+    },
+    "end_n": {
+      "add": [
+        {
+          "at": [
+            0.12,
+            -0.17,
+            0.88
+          ],
+          "id": "end_post_w_s",
+          "material": "$frame",
+          "params": {
+            "bevel": 0.02,
+            "size": [
+              0.2,
+              1.33,
+              0.2
+            ]
+          },
+          "primitive": "core:box"
+        },
+        {
+          "at": [
+            0.12,
+            1.1,
+            0.88
+          ],
+          "id": "end_collar_w_s",
+          "material": "$frame",
+          "params": {
+            "bevel": 0.012,
+            "size": [
+              0.24,
+              0.06,
+              0.24
+            ]
+          },
+          "primitive": "core:box"
+        },
+        {
+          "at": [
+            0.12,
+            1.16,
+            0.88
+          ],
+          "id": "end_cap_w_s",
+          "material": "$frame",
+          "params": {
+            "height": 0.16,
+            "radius": 0.17,
+            "top_radius": 0.02
+          },
+          "piece": "core:pyramid_cap"
+        }
+      ],
+      "remove": [
+        "rail_post_n",
+        "top_rail_n",
+        "mid_rail_n"
+      ],
+      "set": {
+        "plank_0.at.3": 0.49,
+        "plank_0.params.length": 0.98,
+        "plank_1.at.3": 0.49,
+        "plank_1.params.length": 0.98,
+        "plank_2.at.3": 0.49,
+        "plank_2.params.length": 0.98,
+        "plank_3.at.3": 0.49,
+        "plank_3.params.length": 0.98
+      }
+    },
+    "end_ns": {
+      "remove": [
+        "rail_post_n",
+        "top_rail_n",
+        "mid_rail_n",
+        "rail_post_s",
+        "top_rail_s",
+        "mid_rail_s"
+      ],
+      "set": {
+        "plank_0.at.3": 0.5,
+        "plank_0.params.length": 1.0,
+        "plank_1.at.3": 0.5,
+        "plank_1.params.length": 1.0,
+        "plank_2.at.3": 0.5,
+        "plank_2.params.length": 1.0,
+        "plank_3.at.3": 0.5,
+        "plank_3.params.length": 1.0
+      }
+    },
+    "end_s": {
+      "add": [
+        {
+          "at": [
+            0.12,
+            -0.17,
+            0.12
+          ],
+          "id": "end_post_w_n",
+          "material": "$frame",
+          "params": {
+            "bevel": 0.02,
+            "size": [
+              0.2,
+              1.33,
+              0.2
+            ]
+          },
+          "primitive": "core:box"
+        },
+        {
+          "at": [
+            0.12,
+            1.1,
+            0.12
+          ],
+          "id": "end_collar_w_n",
+          "material": "$frame",
+          "params": {
+            "bevel": 0.012,
+            "size": [
+              0.24,
+              0.06,
+              0.24
+            ]
+          },
+          "primitive": "core:box"
+        },
+        {
+          "at": [
+            0.12,
+            1.16,
+            0.12
+          ],
+          "id": "end_cap_w_n",
+          "material": "$frame",
+          "params": {
+            "height": 0.16,
+            "radius": 0.17,
+            "top_radius": 0.02
+          },
+          "piece": "core:pyramid_cap"
+        }
+      ],
+      "remove": [
+        "rail_post_s",
+        "top_rail_s",
+        "mid_rail_s"
+      ],
+      "set": {
+        "plank_0.at.3": 0.51,
+        "plank_0.params.length": 0.98,
+        "plank_1.at.3": 0.51,
+        "plank_1.params.length": 0.98,
+        "plank_2.at.3": 0.51,
+        "plank_2.params.length": 0.98,
+        "plank_3.at.3": 0.51,
+        "plank_3.params.length": 0.98
+      }
+    },
+    "isolated": {
+      "add": [
+        {
+          "at": [
+            0.12,
+            -0.17,
+            0.12
+          ],
+          "id": "end_post_w_n",
+          "material": "$frame",
+          "params": {
+            "bevel": 0.02,
+            "size": [
+              0.2,
+              1.33,
+              0.2
+            ]
+          },
+          "primitive": "core:box"
+        },
+        {
+          "at": [
+            0.12,
+            1.1,
+            0.12
+          ],
+          "id": "end_collar_w_n",
+          "material": "$frame",
+          "params": {
+            "bevel": 0.012,
+            "size": [
+              0.24,
+              0.06,
+              0.24
+            ]
+          },
+          "primitive": "core:box"
+        },
+        {
+          "at": [
+            0.12,
+            1.16,
+            0.12
+          ],
+          "id": "end_cap_w_n",
+          "material": "$frame",
+          "params": {
+            "height": 0.16,
+            "radius": 0.17,
+            "top_radius": 0.02
+          },
+          "piece": "core:pyramid_cap"
+        },
+        {
+          "at": [
+            0.12,
+            -0.17,
+            0.88
+          ],
+          "id": "end_post_w_s",
+          "material": "$frame",
+          "params": {
+            "bevel": 0.02,
+            "size": [
+              0.2,
+              1.33,
+              0.2
+            ]
+          },
+          "primitive": "core:box"
+        },
+        {
+          "at": [
+            0.12,
+            1.1,
+            0.88
+          ],
+          "id": "end_collar_w_s",
+          "material": "$frame",
+          "params": {
+            "bevel": 0.012,
+            "size": [
+              0.24,
+              0.06,
+              0.24
+            ]
+          },
+          "primitive": "core:box"
+        },
+        {
+          "at": [
+            0.12,
+            1.16,
+            0.88
+          ],
+          "id": "end_cap_w_s",
+          "material": "$frame",
+          "params": {
+            "height": 0.16,
+            "radius": 0.17,
+            "top_radius": 0.02
+          },
+          "piece": "core:pyramid_cap"
+        },
+        {
+          "at": [
+            0.88,
+            -0.17,
+            0.12
+          ],
+          "id": "end_post_e_n",
+          "material": "$frame",
+          "params": {
+            "bevel": 0.02,
+            "size": [
+              0.2,
+              1.33,
+              0.2
+            ]
+          },
+          "primitive": "core:box"
+        },
+        {
+          "at": [
+            0.88,
+            1.1,
+            0.12
+          ],
+          "id": "end_collar_e_n",
+          "material": "$frame",
+          "params": {
+            "bevel": 0.012,
+            "size": [
+              0.24,
+              0.06,
+              0.24
+            ]
+          },
+          "primitive": "core:box"
+        },
+        {
+          "at": [
+            0.88,
+            1.16,
+            0.12
+          ],
+          "id": "end_cap_e_n",
+          "material": "$frame",
+          "params": {
+            "height": 0.16,
+            "radius": 0.17,
+            "top_radius": 0.02
+          },
+          "piece": "core:pyramid_cap"
+        },
+        {
+          "at": [
+            0.88,
+            -0.17,
+            0.88
+          ],
+          "id": "end_post_e_s",
+          "material": "$frame",
+          "params": {
+            "bevel": 0.02,
+            "size": [
+              0.2,
+              1.33,
+              0.2
+            ]
+          },
+          "primitive": "core:box"
+        },
+        {
+          "at": [
+            0.88,
+            1.1,
+            0.88
+          ],
+          "id": "end_collar_e_s",
+          "material": "$frame",
+          "params": {
+            "bevel": 0.012,
+            "size": [
+              0.24,
+              0.06,
+              0.24
+            ]
+          },
+          "primitive": "core:box"
+        },
+        {
+          "at": [
+            0.88,
+            1.16,
+            0.88
+          ],
+          "id": "end_cap_e_s",
+          "material": "$frame",
+          "params": {
+            "height": 0.16,
+            "radius": 0.17,
+            "top_radius": 0.02
+          },
+          "piece": "core:pyramid_cap"
+        }
+      ]
+    },
+    "isolated_n": {
+      "add": [
+        {
+          "at": [
+            0.12,
+            -0.17,
+            0.88
+          ],
+          "id": "end_post_w_s",
+          "material": "$frame",
+          "params": {
+            "bevel": 0.02,
+            "size": [
+              0.2,
+              1.33,
+              0.2
+            ]
+          },
+          "primitive": "core:box"
+        },
+        {
+          "at": [
+            0.12,
+            1.1,
+            0.88
+          ],
+          "id": "end_collar_w_s",
+          "material": "$frame",
+          "params": {
+            "bevel": 0.012,
+            "size": [
+              0.24,
+              0.06,
+              0.24
+            ]
+          },
+          "primitive": "core:box"
+        },
+        {
+          "at": [
+            0.12,
+            1.16,
+            0.88
+          ],
+          "id": "end_cap_w_s",
+          "material": "$frame",
+          "params": {
+            "height": 0.16,
+            "radius": 0.17,
+            "top_radius": 0.02
+          },
+          "piece": "core:pyramid_cap"
+        },
+        {
+          "at": [
+            0.88,
+            -0.17,
+            0.88
+          ],
+          "id": "end_post_e_s",
+          "material": "$frame",
+          "params": {
+            "bevel": 0.02,
+            "size": [
+              0.2,
+              1.33,
+              0.2
+            ]
+          },
+          "primitive": "core:box"
+        },
+        {
+          "at": [
+            0.88,
+            1.1,
+            0.88
+          ],
+          "id": "end_collar_e_s",
+          "material": "$frame",
+          "params": {
+            "bevel": 0.012,
+            "size": [
+              0.24,
+              0.06,
+              0.24
+            ]
+          },
+          "primitive": "core:box"
+        },
+        {
+          "at": [
+            0.88,
+            1.16,
+            0.88
+          ],
+          "id": "end_cap_e_s",
+          "material": "$frame",
+          "params": {
+            "height": 0.16,
+            "radius": 0.17,
+            "top_radius": 0.02
+          },
+          "piece": "core:pyramid_cap"
+        }
+      ],
+      "remove": [
+        "rail_post_n",
+        "top_rail_n",
+        "mid_rail_n"
+      ],
+      "set": {
+        "plank_0.at.3": 0.49,
+        "plank_0.params.length": 0.98,
+        "plank_1.at.3": 0.49,
+        "plank_1.params.length": 0.98,
+        "plank_2.at.3": 0.49,
+        "plank_2.params.length": 0.98,
+        "plank_3.at.3": 0.49,
+        "plank_3.params.length": 0.98
+      }
+    },
+    "isolated_ns": {
+      "remove": [
+        "rail_post_n",
+        "top_rail_n",
+        "mid_rail_n",
+        "rail_post_s",
+        "top_rail_s",
+        "mid_rail_s"
+      ],
+      "set": {
+        "plank_0.at.3": 0.5,
+        "plank_0.params.length": 1.0,
+        "plank_1.at.3": 0.5,
+        "plank_1.params.length": 1.0,
+        "plank_2.at.3": 0.5,
+        "plank_2.params.length": 1.0,
+        "plank_3.at.3": 0.5,
+        "plank_3.params.length": 1.0
+      }
+    },
+    "isolated_s": {
+      "add": [
+        {
+          "at": [
+            0.12,
+            -0.17,
+            0.12
+          ],
+          "id": "end_post_w_n",
+          "material": "$frame",
+          "params": {
+            "bevel": 0.02,
+            "size": [
+              0.2,
+              1.33,
+              0.2
+            ]
+          },
+          "primitive": "core:box"
+        },
+        {
+          "at": [
+            0.12,
+            1.1,
+            0.12
+          ],
+          "id": "end_collar_w_n",
+          "material": "$frame",
+          "params": {
+            "bevel": 0.012,
+            "size": [
+              0.24,
+              0.06,
+              0.24
+            ]
+          },
+          "primitive": "core:box"
+        },
+        {
+          "at": [
+            0.12,
+            1.16,
+            0.12
+          ],
+          "id": "end_cap_w_n",
+          "material": "$frame",
+          "params": {
+            "height": 0.16,
+            "radius": 0.17,
+            "top_radius": 0.02
+          },
+          "piece": "core:pyramid_cap"
+        },
+        {
+          "at": [
+            0.88,
+            -0.17,
+            0.12
+          ],
+          "id": "end_post_e_n",
+          "material": "$frame",
+          "params": {
+            "bevel": 0.02,
+            "size": [
+              0.2,
+              1.33,
+              0.2
+            ]
+          },
+          "primitive": "core:box"
+        },
+        {
+          "at": [
+            0.88,
+            1.1,
+            0.12
+          ],
+          "id": "end_collar_e_n",
+          "material": "$frame",
+          "params": {
+            "bevel": 0.012,
+            "size": [
+              0.24,
+              0.06,
+              0.24
+            ]
+          },
+          "primitive": "core:box"
+        },
+        {
+          "at": [
+            0.88,
+            1.16,
+            0.12
+          ],
+          "id": "end_cap_e_n",
+          "material": "$frame",
+          "params": {
+            "height": 0.16,
+            "radius": 0.17,
+            "top_radius": 0.02
+          },
+          "piece": "core:pyramid_cap"
+        }
+      ],
+      "remove": [
+        "rail_post_s",
+        "top_rail_s",
+        "mid_rail_s"
+      ],
+      "set": {
+        "plank_0.at.3": 0.51,
+        "plank_0.params.length": 0.98,
+        "plank_1.at.3": 0.51,
+        "plank_1.params.length": 0.98,
+        "plank_2.at.3": 0.51,
+        "plank_2.params.length": 0.98,
+        "plank_3.at.3": 0.51,
+        "plank_3.params.length": 0.98
+      }
+    },
+    "middle": {},
+    "middle_n": {
+      "remove": [
+        "rail_post_n",
+        "top_rail_n",
+        "mid_rail_n"
+      ],
+      "set": {
+        "plank_0.at.3": 0.49,
+        "plank_0.params.length": 0.98,
+        "plank_1.at.3": 0.49,
+        "plank_1.params.length": 0.98,
+        "plank_2.at.3": 0.49,
+        "plank_2.params.length": 0.98,
+        "plank_3.at.3": 0.49,
+        "plank_3.params.length": 0.98
+      }
+    },
+    "middle_ns": {
+      "remove": [
+        "rail_post_n",
+        "top_rail_n",
+        "mid_rail_n",
+        "rail_post_s",
+        "top_rail_s",
+        "mid_rail_s"
+      ],
+      "set": {
+        "plank_0.at.3": 0.5,
+        "plank_0.params.length": 1.0,
+        "plank_1.at.3": 0.5,
+        "plank_1.params.length": 1.0,
+        "plank_2.at.3": 0.5,
+        "plank_2.params.length": 1.0,
+        "plank_3.at.3": 0.5,
+        "plank_3.params.length": 1.0
+      }
+    },
+    "middle_s": {
+      "remove": [
+        "rail_post_s",
+        "top_rail_s",
+        "mid_rail_s"
+      ],
+      "set": {
+        "plank_0.at.3": 0.51,
+        "plank_0.params.length": 0.98,
+        "plank_1.at.3": 0.51,
+        "plank_1.params.length": 0.98,
+        "plank_2.at.3": 0.51,
+        "plank_2.params.length": 0.98,
+        "plank_3.at.3": 0.51,
+        "plank_3.params.length": 0.98
+      }
+    }
+  },
+  "version": 1
+}

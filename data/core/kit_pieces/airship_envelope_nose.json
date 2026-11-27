@@ -1,0 +1,403 @@
+{
+  "category": "Vehicles",
+  "format": "kit_piece",
+  "id": "core:airship_envelope_nose",
+  "label": "Airship: Envelope Nose Cap (A01)",
+  "params": {
+    "collar": {
+      "default": 3.1,
+      "doc": "straight section before the ellipsoid (m)",
+      "max": 8,
+      "min": 0,
+      "type": "number"
+    },
+    "radius": {
+      "default": 1.8,
+      "doc": "envelope radius (m)",
+      "max": 4,
+      "min": 0.5,
+      "type": "number"
+    }
+  },
+  "parts": [
+    {
+      "at": [
+        -0.25,
+        0,
+        0
+      ],
+      "id": "band_rear",
+      "material": "core:warm_iron",
+      "params": {
+        "height": 0.5,
+        "radius": "$radius*0.95+0.16",
+        "sides": 14
+      },
+      "primitive": "core:cylinder",
+      "rot": [
+        0,
+        0,
+        -90
+      ]
+    },
+    {
+      "at": [
+        0.17,
+        0,
+        0
+      ],
+      "id": "band_rear_rivets_b",
+      "material": "core:brass_painted",
+      "params": {
+        "height": 0.06,
+        "radius": "$radius*0.95+0.235",
+        "sides": 12
+      },
+      "primitive": "core:cylinder",
+      "rot": [
+        0,
+        0,
+        -90
+      ]
+    },
+    {
+      "at": [
+        -0.23,
+        0,
+        0
+      ],
+      "id": "band_rear_rivets_a",
+      "material": "core:brass_painted",
+      "params": {
+        "height": 0.06,
+        "radius": "$radius*0.95+0.235",
+        "sides": 12
+      },
+      "primitive": "core:cylinder",
+      "rot": [
+        0,
+        0,
+        -90
+      ]
+    },
+    {
+      "at": [
+        0,
+        0,
+        0
+      ],
+      "id": "collar_a",
+      "material": "core:envelope_canvas",
+      "params": {
+        "height": "$collar*0.5",
+        "radius": "$radius*0.95",
+        "sides": 14,
+        "smooth": true,
+        "top_radius": "$radius"
+      },
+      "primitive": "core:cylinder",
+      "rot": [
+        0,
+        0,
+        -90
+      ]
+    },
+    {
+      "at": [
+        "$collar*0.5",
+        0,
+        0
+      ],
+      "id": "collar_b",
+      "material": "core:envelope_canvas",
+      "params": {
+        "height": "$collar*0.5",
+        "radius": "$radius",
+        "sides": 14,
+        "smooth": true,
+        "top_radius": "$radius*0.95"
+      },
+      "primitive": "core:cylinder",
+      "rot": [
+        0,
+        0,
+        -90
+      ]
+    },
+    {
+      "at": [
+        "$collar-0.25",
+        0,
+        0
+      ],
+      "id": "band_mid",
+      "material": "core:warm_iron",
+      "params": {
+        "height": 0.5,
+        "radius": "$radius*0.95+0.16",
+        "sides": 14
+      },
+      "primitive": "core:cylinder",
+      "rot": [
+        0,
+        0,
+        -90
+      ]
+    },
+    {
+      "at": [
+        "$collar+0.17",
+        0,
+        0
+      ],
+      "id": "band_mid_rivets_b",
+      "material": "core:brass_painted",
+      "params": {
+        "height": 0.06,
+        "radius": "$radius*0.95+0.235",
+        "sides": 12
+      },
+      "primitive": "core:cylinder",
+      "rot": [
+        0,
+        0,
+        -90
+      ]
+    },
+    {
+      "at": [
+        "$collar-0.23",
+        0,
+        0
+      ],
+      "id": "band_mid_rivets_a",
+      "material": "core:brass_painted",
+      "params": {
+        "height": 0.06,
+        "radius": "$radius*0.95+0.235",
+        "sides": 12
+      },
+      "primitive": "core:cylinder",
+      "rot": [
+        0,
+        0,
+        -90
+      ]
+    },
+    {
+      "at": [
+        "$collar+0",
+        0,
+        0
+      ],
+      "id": "seg_1",
+      "material": "core:envelope_canvas",
+      "params": {
+        "height": 0.7,
+        "radius": "$radius*0.984",
+        "sides": 14,
+        "smooth": true,
+        "top_radius": "$radius*0.924"
+      },
+      "primitive": "core:cylinder",
+      "rot": [
+        0,
+        0,
+        -90
+      ]
+    },
+    {
+      "at": [
+        "$collar+0.7",
+        0,
+        0
+      ],
+      "id": "seg_2",
+      "material": "core:envelope_canvas",
+      "params": {
+        "height": 0.6,
+        "radius": "$radius*0.924",
+        "sides": 14,
+        "smooth": true,
+        "top_radius": "$radius*0.829"
+      },
+      "primitive": "core:cylinder",
+      "rot": [
+        0,
+        0,
+        -90
+      ]
+    },
+    {
+      "at": [
+        "$collar+1.3",
+        0,
+        0
+      ],
+      "id": "seg_3",
+      "material": "core:envelope_canvas",
+      "params": {
+        "height": 0.5,
+        "radius": "$radius*0.829",
+        "sides": 14,
+        "smooth": true,
+        "top_radius": "$radius*0.708"
+      },
+      "primitive": "core:cylinder",
+      "rot": [
+        0,
+        0,
+        -90
+      ]
+    },
+    {
+      "at": [
+        "$collar+1.8",
+        0,
+        0
+      ],
+      "id": "seg_4",
+      "material": "core:envelope_canvas",
+      "params": {
+        "height": 0.4,
+        "radius": "$radius*0.708",
+        "sides": 14,
+        "smooth": true,
+        "top_radius": "$radius*0.567"
+      },
+      "primitive": "core:cylinder",
+      "rot": [
+        0,
+        0,
+        -90
+      ]
+    },
+    {
+      "at": [
+        "$collar+2.2",
+        0,
+        0
+      ],
+      "id": "seg_5",
+      "material": "core:envelope_canvas",
+      "params": {
+        "height": 0.3,
+        "radius": "$radius*0.567",
+        "sides": 14,
+        "smooth": true,
+        "top_radius": "$radius*0.411"
+      },
+      "primitive": "core:cylinder",
+      "rot": [
+        0,
+        0,
+        -90
+      ]
+    },
+    {
+      "at": [
+        "$collar+2.5",
+        0,
+        0
+      ],
+      "id": "seg_6",
+      "material": "core:envelope_canvas",
+      "params": {
+        "height": 0.2,
+        "radius": "$radius*0.411",
+        "sides": 14,
+        "smooth": true,
+        "top_radius": "$radius*0.241"
+      },
+      "primitive": "core:cylinder",
+      "rot": [
+        0,
+        0,
+        -90
+      ]
+    },
+    {
+      "at": [
+        "$collar+2.45",
+        0,
+        0
+      ],
+      "id": "ring",
+      "material": "core:brass_painted",
+      "params": {
+        "height": 0.3,
+        "radius": "$radius*0.56",
+        "sides": 14,
+        "top_radius": "$radius*0.48"
+      },
+      "primitive": "core:cylinder",
+      "rot": [
+        0,
+        0,
+        -90
+      ]
+    },
+    {
+      "at": [
+        "$collar+2.7",
+        0,
+        0
+      ],
+      "id": "boss",
+      "material": "core:warm_iron",
+      "params": {
+        "height": 0.2,
+        "radius": "$radius*0.34",
+        "sides": 12,
+        "top_radius": "$radius*0.26"
+      },
+      "primitive": "core:cylinder",
+      "rot": [
+        0,
+        0,
+        -90
+      ]
+    },
+    {
+      "at": [
+        "$collar+2.88",
+        0,
+        0
+      ],
+      "id": "bolt",
+      "material": "core:brass_painted",
+      "params": {
+        "height": 0.08,
+        "radius": 0.16,
+        "sides": 8
+      },
+      "primitive": "core:cylinder",
+      "rot": [
+        0,
+        0,
+        -90
+      ]
+    }
+  ],
+  "sockets": [
+    {
+      "at": [
+        0,
+        0,
+        0
+      ],
+      "facing": "-x",
+      "id": "rear"
+    },
+    {
+      "at": [
+        "$collar+2.9",
+        0,
+        0
+      ],
+      "facing": "+x",
+      "id": "tip"
+    }
+  ],
+  "version": 1
+}

@@ -1,0 +1,157 @@
+{
+  "category": "Vehicles",
+  "format": "kit_piece",
+  "id": "core:crawler_crate",
+  "label": "Crawler: Cargo Crate (C10)",
+  "params": {
+    "size": {
+      "default": 1.0,
+      "doc": "crate length (m)",
+      "max": 2,
+      "min": 0.2,
+      "type": "number"
+    }
+  },
+  "parts": [
+    {
+      "at": [
+        0,
+        0,
+        0
+      ],
+      "id": "crate",
+      "material": "core:painted_oak",
+      "params": {
+        "size": [
+          "$size",
+          "$size*0.62",
+          "$size*0.75"
+        ]
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        0,
+        "$size*0.62",
+        0
+      ],
+      "id": "lid",
+      "material": "core:painted_oak",
+      "params": {
+        "size": [
+          "$size+0.04",
+          0.06,
+          "$size*0.75+0.04"
+        ]
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        0,
+        0,
+        0
+      ],
+      "id": "rim",
+      "material": "core:warm_iron",
+      "params": {
+        "size": [
+          "$size+0.03",
+          0.07,
+          "$size*0.75+0.03"
+        ]
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        "-$size*0.5",
+        0,
+        0
+      ],
+      "id": "post_1",
+      "material": "core:warm_iron",
+      "params": {
+        "size": [
+          0.07,
+          "$size*0.62",
+          "$size*0.75+0.03"
+        ]
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        "$size*0.5",
+        0,
+        0
+      ],
+      "id": "post_2",
+      "material": "core:warm_iron",
+      "params": {
+        "size": [
+          0.07,
+          "$size*0.62",
+          "$size*0.75+0.03"
+        ]
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        "-$size*0.22",
+        "$size*0.42",
+        0
+      ],
+      "id": "latch_1",
+      "material": "core:brass_painted",
+      "params": {
+        "size": [
+          0.1,
+          0.16,
+          "$size*0.75+0.05"
+        ]
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        "$size*0.22",
+        "$size*0.42",
+        0
+      ],
+      "id": "latch_2",
+      "material": "core:brass_painted",
+      "params": {
+        "size": [
+          0.1,
+          0.16,
+          "$size*0.75+0.05"
+        ]
+      },
+      "primitive": "core:box"
+    }
+  ],
+  "sockets": [
+    {
+      "at": [
+        0,
+        0,
+        0
+      ],
+      "facing": "-y",
+      "id": "base"
+    },
+    {
+      "at": [
+        0,
+        "$size*0.68",
+        0
+      ],
+      "facing": "+y",
+      "id": "top"
+    }
+  ],
+  "version": 1
+}

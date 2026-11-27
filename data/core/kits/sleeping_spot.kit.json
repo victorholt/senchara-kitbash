@@ -1,0 +1,283 @@
+{
+  "category": "Furniture",
+  "format": "kit",
+  "id": "core:sleeping_spot",
+  "outputs": {
+    "base": "assets/kit/sleeping_spot.glb"
+  },
+  "parts": [
+    {
+      "at": [
+        0.5,
+        0.0,
+        0.55
+      ],
+      "id": "mat",
+      "material": "core:wool_olive",
+      "params": {
+        "bevel": 0.015,
+        "size": [
+          0.6,
+          0.04,
+          0.84
+        ],
+        "smooth": true
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        0.5,
+        0.0,
+        0.97
+      ],
+      "id": "piping_0",
+      "material": "core:rope",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.6,
+          0.044,
+          0.016
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        0.204,
+        0.0,
+        0.55
+      ],
+      "id": "piping_1",
+      "material": "core:rope",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.016,
+          0.044,
+          0.84
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        0.796,
+        0.0,
+        0.55
+      ],
+      "id": "piping_2",
+      "material": "core:rope",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.016,
+          0.044,
+          0.84
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        0.21,
+        0.098,
+        0.13
+      ],
+      "id": "roll",
+      "material": "core:wool_olive",
+      "params": {
+        "height": 0.58,
+        "radius": 0.09,
+        "sides": 12,
+        "smooth": true
+      },
+      "primitive": "core:cylinder",
+      "rot": [
+        0,
+        0,
+        -90
+      ]
+    },
+    {
+      "at": [
+        0.194,
+        0.098,
+        0.13
+      ],
+      "id": "roll_end_0",
+      "material": "core:canvas",
+      "params": {
+        "height": 0.012,
+        "radius": 0.055,
+        "sides": 10,
+        "smooth": true
+      },
+      "primitive": "core:cylinder",
+      "rot": [
+        0,
+        0,
+        -90
+      ]
+    },
+    {
+      "at": [
+        0.794,
+        0.098,
+        0.13
+      ],
+      "id": "roll_end_1",
+      "material": "core:canvas",
+      "params": {
+        "height": 0.012,
+        "radius": 0.055,
+        "sides": 10,
+        "smooth": true
+      },
+      "primitive": "core:cylinder",
+      "rot": [
+        0,
+        0,
+        -90
+      ]
+    },
+    {
+      "at": [
+        0.31,
+        0.098,
+        0.13
+      ],
+      "id": "strap_0",
+      "material": "core:leather",
+      "params": {
+        "height": 0.04,
+        "radius": 0.095,
+        "sides": 12,
+        "smooth": true
+      },
+      "primitive": "core:cylinder",
+      "rot": [
+        0,
+        0,
+        -90
+      ]
+    },
+    {
+      "at": [
+        0.33,
+        0.171,
+        0.2
+      ],
+      "id": "buckle_0",
+      "material": "core:brass_painted",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.05,
+          0.04,
+          0.012
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        -40,
+        0,
+        0
+      ]
+    },
+    {
+      "at": [
+        0.65,
+        0.098,
+        0.13
+      ],
+      "id": "strap_1",
+      "material": "core:leather",
+      "params": {
+        "height": 0.04,
+        "radius": 0.095,
+        "sides": 12,
+        "smooth": true
+      },
+      "primitive": "core:cylinder",
+      "rot": [
+        0,
+        0,
+        -90
+      ]
+    },
+    {
+      "at": [
+        0.67,
+        0.171,
+        0.2
+      ],
+      "id": "buckle_1",
+      "material": "core:brass_painted",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.05,
+          0.04,
+          0.012
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        -40,
+        0,
+        0
+      ]
+    },
+    {
+      "at": [
+        0.5,
+        0.04,
+        0.6
+      ],
+      "id": "blanket",
+      "material": "core:canvas",
+      "params": {
+        "bevel": 0.03,
+        "size": [
+          0.5,
+          0.07,
+          0.38
+        ],
+        "smooth": true
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        0.5,
+        0.11,
+        0.55
+      ],
+      "id": "blanket_fold",
+      "material": "core:canvas",
+      "params": {
+        "bevel": 0.015,
+        "size": [
+          0.48,
+          0.035,
+          0.24
+        ],
+        "smooth": true
+      },
+      "primitive": "core:box",
+      "rot": [
+        -3,
+        0,
+        0
+      ]
+    }
+  ],
+  "version": 1
+}

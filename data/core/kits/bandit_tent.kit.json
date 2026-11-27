@@ -1,0 +1,1035 @@
+{
+  "category": "Camp",
+  "format": "kit",
+  "id": "core:bandit_tent",
+  "outputs": {
+    "base": "assets/kit/bandit_tent.glb"
+  },
+  "parts": [
+    {
+      "at": [
+        1.46,
+        0,
+        1.5
+      ],
+      "id": "body_0",
+      "material": "core:camp_canvas",
+      "params": {
+        "size": [
+          2.4800000000000004,
+          1.48,
+          0.92
+        ]
+      },
+      "primitive": "core:wedge",
+      "rot": [
+        0,
+        90,
+        0
+      ]
+    },
+    {
+      "at": [
+        0.54,
+        0,
+        1.5
+      ],
+      "id": "body_1",
+      "material": "core:camp_canvas",
+      "params": {
+        "size": [
+          2.4800000000000004,
+          1.48,
+          0.92
+        ]
+      },
+      "primitive": "core:wedge",
+      "rot": [
+        0,
+        -90,
+        0
+      ]
+    },
+    {
+      "at": [
+        1.95,
+        0.0,
+        1.5
+      ],
+      "id": "slope_0",
+      "material": "core:camp_canvas",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          2.64,
+          1.7957,
+          0.03
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        31.566,
+        -90.0,
+        0.0
+      ]
+    },
+    {
+      "at": [
+        1.132,
+        1.3473,
+        1.5
+      ],
+      "id": "ridge_band_0",
+      "material": "core:wool_red",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.3,
+          0.012,
+          2.66
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        0,
+        -57.926
+      ]
+    },
+    {
+      "at": [
+        0.05,
+        0.0,
+        1.5
+      ],
+      "id": "slope_1",
+      "material": "core:camp_canvas",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          2.64,
+          1.7957,
+          0.03
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        31.566,
+        90.0,
+        0.0
+      ]
+    },
+    {
+      "at": [
+        0.868,
+        1.3473,
+        1.5
+      ],
+      "id": "ridge_band_1",
+      "material": "core:wool_red",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.3,
+          0.012,
+          2.66
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        0,
+        57.926
+      ]
+    },
+    {
+      "at": [
+        1.0,
+        1.55,
+        0.14
+      ],
+      "id": "ridge",
+      "material": "core:workshop_walnut",
+      "params": {
+        "height": 2.72,
+        "radius": 0.065,
+        "sides": 8,
+        "smooth": true
+      },
+      "primitive": "core:cylinder",
+      "rot": [
+        90.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "at": [
+        1.0,
+        0,
+        0.2
+      ],
+      "id": "pole_0",
+      "material": "core:workshop_walnut",
+      "params": {
+        "height": 1.8,
+        "radius": 0.075,
+        "sides": 8,
+        "smooth": true
+      },
+      "primitive": "core:cylinder"
+    },
+    {
+      "at": [
+        1.0,
+        1.52,
+        0.2
+      ],
+      "id": "pole_tie_0",
+      "material": "core:rope",
+      "params": {
+        "height": 0.12,
+        "radius": 0.088,
+        "sides": 8,
+        "smooth": true
+      },
+      "primitive": "core:cylinder"
+    },
+    {
+      "at": [
+        1.0,
+        0,
+        2.8
+      ],
+      "id": "pole_1",
+      "material": "core:workshop_walnut",
+      "params": {
+        "height": 1.8,
+        "radius": 0.075,
+        "sides": 8,
+        "smooth": true
+      },
+      "primitive": "core:cylinder"
+    },
+    {
+      "at": [
+        1.0,
+        1.52,
+        2.8
+      ],
+      "id": "pole_tie_1",
+      "material": "core:rope",
+      "params": {
+        "height": 0.12,
+        "radius": 0.088,
+        "sides": 8,
+        "smooth": true
+      },
+      "primitive": "core:cylinder"
+    },
+    {
+      "at": [
+        1.33,
+        0,
+        2.752
+      ],
+      "id": "door_0",
+      "material": "core:tunnel_dark",
+      "params": {
+        "size": [
+          0.02,
+          1.24,
+          0.66
+        ]
+      },
+      "primitive": "core:wedge",
+      "rot": [
+        0,
+        90,
+        0
+      ]
+    },
+    {
+      "at": [
+        0.67,
+        0,
+        2.752
+      ],
+      "id": "door_1",
+      "material": "core:tunnel_dark",
+      "params": {
+        "size": [
+          0.02,
+          1.24,
+          0.66
+        ]
+      },
+      "primitive": "core:wedge",
+      "rot": [
+        0,
+        -90,
+        0
+      ]
+    },
+    {
+      "at": [
+        1.671,
+        0.0302,
+        2.81
+      ],
+      "id": "flap_0",
+      "material": "core:camp_canvas",
+      "params": {
+        "bevel": 0.03,
+        "size": [
+          0.26,
+          1.0,
+          0.08
+        ],
+        "smooth": true
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        0,
+        20
+      ]
+    },
+    {
+      "at": [
+        1.6767,
+        0.0012,
+        2.82
+      ],
+      "id": "flap_hem_0",
+      "material": "core:camp_canvas",
+      "params": {
+        "bevel": 0.04,
+        "size": [
+          0.22,
+          0.24,
+          0.1
+        ],
+        "smooth": true
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        0,
+        8
+      ]
+    },
+    {
+      "at": [
+        1.57,
+        0.5,
+        2.81
+      ],
+      "id": "flap_tie_0",
+      "material": "core:rope",
+      "params": {
+        "height": 0.07,
+        "radius": 0.085,
+        "sides": 7,
+        "smooth": true
+      },
+      "primitive": "core:cylinder"
+    },
+    {
+      "at": [
+        1.9346,
+        0.0086,
+        2.83
+      ],
+      "id": "gable_trim_0",
+      "material": "core:wool_red",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.06,
+          1.75,
+          0.03
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        0,
+        32.074
+      ]
+    },
+    {
+      "at": [
+        0.329,
+        0.0302,
+        2.81
+      ],
+      "id": "flap_1",
+      "material": "core:camp_canvas",
+      "params": {
+        "bevel": 0.03,
+        "size": [
+          0.26,
+          1.0,
+          0.08
+        ],
+        "smooth": true
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        0,
+        -20
+      ]
+    },
+    {
+      "at": [
+        0.3233,
+        0.0012,
+        2.82
+      ],
+      "id": "flap_hem_1",
+      "material": "core:camp_canvas",
+      "params": {
+        "bevel": 0.04,
+        "size": [
+          0.22,
+          0.24,
+          0.1
+        ],
+        "smooth": true
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        0,
+        -8
+      ]
+    },
+    {
+      "at": [
+        0.43,
+        0.5,
+        2.81
+      ],
+      "id": "flap_tie_1",
+      "material": "core:rope",
+      "params": {
+        "height": 0.07,
+        "radius": 0.085,
+        "sides": 7,
+        "smooth": true
+      },
+      "primitive": "core:cylinder"
+    },
+    {
+      "at": [
+        0.0654,
+        0.0086,
+        2.83
+      ],
+      "id": "gable_trim_1",
+      "material": "core:wool_red",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.06,
+          1.75,
+          0.03
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        0,
+        -32.074
+      ]
+    },
+    {
+      "at": [
+        1.0,
+        1.58,
+        2.8
+      ],
+      "id": "guy_0",
+      "material": "core:rope",
+      "params": {
+        "height": 1.663,
+        "radius": 0.018,
+        "sides": 4,
+        "smooth": true
+      },
+      "primitive": "core:cylinder",
+      "rot": [
+        149.986,
+        80.311,
+        0.0
+      ]
+    },
+    {
+      "at": [
+        1.82,
+        0,
+        2.94
+      ],
+      "id": "guy_peg_0",
+      "material": "core:workshop_walnut",
+      "params": {
+        "height": 0.2,
+        "radius": 0.04,
+        "sides": 6,
+        "smooth": true
+      },
+      "primitive": "core:cylinder"
+    },
+    {
+      "at": [
+        1.0,
+        1.58,
+        2.8
+      ],
+      "id": "guy_1",
+      "material": "core:rope",
+      "params": {
+        "height": 1.663,
+        "radius": 0.018,
+        "sides": 4,
+        "smooth": true
+      },
+      "primitive": "core:cylinder",
+      "rot": [
+        149.986,
+        -80.311,
+        0.0
+      ]
+    },
+    {
+      "at": [
+        0.18,
+        0,
+        2.94
+      ],
+      "id": "guy_peg_1",
+      "material": "core:workshop_walnut",
+      "params": {
+        "height": 0.2,
+        "radius": 0.04,
+        "sides": 6,
+        "smooth": true
+      },
+      "primitive": "core:cylinder"
+    },
+    {
+      "at": [
+        1.0,
+        1.58,
+        0.2
+      ],
+      "id": "guy_2",
+      "material": "core:rope",
+      "params": {
+        "height": 1.663,
+        "radius": 0.018,
+        "sides": 4,
+        "smooth": true
+      },
+      "primitive": "core:cylinder",
+      "rot": [
+        149.986,
+        99.689,
+        0.0
+      ]
+    },
+    {
+      "at": [
+        1.82,
+        0,
+        0.06
+      ],
+      "id": "guy_peg_2",
+      "material": "core:workshop_walnut",
+      "params": {
+        "height": 0.2,
+        "radius": 0.04,
+        "sides": 6,
+        "smooth": true
+      },
+      "primitive": "core:cylinder"
+    },
+    {
+      "at": [
+        1.0,
+        1.58,
+        0.2
+      ],
+      "id": "guy_3",
+      "material": "core:rope",
+      "params": {
+        "height": 1.663,
+        "radius": 0.018,
+        "sides": 4,
+        "smooth": true
+      },
+      "primitive": "core:cylinder",
+      "rot": [
+        149.986,
+        -99.689,
+        0.0
+      ]
+    },
+    {
+      "at": [
+        0.18,
+        0,
+        0.06
+      ],
+      "id": "guy_peg_3",
+      "material": "core:workshop_walnut",
+      "params": {
+        "height": 0.2,
+        "radius": 0.04,
+        "sides": 6,
+        "smooth": true
+      },
+      "primitive": "core:cylinder"
+    },
+    {
+      "at": [
+        1.955,
+        0,
+        0.55
+      ],
+      "id": "hem_peg_0_0",
+      "material": "core:workshop_walnut",
+      "params": {
+        "height": 0.17,
+        "radius": 0.034,
+        "sides": 6,
+        "smooth": true
+      },
+      "primitive": "core:cylinder"
+    },
+    {
+      "at": [
+        1.93,
+        0.1,
+        0.55
+      ],
+      "id": "hem_loop_0_0",
+      "material": "core:rope",
+      "params": {
+        "height": 0.0559,
+        "radius": 0.014,
+        "sides": 4,
+        "smooth": true
+      },
+      "primitive": "core:cylinder",
+      "rot": [
+        26.565,
+        90.0,
+        0.0
+      ]
+    },
+    {
+      "at": [
+        0.045,
+        0,
+        0.55
+      ],
+      "id": "hem_peg_0_1",
+      "material": "core:workshop_walnut",
+      "params": {
+        "height": 0.17,
+        "radius": 0.034,
+        "sides": 6,
+        "smooth": true
+      },
+      "primitive": "core:cylinder"
+    },
+    {
+      "at": [
+        0.07,
+        0.1,
+        0.55
+      ],
+      "id": "hem_loop_0_1",
+      "material": "core:rope",
+      "params": {
+        "height": 0.0559,
+        "radius": 0.014,
+        "sides": 4,
+        "smooth": true
+      },
+      "primitive": "core:cylinder",
+      "rot": [
+        26.565,
+        -90.0,
+        0.0
+      ]
+    },
+    {
+      "at": [
+        1.955,
+        0,
+        1.1
+      ],
+      "id": "hem_peg_1_0",
+      "material": "core:workshop_walnut",
+      "params": {
+        "height": 0.17,
+        "radius": 0.034,
+        "sides": 6,
+        "smooth": true
+      },
+      "primitive": "core:cylinder"
+    },
+    {
+      "at": [
+        1.93,
+        0.1,
+        1.1
+      ],
+      "id": "hem_loop_1_0",
+      "material": "core:rope",
+      "params": {
+        "height": 0.0559,
+        "radius": 0.014,
+        "sides": 4,
+        "smooth": true
+      },
+      "primitive": "core:cylinder",
+      "rot": [
+        26.565,
+        90.0,
+        0.0
+      ]
+    },
+    {
+      "at": [
+        0.045,
+        0,
+        1.1
+      ],
+      "id": "hem_peg_1_1",
+      "material": "core:workshop_walnut",
+      "params": {
+        "height": 0.17,
+        "radius": 0.034,
+        "sides": 6,
+        "smooth": true
+      },
+      "primitive": "core:cylinder"
+    },
+    {
+      "at": [
+        0.07,
+        0.1,
+        1.1
+      ],
+      "id": "hem_loop_1_1",
+      "material": "core:rope",
+      "params": {
+        "height": 0.0559,
+        "radius": 0.014,
+        "sides": 4,
+        "smooth": true
+      },
+      "primitive": "core:cylinder",
+      "rot": [
+        26.565,
+        -90.0,
+        0.0
+      ]
+    },
+    {
+      "at": [
+        1.955,
+        0,
+        1.65
+      ],
+      "id": "hem_peg_2_0",
+      "material": "core:workshop_walnut",
+      "params": {
+        "height": 0.17,
+        "radius": 0.034,
+        "sides": 6,
+        "smooth": true
+      },
+      "primitive": "core:cylinder"
+    },
+    {
+      "at": [
+        1.93,
+        0.1,
+        1.65
+      ],
+      "id": "hem_loop_2_0",
+      "material": "core:rope",
+      "params": {
+        "height": 0.0559,
+        "radius": 0.014,
+        "sides": 4,
+        "smooth": true
+      },
+      "primitive": "core:cylinder",
+      "rot": [
+        26.565,
+        90.0,
+        0.0
+      ]
+    },
+    {
+      "at": [
+        0.045,
+        0,
+        1.65
+      ],
+      "id": "hem_peg_2_1",
+      "material": "core:workshop_walnut",
+      "params": {
+        "height": 0.17,
+        "radius": 0.034,
+        "sides": 6,
+        "smooth": true
+      },
+      "primitive": "core:cylinder"
+    },
+    {
+      "at": [
+        0.07,
+        0.1,
+        1.65
+      ],
+      "id": "hem_loop_2_1",
+      "material": "core:rope",
+      "params": {
+        "height": 0.0559,
+        "radius": 0.014,
+        "sides": 4,
+        "smooth": true
+      },
+      "primitive": "core:cylinder",
+      "rot": [
+        26.565,
+        -90.0,
+        0.0
+      ]
+    },
+    {
+      "at": [
+        1.955,
+        0,
+        2.2
+      ],
+      "id": "hem_peg_3_0",
+      "material": "core:workshop_walnut",
+      "params": {
+        "height": 0.17,
+        "radius": 0.034,
+        "sides": 6,
+        "smooth": true
+      },
+      "primitive": "core:cylinder"
+    },
+    {
+      "at": [
+        1.93,
+        0.1,
+        2.2
+      ],
+      "id": "hem_loop_3_0",
+      "material": "core:rope",
+      "params": {
+        "height": 0.0559,
+        "radius": 0.014,
+        "sides": 4,
+        "smooth": true
+      },
+      "primitive": "core:cylinder",
+      "rot": [
+        26.565,
+        90.0,
+        0.0
+      ]
+    },
+    {
+      "at": [
+        0.045,
+        0,
+        2.2
+      ],
+      "id": "hem_peg_3_1",
+      "material": "core:workshop_walnut",
+      "params": {
+        "height": 0.17,
+        "radius": 0.034,
+        "sides": 6,
+        "smooth": true
+      },
+      "primitive": "core:cylinder"
+    },
+    {
+      "at": [
+        0.07,
+        0.1,
+        2.2
+      ],
+      "id": "hem_loop_3_1",
+      "material": "core:rope",
+      "params": {
+        "height": 0.0559,
+        "radius": 0.014,
+        "sides": 4,
+        "smooth": true
+      },
+      "primitive": "core:cylinder",
+      "rot": [
+        26.565,
+        -90.0,
+        0.0
+      ]
+    },
+    {
+      "at": [
+        1.7591,
+        0.3502,
+        1.05
+      ],
+      "id": "patch_0",
+      "material": "core:leather",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.012,
+          0.34,
+          0.42
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        0,
+        32.347
+      ]
+    },
+    {
+      "at": [
+        0.2249,
+        0.3248,
+        1.9
+      ],
+      "id": "patch_1",
+      "material": "core:leather",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.012,
+          0.4,
+          0.36
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        0,
+        -32.347
+      ]
+    },
+    {
+      "at": [
+        1.4473,
+        0.8424,
+        2.15
+      ],
+      "id": "patch_2",
+      "material": "core:leather",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.012,
+          0.24,
+          0.26
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        0,
+        32.347
+      ]
+    },
+    {
+      "at": [
+        0.08,
+        0.15,
+        2.83
+      ],
+      "id": "bedroll",
+      "material": "core:wool_red",
+      "params": {
+        "height": 0.58,
+        "radius": 0.15,
+        "sides": 10,
+        "smooth": true
+      },
+      "primitive": "core:cylinder",
+      "rot": [
+        90.0,
+        90.0,
+        0.0
+      ]
+    },
+    {
+      "at": [
+        0.2,
+        0.15,
+        2.83
+      ],
+      "id": "bedroll_strap_0",
+      "material": "core:leather",
+      "params": {
+        "height": 0.06,
+        "radius": 0.158,
+        "sides": 10,
+        "smooth": true
+      },
+      "primitive": "core:cylinder",
+      "rot": [
+        90.0,
+        90.0,
+        0.0
+      ]
+    },
+    {
+      "at": [
+        0.5,
+        0.15,
+        2.83
+      ],
+      "id": "bedroll_strap_1",
+      "material": "core:leather",
+      "params": {
+        "height": 0.06,
+        "radius": 0.158,
+        "sides": 10,
+        "smooth": true
+      },
+      "primitive": "core:cylinder",
+      "rot": [
+        90.0,
+        90.0,
+        0.0
+      ]
+    }
+  ],
+  "version": 1
+}

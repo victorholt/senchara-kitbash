@@ -1,0 +1,8 @@
+{ "format": "kit_material", "version": 1, "id": "core:broadcast_screen", "texel_density": 200, "roughness": 0.3, "emission": 1.0,
+  "recipe": {
+    "nodes": {
+      "sky": { "node": "core:noise", "params": { "scale": [1, 3], "octaves": 3, "persistence": 0.45, "seed": 2311 } },
+      "dusk": { "node": "core:color_ramp", "input": "sky", "params": { "stops": ["#3b3a78", "#7a56a8", "#d9789a", "#f4a86a", "#ffd890"] } }
+    },
+    "output": { "albedo": "dusk" } },
+  "outputs": { "albedo": "assets/kit_materials/broadcast_screen.png" } }

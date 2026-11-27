@@ -1,0 +1,22 @@
+{ "format": "kit_material", "version": 1, "id": "core:solar_cell_off", "texel_density": 420, "roughness": 0.25,
+  "recipe": {
+    "nodes": {
+      "wash": { "node": "core:noise", "params": { "scale": [2, 2], "octaves": 3, "persistence": 0.5, "seed": 41 } },
+      "panes": { "node": "core:cells", "params": { "scale": [2, 2], "output": "cell", "seed": 23 } },
+      "tonal": { "node": "core:blend", "inputs": ["wash", "panes"], "params": { "mode": "mix", "amount": 0.2 } },
+      "tone": { "node": "core:color_ramp", "input": "tonal", "params": { "stops": ["#0a2430", "#0f2f3d", "#143a4a", "#1b4656"] } },
+      "grain": { "node": "core:noise", "params": { "scale": [3, 14], "octaves": 3, "persistence": 0.55, "seed": 47 } },
+      "streaks": { "node": "core:color_ramp", "input": "grain", "params": { "stops": ["#000000", "#000000", "#000000", "#112a33"] } },
+      "lit": { "node": "core:blend", "inputs": ["tone", "streaks"], "params": { "mode": "screen" } },
+      "lines": { "node": "core:cells", "params": { "scale": [9, 9], "output": "edge", "width": 0.2, "jitter": 1, "seed": 53 } },
+      "breaks": { "node": "core:noise", "params": { "scale": [6, 6], "octaves": 3, "persistence": 0.6, "seed": 59 } },
+      "keep": { "node": "core:color_ramp", "input": "breaks", "params": { "stops": ["#000000", "#000000", "#000000", "#ffffff", "#ffffff", "#ffffff"] } },
+      "rim": { "node": "core:cells", "params": { "scale": [2, 2], "output": "edge", "width": 0.3, "seed": 23 } },
+      "inward": { "node": "core:color_ramp", "input": "rim", "params": { "stops": ["#000000", "#000000", "#ffffff"] } },
+      "near_rim": { "node": "core:blend", "inputs": ["keep", "inward"], "params": { "mode": "screen" } },
+      "fragments": { "node": "core:blend", "inputs": ["lines", "near_rim"], "params": { "mode": "screen" } },
+      "crack": { "node": "core:color_ramp", "input": "fragments", "params": { "stops": ["#010203", "#ffffff", "#ffffff", "#ffffff", "#ffffff"] } },
+      "colour": { "node": "core:blend", "inputs": ["lit", "crack"], "params": { "mode": "multiply" } }
+    },
+    "output": { "albedo": "colour" } },
+  "outputs": { "albedo": "assets/kit_materials/solar_cell_off.png" } }

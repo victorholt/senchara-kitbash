@@ -1,0 +1,1279 @@
+{
+  "category": "Props",
+  "format": "kit",
+  "id": "core:ore_crate",
+  "outputs": {
+    "base": "assets/kit/ore_crate.glb"
+  },
+  "parts": [
+    {
+      "at": [
+        0,
+        0,
+        0
+      ],
+      "id": "floor",
+      "material": "core:dark_oak",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.54,
+          0.04,
+          0.44
+        ],
+        "smooth": true
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        0,
+        0.04,
+        0
+      ],
+      "id": "fill",
+      "material": "core:iron_worn",
+      "params": {
+        "bevel": 0.03,
+        "size": [
+          0.5,
+          0.27,
+          0.4
+        ],
+        "smooth": true,
+        "wobble": 0.01
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        0,
+        0.012,
+        -0.22
+      ],
+      "id": "plank_z0_-1",
+      "material": "core:painted_oak",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.49,
+          0.095,
+          0.035
+        ],
+        "smooth": true,
+        "wobble": 0.003
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        -0.27,
+        0.012,
+        0
+      ],
+      "id": "plank_x0_-1",
+      "material": "core:painted_oak",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.035,
+          0.095,
+          0.39
+        ],
+        "smooth": true,
+        "wobble": 0.003
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        0,
+        0.012,
+        0.22
+      ],
+      "id": "plank_z0_1",
+      "material": "core:painted_oak",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.49,
+          0.095,
+          0.035
+        ],
+        "smooth": true,
+        "wobble": 0.003
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        0.27,
+        0.012,
+        0
+      ],
+      "id": "plank_x0_1",
+      "material": "core:painted_oak",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.035,
+          0.095,
+          0.39
+        ],
+        "smooth": true,
+        "wobble": 0.003
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        0,
+        0.117,
+        -0.22
+      ],
+      "id": "plank_z1_-1",
+      "material": "core:painted_oak",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.49,
+          0.095,
+          0.035
+        ],
+        "smooth": true,
+        "wobble": 0.003
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        -0.27,
+        0.117,
+        0
+      ],
+      "id": "plank_x1_-1",
+      "material": "core:painted_oak",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.035,
+          0.095,
+          0.39
+        ],
+        "smooth": true,
+        "wobble": 0.003
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        0,
+        0.117,
+        0.22
+      ],
+      "id": "plank_z1_1",
+      "material": "core:painted_oak",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.49,
+          0.095,
+          0.035
+        ],
+        "smooth": true,
+        "wobble": 0.003
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        0.27,
+        0.117,
+        0
+      ],
+      "id": "plank_x1_1",
+      "material": "core:painted_oak",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.035,
+          0.095,
+          0.39
+        ],
+        "smooth": true,
+        "wobble": 0.003
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        0,
+        0.222,
+        -0.22
+      ],
+      "id": "plank_z2_-1",
+      "material": "core:painted_oak",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.49,
+          0.095,
+          0.035
+        ],
+        "smooth": true,
+        "wobble": 0.003
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        -0.27,
+        0.222,
+        0
+      ],
+      "id": "plank_x2_-1",
+      "material": "core:painted_oak",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.035,
+          0.095,
+          0.39
+        ],
+        "smooth": true,
+        "wobble": 0.003
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        0,
+        0.222,
+        0.22
+      ],
+      "id": "plank_z2_1",
+      "material": "core:painted_oak",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.49,
+          0.095,
+          0.035
+        ],
+        "smooth": true,
+        "wobble": 0.003
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        0.27,
+        0.222,
+        0
+      ],
+      "id": "plank_x2_1",
+      "material": "core:painted_oak",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.035,
+          0.095,
+          0.39
+        ],
+        "smooth": true,
+        "wobble": 0.003
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        -0.27,
+        0,
+        -0.22
+      ],
+      "id": "post0",
+      "material": "core:iron_worn",
+      "params": {
+        "bevel": 0.012,
+        "size": [
+          0.07,
+          0.33,
+          0.07
+        ],
+        "smooth": true
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        -0.27,
+        0.33,
+        -0.22
+      ],
+      "id": "cap0",
+      "material": "core:iron_worn",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.088,
+          0.03,
+          0.088
+        ],
+        "smooth": true
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        0.27,
+        0,
+        -0.22
+      ],
+      "id": "post1",
+      "material": "core:iron_worn",
+      "params": {
+        "bevel": 0.012,
+        "size": [
+          0.07,
+          0.33,
+          0.07
+        ],
+        "smooth": true
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        0.27,
+        0.33,
+        -0.22
+      ],
+      "id": "cap1",
+      "material": "core:iron_worn",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.088,
+          0.03,
+          0.088
+        ],
+        "smooth": true
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        -0.27,
+        0,
+        0.22
+      ],
+      "id": "post2",
+      "material": "core:iron_worn",
+      "params": {
+        "bevel": 0.012,
+        "size": [
+          0.07,
+          0.33,
+          0.07
+        ],
+        "smooth": true
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        -0.27,
+        0.33,
+        0.22
+      ],
+      "id": "cap2",
+      "material": "core:iron_worn",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.088,
+          0.03,
+          0.088
+        ],
+        "smooth": true
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        -0.27,
+        0.2,
+        0.255
+      ],
+      "id": "rivet2",
+      "material": "core:brass_painted",
+      "params": {
+        "height": 0.012,
+        "radius": 0.014,
+        "sides": 5,
+        "smooth": false
+      },
+      "primitive": "core:cylinder",
+      "rot": [
+        90,
+        0,
+        0
+      ]
+    },
+    {
+      "at": [
+        0.27,
+        0,
+        0.22
+      ],
+      "id": "post3",
+      "material": "core:iron_worn",
+      "params": {
+        "bevel": 0.012,
+        "size": [
+          0.07,
+          0.33,
+          0.07
+        ],
+        "smooth": true
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        0.27,
+        0.33,
+        0.22
+      ],
+      "id": "cap3",
+      "material": "core:iron_worn",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.088,
+          0.03,
+          0.088
+        ],
+        "smooth": true
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        0.27,
+        0.2,
+        0.255
+      ],
+      "id": "rivet3",
+      "material": "core:brass_painted",
+      "params": {
+        "height": 0.012,
+        "radius": 0.014,
+        "sides": 5,
+        "smooth": false
+      },
+      "primitive": "core:cylinder",
+      "rot": [
+        90,
+        0,
+        0
+      ]
+    },
+    {
+      "at": [
+        -0.315,
+        0.1827,
+        0.0764
+      ],
+      "id": "rope-1_0",
+      "material": "core:rope",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.026,
+          0.026,
+          0.0532
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        116.0,
+        0,
+        0
+      ]
+    },
+    {
+      "at": [
+        -0.315,
+        0.1479,
+        0.045
+      ],
+      "id": "rope-1_1",
+      "material": "core:rope",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.026,
+          0.026,
+          0.0532
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        148.0,
+        0,
+        0
+      ]
+    },
+    {
+      "at": [
+        -0.315,
+        0.135,
+        0.0
+      ],
+      "id": "rope-1_2",
+      "material": "core:rope",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.026,
+          0.026,
+          0.0532
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        180.0,
+        0,
+        0
+      ]
+    },
+    {
+      "at": [
+        -0.315,
+        0.1479,
+        -0.045
+      ],
+      "id": "rope-1_3",
+      "material": "core:rope",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.026,
+          0.026,
+          0.0532
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        212.0,
+        0,
+        0
+      ]
+    },
+    {
+      "at": [
+        -0.315,
+        0.1827,
+        -0.0764
+      ],
+      "id": "rope-1_4",
+      "material": "core:rope",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.026,
+          0.026,
+          0.0532
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        244.0,
+        0,
+        0
+      ]
+    },
+    {
+      "at": [
+        0.315,
+        0.1827,
+        0.0764
+      ],
+      "id": "rope1_0",
+      "material": "core:rope",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.026,
+          0.026,
+          0.0532
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        116.0,
+        0,
+        0
+      ]
+    },
+    {
+      "at": [
+        0.315,
+        0.1479,
+        0.045
+      ],
+      "id": "rope1_1",
+      "material": "core:rope",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.026,
+          0.026,
+          0.0532
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        148.0,
+        0,
+        0
+      ]
+    },
+    {
+      "at": [
+        0.315,
+        0.135,
+        0.0
+      ],
+      "id": "rope1_2",
+      "material": "core:rope",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.026,
+          0.026,
+          0.0532
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        180.0,
+        0,
+        0
+      ]
+    },
+    {
+      "at": [
+        0.315,
+        0.1479,
+        -0.045
+      ],
+      "id": "rope1_3",
+      "material": "core:rope",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.026,
+          0.026,
+          0.0532
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        212.0,
+        0,
+        0
+      ]
+    },
+    {
+      "at": [
+        0.315,
+        0.1827,
+        -0.0764
+      ],
+      "id": "rope1_4",
+      "material": "core:rope",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.026,
+          0.026,
+          0.0532
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        244.0,
+        0,
+        0
+      ]
+    },
+    {
+      "at": [
+        -0.15,
+        0.27,
+        -0.1
+      ],
+      "id": "rock0",
+      "material": "core:soft_stone",
+      "params": {
+        "bevel": 0.03,
+        "size": [
+          0.15,
+          0.1125,
+          0.135
+        ],
+        "smooth": true,
+        "wobble": 0.014
+      },
+      "primitive": "core:box",
+      "rot": [
+        -8.808,
+        13.576,
+        7.547
+      ]
+    },
+    {
+      "at": [
+        0.13,
+        0.27,
+        -0.1
+      ],
+      "id": "rock1",
+      "material": "core:soft_stone",
+      "params": {
+        "bevel": 0.03,
+        "size": [
+          0.15,
+          0.1125,
+          0.135
+        ],
+        "smooth": true,
+        "wobble": 0.014
+      },
+      "primitive": "core:box",
+      "rot": [
+        -21.378,
+        48.229,
+        -6.716
+      ]
+    },
+    {
+      "at": [
+        0.0,
+        0.31,
+        0.02
+      ],
+      "id": "rock2",
+      "material": "core:soft_stone",
+      "params": {
+        "bevel": 0.03,
+        "size": [
+          0.17,
+          0.1275,
+          0.153
+        ],
+        "smooth": true,
+        "wobble": 0.014
+      },
+      "primitive": "core:box",
+      "rot": [
+        -22.1,
+        45.669,
+        -23.125
+      ]
+    },
+    {
+      "at": [
+        0.16,
+        0.26,
+        0.09
+      ],
+      "id": "rock3",
+      "material": "core:soft_stone",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.12,
+          0.084,
+          0.102
+        ],
+        "smooth": true,
+        "wobble": 0.012
+      },
+      "primitive": "core:box",
+      "rot": [
+        -3.318,
+        6.287,
+        -20.464
+      ]
+    },
+    {
+      "at": [
+        -0.14,
+        0.26,
+        0.1
+      ],
+      "id": "rock4",
+      "material": "core:soft_stone",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.13,
+          0.091,
+          0.1105
+        ],
+        "smooth": true,
+        "wobble": 0.012
+      },
+      "primitive": "core:box",
+      "rot": [
+        -3.774,
+        74.417,
+        -18.81
+      ]
+    },
+    {
+      "at": [
+        -0.03,
+        0.27,
+        -0.16
+      ],
+      "id": "rock5",
+      "material": "core:soft_stone",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.11,
+          0.077,
+          0.0935
+        ],
+        "smooth": true,
+        "wobble": 0.012
+      },
+      "primitive": "core:box",
+      "rot": [
+        -13.838,
+        56.469,
+        22.385
+      ]
+    },
+    {
+      "at": [
+        0.06,
+        0.27,
+        0.14
+      ],
+      "id": "rock6",
+      "material": "core:soft_stone",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.1,
+          0.07,
+          0.085
+        ],
+        "smooth": true,
+        "wobble": 0.012
+      },
+      "primitive": "core:box",
+      "rot": [
+        3.855,
+        35.701,
+        23.813
+      ]
+    },
+    {
+      "at": [
+        -0.2,
+        0.28,
+        -0.02
+      ],
+      "id": "rock7",
+      "material": "core:soft_stone",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.1,
+          0.07,
+          0.085
+        ],
+        "smooth": true,
+        "wobble": 0.012
+      },
+      "primitive": "core:box",
+      "rot": [
+        -22.671,
+        77.262,
+        -10.52
+      ]
+    },
+    {
+      "at": [
+        -0.04,
+        0.3,
+        -0.05
+      ],
+      "id": "cry_big",
+      "material": "core:crystal_calm",
+      "params": {
+        "profile": [
+          [
+            0.068,
+            0
+          ],
+          [
+            0.085,
+            0.2604
+          ],
+          [
+            0,
+            0.42
+          ]
+        ],
+        "sides": 6,
+        "smooth": false
+      },
+      "primitive": "core:lathe",
+      "rot": [
+        -6,
+        30,
+        7
+      ]
+    },
+    {
+      "at": [
+        0.12,
+        0.29,
+        -0.06
+      ],
+      "id": "cry0",
+      "material": "core:crystal_calm",
+      "params": {
+        "profile": [
+          [
+            0.052,
+            0
+          ],
+          [
+            0.065,
+            0.1711
+          ],
+          [
+            0,
+            0.276
+          ]
+        ],
+        "sides": 6,
+        "smooth": false
+      },
+      "primitive": "core:lathe",
+      "rot": [
+        -10,
+        0,
+        -24
+      ]
+    },
+    {
+      "at": [
+        -0.15,
+        0.29,
+        0.05
+      ],
+      "id": "cry1",
+      "material": "core:crystal_calm",
+      "params": {
+        "profile": [
+          [
+            0.0572,
+            0
+          ],
+          [
+            0.0715,
+            0.1711
+          ],
+          [
+            0,
+            0.276
+          ]
+        ],
+        "sides": 6,
+        "smooth": false
+      },
+      "primitive": "core:lathe",
+      "rot": [
+        16,
+        23,
+        22
+      ]
+    },
+    {
+      "at": [
+        0.07,
+        0.29,
+        0.1
+      ],
+      "id": "cry2",
+      "material": "core:crystal_dim",
+      "params": {
+        "profile": [
+          [
+            0.0468,
+            0
+          ],
+          [
+            0.0585,
+            0.1355
+          ],
+          [
+            0,
+            0.2185
+          ]
+        ],
+        "sides": 6,
+        "smooth": false
+      },
+      "primitive": "core:lathe",
+      "rot": [
+        24,
+        46,
+        -10
+      ]
+    },
+    {
+      "at": [
+        -0.13,
+        0.29,
+        -0.13
+      ],
+      "id": "cry3",
+      "material": "core:crystal_dim",
+      "params": {
+        "profile": [
+          [
+            0.0416,
+            0
+          ],
+          [
+            0.052,
+            0.1141
+          ],
+          [
+            0,
+            0.184
+          ]
+        ],
+        "sides": 6,
+        "smooth": false
+      },
+      "primitive": "core:lathe",
+      "rot": [
+        -20,
+        69,
+        16
+      ]
+    },
+    {
+      "at": [
+        0.18,
+        0.29,
+        0.08
+      ],
+      "id": "cry4",
+      "material": "core:crystal_calm",
+      "params": {
+        "profile": [
+          [
+            0.0364,
+            0
+          ],
+          [
+            0.0455,
+            0.0998
+          ],
+          [
+            0,
+            0.161
+          ]
+        ],
+        "sides": 6,
+        "smooth": false
+      },
+      "primitive": "core:lathe",
+      "rot": [
+        18,
+        92,
+        -28
+      ]
+    },
+    {
+      "at": [
+        -0.06,
+        0.29,
+        0.13
+      ],
+      "id": "cry5",
+      "material": "core:crystal_calm",
+      "params": {
+        "profile": [
+          [
+            0.0364,
+            0
+          ],
+          [
+            0.0455,
+            0.0927
+          ],
+          [
+            0,
+            0.1495
+          ]
+        ],
+        "sides": 6,
+        "smooth": false
+      },
+      "primitive": "core:lathe",
+      "rot": [
+        26,
+        115,
+        10
+      ]
+    },
+    {
+      "at": [
+        0.1,
+        0.29,
+        -0.15
+      ],
+      "id": "cry6",
+      "material": "core:crystal_dim",
+      "params": {
+        "profile": [
+          [
+            0.0364,
+            0
+          ],
+          [
+            0.0455,
+            0.0998
+          ],
+          [
+            0,
+            0.161
+          ]
+        ],
+        "sides": 6,
+        "smooth": false
+      },
+      "primitive": "core:lathe",
+      "rot": [
+        -26,
+        138,
+        -12
+      ]
+    },
+    {
+      "at": [
+        0.2,
+        0.29,
+        -0.13
+      ],
+      "id": "cry7",
+      "material": "core:crystal_calm",
+      "params": {
+        "profile": [
+          [
+            0.0312,
+            0
+          ],
+          [
+            0.039,
+            0.0784
+          ],
+          [
+            0,
+            0.1265
+          ]
+        ],
+        "sides": 6,
+        "smooth": false
+      },
+      "primitive": "core:lathe",
+      "rot": [
+        -20,
+        161,
+        -30
+      ]
+    },
+    {
+      "at": [
+        0.22,
+        0.03,
+        0.34
+      ],
+      "id": "cry_fallen",
+      "material": "core:crystal_calm",
+      "params": {
+        "profile": [
+          [
+            0.032,
+            0
+          ],
+          [
+            0.04,
+            0.0806
+          ],
+          [
+            0,
+            0.13
+          ]
+        ],
+        "sides": 6,
+        "smooth": false
+      },
+      "primitive": "core:lathe",
+      "rot": [
+        0,
+        30,
+        -80
+      ]
+    },
+    {
+      "at": [
+        0.13,
+        0,
+        0.35
+      ],
+      "id": "rock_fallen",
+      "material": "core:soft_stone",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.05,
+          0.04,
+          0.05
+        ],
+        "smooth": true,
+        "wobble": 0.006
+      },
+      "primitive": "core:box",
+      "rot": [
+        -17.787,
+        10.601,
+        -9.576
+      ]
+    }
+  ],
+  "version": 1
+}

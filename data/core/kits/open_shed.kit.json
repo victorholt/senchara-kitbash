@@ -1,0 +1,2499 @@
+{
+  "category": "Buildings",
+  "format": "kit",
+  "id": "core:open_shed",
+  "outputs": {
+    "base": "assets/kit/open_shed.glb"
+  },
+  "parts": [
+    {
+      "at": [
+        0.12,
+        0,
+        0.12
+      ],
+      "id": "pad0",
+      "material": "core:field_stone",
+      "params": {
+        "bevel": 0.04,
+        "size": [
+          0.3,
+          0.1,
+          0.3
+        ],
+        "smooth": true
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        2.88,
+        0,
+        0.12
+      ],
+      "id": "pad1",
+      "material": "core:field_stone",
+      "params": {
+        "bevel": 0.04,
+        "size": [
+          0.3,
+          0.1,
+          0.3
+        ],
+        "smooth": true
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        0.12,
+        0,
+        1.88
+      ],
+      "id": "pad2",
+      "material": "core:field_stone",
+      "params": {
+        "bevel": 0.04,
+        "size": [
+          0.3,
+          0.1,
+          0.3
+        ],
+        "smooth": true
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        2.88,
+        0,
+        1.88
+      ],
+      "id": "pad3",
+      "material": "core:field_stone",
+      "params": {
+        "bevel": 0.04,
+        "size": [
+          0.3,
+          0.1,
+          0.3
+        ],
+        "smooth": true
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        1.5,
+        0.04,
+        0.5
+      ],
+      "id": "joist0",
+      "material": "core:workshop_walnut",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          2.7,
+          0.06,
+          0.1
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        1.5,
+        0.04,
+        1.5
+      ],
+      "id": "joist1",
+      "material": "core:workshop_walnut",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          2.7,
+          0.06,
+          0.1
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        1.5,
+        0.1,
+        0.27
+      ],
+      "id": "floor0",
+      "material": "core:workshop_oak",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          2.66,
+          0.04,
+          0.235
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        1.5,
+        0.1,
+        0.513
+      ],
+      "id": "floor1",
+      "material": "core:workshop_oak",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          2.66,
+          0.04,
+          0.235
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        1.5,
+        0.1,
+        0.756
+      ],
+      "id": "floor2",
+      "material": "core:workshop_oak",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          2.66,
+          0.04,
+          0.235
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        1.5,
+        0.1,
+        0.999
+      ],
+      "id": "floor3",
+      "material": "core:workshop_oak",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          2.66,
+          0.04,
+          0.235
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        1.5,
+        0.1,
+        1.242
+      ],
+      "id": "floor4",
+      "material": "core:workshop_oak",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          2.66,
+          0.04,
+          0.235
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        1.5,
+        0.1,
+        1.485
+      ],
+      "id": "floor5",
+      "material": "core:workshop_oak",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          2.66,
+          0.04,
+          0.235
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        1.5,
+        0.1,
+        1.728
+      ],
+      "id": "floor6",
+      "material": "core:workshop_oak",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          2.66,
+          0.04,
+          0.235
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        0.12,
+        0.08,
+        0.12
+      ],
+      "id": "post0",
+      "material": "core:workshop_oak",
+      "params": {
+        "bevel": 0.02,
+        "size": [
+          0.16,
+          1.8879,
+          0.16
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        2.88,
+        0.08,
+        0.12
+      ],
+      "id": "post1",
+      "material": "core:workshop_oak",
+      "params": {
+        "bevel": 0.02,
+        "size": [
+          0.16,
+          1.8879,
+          0.16
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        0.12,
+        0.08,
+        1.88
+      ],
+      "id": "post2",
+      "material": "core:workshop_oak",
+      "params": {
+        "bevel": 0.02,
+        "size": [
+          0.16,
+          1.5113,
+          0.16
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        2.88,
+        0.08,
+        1.88
+      ],
+      "id": "post3",
+      "material": "core:workshop_oak",
+      "params": {
+        "bevel": 0.02,
+        "size": [
+          0.16,
+          1.5113,
+          0.16
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        1.5,
+        1.9679,
+        0.12
+      ],
+      "id": "beam_back",
+      "material": "core:workshop_oak",
+      "params": {
+        "bevel": 0.02,
+        "size": [
+          3.1,
+          0.16,
+          0.16
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        1.5,
+        1.5913,
+        1.88
+      ],
+      "id": "beam_front",
+      "material": "core:workshop_oak",
+      "params": {
+        "bevel": 0.02,
+        "size": [
+          3.1,
+          0.16,
+          0.16
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        0.12,
+        1.8196,
+        1.0
+      ],
+      "id": "rafter0",
+      "material": "core:workshop_oak",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.11,
+          0.12,
+          2.3
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        12.079,
+        0,
+        0
+      ]
+    },
+    {
+      "at": [
+        1.5,
+        1.8196,
+        1.0
+      ],
+      "id": "rafter1",
+      "material": "core:workshop_oak",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.11,
+          0.12,
+          2.3
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        12.079,
+        0,
+        0
+      ]
+    },
+    {
+      "at": [
+        2.88,
+        1.8196,
+        1.0
+      ],
+      "id": "rafter2",
+      "material": "core:workshop_oak",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.11,
+          0.12,
+          2.3
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        12.079,
+        0,
+        0
+      ]
+    },
+    {
+      "at": [
+        0.36,
+        1.6679,
+        0.12
+      ],
+      "id": "brace0",
+      "material": "core:workshop_oak",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.08,
+          0.5,
+          0.08
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        0,
+        45
+      ]
+    },
+    {
+      "at": [
+        2.64,
+        1.6679,
+        0.12
+      ],
+      "id": "brace1",
+      "material": "core:workshop_oak",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.08,
+          0.5,
+          0.08
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        0,
+        -45
+      ]
+    },
+    {
+      "at": [
+        0.36,
+        1.2913,
+        1.88
+      ],
+      "id": "brace2",
+      "material": "core:workshop_oak",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.08,
+          0.5,
+          0.08
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        0,
+        45
+      ]
+    },
+    {
+      "at": [
+        2.64,
+        1.2913,
+        1.88
+      ],
+      "id": "brace3",
+      "material": "core:workshop_oak",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.08,
+          0.5,
+          0.08
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        0,
+        -45
+      ]
+    },
+    {
+      "at": [
+        0.12,
+        1.6679,
+        0.36
+      ],
+      "id": "brace_side0_0",
+      "material": "core:workshop_oak",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.08,
+          0.5,
+          0.08
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        -45,
+        0,
+        0
+      ]
+    },
+    {
+      "at": [
+        2.88,
+        1.6679,
+        0.36
+      ],
+      "id": "brace_side0_1",
+      "material": "core:workshop_oak",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.08,
+          0.5,
+          0.08
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        -45,
+        0,
+        0
+      ]
+    },
+    {
+      "at": [
+        0.12,
+        1.2913,
+        1.64
+      ],
+      "id": "brace_side1_0",
+      "material": "core:workshop_oak",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.08,
+          0.5,
+          0.08
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        45,
+        0,
+        0
+      ]
+    },
+    {
+      "at": [
+        2.88,
+        1.2913,
+        1.64
+      ],
+      "id": "brace_side1_1",
+      "material": "core:workshop_oak",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.08,
+          0.5,
+          0.08
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        45,
+        0,
+        0
+      ]
+    },
+    {
+      "at": [
+        1.5,
+        1.9396,
+        1.0
+      ],
+      "id": "roof_deck",
+      "material": "core:workshop_walnut",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          3.3,
+          0.03,
+          2.36
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        12.079,
+        0,
+        0
+      ]
+    },
+    {
+      "at": [
+        0.025,
+        2.1842,
+        -0.0029
+      ],
+      "id": "shingle0_0",
+      "material": "core:workshop_walnut",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.4,
+          0.04,
+          0.3943
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        17.079,
+        0,
+        0
+      ]
+    },
+    {
+      "at": [
+        0.53,
+        2.1842,
+        -0.0029
+      ],
+      "id": "shingle0_1",
+      "material": "core:workshop_walnut",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.53,
+          0.04,
+          0.3943
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        17.079,
+        0,
+        0
+      ]
+    },
+    {
+      "at": [
+        1.09,
+        2.1842,
+        -0.0029
+      ],
+      "id": "shingle0_2",
+      "material": "core:workshop_walnut",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.53,
+          0.04,
+          0.3943
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        17.079,
+        0,
+        0
+      ]
+    },
+    {
+      "at": [
+        1.65,
+        2.1842,
+        -0.0029
+      ],
+      "id": "shingle0_3",
+      "material": "core:workshop_walnut",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.53,
+          0.04,
+          0.3943
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        17.079,
+        0,
+        0
+      ]
+    },
+    {
+      "at": [
+        2.21,
+        2.1842,
+        -0.0029
+      ],
+      "id": "shingle0_4",
+      "material": "core:workshop_walnut",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.53,
+          0.04,
+          0.3943
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        17.079,
+        0,
+        0
+      ]
+    },
+    {
+      "at": [
+        2.77,
+        2.1842,
+        -0.0029
+      ],
+      "id": "shingle0_5",
+      "material": "core:workshop_walnut",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.53,
+          0.04,
+          0.3943
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        17.079,
+        0,
+        0
+      ]
+    },
+    {
+      "at": [
+        0.11,
+        2.1127,
+        0.3314
+      ],
+      "id": "shingle1_0",
+      "material": "core:workshop_walnut",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.4,
+          0.04,
+          0.3943
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        17.079,
+        0,
+        0
+      ]
+    },
+    {
+      "at": [
+        0.67,
+        2.1127,
+        0.3314
+      ],
+      "id": "shingle1_1",
+      "material": "core:workshop_walnut",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.53,
+          0.04,
+          0.3943
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        17.079,
+        0,
+        0
+      ]
+    },
+    {
+      "at": [
+        1.23,
+        2.1127,
+        0.3314
+      ],
+      "id": "shingle1_2",
+      "material": "core:workshop_walnut",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.53,
+          0.04,
+          0.3943
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        17.079,
+        0,
+        0
+      ]
+    },
+    {
+      "at": [
+        1.79,
+        2.1127,
+        0.3314
+      ],
+      "id": "shingle1_3",
+      "material": "core:workshop_walnut",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.53,
+          0.04,
+          0.3943
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        17.079,
+        0,
+        0
+      ]
+    },
+    {
+      "at": [
+        2.35,
+        2.1127,
+        0.3314
+      ],
+      "id": "shingle1_4",
+      "material": "core:workshop_walnut",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.53,
+          0.04,
+          0.3943
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        17.079,
+        0,
+        0
+      ]
+    },
+    {
+      "at": [
+        2.91,
+        2.1127,
+        0.3314
+      ],
+      "id": "shingle1_5",
+      "material": "core:workshop_walnut",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.4,
+          0.04,
+          0.3943
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        17.079,
+        0,
+        0
+      ]
+    },
+    {
+      "at": [
+        0.025,
+        2.0412,
+        0.6657
+      ],
+      "id": "shingle2_0",
+      "material": "core:workshop_walnut",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.4,
+          0.04,
+          0.3943
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        17.079,
+        0,
+        0
+      ]
+    },
+    {
+      "at": [
+        0.53,
+        2.0412,
+        0.6657
+      ],
+      "id": "shingle2_1",
+      "material": "core:workshop_walnut",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.53,
+          0.04,
+          0.3943
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        17.079,
+        0,
+        0
+      ]
+    },
+    {
+      "at": [
+        1.09,
+        2.0412,
+        0.6657
+      ],
+      "id": "shingle2_2",
+      "material": "core:workshop_walnut",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.53,
+          0.04,
+          0.3943
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        17.079,
+        0,
+        0
+      ]
+    },
+    {
+      "at": [
+        1.65,
+        2.0412,
+        0.6657
+      ],
+      "id": "shingle2_3",
+      "material": "core:workshop_walnut",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.53,
+          0.04,
+          0.3943
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        17.079,
+        0,
+        0
+      ]
+    },
+    {
+      "at": [
+        2.21,
+        2.0412,
+        0.6657
+      ],
+      "id": "shingle2_4",
+      "material": "core:workshop_walnut",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.53,
+          0.04,
+          0.3943
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        17.079,
+        0,
+        0
+      ]
+    },
+    {
+      "at": [
+        2.77,
+        2.0412,
+        0.6657
+      ],
+      "id": "shingle2_5",
+      "material": "core:workshop_walnut",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.53,
+          0.04,
+          0.3943
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        17.079,
+        0,
+        0
+      ]
+    },
+    {
+      "at": [
+        0.11,
+        1.9696,
+        1.0
+      ],
+      "id": "shingle3_0",
+      "material": "core:workshop_walnut",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.4,
+          0.04,
+          0.3943
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        17.079,
+        0,
+        0
+      ]
+    },
+    {
+      "at": [
+        0.67,
+        1.9696,
+        1.0
+      ],
+      "id": "shingle3_1",
+      "material": "core:workshop_walnut",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.53,
+          0.04,
+          0.3943
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        17.079,
+        0,
+        0
+      ]
+    },
+    {
+      "at": [
+        1.23,
+        1.9696,
+        1.0
+      ],
+      "id": "shingle3_2",
+      "material": "core:workshop_walnut",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.53,
+          0.04,
+          0.3943
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        17.079,
+        0,
+        0
+      ]
+    },
+    {
+      "at": [
+        1.79,
+        1.9696,
+        1.0
+      ],
+      "id": "shingle3_3",
+      "material": "core:workshop_walnut",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.53,
+          0.04,
+          0.3943
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        17.079,
+        0,
+        0
+      ]
+    },
+    {
+      "at": [
+        2.35,
+        1.9696,
+        1.0
+      ],
+      "id": "shingle3_4",
+      "material": "core:workshop_walnut",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.53,
+          0.04,
+          0.3943
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        17.079,
+        0,
+        0
+      ]
+    },
+    {
+      "at": [
+        2.91,
+        1.9696,
+        1.0
+      ],
+      "id": "shingle3_5",
+      "material": "core:workshop_walnut",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.4,
+          0.04,
+          0.3943
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        17.079,
+        0,
+        0
+      ]
+    },
+    {
+      "at": [
+        0.025,
+        1.8981,
+        1.3343
+      ],
+      "id": "shingle4_0",
+      "material": "core:workshop_walnut",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.4,
+          0.04,
+          0.3943
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        17.079,
+        0,
+        0
+      ]
+    },
+    {
+      "at": [
+        0.53,
+        1.8981,
+        1.3343
+      ],
+      "id": "shingle4_1",
+      "material": "core:workshop_walnut",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.53,
+          0.04,
+          0.3943
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        17.079,
+        0,
+        0
+      ]
+    },
+    {
+      "at": [
+        1.09,
+        1.8981,
+        1.3343
+      ],
+      "id": "shingle4_2",
+      "material": "core:workshop_walnut",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.53,
+          0.04,
+          0.3943
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        17.079,
+        0,
+        0
+      ]
+    },
+    {
+      "at": [
+        1.65,
+        1.8981,
+        1.3343
+      ],
+      "id": "shingle4_3",
+      "material": "core:workshop_walnut",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.53,
+          0.04,
+          0.3943
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        17.079,
+        0,
+        0
+      ]
+    },
+    {
+      "at": [
+        2.21,
+        1.8981,
+        1.3343
+      ],
+      "id": "shingle4_4",
+      "material": "core:workshop_walnut",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.53,
+          0.04,
+          0.3943
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        17.079,
+        0,
+        0
+      ]
+    },
+    {
+      "at": [
+        2.77,
+        1.8981,
+        1.3343
+      ],
+      "id": "shingle4_5",
+      "material": "core:workshop_walnut",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.53,
+          0.04,
+          0.3943
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        17.079,
+        0,
+        0
+      ]
+    },
+    {
+      "at": [
+        0.11,
+        1.8265,
+        1.6686
+      ],
+      "id": "shingle5_0",
+      "material": "core:workshop_walnut",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.4,
+          0.04,
+          0.3943
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        17.079,
+        0,
+        0
+      ]
+    },
+    {
+      "at": [
+        0.67,
+        1.8265,
+        1.6686
+      ],
+      "id": "shingle5_1",
+      "material": "core:workshop_walnut",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.53,
+          0.04,
+          0.3943
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        17.079,
+        0,
+        0
+      ]
+    },
+    {
+      "at": [
+        1.23,
+        1.8265,
+        1.6686
+      ],
+      "id": "shingle5_2",
+      "material": "core:workshop_walnut",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.53,
+          0.04,
+          0.3943
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        17.079,
+        0,
+        0
+      ]
+    },
+    {
+      "at": [
+        1.79,
+        1.8265,
+        1.6686
+      ],
+      "id": "shingle5_3",
+      "material": "core:workshop_walnut",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.53,
+          0.04,
+          0.3943
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        17.079,
+        0,
+        0
+      ]
+    },
+    {
+      "at": [
+        2.35,
+        1.8265,
+        1.6686
+      ],
+      "id": "shingle5_4",
+      "material": "core:workshop_walnut",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.53,
+          0.04,
+          0.3943
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        17.079,
+        0,
+        0
+      ]
+    },
+    {
+      "at": [
+        2.91,
+        1.8265,
+        1.6686
+      ],
+      "id": "shingle5_5",
+      "material": "core:workshop_walnut",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.4,
+          0.04,
+          0.3943
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        17.079,
+        0,
+        0
+      ]
+    },
+    {
+      "at": [
+        0.025,
+        1.755,
+        2.0029
+      ],
+      "id": "shingle6_0",
+      "material": "core:workshop_walnut",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.4,
+          0.04,
+          0.3943
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        17.079,
+        0,
+        0
+      ]
+    },
+    {
+      "at": [
+        0.53,
+        1.755,
+        2.0029
+      ],
+      "id": "shingle6_1",
+      "material": "core:workshop_walnut",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.53,
+          0.04,
+          0.3943
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        17.079,
+        0,
+        0
+      ]
+    },
+    {
+      "at": [
+        1.09,
+        1.755,
+        2.0029
+      ],
+      "id": "shingle6_2",
+      "material": "core:workshop_walnut",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.53,
+          0.04,
+          0.3943
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        17.079,
+        0,
+        0
+      ]
+    },
+    {
+      "at": [
+        1.65,
+        1.755,
+        2.0029
+      ],
+      "id": "shingle6_3",
+      "material": "core:workshop_walnut",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.53,
+          0.04,
+          0.3943
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        17.079,
+        0,
+        0
+      ]
+    },
+    {
+      "at": [
+        2.21,
+        1.755,
+        2.0029
+      ],
+      "id": "shingle6_4",
+      "material": "core:workshop_walnut",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.53,
+          0.04,
+          0.3943
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        17.079,
+        0,
+        0
+      ]
+    },
+    {
+      "at": [
+        2.77,
+        1.755,
+        2.0029
+      ],
+      "id": "shingle6_5",
+      "material": "core:workshop_walnut",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.53,
+          0.04,
+          0.3943
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        17.079,
+        0,
+        0
+      ]
+    },
+    {
+      "at": [
+        0.9,
+        1.3479,
+        0.22
+      ],
+      "id": "saw_blade",
+      "material": "core:steel",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.4,
+          0.14,
+          0.01
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        0,
+        80
+      ]
+    },
+    {
+      "at": [
+        0.9,
+        1.6079,
+        0.22
+      ],
+      "id": "saw_grip",
+      "material": "core:workshop_oak",
+      "params": {
+        "bevel": 0.012,
+        "size": [
+          0.1,
+          0.14,
+          0.04
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        1.59,
+        1.5479,
+        0.24
+      ],
+      "id": "rope0",
+      "material": "core:rope",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.0915,
+          0.05,
+          0.05
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        0,
+        90.0
+      ]
+    },
+    {
+      "at": [
+        1.5633,
+        1.6302,
+        0.24
+      ],
+      "id": "rope1",
+      "material": "core:rope",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.0915,
+          0.05,
+          0.05
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        0,
+        126.0
+      ]
+    },
+    {
+      "at": [
+        1.4933,
+        1.6811,
+        0.24
+      ],
+      "id": "rope2",
+      "material": "core:rope",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.0915,
+          0.05,
+          0.05
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        0,
+        162.0
+      ]
+    },
+    {
+      "at": [
+        1.4067,
+        1.6811,
+        0.24
+      ],
+      "id": "rope3",
+      "material": "core:rope",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.0915,
+          0.05,
+          0.05
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        0,
+        198.0
+      ]
+    },
+    {
+      "at": [
+        1.3367,
+        1.6302,
+        0.24
+      ],
+      "id": "rope4",
+      "material": "core:rope",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.0915,
+          0.05,
+          0.05
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        0,
+        234.0
+      ]
+    },
+    {
+      "at": [
+        1.31,
+        1.5479,
+        0.24
+      ],
+      "id": "rope5",
+      "material": "core:rope",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.0915,
+          0.05,
+          0.05
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        0,
+        270.0
+      ]
+    },
+    {
+      "at": [
+        1.3367,
+        1.4657,
+        0.24
+      ],
+      "id": "rope6",
+      "material": "core:rope",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.0915,
+          0.05,
+          0.05
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        0,
+        306.0
+      ]
+    },
+    {
+      "at": [
+        1.4067,
+        1.4148,
+        0.24
+      ],
+      "id": "rope7",
+      "material": "core:rope",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.0915,
+          0.05,
+          0.05
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        0,
+        342.0
+      ]
+    },
+    {
+      "at": [
+        1.4933,
+        1.4148,
+        0.24
+      ],
+      "id": "rope8",
+      "material": "core:rope",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.0915,
+          0.05,
+          0.05
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        0,
+        378.0
+      ]
+    },
+    {
+      "at": [
+        1.5633,
+        1.4657,
+        0.24
+      ],
+      "id": "rope9",
+      "material": "core:rope",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.0915,
+          0.05,
+          0.05
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        0,
+        414.0
+      ]
+    },
+    {
+      "at": [
+        2.0,
+        1.6679,
+        0.24
+      ],
+      "id": "lantern_hook",
+      "material": "core:iron_worn",
+      "params": {
+        "height": 0.22,
+        "radius": 0.008,
+        "sides": 4,
+        "smooth": true
+      },
+      "primitive": "core:cylinder"
+    },
+    {
+      "at": [
+        2.0,
+        1.4079,
+        0.24
+      ],
+      "id": "lantern",
+      "material": "core:lantern_glass",
+      "params": {
+        "height": 0.18,
+        "radius": 0.07,
+        "sides": 8,
+        "smooth": true
+      },
+      "primitive": "core:cylinder"
+    },
+    {
+      "at": [
+        2.0,
+        1.5879,
+        0.24
+      ],
+      "id": "lantern_cap",
+      "material": "core:iron_worn",
+      "params": {
+        "height": 0.05,
+        "radius": 0.085,
+        "sides": 8,
+        "smooth": true,
+        "top_radius": 0.03
+      },
+      "primitive": "core:cylinder"
+    },
+    {
+      "at": [
+        2.0,
+        1.3679,
+        0.24
+      ],
+      "id": "lantern_base",
+      "material": "core:iron_worn",
+      "params": {
+        "height": 0.04,
+        "radius": 0.08,
+        "sides": 8,
+        "smooth": true
+      },
+      "primitive": "core:cylinder"
+    },
+    {
+      "at": [
+        0.75,
+        0.62,
+        0.62
+      ],
+      "id": "horse_top",
+      "material": "core:workshop_oak",
+      "params": {
+        "bevel": 0.012,
+        "size": [
+          0.7,
+          0.07,
+          0.2
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        0.48,
+        0.12,
+        0.55
+      ],
+      "id": "horse_leg0",
+      "material": "core:workshop_oak",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.06,
+          0.5,
+          0.06
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        -8,
+        0,
+        0
+      ]
+    },
+    {
+      "at": [
+        1.02,
+        0.12,
+        0.55
+      ],
+      "id": "horse_leg1",
+      "material": "core:workshop_oak",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.06,
+          0.5,
+          0.06
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        -8,
+        0,
+        0
+      ]
+    },
+    {
+      "at": [
+        0.48,
+        0.12,
+        0.69
+      ],
+      "id": "horse_leg2",
+      "material": "core:workshop_oak",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.06,
+          0.5,
+          0.06
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        8,
+        0,
+        0
+      ]
+    },
+    {
+      "at": [
+        1.02,
+        0.12,
+        0.69
+      ],
+      "id": "horse_leg3",
+      "material": "core:workshop_oak",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.06,
+          0.5,
+          0.06
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        8,
+        0,
+        0
+      ]
+    },
+    {
+      "at": [
+        0.75,
+        0.69,
+        0.6
+      ],
+      "id": "horse_box",
+      "material": "core:workshop_walnut",
+      "params": {
+        "bevel": 0.012,
+        "size": [
+          0.26,
+          0.14,
+          0.16
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        2.61,
+        0.3,
+        1.45
+      ],
+      "id": "log_stave0",
+      "material": "core:workshop_oak",
+      "params": {
+        "bevel": 0.012,
+        "size": [
+          0.36,
+          0.08,
+          0.1696
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        -0.0,
+        90
+      ]
+    },
+    {
+      "at": [
+        2.5631,
+        0.2928,
+        1.5631
+      ],
+      "id": "log_stave1",
+      "material": "core:workshop_oak",
+      "params": {
+        "bevel": 0.012,
+        "size": [
+          0.3456,
+          0.08,
+          0.1696
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        -45.0,
+        90
+      ]
+    },
+    {
+      "at": [
+        2.45,
+        0.2856,
+        1.61
+      ],
+      "id": "log_stave2",
+      "material": "core:workshop_oak",
+      "params": {
+        "bevel": 0.012,
+        "size": [
+          0.3312,
+          0.08,
+          0.1696
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        -90.0,
+        90
+      ]
+    },
+    {
+      "at": [
+        2.3369,
+        0.3,
+        1.5631
+      ],
+      "id": "log_stave3",
+      "material": "core:workshop_oak",
+      "params": {
+        "bevel": 0.012,
+        "size": [
+          0.36,
+          0.08,
+          0.1696
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        -135.0,
+        90
+      ]
+    },
+    {
+      "at": [
+        2.29,
+        0.2928,
+        1.45
+      ],
+      "id": "log_stave4",
+      "material": "core:workshop_oak",
+      "params": {
+        "bevel": 0.012,
+        "size": [
+          0.3456,
+          0.08,
+          0.1696
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        -180.0,
+        90
+      ]
+    },
+    {
+      "at": [
+        2.3369,
+        0.2856,
+        1.3369
+      ],
+      "id": "log_stave5",
+      "material": "core:workshop_oak",
+      "params": {
+        "bevel": 0.012,
+        "size": [
+          0.3312,
+          0.08,
+          0.1696
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        -225.0,
+        90
+      ]
+    },
+    {
+      "at": [
+        2.45,
+        0.3,
+        1.29
+      ],
+      "id": "log_stave6",
+      "material": "core:workshop_oak",
+      "params": {
+        "bevel": 0.012,
+        "size": [
+          0.36,
+          0.08,
+          0.1696
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        -270.0,
+        90
+      ]
+    },
+    {
+      "at": [
+        2.5631,
+        0.2928,
+        1.3369
+      ],
+      "id": "log_stave7",
+      "material": "core:workshop_oak",
+      "params": {
+        "bevel": 0.012,
+        "size": [
+          0.3456,
+          0.08,
+          0.1696
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        -315.0,
+        90
+      ]
+    },
+    {
+      "at": [
+        2.45,
+        0.12,
+        1.45
+      ],
+      "id": "log_core",
+      "material": "core:workshop_walnut",
+      "params": {
+        "height": 0.348,
+        "radius": 0.14,
+        "sides": 8,
+        "smooth": true
+      },
+      "primitive": "core:cylinder"
+    },
+    {
+      "at": [
+        2.45,
+        0.45,
+        1.45
+      ],
+      "id": "log_cap",
+      "material": "core:workshop_oak",
+      "params": {
+        "height": 0.03,
+        "radius": 0.17,
+        "sides": 8,
+        "smooth": true
+      },
+      "primitive": "core:cylinder"
+    },
+    {
+      "at": [
+        2.45,
+        0.48,
+        1.45
+      ],
+      "id": "log_ring0",
+      "material": "core:workshop_walnut",
+      "params": {
+        "height": 0.002,
+        "radius": 0.1326,
+        "sides": 8,
+        "smooth": true
+      },
+      "primitive": "core:cylinder"
+    },
+    {
+      "at": [
+        2.45,
+        0.48,
+        1.45
+      ],
+      "id": "log_ring1",
+      "material": "core:workshop_oak",
+      "params": {
+        "height": 0.004,
+        "radius": 0.1258,
+        "sides": 8,
+        "smooth": true
+      },
+      "primitive": "core:cylinder"
+    },
+    {
+      "at": [
+        2.45,
+        0.48,
+        1.45
+      ],
+      "id": "log_ring2",
+      "material": "core:workshop_walnut",
+      "params": {
+        "height": 0.006,
+        "radius": 0.0816,
+        "sides": 8,
+        "smooth": true
+      },
+      "primitive": "core:cylinder"
+    },
+    {
+      "at": [
+        2.45,
+        0.48,
+        1.45
+      ],
+      "id": "log_ring3",
+      "material": "core:workshop_oak",
+      "params": {
+        "height": 0.008,
+        "radius": 0.0748,
+        "sides": 8,
+        "smooth": true
+      },
+      "primitive": "core:cylinder"
+    },
+    {
+      "at": [
+        2.45,
+        0.48,
+        1.45
+      ],
+      "id": "log_ring4",
+      "material": "core:workshop_walnut",
+      "params": {
+        "height": 0.01,
+        "radius": 0.0272,
+        "sides": 8,
+        "smooth": true
+      },
+      "primitive": "core:cylinder"
+    },
+    {
+      "at": [
+        2.42,
+        0.5,
+        1.45
+      ],
+      "id": "axe_head",
+      "material": "core:steel",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.16,
+          0.12,
+          0.03
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        0,
+        -15
+      ]
+    },
+    {
+      "at": [
+        2.46,
+        0.52,
+        1.45
+      ],
+      "id": "axe_handle",
+      "material": "core:pale_wood",
+      "params": {
+        "height": 0.36,
+        "radius": 0.02,
+        "sides": 6,
+        "smooth": true
+      },
+      "primitive": "core:cylinder",
+      "rot": [
+        0,
+        0,
+        -55
+      ]
+    }
+  ],
+  "version": 1
+}

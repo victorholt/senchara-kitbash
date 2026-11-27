@@ -1,0 +1,1224 @@
+{
+  "category": "Power & Arcane",
+  "format": "kit",
+  "id": "core:arcane_pedestal",
+  "outputs": {
+    "base": "assets/kit/arcane_pedestal.glb"
+  },
+  "parts": [
+    {
+      "at": [
+        0.5,
+        0,
+        0.5
+      ],
+      "id": "base",
+      "material": "core:sandstone_painted",
+      "params": {
+        "bevel": 0.02,
+        "size": [
+          0.86,
+          0.07,
+          0.86
+        ],
+        "smooth": true,
+        "wobble": 0.004
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        0.5,
+        0.07,
+        0.5
+      ],
+      "id": "plinth",
+      "material": "core:sandstone_painted",
+      "params": {
+        "bevel": 0.025,
+        "size": [
+          0.78,
+          0.27,
+          0.78
+        ],
+        "smooth": true,
+        "wobble": 0.004
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        0.5,
+        0.11,
+        0.892
+      ],
+      "id": "panel_0",
+      "material": "core:sandstone_painted",
+      "params": {
+        "bevel": 0.006,
+        "size": [
+          0.5,
+          0.19,
+          0.02
+        ],
+        "smooth": true
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        0.5,
+        0.13,
+        0.904
+      ],
+      "id": "leaf_0_0",
+      "material": "core:sandstone_painted",
+      "params": {
+        "bevel": 0.008,
+        "size": [
+          0.04,
+          0.12,
+          0.02
+        ],
+        "smooth": true
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        0,
+        -30
+      ]
+    },
+    {
+      "at": [
+        0.5,
+        0.13,
+        0.904
+      ],
+      "id": "leaf_0_1",
+      "material": "core:sandstone_painted",
+      "params": {
+        "bevel": 0.008,
+        "size": [
+          0.04,
+          0.12,
+          0.02
+        ],
+        "smooth": true
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "at": [
+        0.5,
+        0.13,
+        0.904
+      ],
+      "id": "leaf_0_2",
+      "material": "core:sandstone_painted",
+      "params": {
+        "bevel": 0.008,
+        "size": [
+          0.04,
+          0.12,
+          0.02
+        ],
+        "smooth": true
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        0,
+        30
+      ]
+    },
+    {
+      "at": [
+        0.5,
+        0.11,
+        0.108
+      ],
+      "id": "panel_1",
+      "material": "core:sandstone_painted",
+      "params": {
+        "bevel": 0.006,
+        "size": [
+          0.5,
+          0.19,
+          0.02
+        ],
+        "smooth": true
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        0.5,
+        0.13,
+        0.096
+      ],
+      "id": "leaf_1_0",
+      "material": "core:sandstone_painted",
+      "params": {
+        "bevel": 0.008,
+        "size": [
+          0.04,
+          0.12,
+          0.02
+        ],
+        "smooth": true
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        0,
+        -30
+      ]
+    },
+    {
+      "at": [
+        0.5,
+        0.13,
+        0.096
+      ],
+      "id": "leaf_1_1",
+      "material": "core:sandstone_painted",
+      "params": {
+        "bevel": 0.008,
+        "size": [
+          0.04,
+          0.12,
+          0.02
+        ],
+        "smooth": true
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "at": [
+        0.5,
+        0.13,
+        0.096
+      ],
+      "id": "leaf_1_2",
+      "material": "core:sandstone_painted",
+      "params": {
+        "bevel": 0.008,
+        "size": [
+          0.04,
+          0.12,
+          0.02
+        ],
+        "smooth": true
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        0,
+        30
+      ]
+    },
+    {
+      "at": [
+        0.892,
+        0.11,
+        0.5
+      ],
+      "id": "panel_2",
+      "material": "core:sandstone_painted",
+      "params": {
+        "bevel": 0.006,
+        "size": [
+          0.02,
+          0.19,
+          0.5
+        ],
+        "smooth": true
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        0.904,
+        0.13,
+        0.5
+      ],
+      "id": "leaf_2_0",
+      "material": "core:sandstone_painted",
+      "params": {
+        "bevel": 0.008,
+        "size": [
+          0.02,
+          0.12,
+          0.04
+        ],
+        "smooth": true
+      },
+      "primitive": "core:box",
+      "rot": [
+        -30,
+        0,
+        0
+      ]
+    },
+    {
+      "at": [
+        0.904,
+        0.13,
+        0.5
+      ],
+      "id": "leaf_2_1",
+      "material": "core:sandstone_painted",
+      "params": {
+        "bevel": 0.008,
+        "size": [
+          0.02,
+          0.12,
+          0.04
+        ],
+        "smooth": true
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "at": [
+        0.904,
+        0.13,
+        0.5
+      ],
+      "id": "leaf_2_2",
+      "material": "core:sandstone_painted",
+      "params": {
+        "bevel": 0.008,
+        "size": [
+          0.02,
+          0.12,
+          0.04
+        ],
+        "smooth": true
+      },
+      "primitive": "core:box",
+      "rot": [
+        30,
+        0,
+        0
+      ]
+    },
+    {
+      "at": [
+        0.108,
+        0.11,
+        0.5
+      ],
+      "id": "panel_3",
+      "material": "core:sandstone_painted",
+      "params": {
+        "bevel": 0.006,
+        "size": [
+          0.02,
+          0.19,
+          0.5
+        ],
+        "smooth": true
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        0.096,
+        0.13,
+        0.5
+      ],
+      "id": "leaf_3_0",
+      "material": "core:sandstone_painted",
+      "params": {
+        "bevel": 0.008,
+        "size": [
+          0.02,
+          0.12,
+          0.04
+        ],
+        "smooth": true
+      },
+      "primitive": "core:box",
+      "rot": [
+        -30,
+        0,
+        0
+      ]
+    },
+    {
+      "at": [
+        0.096,
+        0.13,
+        0.5
+      ],
+      "id": "leaf_3_1",
+      "material": "core:sandstone_painted",
+      "params": {
+        "bevel": 0.008,
+        "size": [
+          0.02,
+          0.12,
+          0.04
+        ],
+        "smooth": true
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "at": [
+        0.096,
+        0.13,
+        0.5
+      ],
+      "id": "leaf_3_2",
+      "material": "core:sandstone_painted",
+      "params": {
+        "bevel": 0.008,
+        "size": [
+          0.02,
+          0.12,
+          0.04
+        ],
+        "smooth": true
+      },
+      "primitive": "core:box",
+      "rot": [
+        30,
+        0,
+        0
+      ]
+    },
+    {
+      "at": [
+        0.5,
+        0.34,
+        0.5
+      ],
+      "id": "plinth_cap",
+      "material": "core:sandstone_painted",
+      "params": {
+        "bevel": 0.015,
+        "size": [
+          0.82,
+          0.06,
+          0.82
+        ],
+        "smooth": true
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        0.5,
+        0.4,
+        0.5
+      ],
+      "id": "shaft_foot",
+      "material": "core:sandstone_painted",
+      "params": {
+        "height": 0.07,
+        "radius": 0.27,
+        "sides": 8,
+        "smooth": true
+      },
+      "primitive": "core:cylinder",
+      "rot": [
+        0,
+        22.5,
+        0
+      ]
+    },
+    {
+      "at": [
+        0.5,
+        0.47,
+        0.5
+      ],
+      "id": "shaft",
+      "material": "core:sandstone_painted",
+      "params": {
+        "height": 0.4,
+        "radius": 0.22,
+        "sides": 8,
+        "smooth": false
+      },
+      "primitive": "core:cylinder",
+      "rot": [
+        0,
+        22.5,
+        0
+      ]
+    },
+    {
+      "at": [
+        0.5,
+        0.87,
+        0.5
+      ],
+      "id": "shaft_ring",
+      "material": "core:sandstone_painted",
+      "params": {
+        "height": 0.06,
+        "radius": 0.25,
+        "sides": 8,
+        "smooth": true
+      },
+      "primitive": "core:cylinder",
+      "rot": [
+        0,
+        22.5,
+        0
+      ]
+    },
+    {
+      "at": [
+        0.5,
+        0.52,
+        0.704
+      ],
+      "id": "recess",
+      "material": "core:sandstone_block",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.13,
+          0.28,
+          0.012
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        0.5,
+        0.57,
+        0.712
+      ],
+      "id": "rune_v",
+      "material": "core:crystal",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.025,
+          0.17,
+          0.014
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        0.5,
+        0.62,
+        0.714
+      ],
+      "id": "rune_d",
+      "material": "core:crystal",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.075,
+          0.075,
+          0.012
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        0,
+        45
+      ]
+    },
+    {
+      "at": [
+        0.5,
+        0.93,
+        0.5
+      ],
+      "id": "capital",
+      "material": "core:sandstone_painted",
+      "params": {
+        "profile": [
+          [
+            0.2,
+            0
+          ],
+          [
+            0.24,
+            0.035
+          ],
+          [
+            0.3,
+            0.09
+          ],
+          [
+            0.34,
+            0.14
+          ],
+          [
+            0.0,
+            0.14
+          ]
+        ],
+        "sides": 8,
+        "smooth": false
+      },
+      "primitive": "core:lathe"
+    },
+    {
+      "at": [
+        0.7494,
+        0.94,
+        0.6033
+      ],
+      "id": "petal_0",
+      "material": "core:sandstone_painted",
+      "params": {
+        "bevel": 0.02,
+        "size": [
+          0.13,
+          0.13,
+          0.04
+        ],
+        "smooth": true
+      },
+      "primitive": "core:box",
+      "rot": [
+        -28,
+        67.5,
+        0
+      ]
+    },
+    {
+      "at": [
+        0.6033,
+        0.94,
+        0.7494
+      ],
+      "id": "petal_1",
+      "material": "core:sandstone_painted",
+      "params": {
+        "bevel": 0.02,
+        "size": [
+          0.13,
+          0.13,
+          0.04
+        ],
+        "smooth": true
+      },
+      "primitive": "core:box",
+      "rot": [
+        -28,
+        22.5,
+        0
+      ]
+    },
+    {
+      "at": [
+        0.3967,
+        0.94,
+        0.7494
+      ],
+      "id": "petal_2",
+      "material": "core:sandstone_painted",
+      "params": {
+        "bevel": 0.02,
+        "size": [
+          0.13,
+          0.13,
+          0.04
+        ],
+        "smooth": true
+      },
+      "primitive": "core:box",
+      "rot": [
+        -28,
+        -22.5,
+        0
+      ]
+    },
+    {
+      "at": [
+        0.2506,
+        0.94,
+        0.6033
+      ],
+      "id": "petal_3",
+      "material": "core:sandstone_painted",
+      "params": {
+        "bevel": 0.02,
+        "size": [
+          0.13,
+          0.13,
+          0.04
+        ],
+        "smooth": true
+      },
+      "primitive": "core:box",
+      "rot": [
+        -28,
+        -67.5,
+        0
+      ]
+    },
+    {
+      "at": [
+        0.2506,
+        0.94,
+        0.3967
+      ],
+      "id": "petal_4",
+      "material": "core:sandstone_painted",
+      "params": {
+        "bevel": 0.02,
+        "size": [
+          0.13,
+          0.13,
+          0.04
+        ],
+        "smooth": true
+      },
+      "primitive": "core:box",
+      "rot": [
+        -28,
+        -112.5,
+        0
+      ]
+    },
+    {
+      "at": [
+        0.3967,
+        0.94,
+        0.2506
+      ],
+      "id": "petal_5",
+      "material": "core:sandstone_painted",
+      "params": {
+        "bevel": 0.02,
+        "size": [
+          0.13,
+          0.13,
+          0.04
+        ],
+        "smooth": true
+      },
+      "primitive": "core:box",
+      "rot": [
+        -28,
+        -157.5,
+        0
+      ]
+    },
+    {
+      "at": [
+        0.6033,
+        0.94,
+        0.2506
+      ],
+      "id": "petal_6",
+      "material": "core:sandstone_painted",
+      "params": {
+        "bevel": 0.02,
+        "size": [
+          0.13,
+          0.13,
+          0.04
+        ],
+        "smooth": true
+      },
+      "primitive": "core:box",
+      "rot": [
+        -28,
+        -202.5,
+        0
+      ]
+    },
+    {
+      "at": [
+        0.7494,
+        0.94,
+        0.3967
+      ],
+      "id": "petal_7",
+      "material": "core:sandstone_painted",
+      "params": {
+        "bevel": 0.02,
+        "size": [
+          0.13,
+          0.13,
+          0.04
+        ],
+        "smooth": true
+      },
+      "primitive": "core:box",
+      "rot": [
+        -28,
+        -247.5,
+        0
+      ]
+    },
+    {
+      "at": [
+        0.5,
+        1.06,
+        0.5
+      ],
+      "id": "rim",
+      "material": "core:brass_painted",
+      "params": {
+        "height": 0.05,
+        "radius": 0.35,
+        "sides": 16,
+        "smooth": true
+      },
+      "primitive": "core:cylinder"
+    },
+    {
+      "at": [
+        0.7404,
+        1.04,
+        0.7404
+      ],
+      "id": "lug_0",
+      "material": "core:brass_painted",
+      "params": {
+        "bevel": 0.012,
+        "size": [
+          0.09,
+          0.09,
+          0.06
+        ],
+        "smooth": true
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        45.0,
+        0
+      ]
+    },
+    {
+      "at": [
+        0.7121,
+        1.08,
+        0.7121
+      ],
+      "id": "claw_0_0",
+      "material": "core:brass_painted",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.07,
+          0.1628,
+          0.05
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        10.62,
+        45.0,
+        0
+      ]
+    },
+    {
+      "at": [
+        0.7333,
+        1.24,
+        0.7333
+      ],
+      "id": "claw_0_1",
+      "material": "core:brass_painted",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.07,
+          0.1649,
+          0.05
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        14.036,
+        -135.0,
+        0
+      ]
+    },
+    {
+      "at": [
+        0.7051,
+        1.4,
+        0.7051
+      ],
+      "id": "claw_0_2",
+      "material": "core:brass_painted",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.07,
+          0.1628,
+          0.05
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        42.51,
+        -135.0,
+        0
+      ]
+    },
+    {
+      "at": [
+        0.2596,
+        1.04,
+        0.7404
+      ],
+      "id": "lug_1",
+      "material": "core:brass_painted",
+      "params": {
+        "bevel": 0.012,
+        "size": [
+          0.09,
+          0.09,
+          0.06
+        ],
+        "smooth": true
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        -45.0,
+        0
+      ]
+    },
+    {
+      "at": [
+        0.2879,
+        1.08,
+        0.7121
+      ],
+      "id": "claw_1_0",
+      "material": "core:brass_painted",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.07,
+          0.1628,
+          0.05
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        10.62,
+        -45.0,
+        0
+      ]
+    },
+    {
+      "at": [
+        0.2667,
+        1.24,
+        0.7333
+      ],
+      "id": "claw_1_1",
+      "material": "core:brass_painted",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.07,
+          0.1649,
+          0.05
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        14.036,
+        135.0,
+        0
+      ]
+    },
+    {
+      "at": [
+        0.2949,
+        1.4,
+        0.7051
+      ],
+      "id": "claw_1_2",
+      "material": "core:brass_painted",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.07,
+          0.1628,
+          0.05
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        42.51,
+        135.0,
+        0
+      ]
+    },
+    {
+      "at": [
+        0.2596,
+        1.04,
+        0.2596
+      ],
+      "id": "lug_2",
+      "material": "core:brass_painted",
+      "params": {
+        "bevel": 0.012,
+        "size": [
+          0.09,
+          0.09,
+          0.06
+        ],
+        "smooth": true
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        -135.0,
+        0
+      ]
+    },
+    {
+      "at": [
+        0.2879,
+        1.08,
+        0.2879
+      ],
+      "id": "claw_2_0",
+      "material": "core:brass_painted",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.07,
+          0.1628,
+          0.05
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        10.62,
+        -135.0,
+        0
+      ]
+    },
+    {
+      "at": [
+        0.2667,
+        1.24,
+        0.2667
+      ],
+      "id": "claw_2_1",
+      "material": "core:brass_painted",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.07,
+          0.1649,
+          0.05
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        14.036,
+        45.0,
+        0
+      ]
+    },
+    {
+      "at": [
+        0.2949,
+        1.4,
+        0.2949
+      ],
+      "id": "claw_2_2",
+      "material": "core:brass_painted",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.07,
+          0.1628,
+          0.05
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        42.51,
+        45.0,
+        0
+      ]
+    },
+    {
+      "at": [
+        0.7404,
+        1.04,
+        0.2596
+      ],
+      "id": "lug_3",
+      "material": "core:brass_painted",
+      "params": {
+        "bevel": 0.012,
+        "size": [
+          0.09,
+          0.09,
+          0.06
+        ],
+        "smooth": true
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        -225.0,
+        0
+      ]
+    },
+    {
+      "at": [
+        0.7121,
+        1.08,
+        0.2879
+      ],
+      "id": "claw_3_0",
+      "material": "core:brass_painted",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.07,
+          0.1628,
+          0.05
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        10.62,
+        135.0,
+        0
+      ]
+    },
+    {
+      "at": [
+        0.7333,
+        1.24,
+        0.2667
+      ],
+      "id": "claw_3_1",
+      "material": "core:brass_painted",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.07,
+          0.1649,
+          0.05
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        14.036,
+        -45.0,
+        0
+      ]
+    },
+    {
+      "at": [
+        0.7051,
+        1.4,
+        0.2949
+      ],
+      "id": "claw_3_2",
+      "material": "core:brass_painted",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.07,
+          0.1628,
+          0.05
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        42.51,
+        -45.0,
+        0
+      ]
+    },
+    {
+      "at": [
+        0.5,
+        1.04,
+        0.5
+      ],
+      "id": "orb",
+      "material": "core:crystal",
+      "node": "orb",
+      "params": {
+        "profile": [
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.1485,
+            0.0615
+          ],
+          [
+            0.21,
+            0.21
+          ],
+          [
+            0.1485,
+            0.3585
+          ],
+          [
+            0.0,
+            0.42
+          ]
+        ],
+        "sides": 8,
+        "smooth": false
+      },
+      "primitive": "core:lathe"
+    }
+  ],
+  "version": 1
+}

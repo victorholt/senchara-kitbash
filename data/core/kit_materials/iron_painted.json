@@ -1,0 +1,8 @@
+{
+  "format": "kit_material",
+  "id": "core:iron_painted",
+  "image": "assets/kit_materials/iron_painted.png",
+  "roughness": 0.7,
+  "texel_density": 384,
+  "version": 1
+}

@@ -1,0 +1,13 @@
+{
+  "category": "Furniture",
+  "format": "kit",
+  "id": "core:black_bed",
+  "outputs": {
+    "base": "assets/kit/black_bed.glb"
+  },
+  "params": {
+    "blanket": "core:wool_black"
+  },
+  "template": "core:bed",
+  "version": 1
+}

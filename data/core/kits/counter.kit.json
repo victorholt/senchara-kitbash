@@ -1,0 +1,482 @@
+{
+  "category": "Furniture",
+  "format": "kit",
+  "id": "core:counter",
+  "outputs": {
+    "base": "assets/kit/counter.glb"
+  },
+  "parts": [
+    {
+      "at": [
+        0.5,
+        0,
+        0.38
+      ],
+      "id": "plinth",
+      "material": "core:oak_dark_painted",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.92,
+          0.08,
+          0.58
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        0.5,
+        0.08,
+        0.38
+      ],
+      "id": "body",
+      "material": "core:oak_painted",
+      "params": {
+        "bevel": 0.01,
+        "size": [
+          0.94,
+          0.76,
+          0.6
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        0.5,
+        0.84,
+        0.385
+      ],
+      "id": "worktop",
+      "material": "core:oak_painted",
+      "params": {
+        "bevel": 0.02,
+        "size": [
+          1.0,
+          0.07,
+          0.68
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        0.055,
+        0.08,
+        0.68
+      ],
+      "id": "strap0_0",
+      "material": "core:iron_rust_painted",
+      "params": {
+        "bevel": 0.008,
+        "size": [
+          0.05,
+          0.76,
+          0.05
+        ],
+        "smooth": true
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        0.055,
+        0.15,
+        0.706
+      ],
+      "id": "strap0_rv0",
+      "material": "core:brass_painted",
+      "params": {
+        "height": 0.008,
+        "radius": 0.012,
+        "sides": 5,
+        "smooth": false
+      },
+      "primitive": "core:cylinder",
+      "rot": [
+        90,
+        0,
+        0
+      ]
+    },
+    {
+      "at": [
+        0.055,
+        0.77,
+        0.706
+      ],
+      "id": "strap0_rv1",
+      "material": "core:brass_painted",
+      "params": {
+        "height": 0.008,
+        "radius": 0.012,
+        "sides": 5,
+        "smooth": false
+      },
+      "primitive": "core:cylinder",
+      "rot": [
+        90,
+        0,
+        0
+      ]
+    },
+    {
+      "at": [
+        0.945,
+        0.08,
+        0.68
+      ],
+      "id": "strap1_0",
+      "material": "core:iron_rust_painted",
+      "params": {
+        "bevel": 0.008,
+        "size": [
+          0.05,
+          0.76,
+          0.05
+        ],
+        "smooth": true
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        0.945,
+        0.15,
+        0.706
+      ],
+      "id": "strap1_rv0",
+      "material": "core:brass_painted",
+      "params": {
+        "height": 0.008,
+        "radius": 0.012,
+        "sides": 5,
+        "smooth": false
+      },
+      "primitive": "core:cylinder",
+      "rot": [
+        90,
+        0,
+        0
+      ]
+    },
+    {
+      "at": [
+        0.945,
+        0.77,
+        0.706
+      ],
+      "id": "strap1_rv1",
+      "material": "core:brass_painted",
+      "params": {
+        "height": 0.008,
+        "radius": 0.012,
+        "sides": 5,
+        "smooth": false
+      },
+      "primitive": "core:cylinder",
+      "rot": [
+        90,
+        0,
+        0
+      ]
+    },
+    {
+      "at": [
+        0.5,
+        0.66,
+        0.69
+      ],
+      "id": "drawer",
+      "material": "core:oak_painted",
+      "params": {
+        "bevel": 0.01,
+        "size": [
+          0.82,
+          0.13,
+          0.03
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        0.5,
+        0.72,
+        0.715
+      ],
+      "id": "drawer_pull",
+      "material": "core:brass_painted",
+      "params": {
+        "bevel": 0.007,
+        "size": [
+          0.16,
+          0.03,
+          0.025
+        ],
+        "smooth": true
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        0.29,
+        0.12,
+        0.69
+      ],
+      "id": "door_1",
+      "material": "core:oak_painted",
+      "params": {
+        "bevel": 0.01,
+        "size": [
+          0.4,
+          0.5,
+          0.03
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        0.29,
+        0.17,
+        0.705
+      ],
+      "id": "door_panel_1",
+      "material": "core:oak_dark_painted",
+      "params": {
+        "bevel": 0.012,
+        "size": [
+          0.28,
+          0.4,
+          0.02
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        0.45,
+        0.5,
+        0.705
+      ],
+      "id": "knob_1",
+      "material": "core:brass_painted",
+      "params": {
+        "height": 0.03,
+        "radius": 0.022,
+        "sides": 8,
+        "smooth": true
+      },
+      "primitive": "core:cylinder",
+      "rot": [
+        90,
+        0,
+        0
+      ]
+    },
+    {
+      "at": [
+        0.71,
+        0.12,
+        0.69
+      ],
+      "id": "door_2",
+      "material": "core:oak_painted",
+      "params": {
+        "bevel": 0.01,
+        "size": [
+          0.4,
+          0.5,
+          0.03
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        0.71,
+        0.17,
+        0.705
+      ],
+      "id": "door_panel_2",
+      "material": "core:oak_dark_painted",
+      "params": {
+        "bevel": 0.012,
+        "size": [
+          0.28,
+          0.4,
+          0.02
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        0.55,
+        0.5,
+        0.705
+      ],
+      "id": "knob_2",
+      "material": "core:brass_painted",
+      "params": {
+        "height": 0.03,
+        "radius": 0.022,
+        "sides": 8,
+        "smooth": true
+      },
+      "primitive": "core:cylinder",
+      "rot": [
+        90,
+        0,
+        0
+      ]
+    },
+    {
+      "at": [
+        0.33,
+        0.91,
+        0.36
+      ],
+      "id": "board",
+      "material": "core:oak_dark_painted",
+      "params": {
+        "bevel": 0.008,
+        "size": [
+          0.34,
+          0.03,
+          0.26
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        10,
+        0
+      ]
+    },
+    {
+      "at": [
+        0.13,
+        0.91,
+        0.33
+      ],
+      "id": "board_handle",
+      "material": "core:oak_dark_painted",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.08,
+          0.03,
+          0.06
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        10,
+        0
+      ]
+    },
+    {
+      "at": [
+        0.36,
+        0.94,
+        0.38
+      ],
+      "id": "knife_blade",
+      "material": "core:steel",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.16,
+          0.008,
+          0.035
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        30,
+        0
+      ]
+    },
+    {
+      "at": [
+        0.45,
+        0.94,
+        0.33
+      ],
+      "id": "knife_handle",
+      "material": "core:oak_dark_painted",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.08,
+          0.016,
+          0.025
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        30,
+        0
+      ]
+    },
+    {
+      "at": [
+        0.74,
+        0.91,
+        0.33
+      ],
+      "id": "bowl",
+      "material": "core:enamel",
+      "params": {
+        "profile": [
+          [
+            0.06,
+            0
+          ],
+          [
+            0.1,
+            0.03
+          ],
+          [
+            0.125,
+            0.085
+          ],
+          [
+            0.11,
+            0.09
+          ],
+          [
+            0.09,
+            0.04
+          ],
+          [
+            0.0,
+            0.03
+          ]
+        ],
+        "sides": 12,
+        "smooth": true
+      },
+      "primitive": "core:lathe"
+    }
+  ],
+  "version": 1
+}

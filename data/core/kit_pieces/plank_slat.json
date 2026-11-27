@@ -1,0 +1,77 @@
+{
+  "category": "Wood",
+  "format": "kit_piece",
+  "id": "core:plank_slat",
+  "label": "Plank slat",
+  "params": {
+    "length": {
+      "default": 1.52,
+      "min": 0.02,
+      "type": "number"
+    },
+    "thickness": {
+      "default": 0.04,
+      "min": 0.005,
+      "type": "number"
+    },
+    "width": {
+      "default": 0.12,
+      "min": 0.005,
+      "type": "number"
+    }
+  },
+  "parts": [
+    {
+      "id": "plank",
+      "params": {
+        "bevel": 0.01,
+        "size": [
+          "$length",
+          "$thickness",
+          "$width"
+        ],
+        "wobble": 0.002
+      },
+      "primitive": "core:box"
+    }
+  ],
+  "sockets": [
+    {
+      "at": [
+        0,
+        0,
+        0
+      ],
+      "facing": "-y",
+      "id": "base"
+    },
+    {
+      "at": [
+        0,
+        "$thickness",
+        0
+      ],
+      "facing": "+y",
+      "id": "top"
+    },
+    {
+      "at": [
+        "-$length/2",
+        "$thickness/2",
+        0
+      ],
+      "facing": "-x",
+      "id": "left"
+    },
+    {
+      "at": [
+        "$length/2",
+        "$thickness/2",
+        0
+      ],
+      "facing": "+x",
+      "id": "right"
+    }
+  ],
+  "version": 1
+}

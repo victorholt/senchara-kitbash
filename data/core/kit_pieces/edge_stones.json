@@ -1,0 +1,218 @@
+{
+  "category": "Stone",
+  "format": "kit_piece",
+  "id": "core:edge_stones",
+  "label": "Edge stones",
+  "params": {
+    "bevel": {
+      "default": 0.0,
+      "doc": "rounding of each stone (0: a smooth-shaded 12-triangle box; > 0 costs 44 each)",
+      "max": 0.05,
+      "min": 0,
+      "type": "number"
+    },
+    "depth": {
+      "default": 0.17,
+      "doc": "the deepest stone, across the row",
+      "min": 0.02,
+      "type": "number"
+    },
+    "height": {
+      "default": 0.075,
+      "doc": "the tallest stone's height",
+      "min": 0.01,
+      "type": "number"
+    }
+  },
+  "parts": [
+    {
+      "at": [
+        0.085,
+        0,
+        0.02
+      ],
+      "id": "stone_1",
+      "params": {
+        "bevel": "$bevel",
+        "size": [
+          0.16,
+          "$height*1",
+          "$depth*0.85"
+        ],
+        "smooth": true,
+        "wobble": 0.016
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        5,
+        0
+      ]
+    },
+    {
+      "at": [
+        0.225,
+        0,
+        -0.012
+      ],
+      "id": "stone_2",
+      "params": {
+        "bevel": "$bevel",
+        "size": [
+          0.11,
+          "$height*0.72",
+          "$depth*1.05"
+        ],
+        "smooth": true,
+        "wobble": 0.016
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        -9,
+        0
+      ]
+    },
+    {
+      "at": [
+        0.36,
+        0,
+        0.008
+      ],
+      "id": "stone_3",
+      "params": {
+        "bevel": "$bevel",
+        "size": [
+          0.15,
+          "$height*1.12",
+          "$depth*0.95"
+        ],
+        "smooth": true,
+        "wobble": 0.016
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        3,
+        0
+      ]
+    },
+    {
+      "at": [
+        0.5,
+        0,
+        -0.02
+      ],
+      "id": "stone_4",
+      "params": {
+        "bevel": "$bevel",
+        "size": [
+          0.12,
+          "$height*0.84",
+          "$depth*1.15"
+        ],
+        "smooth": true,
+        "wobble": 0.016
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        8,
+        0
+      ]
+    },
+    {
+      "at": [
+        0.635,
+        0,
+        0.025
+      ],
+      "id": "stone_5",
+      "params": {
+        "bevel": "$bevel",
+        "size": [
+          0.14,
+          "$height*0.96",
+          "$depth*0.9"
+        ],
+        "smooth": true,
+        "wobble": 0.016
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        -6,
+        0
+      ]
+    },
+    {
+      "at": [
+        0.77,
+        0,
+        0.0
+      ],
+      "id": "stone_6",
+      "params": {
+        "bevel": "$bevel",
+        "size": [
+          0.11,
+          "$height*0.7",
+          "$depth*0.8"
+        ],
+        "smooth": true,
+        "wobble": 0.016
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        11,
+        0
+      ]
+    },
+    {
+      "at": [
+        0.905,
+        0,
+        -0.006
+      ],
+      "id": "stone_7",
+      "params": {
+        "bevel": "$bevel",
+        "size": [
+          0.15,
+          "$height*0.92",
+          "$depth*1"
+        ],
+        "smooth": true,
+        "wobble": 0.016
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        -4,
+        0
+      ]
+    }
+  ],
+  "sockets": [
+    {
+      "at": [
+        0,
+        0,
+        0
+      ],
+      "facing": "-x",
+      "id": "start"
+    },
+    {
+      "at": [
+        1,
+        0,
+        0
+      ],
+      "facing": "+x",
+      "id": "end"
+    }
+  ],
+  "version": 1
+}

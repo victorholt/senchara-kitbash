@@ -1,0 +1,2690 @@
+{
+  "category": "Power & Arcane",
+  "format": "kit",
+  "id": "core:ley_reactor",
+  "outputs": {
+    "base": "assets/kit/ley_reactor.glb"
+  },
+  "parts": [
+    {
+      "at": [
+        2.5,
+        0,
+        2.5
+      ],
+      "id": "slab",
+      "material": "core:flagstone_painted",
+      "params": {
+        "bevel": 0.04,
+        "size": [
+          4.9,
+          0.22,
+          4.9
+        ],
+        "smooth": true
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        4.45,
+        0.22,
+        2.5
+      ],
+      "id": "rune0",
+      "material": "core:crystal",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.9,
+          0.025,
+          0.12
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        4.8,
+        0.22,
+        2.5
+      ],
+      "id": "rune0_x",
+      "material": "core:crystal",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.1,
+          0.025,
+          0.6
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        0.55,
+        0.22,
+        2.5
+      ],
+      "id": "rune1",
+      "material": "core:crystal",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.9,
+          0.025,
+          0.12
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        0.2,
+        0.22,
+        2.5
+      ],
+      "id": "rune1_x",
+      "material": "core:crystal",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.1,
+          0.025,
+          0.6
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        2.5,
+        0.22,
+        4.45
+      ],
+      "id": "rune2",
+      "material": "core:crystal",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.12,
+          0.025,
+          0.9
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        2.5,
+        0.22,
+        4.8
+      ],
+      "id": "rune2_x",
+      "material": "core:crystal",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.6,
+          0.025,
+          0.1
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        2.5,
+        0.22,
+        0.55
+      ],
+      "id": "rune3",
+      "material": "core:crystal",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.12,
+          0.025,
+          0.9
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        2.5,
+        0.22,
+        0.2
+      ],
+      "id": "rune3_x",
+      "material": "core:crystal",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.6,
+          0.025,
+          0.1
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        2.5,
+        0.22,
+        2.5
+      ],
+      "id": "dais",
+      "material": "core:vault_stone",
+      "params": {
+        "profile": [
+          [
+            1.55,
+            0
+          ],
+          [
+            1.55,
+            0.18
+          ],
+          [
+            1.38,
+            0.2
+          ],
+          [
+            1.32,
+            0.5
+          ],
+          [
+            1.02,
+            0.56
+          ],
+          [
+            0.96,
+            0.62
+          ],
+          [
+            0.0,
+            0.62
+          ]
+        ],
+        "sides": 16,
+        "smooth": true
+      },
+      "primitive": "core:lathe"
+    },
+    {
+      "at": [
+        2.5,
+        0.49,
+        2.5
+      ],
+      "id": "dais_band",
+      "material": "core:crystal",
+      "params": {
+        "height": 0.08,
+        "radius": 1.37,
+        "sides": 16,
+        "smooth": true
+      },
+      "primitive": "core:cylinder"
+    },
+    {
+      "at": [
+        2.5,
+        0.84,
+        2.5
+      ],
+      "id": "socket",
+      "material": "core:brass_painted",
+      "params": {
+        "profile": [
+          [
+            0.72,
+            0
+          ],
+          [
+            0.72,
+            0.08
+          ],
+          [
+            0.56,
+            0.13
+          ],
+          [
+            0.5,
+            0.22
+          ],
+          [
+            0.0,
+            0.22
+          ]
+        ],
+        "sides": 12,
+        "smooth": true
+      },
+      "primitive": "core:lathe"
+    },
+    {
+      "at": [
+        2.5,
+        1.06,
+        2.5
+      ],
+      "id": "pool",
+      "material": "core:crystal",
+      "params": {
+        "height": 0.03,
+        "radius": 0.44,
+        "sides": 12,
+        "smooth": true
+      },
+      "primitive": "core:cylinder"
+    },
+    {
+      "at": [
+        2.5,
+        1.4,
+        2.5
+      ],
+      "id": "crystal",
+      "material": "core:crystal",
+      "node": "crystal",
+      "params": {
+        "profile": [
+          [
+            0.0,
+            0
+          ],
+          [
+            0.3,
+            0.45
+          ],
+          [
+            0.38,
+            0.85
+          ],
+          [
+            0.3,
+            1.35
+          ],
+          [
+            0.0,
+            1.85
+          ]
+        ],
+        "sides": 6,
+        "smooth": false
+      },
+      "primitive": "core:lathe",
+      "rot": [
+        0,
+        30,
+        0
+      ]
+    },
+    {
+      "at": [
+        1.0,
+        0.22,
+        2.5
+      ],
+      "id": "post0_foot",
+      "material": "core:brass_painted",
+      "params": {
+        "height": 0.16,
+        "radius": 0.24,
+        "sides": 10,
+        "smooth": true,
+        "top_radius": 0.18
+      },
+      "primitive": "core:cylinder"
+    },
+    {
+      "at": [
+        1.0,
+        0.22,
+        2.5
+      ],
+      "id": "post0",
+      "material": "core:brass_painted",
+      "params": {
+        "height": 2.18,
+        "radius": 0.12,
+        "sides": 10,
+        "smooth": true
+      },
+      "primitive": "core:cylinder"
+    },
+    {
+      "at": [
+        1.0,
+        1.75,
+        2.5
+      ],
+      "id": "post0_collar",
+      "material": "core:brass_painted",
+      "params": {
+        "height": 0.1,
+        "radius": 0.16,
+        "sides": 10,
+        "smooth": true
+      },
+      "primitive": "core:cylinder"
+    },
+    {
+      "at": [
+        1.0,
+        2.3,
+        2.5
+      ],
+      "id": "post0_pin",
+      "material": "core:brass_painted",
+      "params": {
+        "height": 0.3,
+        "radius": 0.11,
+        "sides": 10,
+        "smooth": true
+      },
+      "primitive": "core:cylinder",
+      "rot": [
+        0,
+        0,
+        -90
+      ]
+    },
+    {
+      "at": [
+        4.0,
+        0.22,
+        2.5
+      ],
+      "id": "post1_foot",
+      "material": "core:brass_painted",
+      "params": {
+        "height": 0.16,
+        "radius": 0.24,
+        "sides": 10,
+        "smooth": true,
+        "top_radius": 0.18
+      },
+      "primitive": "core:cylinder"
+    },
+    {
+      "at": [
+        4.0,
+        0.22,
+        2.5
+      ],
+      "id": "post1",
+      "material": "core:brass_painted",
+      "params": {
+        "height": 2.18,
+        "radius": 0.12,
+        "sides": 10,
+        "smooth": true
+      },
+      "primitive": "core:cylinder"
+    },
+    {
+      "at": [
+        4.0,
+        1.75,
+        2.5
+      ],
+      "id": "post1_collar",
+      "material": "core:brass_painted",
+      "params": {
+        "height": 0.1,
+        "radius": 0.16,
+        "sides": 10,
+        "smooth": true
+      },
+      "primitive": "core:cylinder"
+    },
+    {
+      "at": [
+        4.0,
+        2.3,
+        2.5
+      ],
+      "id": "post1_pin",
+      "material": "core:brass_painted",
+      "params": {
+        "height": 0.3,
+        "radius": 0.11,
+        "sides": 10,
+        "smooth": true
+      },
+      "primitive": "core:cylinder",
+      "rot": [
+        0,
+        0,
+        90
+      ]
+    },
+    {
+      "at": [
+        3.92,
+        2.22,
+        2.5
+      ],
+      "id": "ring_a0",
+      "material": "core:brass_painted",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.14,
+          0.16,
+          0.5799
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        -0.0,
+        0
+      ]
+    },
+    {
+      "at": [
+        3.8119,
+        2.22,
+        3.0434
+      ],
+      "id": "ring_a1",
+      "material": "core:brass_painted",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.14,
+          0.16,
+          0.5799
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        -22.5,
+        0
+      ]
+    },
+    {
+      "at": [
+        3.5041,
+        2.22,
+        3.5041
+      ],
+      "id": "ring_a2",
+      "material": "core:brass_painted",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.14,
+          0.16,
+          0.5799
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        -45.0,
+        0
+      ]
+    },
+    {
+      "at": [
+        3.0434,
+        2.22,
+        3.8119
+      ],
+      "id": "ring_a3",
+      "material": "core:brass_painted",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.14,
+          0.16,
+          0.5799
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        -67.5,
+        0
+      ]
+    },
+    {
+      "at": [
+        2.5,
+        2.22,
+        3.92
+      ],
+      "id": "ring_a4",
+      "material": "core:brass_painted",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.14,
+          0.16,
+          0.5799
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        -90.0,
+        0
+      ]
+    },
+    {
+      "at": [
+        1.9566,
+        2.22,
+        3.8119
+      ],
+      "id": "ring_a5",
+      "material": "core:brass_painted",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.14,
+          0.16,
+          0.5799
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        -112.5,
+        0
+      ]
+    },
+    {
+      "at": [
+        1.4959,
+        2.22,
+        3.5041
+      ],
+      "id": "ring_a6",
+      "material": "core:brass_painted",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.14,
+          0.16,
+          0.5799
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        -135.0,
+        0
+      ]
+    },
+    {
+      "at": [
+        1.1881,
+        2.22,
+        3.0434
+      ],
+      "id": "ring_a7",
+      "material": "core:brass_painted",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.14,
+          0.16,
+          0.5799
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        -157.5,
+        0
+      ]
+    },
+    {
+      "at": [
+        1.08,
+        2.22,
+        2.5
+      ],
+      "id": "ring_a8",
+      "material": "core:brass_painted",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.14,
+          0.16,
+          0.5799
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        -180.0,
+        0
+      ]
+    },
+    {
+      "at": [
+        1.1881,
+        2.22,
+        1.9566
+      ],
+      "id": "ring_a9",
+      "material": "core:brass_painted",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.14,
+          0.16,
+          0.5799
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        -202.5,
+        0
+      ]
+    },
+    {
+      "at": [
+        1.4959,
+        2.22,
+        1.4959
+      ],
+      "id": "ring_a10",
+      "material": "core:brass_painted",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.14,
+          0.16,
+          0.5799
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        -225.0,
+        0
+      ]
+    },
+    {
+      "at": [
+        1.9566,
+        2.22,
+        1.1881
+      ],
+      "id": "ring_a11",
+      "material": "core:brass_painted",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.14,
+          0.16,
+          0.5799
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        -247.5,
+        0
+      ]
+    },
+    {
+      "at": [
+        2.5,
+        2.22,
+        1.08
+      ],
+      "id": "ring_a12",
+      "material": "core:brass_painted",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.14,
+          0.16,
+          0.5799
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        -270.0,
+        0
+      ]
+    },
+    {
+      "at": [
+        3.0434,
+        2.22,
+        1.1881
+      ],
+      "id": "ring_a13",
+      "material": "core:brass_painted",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.14,
+          0.16,
+          0.5799
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        -292.5,
+        0
+      ]
+    },
+    {
+      "at": [
+        3.5041,
+        2.22,
+        1.4959
+      ],
+      "id": "ring_a14",
+      "material": "core:brass_painted",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.14,
+          0.16,
+          0.5799
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        -315.0,
+        0
+      ]
+    },
+    {
+      "at": [
+        3.8119,
+        2.22,
+        1.9566
+      ],
+      "id": "ring_a15",
+      "material": "core:brass_painted",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.14,
+          0.16,
+          0.5799
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        -337.5,
+        0
+      ]
+    },
+    {
+      "at": [
+        2.5,
+        2.3,
+        2.5
+      ],
+      "id": "ring_b_pivot",
+      "material": "core:brass_painted",
+      "node": "ring_b",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.01,
+          0.01,
+          0.01
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        3.68,
+        2.3,
+        2.5
+      ],
+      "id": "ring_b0",
+      "material": "core:brass_painted",
+      "node": "ring_b",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.4284,
+          0.11,
+          0.14
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        0,
+        90.0
+      ]
+    },
+    {
+      "at": [
+        3.6088,
+        2.7036,
+        2.5
+      ],
+      "id": "ring_b1",
+      "material": "core:brass_painted",
+      "node": "ring_b",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.4284,
+          0.11,
+          0.14
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        0,
+        110.0
+      ]
+    },
+    {
+      "at": [
+        3.4039,
+        3.0585,
+        2.5
+      ],
+      "id": "ring_b2",
+      "material": "core:brass_painted",
+      "node": "ring_b",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.4284,
+          0.11,
+          0.14
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        0,
+        130.0
+      ]
+    },
+    {
+      "at": [
+        3.09,
+        3.3219,
+        2.5
+      ],
+      "id": "ring_b3",
+      "material": "core:brass_painted",
+      "node": "ring_b",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.4284,
+          0.11,
+          0.14
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        0,
+        150.0
+      ]
+    },
+    {
+      "at": [
+        2.7049,
+        3.4621,
+        2.5
+      ],
+      "id": "ring_b4",
+      "material": "core:brass_painted",
+      "node": "ring_b",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.4284,
+          0.11,
+          0.14
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        0,
+        170.0
+      ]
+    },
+    {
+      "at": [
+        2.2951,
+        3.4621,
+        2.5
+      ],
+      "id": "ring_b5",
+      "material": "core:brass_painted",
+      "node": "ring_b",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.4284,
+          0.11,
+          0.14
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        0,
+        190.0
+      ]
+    },
+    {
+      "at": [
+        1.91,
+        3.3219,
+        2.5
+      ],
+      "id": "ring_b6",
+      "material": "core:brass_painted",
+      "node": "ring_b",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.4284,
+          0.11,
+          0.14
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        0,
+        210.0
+      ]
+    },
+    {
+      "at": [
+        1.5961,
+        3.0585,
+        2.5
+      ],
+      "id": "ring_b7",
+      "material": "core:brass_painted",
+      "node": "ring_b",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.4284,
+          0.11,
+          0.14
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        0,
+        230.0
+      ]
+    },
+    {
+      "at": [
+        1.3912,
+        2.7036,
+        2.5
+      ],
+      "id": "ring_b8",
+      "material": "core:brass_painted",
+      "node": "ring_b",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.4284,
+          0.11,
+          0.14
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        0,
+        250.0
+      ]
+    },
+    {
+      "at": [
+        1.32,
+        2.3,
+        2.5
+      ],
+      "id": "ring_b9",
+      "material": "core:brass_painted",
+      "node": "ring_b",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.4284,
+          0.11,
+          0.14
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        0,
+        270.0
+      ]
+    },
+    {
+      "at": [
+        1.3912,
+        1.8964,
+        2.5
+      ],
+      "id": "ring_b10",
+      "material": "core:brass_painted",
+      "node": "ring_b",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.4284,
+          0.11,
+          0.14
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        0,
+        290.0
+      ]
+    },
+    {
+      "at": [
+        1.5961,
+        1.5415,
+        2.5
+      ],
+      "id": "ring_b11",
+      "material": "core:brass_painted",
+      "node": "ring_b",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.4284,
+          0.11,
+          0.14
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        0,
+        310.0
+      ]
+    },
+    {
+      "at": [
+        1.91,
+        1.2781,
+        2.5
+      ],
+      "id": "ring_b12",
+      "material": "core:brass_painted",
+      "node": "ring_b",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.4284,
+          0.11,
+          0.14
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        0,
+        330.0
+      ]
+    },
+    {
+      "at": [
+        2.2951,
+        1.1379,
+        2.5
+      ],
+      "id": "ring_b13",
+      "material": "core:brass_painted",
+      "node": "ring_b",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.4284,
+          0.11,
+          0.14
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        0,
+        350.0
+      ]
+    },
+    {
+      "at": [
+        2.7049,
+        1.1379,
+        2.5
+      ],
+      "id": "ring_b14",
+      "material": "core:brass_painted",
+      "node": "ring_b",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.4284,
+          0.11,
+          0.14
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        0,
+        370.0
+      ]
+    },
+    {
+      "at": [
+        3.09,
+        1.2781,
+        2.5
+      ],
+      "id": "ring_b15",
+      "material": "core:brass_painted",
+      "node": "ring_b",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.4284,
+          0.11,
+          0.14
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        0,
+        390.0
+      ]
+    },
+    {
+      "at": [
+        3.4039,
+        1.5415,
+        2.5
+      ],
+      "id": "ring_b16",
+      "material": "core:brass_painted",
+      "node": "ring_b",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.4284,
+          0.11,
+          0.14
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        0,
+        410.0
+      ]
+    },
+    {
+      "at": [
+        3.6088,
+        1.8964,
+        2.5
+      ],
+      "id": "ring_b17",
+      "material": "core:brass_painted",
+      "node": "ring_b",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.4284,
+          0.11,
+          0.14
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        0,
+        430.0
+      ]
+    },
+    {
+      "at": [
+        2.5,
+        2.3,
+        2.5
+      ],
+      "id": "ring_c_pivot",
+      "material": "core:brass_painted",
+      "node": "ring_c",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.01,
+          0.01,
+          0.01
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        2.5,
+        3.22,
+        2.5
+      ],
+      "id": "ring_c0",
+      "material": "core:brass_painted",
+      "node": "ring_c",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.12,
+          0.1,
+          0.3757
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        0.0,
+        0,
+        0
+      ]
+    },
+    {
+      "at": [
+        2.5,
+        3.15,
+        2.8521
+      ],
+      "id": "ring_c1",
+      "material": "core:brass_painted",
+      "node": "ring_c",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.12,
+          0.1,
+          0.3757
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        22.5,
+        0,
+        0
+      ]
+    },
+    {
+      "at": [
+        2.5,
+        2.9505,
+        3.1505
+      ],
+      "id": "ring_c2",
+      "material": "core:brass_painted",
+      "node": "ring_c",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.12,
+          0.1,
+          0.3757
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        45.0,
+        0,
+        0
+      ]
+    },
+    {
+      "at": [
+        2.5,
+        2.6521,
+        3.35
+      ],
+      "id": "ring_c3",
+      "material": "core:brass_painted",
+      "node": "ring_c",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.12,
+          0.1,
+          0.3757
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        67.5,
+        0,
+        0
+      ]
+    },
+    {
+      "at": [
+        2.5,
+        2.3,
+        3.42
+      ],
+      "id": "ring_c4",
+      "material": "core:brass_painted",
+      "node": "ring_c",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.12,
+          0.1,
+          0.3757
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        90.0,
+        0,
+        0
+      ]
+    },
+    {
+      "at": [
+        2.5,
+        1.9479,
+        3.35
+      ],
+      "id": "ring_c5",
+      "material": "core:brass_painted",
+      "node": "ring_c",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.12,
+          0.1,
+          0.3757
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        112.5,
+        0,
+        0
+      ]
+    },
+    {
+      "at": [
+        2.5,
+        1.6495,
+        3.1505
+      ],
+      "id": "ring_c6",
+      "material": "core:brass_painted",
+      "node": "ring_c",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.12,
+          0.1,
+          0.3757
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        135.0,
+        0,
+        0
+      ]
+    },
+    {
+      "at": [
+        2.5,
+        1.45,
+        2.8521
+      ],
+      "id": "ring_c7",
+      "material": "core:brass_painted",
+      "node": "ring_c",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.12,
+          0.1,
+          0.3757
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        157.5,
+        0,
+        0
+      ]
+    },
+    {
+      "at": [
+        2.5,
+        1.38,
+        2.5
+      ],
+      "id": "ring_c8",
+      "material": "core:brass_painted",
+      "node": "ring_c",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.12,
+          0.1,
+          0.3757
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        180.0,
+        0,
+        0
+      ]
+    },
+    {
+      "at": [
+        2.5,
+        1.45,
+        2.1479
+      ],
+      "id": "ring_c9",
+      "material": "core:brass_painted",
+      "node": "ring_c",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.12,
+          0.1,
+          0.3757
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        202.5,
+        0,
+        0
+      ]
+    },
+    {
+      "at": [
+        2.5,
+        1.6495,
+        1.8495
+      ],
+      "id": "ring_c10",
+      "material": "core:brass_painted",
+      "node": "ring_c",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.12,
+          0.1,
+          0.3757
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        225.0,
+        0,
+        0
+      ]
+    },
+    {
+      "at": [
+        2.5,
+        1.9479,
+        1.65
+      ],
+      "id": "ring_c11",
+      "material": "core:brass_painted",
+      "node": "ring_c",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.12,
+          0.1,
+          0.3757
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        247.5,
+        0,
+        0
+      ]
+    },
+    {
+      "at": [
+        2.5,
+        2.3,
+        1.58
+      ],
+      "id": "ring_c12",
+      "material": "core:brass_painted",
+      "node": "ring_c",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.12,
+          0.1,
+          0.3757
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        270.0,
+        0,
+        0
+      ]
+    },
+    {
+      "at": [
+        2.5,
+        2.6521,
+        1.65
+      ],
+      "id": "ring_c13",
+      "material": "core:brass_painted",
+      "node": "ring_c",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.12,
+          0.1,
+          0.3757
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        292.5,
+        0,
+        0
+      ]
+    },
+    {
+      "at": [
+        2.5,
+        2.9505,
+        1.8495
+      ],
+      "id": "ring_c14",
+      "material": "core:brass_painted",
+      "node": "ring_c",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.12,
+          0.1,
+          0.3757
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        315.0,
+        0,
+        0
+      ]
+    },
+    {
+      "at": [
+        2.5,
+        3.15,
+        2.1479
+      ],
+      "id": "ring_c15",
+      "material": "core:brass_painted",
+      "node": "ring_c",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.12,
+          0.1,
+          0.3757
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        337.5,
+        0,
+        0
+      ]
+    },
+    {
+      "at": [
+        0.75,
+        0.22,
+        0.75
+      ],
+      "id": "boiler0_plinth",
+      "material": "core:vault_stone",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.82,
+          0.24,
+          0.82
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        0.75,
+        0.46,
+        0.75
+      ],
+      "id": "boiler0",
+      "material": "core:copper_riveted",
+      "params": {
+        "height": 1.12,
+        "radius": 0.32,
+        "sides": 10,
+        "smooth": true
+      },
+      "primitive": "core:cylinder"
+    },
+    {
+      "at": [
+        0.75,
+        1.08,
+        0.75
+      ],
+      "id": "boiler0_band",
+      "material": "core:brass_painted",
+      "params": {
+        "height": 0.09,
+        "radius": 0.35,
+        "sides": 10,
+        "smooth": true
+      },
+      "primitive": "core:cylinder"
+    },
+    {
+      "at": [
+        0.75,
+        1.58,
+        0.75
+      ],
+      "id": "boiler0_dome",
+      "material": "core:copper_riveted",
+      "params": {
+        "profile": [
+          [
+            0.33,
+            0
+          ],
+          [
+            0.27,
+            0.15
+          ],
+          [
+            0.14,
+            0.24
+          ],
+          [
+            0.0,
+            0.26
+          ]
+        ],
+        "sides": 10,
+        "smooth": true
+      },
+      "primitive": "core:lathe"
+    },
+    {
+      "at": [
+        0.75,
+        1.78,
+        0.75
+      ],
+      "id": "boiler0_stack",
+      "material": "core:brass_painted",
+      "params": {
+        "height": 0.24,
+        "radius": 0.07,
+        "sides": 8,
+        "smooth": true,
+        "top_radius": 0.1
+      },
+      "primitive": "core:cylinder"
+    },
+    {
+      "at": [
+        0.51,
+        0.64,
+        0.51
+      ],
+      "id": "boiler0_glow",
+      "material": "core:crystal",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.12,
+          0.42,
+          0.12
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        45,
+        0
+      ]
+    },
+    {
+      "at": [
+        1.13,
+        0.22,
+        1.13
+      ],
+      "id": "boiler0_pipe",
+      "material": "core:copper_riveted",
+      "params": {
+        "height": 0.62,
+        "radius": 0.09,
+        "sides": 8,
+        "smooth": true
+      },
+      "primitive": "core:cylinder"
+    },
+    {
+      "at": [
+        4.25,
+        0.22,
+        0.75
+      ],
+      "id": "boiler1_plinth",
+      "material": "core:vault_stone",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.82,
+          0.24,
+          0.82
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        4.25,
+        0.46,
+        0.75
+      ],
+      "id": "boiler1",
+      "material": "core:copper_riveted",
+      "params": {
+        "height": 1.12,
+        "radius": 0.32,
+        "sides": 10,
+        "smooth": true
+      },
+      "primitive": "core:cylinder"
+    },
+    {
+      "at": [
+        4.25,
+        1.08,
+        0.75
+      ],
+      "id": "boiler1_band",
+      "material": "core:brass_painted",
+      "params": {
+        "height": 0.09,
+        "radius": 0.35,
+        "sides": 10,
+        "smooth": true
+      },
+      "primitive": "core:cylinder"
+    },
+    {
+      "at": [
+        4.25,
+        1.58,
+        0.75
+      ],
+      "id": "boiler1_dome",
+      "material": "core:copper_riveted",
+      "params": {
+        "profile": [
+          [
+            0.33,
+            0
+          ],
+          [
+            0.27,
+            0.15
+          ],
+          [
+            0.14,
+            0.24
+          ],
+          [
+            0.0,
+            0.26
+          ]
+        ],
+        "sides": 10,
+        "smooth": true
+      },
+      "primitive": "core:lathe"
+    },
+    {
+      "at": [
+        4.25,
+        1.78,
+        0.75
+      ],
+      "id": "boiler1_stack",
+      "material": "core:brass_painted",
+      "params": {
+        "height": 0.24,
+        "radius": 0.07,
+        "sides": 8,
+        "smooth": true,
+        "top_radius": 0.1
+      },
+      "primitive": "core:cylinder"
+    },
+    {
+      "at": [
+        4.49,
+        0.64,
+        0.51
+      ],
+      "id": "boiler1_glow",
+      "material": "core:crystal",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.12,
+          0.42,
+          0.12
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        -45,
+        0
+      ]
+    },
+    {
+      "at": [
+        3.87,
+        0.22,
+        1.13
+      ],
+      "id": "boiler1_pipe",
+      "material": "core:copper_riveted",
+      "params": {
+        "height": 0.62,
+        "radius": 0.09,
+        "sides": 8,
+        "smooth": true
+      },
+      "primitive": "core:cylinder"
+    },
+    {
+      "at": [
+        0.75,
+        0.22,
+        4.25
+      ],
+      "id": "boiler2_plinth",
+      "material": "core:vault_stone",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.82,
+          0.24,
+          0.82
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        0.75,
+        0.46,
+        4.25
+      ],
+      "id": "boiler2",
+      "material": "core:copper_riveted",
+      "params": {
+        "height": 1.12,
+        "radius": 0.32,
+        "sides": 10,
+        "smooth": true
+      },
+      "primitive": "core:cylinder"
+    },
+    {
+      "at": [
+        0.75,
+        1.08,
+        4.25
+      ],
+      "id": "boiler2_band",
+      "material": "core:brass_painted",
+      "params": {
+        "height": 0.09,
+        "radius": 0.35,
+        "sides": 10,
+        "smooth": true
+      },
+      "primitive": "core:cylinder"
+    },
+    {
+      "at": [
+        0.75,
+        1.58,
+        4.25
+      ],
+      "id": "boiler2_dome",
+      "material": "core:copper_riveted",
+      "params": {
+        "profile": [
+          [
+            0.33,
+            0
+          ],
+          [
+            0.27,
+            0.15
+          ],
+          [
+            0.14,
+            0.24
+          ],
+          [
+            0.0,
+            0.26
+          ]
+        ],
+        "sides": 10,
+        "smooth": true
+      },
+      "primitive": "core:lathe"
+    },
+    {
+      "at": [
+        0.75,
+        1.78,
+        4.25
+      ],
+      "id": "boiler2_stack",
+      "material": "core:brass_painted",
+      "params": {
+        "height": 0.24,
+        "radius": 0.07,
+        "sides": 8,
+        "smooth": true,
+        "top_radius": 0.1
+      },
+      "primitive": "core:cylinder"
+    },
+    {
+      "at": [
+        0.51,
+        0.64,
+        4.49
+      ],
+      "id": "boiler2_glow",
+      "material": "core:crystal",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.12,
+          0.42,
+          0.12
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        -45,
+        0
+      ]
+    },
+    {
+      "at": [
+        1.13,
+        0.22,
+        3.87
+      ],
+      "id": "boiler2_pipe",
+      "material": "core:copper_riveted",
+      "params": {
+        "height": 0.62,
+        "radius": 0.09,
+        "sides": 8,
+        "smooth": true
+      },
+      "primitive": "core:cylinder"
+    },
+    {
+      "at": [
+        4.25,
+        0.22,
+        4.25
+      ],
+      "id": "boiler3_plinth",
+      "material": "core:vault_stone",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.82,
+          0.24,
+          0.82
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        4.25,
+        0.46,
+        4.25
+      ],
+      "id": "boiler3",
+      "material": "core:copper_riveted",
+      "params": {
+        "height": 1.12,
+        "radius": 0.32,
+        "sides": 10,
+        "smooth": true
+      },
+      "primitive": "core:cylinder"
+    },
+    {
+      "at": [
+        4.25,
+        1.08,
+        4.25
+      ],
+      "id": "boiler3_band",
+      "material": "core:brass_painted",
+      "params": {
+        "height": 0.09,
+        "radius": 0.35,
+        "sides": 10,
+        "smooth": true
+      },
+      "primitive": "core:cylinder"
+    },
+    {
+      "at": [
+        4.25,
+        1.58,
+        4.25
+      ],
+      "id": "boiler3_dome",
+      "material": "core:copper_riveted",
+      "params": {
+        "profile": [
+          [
+            0.33,
+            0
+          ],
+          [
+            0.27,
+            0.15
+          ],
+          [
+            0.14,
+            0.24
+          ],
+          [
+            0.0,
+            0.26
+          ]
+        ],
+        "sides": 10,
+        "smooth": true
+      },
+      "primitive": "core:lathe"
+    },
+    {
+      "at": [
+        4.25,
+        1.78,
+        4.25
+      ],
+      "id": "boiler3_stack",
+      "material": "core:brass_painted",
+      "params": {
+        "height": 0.24,
+        "radius": 0.07,
+        "sides": 8,
+        "smooth": true,
+        "top_radius": 0.1
+      },
+      "primitive": "core:cylinder"
+    },
+    {
+      "at": [
+        4.49,
+        0.64,
+        4.49
+      ],
+      "id": "boiler3_glow",
+      "material": "core:crystal",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.12,
+          0.42,
+          0.12
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        45,
+        0
+      ]
+    },
+    {
+      "at": [
+        3.87,
+        0.22,
+        3.87
+      ],
+      "id": "boiler3_pipe",
+      "material": "core:copper_riveted",
+      "params": {
+        "height": 0.62,
+        "radius": 0.09,
+        "sides": 8,
+        "smooth": true
+      },
+      "primitive": "core:cylinder"
+    },
+    {
+      "at": [
+        0.12,
+        0.22,
+        0.12
+      ],
+      "id": "rail_post0",
+      "material": "core:brass_painted",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.08,
+          0.62,
+          0.08
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        4.88,
+        0.22,
+        0.12
+      ],
+      "id": "rail_post1",
+      "material": "core:brass_painted",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.08,
+          0.62,
+          0.08
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        0.12,
+        0.22,
+        4.88
+      ],
+      "id": "rail_post2",
+      "material": "core:brass_painted",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.08,
+          0.62,
+          0.08
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        4.88,
+        0.22,
+        4.88
+      ],
+      "id": "rail_post3",
+      "material": "core:brass_painted",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.08,
+          0.62,
+          0.08
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        1.5,
+        0.22,
+        0.12
+      ],
+      "id": "rail_post4",
+      "material": "core:brass_painted",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.08,
+          0.62,
+          0.08
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        3.5,
+        0.22,
+        0.12
+      ],
+      "id": "rail_post5",
+      "material": "core:brass_painted",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.08,
+          0.62,
+          0.08
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        1.5,
+        0.22,
+        4.88
+      ],
+      "id": "rail_post6",
+      "material": "core:brass_painted",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.08,
+          0.62,
+          0.08
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        3.5,
+        0.22,
+        4.88
+      ],
+      "id": "rail_post7",
+      "material": "core:brass_painted",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.08,
+          0.62,
+          0.08
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        0.12,
+        0.22,
+        1.5
+      ],
+      "id": "rail_post8",
+      "material": "core:brass_painted",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.08,
+          0.62,
+          0.08
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        0.12,
+        0.22,
+        3.5
+      ],
+      "id": "rail_post9",
+      "material": "core:brass_painted",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.08,
+          0.62,
+          0.08
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        4.88,
+        0.22,
+        1.5
+      ],
+      "id": "rail_post10",
+      "material": "core:brass_painted",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.08,
+          0.62,
+          0.08
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        4.88,
+        0.22,
+        3.5
+      ],
+      "id": "rail_post11",
+      "material": "core:brass_painted",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.08,
+          0.62,
+          0.08
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        0.81,
+        0.78,
+        0.12
+      ],
+      "id": "rail0",
+      "material": "core:brass_painted",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          1.38,
+          0.06,
+          0.07
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        4.19,
+        0.78,
+        0.12
+      ],
+      "id": "rail1",
+      "material": "core:brass_painted",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          1.38,
+          0.06,
+          0.07
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        0.81,
+        0.78,
+        4.88
+      ],
+      "id": "rail2",
+      "material": "core:brass_painted",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          1.38,
+          0.06,
+          0.07
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        4.19,
+        0.78,
+        4.88
+      ],
+      "id": "rail3",
+      "material": "core:brass_painted",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          1.38,
+          0.06,
+          0.07
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        0.12,
+        0.78,
+        0.81
+      ],
+      "id": "rail4",
+      "material": "core:brass_painted",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.07,
+          0.06,
+          1.38
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        0.12,
+        0.78,
+        4.19
+      ],
+      "id": "rail5",
+      "material": "core:brass_painted",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.07,
+          0.06,
+          1.38
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        4.88,
+        0.78,
+        0.81
+      ],
+      "id": "rail6",
+      "material": "core:brass_painted",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.07,
+          0.06,
+          1.38
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        4.88,
+        0.78,
+        4.19
+      ],
+      "id": "rail7",
+      "material": "core:brass_painted",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.07,
+          0.06,
+          1.38
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box"
+    }
+  ],
+  "version": 1
+}

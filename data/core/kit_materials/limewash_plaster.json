@@ -1,0 +1,8 @@
+{
+  "format": "kit_material",
+  "id": "core:limewash_plaster",
+  "image": "assets/kit_materials/limewash_plaster.png",
+  "roughness": 0.95,
+  "texel_density": 256,
+  "version": 1
+}

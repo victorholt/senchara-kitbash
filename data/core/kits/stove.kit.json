@@ -1,0 +1,962 @@
+{
+  "category": "Workstations",
+  "format": "kit",
+  "id": "core:stove",
+  "outputs": {
+    "base": "assets/kit/stove.glb"
+  },
+  "parts": [
+    {
+      "at": [
+        0.6609,
+        0.04,
+        0.3091
+      ],
+      "id": "leg_0",
+      "material": "core:iron_worn",
+      "params": {
+        "size": [
+          0.08,
+          0.24,
+          0.2
+        ]
+      },
+      "primitive": "core:wedge",
+      "rot": [
+        0,
+        135,
+        0
+      ]
+    },
+    {
+      "at": [
+        0.7246,
+        0,
+        0.2454
+      ],
+      "id": "pad_0",
+      "material": "core:iron_worn",
+      "params": {
+        "height": 0.05,
+        "radius": 0.06,
+        "sides": 8,
+        "smooth": true
+      },
+      "primitive": "core:cylinder"
+    },
+    {
+      "at": [
+        0.2791,
+        0.04,
+        0.3091
+      ],
+      "id": "leg_1",
+      "material": "core:iron_worn",
+      "params": {
+        "size": [
+          0.08,
+          0.24,
+          0.2
+        ]
+      },
+      "primitive": "core:wedge",
+      "rot": [
+        0,
+        225,
+        0
+      ]
+    },
+    {
+      "at": [
+        0.2154,
+        0,
+        0.2454
+      ],
+      "id": "pad_1",
+      "material": "core:iron_worn",
+      "params": {
+        "height": 0.05,
+        "radius": 0.06,
+        "sides": 8,
+        "smooth": true
+      },
+      "primitive": "core:cylinder"
+    },
+    {
+      "at": [
+        0.2791,
+        0.04,
+        0.6909
+      ],
+      "id": "leg_2",
+      "material": "core:iron_worn",
+      "params": {
+        "size": [
+          0.08,
+          0.24,
+          0.2
+        ]
+      },
+      "primitive": "core:wedge",
+      "rot": [
+        0,
+        315,
+        0
+      ]
+    },
+    {
+      "at": [
+        0.2154,
+        0,
+        0.7546
+      ],
+      "id": "pad_2",
+      "material": "core:iron_worn",
+      "params": {
+        "height": 0.05,
+        "radius": 0.06,
+        "sides": 8,
+        "smooth": true
+      },
+      "primitive": "core:cylinder"
+    },
+    {
+      "at": [
+        0.6609,
+        0.04,
+        0.6909
+      ],
+      "id": "leg_3",
+      "material": "core:iron_worn",
+      "params": {
+        "size": [
+          0.08,
+          0.24,
+          0.2
+        ]
+      },
+      "primitive": "core:wedge",
+      "rot": [
+        0,
+        405,
+        0
+      ]
+    },
+    {
+      "at": [
+        0.7246,
+        0,
+        0.7546
+      ],
+      "id": "pad_3",
+      "material": "core:iron_worn",
+      "params": {
+        "height": 0.05,
+        "radius": 0.06,
+        "sides": 8,
+        "smooth": true
+      },
+      "primitive": "core:cylinder"
+    },
+    {
+      "at": [
+        0.47,
+        0.2,
+        0.5
+      ],
+      "id": "base",
+      "material": "core:iron_worn",
+      "params": {
+        "height": 0.06,
+        "radius": 0.4,
+        "sides": 20,
+        "smooth": true
+      },
+      "primitive": "core:cylinder"
+    },
+    {
+      "at": [
+        0.47,
+        0.24,
+        0.5
+      ],
+      "id": "body",
+      "material": "core:iron_worn",
+      "params": {
+        "height": 0.5,
+        "radius": 0.42,
+        "sides": 20,
+        "smooth": true
+      },
+      "primitive": "core:cylinder"
+    },
+    {
+      "at": [
+        0.47,
+        0.22,
+        0.5
+      ],
+      "id": "band_low",
+      "material": "core:brass_painted",
+      "params": {
+        "height": 0.07,
+        "radius": 0.445,
+        "sides": 20,
+        "smooth": true
+      },
+      "primitive": "core:cylinder"
+    },
+    {
+      "at": [
+        0.47,
+        0.68,
+        0.5
+      ],
+      "id": "band_high",
+      "material": "core:brass_painted",
+      "params": {
+        "height": 0.08,
+        "radius": 0.445,
+        "sides": 20,
+        "smooth": true
+      },
+      "primitive": "core:cylinder"
+    },
+    {
+      "at": [
+        0.47,
+        0.76,
+        0.5
+      ],
+      "id": "top_plate",
+      "material": "core:iron_worn",
+      "params": {
+        "height": 0.05,
+        "radius": 0.46,
+        "sides": 20,
+        "smooth": true
+      },
+      "primitive": "core:cylinder"
+    },
+    {
+      "at": [
+        0.47,
+        0.81,
+        0.5
+      ],
+      "id": "top_rim",
+      "material": "core:iron_worn",
+      "params": {
+        "height": 0.015,
+        "radius": 0.43,
+        "sides": 20,
+        "smooth": true
+      },
+      "primitive": "core:cylinder"
+    },
+    {
+      "at": [
+        0.47,
+        0.795,
+        0.5
+      ],
+      "id": "top_trim",
+      "material": "core:brass_painted",
+      "params": {
+        "height": 0.025,
+        "radius": 0.468,
+        "sides": 20,
+        "smooth": true
+      },
+      "primitive": "core:cylinder"
+    },
+    {
+      "at": [
+        0.045,
+        0.31,
+        0.5
+      ],
+      "id": "panel_0",
+      "material": "core:enamel",
+      "params": {
+        "bevel": 0.008,
+        "size": [
+          0.2,
+          0.34,
+          0.03
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        -90,
+        0
+      ]
+    },
+    {
+      "at": [
+        0.0379,
+        0.6,
+        0.4169
+      ],
+      "id": "panel_0_rivet_0",
+      "material": "core:brass_painted",
+      "params": {
+        "height": 0.02,
+        "radius": 0.016,
+        "sides": 6,
+        "smooth": true
+      },
+      "primitive": "core:cylinder",
+      "rot": [
+        90,
+        -90,
+        0
+      ]
+    },
+    {
+      "at": [
+        0.0379,
+        0.6,
+        0.5831
+      ],
+      "id": "panel_0_rivet_1",
+      "material": "core:brass_painted",
+      "params": {
+        "height": 0.02,
+        "radius": 0.016,
+        "sides": 6,
+        "smooth": true
+      },
+      "primitive": "core:cylinder",
+      "rot": [
+        90,
+        -90,
+        0
+      ]
+    },
+    {
+      "at": [
+        0.1968,
+        0.31,
+        0.8256
+      ],
+      "id": "panel_1",
+      "material": "core:enamel",
+      "params": {
+        "bevel": 0.008,
+        "size": [
+          0.2,
+          0.34,
+          0.03
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        -40,
+        0
+      ]
+    },
+    {
+      "at": [
+        0.1286,
+        0.6,
+        0.7776
+      ],
+      "id": "panel_1_rivet_0",
+      "material": "core:brass_painted",
+      "params": {
+        "height": 0.02,
+        "radius": 0.016,
+        "sides": 6,
+        "smooth": true
+      },
+      "primitive": "core:cylinder",
+      "rot": [
+        90,
+        -40,
+        0
+      ]
+    },
+    {
+      "at": [
+        0.2559,
+        0.6,
+        0.8844
+      ],
+      "id": "panel_1_rivet_1",
+      "material": "core:brass_painted",
+      "params": {
+        "height": 0.02,
+        "radius": 0.016,
+        "sides": 6,
+        "smooth": true
+      },
+      "primitive": "core:cylinder",
+      "rot": [
+        90,
+        -40,
+        0
+      ]
+    },
+    {
+      "at": [
+        0.7432,
+        0.31,
+        0.8256
+      ],
+      "id": "panel_2",
+      "material": "core:enamel",
+      "params": {
+        "bevel": 0.008,
+        "size": [
+          0.2,
+          0.34,
+          0.03
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        40,
+        0
+      ]
+    },
+    {
+      "at": [
+        0.6841,
+        0.6,
+        0.8844
+      ],
+      "id": "panel_2_rivet_0",
+      "material": "core:brass_painted",
+      "params": {
+        "height": 0.02,
+        "radius": 0.016,
+        "sides": 6,
+        "smooth": true
+      },
+      "primitive": "core:cylinder",
+      "rot": [
+        90,
+        40,
+        0
+      ]
+    },
+    {
+      "at": [
+        0.8114,
+        0.6,
+        0.7776
+      ],
+      "id": "panel_2_rivet_1",
+      "material": "core:brass_painted",
+      "params": {
+        "height": 0.02,
+        "radius": 0.016,
+        "sides": 6,
+        "smooth": true
+      },
+      "primitive": "core:cylinder",
+      "rot": [
+        90,
+        40,
+        0
+      ]
+    },
+    {
+      "at": [
+        0.895,
+        0.31,
+        0.5
+      ],
+      "id": "panel_3",
+      "material": "core:enamel",
+      "params": {
+        "bevel": 0.008,
+        "size": [
+          0.2,
+          0.34,
+          0.03
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        90,
+        0
+      ]
+    },
+    {
+      "at": [
+        0.9021,
+        0.6,
+        0.5831
+      ],
+      "id": "panel_3_rivet_0",
+      "material": "core:brass_painted",
+      "params": {
+        "height": 0.02,
+        "radius": 0.016,
+        "sides": 6,
+        "smooth": true
+      },
+      "primitive": "core:cylinder",
+      "rot": [
+        90,
+        90,
+        0
+      ]
+    },
+    {
+      "at": [
+        0.9021,
+        0.6,
+        0.4169
+      ],
+      "id": "panel_3_rivet_1",
+      "material": "core:brass_painted",
+      "params": {
+        "height": 0.02,
+        "radius": 0.016,
+        "sides": 6,
+        "smooth": true
+      },
+      "primitive": "core:cylinder",
+      "rot": [
+        90,
+        90,
+        0
+      ]
+    },
+    {
+      "at": [
+        0.47,
+        0.26,
+        0.92
+      ],
+      "id": "fire_frame",
+      "material": "core:iron_worn",
+      "params": {
+        "bevel": 0.012,
+        "size": [
+          0.36,
+          0.38,
+          0.06
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        0.47,
+        0.31,
+        0.95
+      ],
+      "id": "fire_glass",
+      "material": "core:ember",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.28,
+          0.27,
+          0.012
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        0.365,
+        0.31,
+        0.96
+      ],
+      "id": "fire_bar_0",
+      "material": "core:iron_worn",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.018,
+          0.27,
+          0.016
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        0.435,
+        0.31,
+        0.96
+      ],
+      "id": "fire_bar_1",
+      "material": "core:iron_worn",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.018,
+          0.27,
+          0.016
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        0.505,
+        0.31,
+        0.96
+      ],
+      "id": "fire_bar_2",
+      "material": "core:iron_worn",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.018,
+          0.27,
+          0.016
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        0.575,
+        0.31,
+        0.96
+      ],
+      "id": "fire_bar_3",
+      "material": "core:iron_worn",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.018,
+          0.27,
+          0.016
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        0.47,
+        0.6,
+        0.955
+      ],
+      "id": "fire_rail",
+      "material": "core:brass_painted",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.26,
+          0.025,
+          0.02
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        0.64,
+        0.42,
+        0.96
+      ],
+      "id": "fire_latch",
+      "material": "core:brass_painted",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.05,
+          0.03,
+          0.03
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        0.91,
+        0.5,
+        0.62
+      ],
+      "id": "knob_e",
+      "material": "core:brass_painted",
+      "params": {
+        "height": 0.05,
+        "radius": 0.035,
+        "sides": 8,
+        "smooth": true
+      },
+      "primitive": "core:cylinder",
+      "rot": [
+        0,
+        0,
+        -90
+      ]
+    },
+    {
+      "at": [
+        0.75,
+        0.3,
+        0.17
+      ],
+      "id": "flue",
+      "material": "core:iron_worn",
+      "params": {
+        "height": 0.52,
+        "radius": 0.14,
+        "sides": 12,
+        "smooth": true
+      },
+      "primitive": "core:cylinder"
+    },
+    {
+      "at": [
+        0.75,
+        0.62,
+        0.17
+      ],
+      "id": "flue_band",
+      "material": "core:brass_painted",
+      "params": {
+        "height": 0.05,
+        "radius": 0.15,
+        "sides": 12,
+        "smooth": true
+      },
+      "primitive": "core:cylinder"
+    },
+    {
+      "at": [
+        0.745,
+        0.82,
+        0.157
+      ],
+      "id": "pipe",
+      "material": "core:iron_worn",
+      "params": {
+        "height": 0.52,
+        "radius": 0.075,
+        "sides": 10,
+        "smooth": true
+      },
+      "primitive": "core:cylinder"
+    },
+    {
+      "at": [
+        0.745,
+        0.86,
+        0.157
+      ],
+      "id": "pipe_collar_0",
+      "material": "core:brass_painted",
+      "params": {
+        "height": 0.05,
+        "radius": 0.092,
+        "sides": 10,
+        "smooth": true
+      },
+      "primitive": "core:cylinder"
+    },
+    {
+      "at": [
+        0.745,
+        1.12,
+        0.157
+      ],
+      "id": "pipe_collar_1",
+      "material": "core:brass_painted",
+      "params": {
+        "height": 0.05,
+        "radius": 0.092,
+        "sides": 10,
+        "smooth": true
+      },
+      "primitive": "core:cylinder"
+    },
+    {
+      "at": [
+        0.745,
+        1.32,
+        0.157
+      ],
+      "id": "pipe_lip",
+      "material": "core:brass_painted",
+      "params": {
+        "height": 0.03,
+        "radius": 0.09,
+        "sides": 10,
+        "smooth": true
+      },
+      "primitive": "core:cylinder"
+    },
+    {
+      "at": [
+        0.745,
+        1.35,
+        0.157
+      ],
+      "id": "pipe_hat",
+      "material": "core:iron_worn",
+      "params": {
+        "profile": [
+          [
+            0.06,
+            0
+          ],
+          [
+            0.06,
+            0.02
+          ],
+          [
+            0.13,
+            0.03
+          ],
+          [
+            0.13,
+            0.045
+          ],
+          [
+            0.0,
+            0.075
+          ]
+        ],
+        "sides": 10,
+        "smooth": false
+      },
+      "primitive": "core:lathe"
+    },
+    {
+      "at": [
+        0.42,
+        0.82,
+        0.52
+      ],
+      "id": "pot",
+      "material": "core:iron_worn",
+      "params": {
+        "height": 0.17,
+        "radius": 0.2,
+        "sides": 14,
+        "smooth": true
+      },
+      "primitive": "core:cylinder"
+    },
+    {
+      "at": [
+        0.42,
+        0.98,
+        0.52
+      ],
+      "id": "pot_rim",
+      "material": "core:iron_worn",
+      "params": {
+        "height": 0.025,
+        "radius": 0.215,
+        "sides": 14,
+        "smooth": true
+      },
+      "primitive": "core:cylinder"
+    },
+    {
+      "at": [
+        0.42,
+        1.0,
+        0.52
+      ],
+      "id": "pot_lid",
+      "material": "core:iron_worn",
+      "params": {
+        "profile": [
+          [
+            0.2,
+            0
+          ],
+          [
+            0.17,
+            0.04
+          ],
+          [
+            0.06,
+            0.06
+          ],
+          [
+            0.0,
+            0.065
+          ]
+        ],
+        "sides": 14,
+        "smooth": true
+      },
+      "primitive": "core:lathe"
+    },
+    {
+      "at": [
+        0.42,
+        1.06,
+        0.52
+      ],
+      "id": "pot_knob",
+      "material": "core:brass_painted",
+      "params": {
+        "height": 0.04,
+        "radius": 0.035,
+        "sides": 8,
+        "smooth": true
+      },
+      "primitive": "core:cylinder"
+    },
+    {
+      "at": [
+        0.19,
+        0.92,
+        0.52
+      ],
+      "id": "pot_handle_0",
+      "material": "core:brass_painted",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.05,
+          0.04,
+          0.1
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        0.65,
+        0.92,
+        0.52
+      ],
+      "id": "pot_handle_1",
+      "material": "core:brass_painted",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.05,
+          0.04,
+          0.1
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box"
+    }
+  ],
+  "version": 1
+}

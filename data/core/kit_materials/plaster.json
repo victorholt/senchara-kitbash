@@ -1,0 +1,15 @@
+{ "format": "kit_material", "version": 1, "id": "core:plaster", "texel_density": 256, "roughness": 0.95,
+  "recipe": {
+    "nodes": {
+      "mottle": { "node": "core:noise", "params": { "scale": [6, 6], "octaves": 4, "persistence": 0.5, "seed": 81 } },
+      "base":   { "node": "core:color_ramp", "input": "mottle", "params": { "stops": ["#e8dcc4", "#f2e9d6", "#faf4e7"] } },
+      "stain":  { "node": "core:noise", "params": { "scale": [2, 2], "octaves": 3, "persistence": 0.5, "seed": 82 } },
+      "stain_tone": { "node": "core:color_ramp", "input": "stain", "params": { "stops": ["#e6dac4", "#faf6ee", "#ffffff"] } },
+      "cracks": { "node": "core:cells", "params": { "scale": [3, 3], "jitter": 0.9, "output": "edge", "width": 0.015, "seed": 83 } },
+      "worn":   { "node": "core:edge_wear", "input": "cracks", "params": { "width": 6, "amount": 0.4 } },
+      "wear_tone": { "node": "core:color_ramp", "input": "worn", "params": { "stops": ["#d6cab5", "#f7f3ec", "#ffffff"] } },
+      "stained": { "node": "core:blend", "inputs": ["base", "stain_tone"], "params": { "mode": "multiply", "amount": 1 } },
+      "out":    { "node": "core:blend", "inputs": ["stained", "wear_tone"], "params": { "mode": "multiply", "amount": 0.35 } }
+    },
+    "output": { "albedo": "out" } },
+  "outputs": { "albedo": "assets/kit_materials/plaster.png" } }

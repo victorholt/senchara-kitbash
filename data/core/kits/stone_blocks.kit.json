@@ -1,0 +1,361 @@
+{
+  "category": "Props",
+  "format": "kit",
+  "id": "core:stone_blocks",
+  "outputs": {
+    "base": "assets/kit/stone_blocks.glb"
+  },
+  "parts": [
+    {
+      "at": [
+        -0.14,
+        0.0,
+        0.1
+      ],
+      "id": "block0",
+      "material": "core:quarry_stone",
+      "params": {
+        "bevel": 0.03,
+        "size": [
+          0.32,
+          0.2,
+          0.26
+        ],
+        "smooth": false,
+        "wobble": 0.012
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        6,
+        0
+      ]
+    },
+    {
+      "at": [
+        -0.0824,
+        0.036,
+        0.0688
+      ],
+      "id": "chip0a",
+      "material": "core:quarry_stone",
+      "params": {
+        "bevel": 0.03,
+        "size": [
+          0.224,
+          0.168,
+          0.2184
+        ],
+        "smooth": true,
+        "wobble": 0.012
+      },
+      "primitive": "core:box",
+      "rot": [
+        4,
+        15,
+        -3
+      ]
+    },
+    {
+      "at": [
+        0.16,
+        0.0,
+        0.06
+      ],
+      "id": "block1",
+      "material": "core:quarry_stone",
+      "params": {
+        "bevel": 0.03,
+        "size": [
+          0.3,
+          0.19,
+          0.27
+        ],
+        "smooth": false,
+        "wobble": 0.012
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        -8,
+        0
+      ]
+    },
+    {
+      "at": [
+        0.214,
+        0.0342,
+        0.0276
+      ],
+      "id": "chip1a",
+      "material": "core:quarry_stone",
+      "params": {
+        "bevel": 0.03,
+        "size": [
+          0.21,
+          0.1596,
+          0.2268
+        ],
+        "smooth": true,
+        "wobble": 0.012
+      },
+      "primitive": "core:box",
+      "rot": [
+        4,
+        1,
+        -3
+      ]
+    },
+    {
+      "at": [
+        -0.2,
+        0.02,
+        -0.14
+      ],
+      "id": "block2",
+      "material": "core:quarry_stone",
+      "params": {
+        "bevel": 0.03,
+        "size": [
+          0.26,
+          0.2,
+          0.24
+        ],
+        "smooth": false,
+        "wobble": 0.012
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        14,
+        -24
+      ]
+    },
+    {
+      "at": [
+        -0.1532,
+        0.056,
+        -0.1688
+      ],
+      "id": "chip2a",
+      "material": "core:quarry_stone",
+      "params": {
+        "bevel": 0.03,
+        "size": [
+          0.182,
+          0.168,
+          0.2016
+        ],
+        "smooth": true,
+        "wobble": 0.012
+      },
+      "primitive": "core:box",
+      "rot": [
+        4,
+        23,
+        -27
+      ]
+    },
+    {
+      "at": [
+        0.08,
+        0.19,
+        -0.04
+      ],
+      "id": "block3",
+      "material": "core:quarry_stone",
+      "params": {
+        "bevel": 0.03,
+        "size": [
+          0.28,
+          0.18,
+          0.25
+        ],
+        "smooth": false,
+        "wobble": 0.012
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        -4,
+        3
+      ]
+    },
+    {
+      "at": [
+        0.1304,
+        0.2224,
+        -0.07
+      ],
+      "id": "chip3a",
+      "material": "core:quarry_stone",
+      "params": {
+        "bevel": 0.03,
+        "size": [
+          0.196,
+          0.1512,
+          0.21
+        ],
+        "smooth": true,
+        "wobble": 0.012
+      },
+      "primitive": "core:box",
+      "rot": [
+        4,
+        5,
+        0
+      ]
+    },
+    {
+      "at": [
+        -0.34,
+        0,
+        0.2
+      ],
+      "id": "pebble0",
+      "material": "core:quarry_stone",
+      "params": {
+        "bevel": 0.012,
+        "size": [
+          0.06,
+          0.042,
+          0.054
+        ],
+        "smooth": true,
+        "wobble": 0.006
+      },
+      "primitive": "core:box",
+      "rot": [
+        -13.102,
+        48.981,
+        -6.502
+      ]
+    },
+    {
+      "at": [
+        -0.27,
+        0,
+        0.3
+      ],
+      "id": "pebble1",
+      "material": "core:quarry_stone",
+      "params": {
+        "bevel": 0.012,
+        "size": [
+          0.04,
+          0.028,
+          0.036
+        ],
+        "smooth": true,
+        "wobble": 0.006
+      },
+      "primitive": "core:box",
+      "rot": [
+        5.196,
+        56.315,
+        -21.724
+      ]
+    },
+    {
+      "at": [
+        0.02,
+        0,
+        0.29
+      ],
+      "id": "pebble2",
+      "material": "core:quarry_stone",
+      "params": {
+        "bevel": 0.012,
+        "size": [
+          0.05,
+          0.035,
+          0.045
+        ],
+        "smooth": true,
+        "wobble": 0.006
+      },
+      "primitive": "core:box",
+      "rot": [
+        -24.342,
+        75.372,
+        -12.032
+      ]
+    },
+    {
+      "at": [
+        0.33,
+        0,
+        0.22
+      ],
+      "id": "pebble3",
+      "material": "core:quarry_stone",
+      "params": {
+        "bevel": 0.012,
+        "size": [
+          0.05,
+          0.035,
+          0.045
+        ],
+        "smooth": true,
+        "wobble": 0.006
+      },
+      "primitive": "core:box",
+      "rot": [
+        -13.283,
+        89.608,
+        -1.487
+      ]
+    },
+    {
+      "at": [
+        0.36,
+        0,
+        -0.06
+      ],
+      "id": "pebble4",
+      "material": "core:quarry_stone",
+      "params": {
+        "bevel": 0.012,
+        "size": [
+          0.035,
+          0.0245,
+          0.0315
+        ],
+        "smooth": true,
+        "wobble": 0.006
+      },
+      "primitive": "core:box",
+      "rot": [
+        16.823,
+        42.872,
+        6.953
+      ]
+    },
+    {
+      "at": [
+        -0.06,
+        0,
+        -0.3
+      ],
+      "id": "pebble5",
+      "material": "core:quarry_stone",
+      "params": {
+        "bevel": 0.012,
+        "size": [
+          0.04,
+          0.028,
+          0.036
+        ],
+        "smooth": true,
+        "wobble": 0.006
+      },
+      "primitive": "core:box",
+      "rot": [
+        -17.469,
+        57.137,
+        18.402
+      ]
+    }
+  ],
+  "version": 1
+}

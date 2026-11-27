@@ -1,0 +1,93 @@
+{
+  "category": "Fences",
+  "format": "kit_piece",
+  "id": "core:fence_rails",
+  "label": "Fence rails",
+  "params": {
+    "high": {
+      "default": 0.74,
+      "doc": "bottom of the upper rail",
+      "min": 0.05,
+      "type": "number"
+    },
+    "length": {
+      "default": 0.5,
+      "doc": "along +X from the post; 0.5 = cell centre to cell edge",
+      "min": 0.05,
+      "type": "number"
+    },
+    "low": {
+      "default": 0.36,
+      "doc": "bottom of the lower rail",
+      "min": 0.0,
+      "type": "number"
+    },
+    "rail_height": {
+      "default": 0.08,
+      "min": 0.01,
+      "type": "number"
+    },
+    "rail_thickness": {
+      "default": 0.05,
+      "min": 0.01,
+      "type": "number"
+    }
+  },
+  "parts": [
+    {
+      "at": [
+        "$length/2",
+        "$low",
+        0
+      ],
+      "id": "rail_low",
+      "params": {
+        "size": [
+          "$length",
+          "$rail_height",
+          "$rail_thickness"
+        ],
+        "wobble": 0.008
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        "$length/2",
+        "$high",
+        0
+      ],
+      "id": "rail_high",
+      "params": {
+        "size": [
+          "$length",
+          "$rail_height",
+          "$rail_thickness"
+        ],
+        "wobble": 0.008
+      },
+      "primitive": "core:box"
+    }
+  ],
+  "sockets": [
+    {
+      "at": [
+        0,
+        0,
+        0
+      ],
+      "facing": "-x",
+      "id": "joint"
+    },
+    {
+      "at": [
+        "$length",
+        0,
+        0
+      ],
+      "facing": "+x",
+      "id": "edge"
+    }
+  ],
+  "version": 1
+}

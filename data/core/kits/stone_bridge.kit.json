@@ -1,0 +1,1698 @@
+{
+  "category": "Bridges",
+  "format": "kit",
+  "id": "core:stone_bridge",
+  "modular": {
+    "end": "end",
+    "end_length": 4.0,
+    "middle": "middle",
+    "start": "start",
+    "start_length": 4.0,
+    "step": 4.0
+  },
+  "outputs": {
+    "end": "assets/kit/stone_bridge_end.glb",
+    "middle": "assets/kit/stone_bridge_middle.glb",
+    "start": "assets/kit/stone_bridge_start.glb"
+  },
+  "parts": [
+    {
+      "at": [
+        0,
+        0,
+        0
+      ],
+      "generator": "core:arch_wall",
+      "id": "spandrel",
+      "material": "core:sandstone_ashlar",
+      "params": {
+        "clearance": 0.1,
+        "column": 0.2,
+        "depth": 2.5,
+        "height": 1.43,
+        "length": 4.0,
+        "rise": 1.1,
+        "span": 3.0
+      }
+    },
+    {
+      "at": [
+        0.5,
+        0,
+        0
+      ],
+      "generator": "core:arch_ring",
+      "id": "ring",
+      "material": "core:sandstone_dressed",
+      "params": {
+        "bevel": 0.035,
+        "blocks": 11,
+        "depth": 2.62,
+        "rise": 1.1,
+        "span": 3.0,
+        "thickness": 0.36
+      }
+    },
+    {
+      "at": [
+        2.0,
+        1.43,
+        0
+      ],
+      "id": "deck",
+      "material": "core:flagstone_painted",
+      "params": {
+        "size": [
+          4.0,
+          0.22,
+          2.6
+        ]
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        2.0,
+        1.65,
+        1.1
+      ],
+      "id": "parapet_l",
+      "material": "core:sandstone_ashlar",
+      "params": {
+        "size": [
+          4.0,
+          0.62,
+          0.3
+        ]
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        2.0,
+        2.27,
+        1.1
+      ],
+      "id": "parapet_l_coping",
+      "material": "core:sandstone_dressed",
+      "params": {
+        "bevel": 0.02,
+        "size": [
+          4.02,
+          0.09,
+          0.38
+        ]
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        0.75,
+        2.36,
+        1.1
+      ],
+      "id": "parapet_l_post_0",
+      "material": "core:sandstone_dressed",
+      "params": {
+        "bevel": 0.02,
+        "size": [
+          0.36,
+          0.22,
+          0.42
+        ]
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        0.75,
+        2.58,
+        1.1
+      ],
+      "id": "parapet_l_post_0_cap",
+      "material": "core:brass_painted",
+      "params": {
+        "height": 0.14,
+        "radius": 0.24,
+        "top_radius": 0.03
+      },
+      "piece": "core:pyramid_cap"
+    },
+    {
+      "at": [
+        3.25,
+        2.36,
+        1.1
+      ],
+      "id": "parapet_l_post_1",
+      "material": "core:sandstone_dressed",
+      "params": {
+        "bevel": 0.02,
+        "size": [
+          0.36,
+          0.22,
+          0.42
+        ]
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        3.25,
+        2.58,
+        1.1
+      ],
+      "id": "parapet_l_post_1_cap",
+      "material": "core:brass_painted",
+      "params": {
+        "height": 0.14,
+        "radius": 0.24,
+        "top_radius": 0.03
+      },
+      "piece": "core:pyramid_cap"
+    },
+    {
+      "at": [
+        2.0,
+        1.65,
+        -1.1
+      ],
+      "id": "parapet_r",
+      "material": "core:sandstone_ashlar",
+      "params": {
+        "size": [
+          4.0,
+          0.62,
+          0.3
+        ]
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        2.0,
+        2.27,
+        -1.1
+      ],
+      "id": "parapet_r_coping",
+      "material": "core:sandstone_dressed",
+      "params": {
+        "bevel": 0.02,
+        "size": [
+          4.02,
+          0.09,
+          0.38
+        ]
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        0.75,
+        2.36,
+        -1.1
+      ],
+      "id": "parapet_r_post_0",
+      "material": "core:sandstone_dressed",
+      "params": {
+        "bevel": 0.02,
+        "size": [
+          0.36,
+          0.22,
+          0.42
+        ]
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        0.75,
+        2.58,
+        -1.1
+      ],
+      "id": "parapet_r_post_0_cap",
+      "material": "core:brass_painted",
+      "params": {
+        "height": 0.14,
+        "radius": 0.24,
+        "top_radius": 0.03
+      },
+      "piece": "core:pyramid_cap"
+    },
+    {
+      "at": [
+        3.25,
+        2.36,
+        -1.1
+      ],
+      "id": "parapet_r_post_1",
+      "material": "core:sandstone_dressed",
+      "params": {
+        "bevel": 0.02,
+        "size": [
+          0.36,
+          0.22,
+          0.42
+        ]
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        3.25,
+        2.58,
+        -1.1
+      ],
+      "id": "parapet_r_post_1_cap",
+      "material": "core:brass_painted",
+      "params": {
+        "height": 0.14,
+        "radius": 0.24,
+        "top_radius": 0.03
+      },
+      "piece": "core:pyramid_cap"
+    },
+    {
+      "at": [
+        2.0,
+        1.65,
+        1.1
+      ],
+      "id": "pillar_l",
+      "piece": "core:stone_pillar"
+    },
+    {
+      "at": [
+        2.0,
+        1.65,
+        -1.1
+      ],
+      "id": "pillar_r",
+      "piece": "core:stone_pillar"
+    }
+  ],
+  "variants": {
+    "end": {
+      "add": [
+        {
+          "at": [
+            2.5,
+            0,
+            0
+          ],
+          "id": "ramp",
+          "material": "core:sandstone_ashlar",
+          "params": {
+            "size": [
+              2.5,
+              1.65,
+              3.0
+            ]
+          },
+          "primitive": "core:wedge",
+          "rot": [
+            0,
+            90,
+            0
+          ]
+        },
+        {
+          "at": [
+            2.5,
+            0.825,
+            0
+          ],
+          "id": "ramp_deck",
+          "material": "core:flagstone_painted",
+          "params": {
+            "size": [
+              3.4238,
+              0.06,
+              2.5
+            ]
+          },
+          "primitive": "core:box",
+          "rot": [
+            0,
+            0,
+            -28.81
+          ]
+        },
+        {
+          "at": [
+            0.5,
+            0,
+            0
+          ],
+          "id": "abutment",
+          "material": "core:sandstone_ashlar",
+          "params": {
+            "bevel": 0,
+            "size": [
+              1.0,
+              1.43,
+              2.5
+            ]
+          },
+          "primitive": "core:box"
+        },
+        {
+          "at": [
+            0.5,
+            1.43,
+            0
+          ],
+          "id": "landing",
+          "material": "core:flagstone_painted",
+          "params": {
+            "size": [
+              1.0,
+              0.22,
+              2.6
+            ]
+          },
+          "primitive": "core:box"
+        },
+        {
+          "at": [
+            2.35,
+            0.9075,
+            1.1
+          ],
+          "id": "ramp_parapet_l",
+          "material": "core:sandstone_ashlar",
+          "params": {
+            "size": [
+              3.0814,
+              0.62,
+              0.3
+            ]
+          },
+          "primitive": "core:box",
+          "rot": [
+            0,
+            0,
+            -28.8108
+          ]
+        },
+        {
+          "at": [
+            2.6488,
+            1.4508,
+            1.1
+          ],
+          "id": "ramp_parapet_l_coping",
+          "material": "core:sandstone_dressed",
+          "params": {
+            "bevel": 0.02,
+            "size": [
+              3.1014,
+              0.09,
+              0.38
+            ]
+          },
+          "primitive": "core:box",
+          "rot": [
+            0,
+            0,
+            -28.8108
+          ]
+        },
+        {
+          "at": [
+            0.5,
+            1.65,
+            1.1
+          ],
+          "id": "parapet_l",
+          "material": "core:sandstone_ashlar",
+          "params": {
+            "size": [
+              1.0,
+              0.62,
+              0.3
+            ]
+          },
+          "primitive": "core:box"
+        },
+        {
+          "at": [
+            0.5,
+            2.27,
+            1.1
+          ],
+          "id": "parapet_l_coping",
+          "material": "core:sandstone_dressed",
+          "params": {
+            "bevel": 0.02,
+            "size": [
+              1.02,
+              0.09,
+              0.38
+            ]
+          },
+          "primitive": "core:box"
+        },
+        {
+          "at": [
+            1.0,
+            0,
+            1.1
+          ],
+          "id": "corner_l",
+          "material": "core:sandstone_dressed",
+          "params": {
+            "bevel": 0.03,
+            "size": [
+              0.6,
+              2.95,
+              0.56
+            ]
+          },
+          "primitive": "core:box"
+        },
+        {
+          "at": [
+            1.0,
+            2.95,
+            1.1
+          ],
+          "id": "corner_l_cap",
+          "material": "core:sandstone_dressed",
+          "params": {
+            "bevel": 0.02,
+            "size": [
+              0.68,
+              0.1,
+              0.64
+            ]
+          },
+          "primitive": "core:box"
+        },
+        {
+          "at": [
+            1.0,
+            3.05,
+            1.1
+          ],
+          "id": "corner_l_base",
+          "material": "core:brass_painted",
+          "params": {
+            "bevel": 0.015,
+            "size": [
+              0.46,
+              0.08,
+              0.42
+            ]
+          },
+          "primitive": "core:box"
+        },
+        {
+          "at": [
+            1.0,
+            3.13,
+            1.1
+          ],
+          "id": "corner_l_glass",
+          "material": "core:crystal",
+          "params": {
+            "bevel": 0.04,
+            "size": [
+              0.34,
+              0.52,
+              0.34
+            ]
+          },
+          "primitive": "core:box"
+        },
+        {
+          "at": [
+            1.0,
+            3.65,
+            1.1
+          ],
+          "id": "corner_l_rim",
+          "material": "core:brass_painted",
+          "params": {
+            "bevel": 0.015,
+            "size": [
+              0.54,
+              0.06,
+              0.48
+            ]
+          },
+          "primitive": "core:box"
+        },
+        {
+          "at": [
+            1.0,
+            3.71,
+            1.1
+          ],
+          "id": "corner_l_roof",
+          "material": "core:brass_painted",
+          "params": {
+            "height": 0.22,
+            "radius": 0.4,
+            "top_radius": 0.04
+          },
+          "piece": "core:pyramid_cap"
+        },
+        {
+          "at": [
+            1.0,
+            3.93,
+            1.1
+          ],
+          "id": "corner_l_finial",
+          "material": "core:brass_painted",
+          "params": {
+            "height": 0.12,
+            "radius": 0.05,
+            "sides": 6,
+            "top_radius": 0.0
+          },
+          "primitive": "core:cylinder"
+        },
+        {
+          "at": [
+            1.21,
+            3.13,
+            1.31
+          ],
+          "id": "corner_l_bar_0",
+          "material": "core:brass_painted",
+          "params": {
+            "bevel": 0.01,
+            "size": [
+              0.07,
+              0.52,
+              0.07
+            ]
+          },
+          "primitive": "core:box"
+        },
+        {
+          "at": [
+            1.21,
+            3.13,
+            0.8900000000000001
+          ],
+          "id": "corner_l_bar_1",
+          "material": "core:brass_painted",
+          "params": {
+            "bevel": 0.01,
+            "size": [
+              0.07,
+              0.52,
+              0.07
+            ]
+          },
+          "primitive": "core:box"
+        },
+        {
+          "at": [
+            0.79,
+            3.13,
+            1.31
+          ],
+          "id": "corner_l_bar_2",
+          "material": "core:brass_painted",
+          "params": {
+            "bevel": 0.01,
+            "size": [
+              0.07,
+              0.52,
+              0.07
+            ]
+          },
+          "primitive": "core:box"
+        },
+        {
+          "at": [
+            0.79,
+            3.13,
+            0.8900000000000001
+          ],
+          "id": "corner_l_bar_3",
+          "material": "core:brass_painted",
+          "params": {
+            "bevel": 0.01,
+            "size": [
+              0.07,
+              0.52,
+              0.07
+            ]
+          },
+          "primitive": "core:box"
+        },
+        {
+          "at": [
+            3.7,
+            0,
+            1.1
+          ],
+          "id": "newel_l",
+          "params": {
+            "band_bevel": 0.012,
+            "band_size": [
+              0.5,
+              0.06,
+              0.48
+            ],
+            "band_y": 1.15,
+            "cap_height": 0.14,
+            "cap_radius": 0.33,
+            "cap_y": 1.21,
+            "size": [
+              0.46,
+              1.15,
+              0.44
+            ]
+          },
+          "piece": "core:stone_pillar"
+        },
+        {
+          "at": [
+            2.35,
+            0.9075,
+            -1.1
+          ],
+          "id": "ramp_parapet_r",
+          "material": "core:sandstone_ashlar",
+          "params": {
+            "size": [
+              3.0814,
+              0.62,
+              0.3
+            ]
+          },
+          "primitive": "core:box",
+          "rot": [
+            0,
+            0,
+            -28.8108
+          ]
+        },
+        {
+          "at": [
+            2.6488,
+            1.4508,
+            -1.1
+          ],
+          "id": "ramp_parapet_r_coping",
+          "material": "core:sandstone_dressed",
+          "params": {
+            "bevel": 0.02,
+            "size": [
+              3.1014,
+              0.09,
+              0.38
+            ]
+          },
+          "primitive": "core:box",
+          "rot": [
+            0,
+            0,
+            -28.8108
+          ]
+        },
+        {
+          "at": [
+            0.5,
+            1.65,
+            -1.1
+          ],
+          "id": "parapet_r",
+          "material": "core:sandstone_ashlar",
+          "params": {
+            "size": [
+              1.0,
+              0.62,
+              0.3
+            ]
+          },
+          "primitive": "core:box"
+        },
+        {
+          "at": [
+            0.5,
+            2.27,
+            -1.1
+          ],
+          "id": "parapet_r_coping",
+          "material": "core:sandstone_dressed",
+          "params": {
+            "bevel": 0.02,
+            "size": [
+              1.02,
+              0.09,
+              0.38
+            ]
+          },
+          "primitive": "core:box"
+        },
+        {
+          "at": [
+            1.0,
+            0,
+            -1.1
+          ],
+          "id": "corner_r",
+          "material": "core:sandstone_dressed",
+          "params": {
+            "bevel": 0.03,
+            "size": [
+              0.6,
+              2.95,
+              0.56
+            ]
+          },
+          "primitive": "core:box"
+        },
+        {
+          "at": [
+            1.0,
+            2.95,
+            -1.1
+          ],
+          "id": "corner_r_cap",
+          "material": "core:sandstone_dressed",
+          "params": {
+            "bevel": 0.02,
+            "size": [
+              0.68,
+              0.1,
+              0.64
+            ]
+          },
+          "primitive": "core:box"
+        },
+        {
+          "at": [
+            1.0,
+            3.05,
+            -1.1
+          ],
+          "id": "corner_r_base",
+          "material": "core:brass_painted",
+          "params": {
+            "bevel": 0.015,
+            "size": [
+              0.46,
+              0.08,
+              0.42
+            ]
+          },
+          "primitive": "core:box"
+        },
+        {
+          "at": [
+            1.0,
+            3.13,
+            -1.1
+          ],
+          "id": "corner_r_glass",
+          "material": "core:crystal",
+          "params": {
+            "bevel": 0.04,
+            "size": [
+              0.34,
+              0.52,
+              0.34
+            ]
+          },
+          "primitive": "core:box"
+        },
+        {
+          "at": [
+            1.0,
+            3.65,
+            -1.1
+          ],
+          "id": "corner_r_rim",
+          "material": "core:brass_painted",
+          "params": {
+            "bevel": 0.015,
+            "size": [
+              0.54,
+              0.06,
+              0.48
+            ]
+          },
+          "primitive": "core:box"
+        },
+        {
+          "at": [
+            1.0,
+            3.71,
+            -1.1
+          ],
+          "id": "corner_r_roof",
+          "material": "core:brass_painted",
+          "params": {
+            "height": 0.22,
+            "radius": 0.4,
+            "top_radius": 0.04
+          },
+          "piece": "core:pyramid_cap"
+        },
+        {
+          "at": [
+            1.0,
+            3.93,
+            -1.1
+          ],
+          "id": "corner_r_finial",
+          "material": "core:brass_painted",
+          "params": {
+            "height": 0.12,
+            "radius": 0.05,
+            "sides": 6,
+            "top_radius": 0.0
+          },
+          "primitive": "core:cylinder"
+        },
+        {
+          "at": [
+            1.21,
+            3.13,
+            -0.8900000000000001
+          ],
+          "id": "corner_r_bar_0",
+          "material": "core:brass_painted",
+          "params": {
+            "bevel": 0.01,
+            "size": [
+              0.07,
+              0.52,
+              0.07
+            ]
+          },
+          "primitive": "core:box"
+        },
+        {
+          "at": [
+            1.21,
+            3.13,
+            -1.31
+          ],
+          "id": "corner_r_bar_1",
+          "material": "core:brass_painted",
+          "params": {
+            "bevel": 0.01,
+            "size": [
+              0.07,
+              0.52,
+              0.07
+            ]
+          },
+          "primitive": "core:box"
+        },
+        {
+          "at": [
+            0.79,
+            3.13,
+            -0.8900000000000001
+          ],
+          "id": "corner_r_bar_2",
+          "material": "core:brass_painted",
+          "params": {
+            "bevel": 0.01,
+            "size": [
+              0.07,
+              0.52,
+              0.07
+            ]
+          },
+          "primitive": "core:box"
+        },
+        {
+          "at": [
+            0.79,
+            3.13,
+            -1.31
+          ],
+          "id": "corner_r_bar_3",
+          "material": "core:brass_painted",
+          "params": {
+            "bevel": 0.01,
+            "size": [
+              0.07,
+              0.52,
+              0.07
+            ]
+          },
+          "primitive": "core:box"
+        },
+        {
+          "at": [
+            3.7,
+            0,
+            -1.1
+          ],
+          "id": "newel_r",
+          "params": {
+            "band_bevel": 0.012,
+            "band_size": [
+              0.5,
+              0.06,
+              0.48
+            ],
+            "band_y": 1.15,
+            "cap_height": 0.14,
+            "cap_radius": 0.33,
+            "cap_y": 1.21,
+            "size": [
+              0.46,
+              1.15,
+              0.44
+            ]
+          },
+          "piece": "core:stone_pillar"
+        }
+      ],
+      "remove": [
+        "spandrel",
+        "ring",
+        "deck",
+        "parapet_l",
+        "parapet_l_coping",
+        "parapet_l_post_0",
+        "parapet_l_post_0_cap",
+        "parapet_l_post_1",
+        "parapet_l_post_1_cap",
+        "parapet_r",
+        "parapet_r_coping",
+        "parapet_r_post_0",
+        "parapet_r_post_0_cap",
+        "parapet_r_post_1",
+        "parapet_r_post_1_cap",
+        "pillar_l",
+        "pillar_r"
+      ]
+    },
+    "middle": {},
+    "start": {
+      "add": [
+        {
+          "at": [
+            1.5,
+            0,
+            0
+          ],
+          "id": "ramp",
+          "material": "core:sandstone_ashlar",
+          "params": {
+            "size": [
+              2.5,
+              1.65,
+              3.0
+            ]
+          },
+          "primitive": "core:wedge",
+          "rot": [
+            0,
+            -90,
+            0
+          ]
+        },
+        {
+          "at": [
+            1.5,
+            0.825,
+            0
+          ],
+          "id": "ramp_deck",
+          "material": "core:flagstone_painted",
+          "params": {
+            "size": [
+              3.4238,
+              0.06,
+              2.5
+            ]
+          },
+          "primitive": "core:box",
+          "rot": [
+            0,
+            0,
+            28.81
+          ]
+        },
+        {
+          "at": [
+            3.5,
+            0,
+            0
+          ],
+          "id": "abutment",
+          "material": "core:sandstone_ashlar",
+          "params": {
+            "bevel": 0,
+            "size": [
+              1.0,
+              1.43,
+              2.5
+            ]
+          },
+          "primitive": "core:box"
+        },
+        {
+          "at": [
+            3.5,
+            1.43,
+            0
+          ],
+          "id": "landing",
+          "material": "core:flagstone_painted",
+          "params": {
+            "size": [
+              1.0,
+              0.22,
+              2.6
+            ]
+          },
+          "primitive": "core:box"
+        },
+        {
+          "at": [
+            1.65,
+            0.9075,
+            1.1
+          ],
+          "id": "ramp_parapet_l",
+          "material": "core:sandstone_ashlar",
+          "params": {
+            "size": [
+              3.0814,
+              0.62,
+              0.3
+            ]
+          },
+          "primitive": "core:box",
+          "rot": [
+            0,
+            0,
+            28.8108
+          ]
+        },
+        {
+          "at": [
+            1.3512,
+            1.4508,
+            1.1
+          ],
+          "id": "ramp_parapet_l_coping",
+          "material": "core:sandstone_dressed",
+          "params": {
+            "bevel": 0.02,
+            "size": [
+              3.1014,
+              0.09,
+              0.38
+            ]
+          },
+          "primitive": "core:box",
+          "rot": [
+            0,
+            0,
+            28.8108
+          ]
+        },
+        {
+          "at": [
+            3.5,
+            1.65,
+            1.1
+          ],
+          "id": "parapet_l",
+          "material": "core:sandstone_ashlar",
+          "params": {
+            "size": [
+              1.0,
+              0.62,
+              0.3
+            ]
+          },
+          "primitive": "core:box"
+        },
+        {
+          "at": [
+            3.5,
+            2.27,
+            1.1
+          ],
+          "id": "parapet_l_coping",
+          "material": "core:sandstone_dressed",
+          "params": {
+            "bevel": 0.02,
+            "size": [
+              1.02,
+              0.09,
+              0.38
+            ]
+          },
+          "primitive": "core:box"
+        },
+        {
+          "at": [
+            3.0,
+            0,
+            1.1
+          ],
+          "id": "corner_l",
+          "material": "core:sandstone_dressed",
+          "params": {
+            "bevel": 0.03,
+            "size": [
+              0.6,
+              2.95,
+              0.56
+            ]
+          },
+          "primitive": "core:box"
+        },
+        {
+          "at": [
+            3.0,
+            2.95,
+            1.1
+          ],
+          "id": "corner_l_cap",
+          "material": "core:sandstone_dressed",
+          "params": {
+            "bevel": 0.02,
+            "size": [
+              0.68,
+              0.1,
+              0.64
+            ]
+          },
+          "primitive": "core:box"
+        },
+        {
+          "at": [
+            3.0,
+            3.05,
+            1.1
+          ],
+          "id": "corner_l_base",
+          "material": "core:brass_painted",
+          "params": {
+            "bevel": 0.015,
+            "size": [
+              0.46,
+              0.08,
+              0.42
+            ]
+          },
+          "primitive": "core:box"
+        },
+        {
+          "at": [
+            3.0,
+            3.13,
+            1.1
+          ],
+          "id": "corner_l_glass",
+          "material": "core:crystal",
+          "params": {
+            "bevel": 0.04,
+            "size": [
+              0.34,
+              0.52,
+              0.34
+            ]
+          },
+          "primitive": "core:box"
+        },
+        {
+          "at": [
+            3.0,
+            3.65,
+            1.1
+          ],
+          "id": "corner_l_rim",
+          "material": "core:brass_painted",
+          "params": {
+            "bevel": 0.015,
+            "size": [
+              0.54,
+              0.06,
+              0.48
+            ]
+          },
+          "primitive": "core:box"
+        },
+        {
+          "at": [
+            3.0,
+            3.71,
+            1.1
+          ],
+          "id": "corner_l_roof",
+          "material": "core:brass_painted",
+          "params": {
+            "height": 0.22,
+            "radius": 0.4,
+            "top_radius": 0.04
+          },
+          "piece": "core:pyramid_cap"
+        },
+        {
+          "at": [
+            3.0,
+            3.93,
+            1.1
+          ],
+          "id": "corner_l_finial",
+          "material": "core:brass_painted",
+          "params": {
+            "height": 0.12,
+            "radius": 0.05,
+            "sides": 6,
+            "top_radius": 0.0
+          },
+          "primitive": "core:cylinder"
+        },
+        {
+          "at": [
+            3.21,
+            3.13,
+            1.31
+          ],
+          "id": "corner_l_bar_0",
+          "material": "core:brass_painted",
+          "params": {
+            "bevel": 0.01,
+            "size": [
+              0.07,
+              0.52,
+              0.07
+            ]
+          },
+          "primitive": "core:box"
+        },
+        {
+          "at": [
+            3.21,
+            3.13,
+            0.8900000000000001
+          ],
+          "id": "corner_l_bar_1",
+          "material": "core:brass_painted",
+          "params": {
+            "bevel": 0.01,
+            "size": [
+              0.07,
+              0.52,
+              0.07
+            ]
+          },
+          "primitive": "core:box"
+        },
+        {
+          "at": [
+            2.79,
+            3.13,
+            1.31
+          ],
+          "id": "corner_l_bar_2",
+          "material": "core:brass_painted",
+          "params": {
+            "bevel": 0.01,
+            "size": [
+              0.07,
+              0.52,
+              0.07
+            ]
+          },
+          "primitive": "core:box"
+        },
+        {
+          "at": [
+            2.79,
+            3.13,
+            0.8900000000000001
+          ],
+          "id": "corner_l_bar_3",
+          "material": "core:brass_painted",
+          "params": {
+            "bevel": 0.01,
+            "size": [
+              0.07,
+              0.52,
+              0.07
+            ]
+          },
+          "primitive": "core:box"
+        },
+        {
+          "at": [
+            0.3,
+            0,
+            1.1
+          ],
+          "id": "newel_l",
+          "params": {
+            "band_bevel": 0.012,
+            "band_size": [
+              0.5,
+              0.06,
+              0.48
+            ],
+            "band_y": 1.15,
+            "cap_height": 0.14,
+            "cap_radius": 0.33,
+            "cap_y": 1.21,
+            "size": [
+              0.46,
+              1.15,
+              0.44
+            ]
+          },
+          "piece": "core:stone_pillar"
+        },
+        {
+          "at": [
+            1.65,
+            0.9075,
+            -1.1
+          ],
+          "id": "ramp_parapet_r",
+          "material": "core:sandstone_ashlar",
+          "params": {
+            "size": [
+              3.0814,
+              0.62,
+              0.3
+            ]
+          },
+          "primitive": "core:box",
+          "rot": [
+            0,
+            0,
+            28.8108
+          ]
+        },
+        {
+          "at": [
+            1.3512,
+            1.4508,
+            -1.1
+          ],
+          "id": "ramp_parapet_r_coping",
+          "material": "core:sandstone_dressed",
+          "params": {
+            "bevel": 0.02,
+            "size": [
+              3.1014,
+              0.09,
+              0.38
+            ]
+          },
+          "primitive": "core:box",
+          "rot": [
+            0,
+            0,
+            28.8108
+          ]
+        },
+        {
+          "at": [
+            3.5,
+            1.65,
+            -1.1
+          ],
+          "id": "parapet_r",
+          "material": "core:sandstone_ashlar",
+          "params": {
+            "size": [
+              1.0,
+              0.62,
+              0.3
+            ]
+          },
+          "primitive": "core:box"
+        },
+        {
+          "at": [
+            3.5,
+            2.27,
+            -1.1
+          ],
+          "id": "parapet_r_coping",
+          "material": "core:sandstone_dressed",
+          "params": {
+            "bevel": 0.02,
+            "size": [
+              1.02,
+              0.09,
+              0.38
+            ]
+          },
+          "primitive": "core:box"
+        },
+        {
+          "at": [
+            3.0,
+            0,
+            -1.1
+          ],
+          "id": "corner_r",
+          "material": "core:sandstone_dressed",
+          "params": {
+            "bevel": 0.03,
+            "size": [
+              0.6,
+              2.95,
+              0.56
+            ]
+          },
+          "primitive": "core:box"
+        },
+        {
+          "at": [
+            3.0,
+            2.95,
+            -1.1
+          ],
+          "id": "corner_r_cap",
+          "material": "core:sandstone_dressed",
+          "params": {
+            "bevel": 0.02,
+            "size": [
+              0.68,
+              0.1,
+              0.64
+            ]
+          },
+          "primitive": "core:box"
+        },
+        {
+          "at": [
+            3.0,
+            3.05,
+            -1.1
+          ],
+          "id": "corner_r_base",
+          "material": "core:brass_painted",
+          "params": {
+            "bevel": 0.015,
+            "size": [
+              0.46,
+              0.08,
+              0.42
+            ]
+          },
+          "primitive": "core:box"
+        },
+        {
+          "at": [
+            3.0,
+            3.13,
+            -1.1
+          ],
+          "id": "corner_r_glass",
+          "material": "core:crystal",
+          "params": {
+            "bevel": 0.04,
+            "size": [
+              0.34,
+              0.52,
+              0.34
+            ]
+          },
+          "primitive": "core:box"
+        },
+        {
+          "at": [
+            3.0,
+            3.65,
+            -1.1
+          ],
+          "id": "corner_r_rim",
+          "material": "core:brass_painted",
+          "params": {
+            "bevel": 0.015,
+            "size": [
+              0.54,
+              0.06,
+              0.48
+            ]
+          },
+          "primitive": "core:box"
+        },
+        {
+          "at": [
+            3.0,
+            3.71,
+            -1.1
+          ],
+          "id": "corner_r_roof",
+          "material": "core:brass_painted",
+          "params": {
+            "height": 0.22,
+            "radius": 0.4,
+            "top_radius": 0.04
+          },
+          "piece": "core:pyramid_cap"
+        },
+        {
+          "at": [
+            3.0,
+            3.93,
+            -1.1
+          ],
+          "id": "corner_r_finial",
+          "material": "core:brass_painted",
+          "params": {
+            "height": 0.12,
+            "radius": 0.05,
+            "sides": 6,
+            "top_radius": 0.0
+          },
+          "primitive": "core:cylinder"
+        },
+        {
+          "at": [
+            3.21,
+            3.13,
+            -0.8900000000000001
+          ],
+          "id": "corner_r_bar_0",
+          "material": "core:brass_painted",
+          "params": {
+            "bevel": 0.01,
+            "size": [
+              0.07,
+              0.52,
+              0.07
+            ]
+          },
+          "primitive": "core:box"
+        },
+        {
+          "at": [
+            3.21,
+            3.13,
+            -1.31
+          ],
+          "id": "corner_r_bar_1",
+          "material": "core:brass_painted",
+          "params": {
+            "bevel": 0.01,
+            "size": [
+              0.07,
+              0.52,
+              0.07
+            ]
+          },
+          "primitive": "core:box"
+        },
+        {
+          "at": [
+            2.79,
+            3.13,
+            -0.8900000000000001
+          ],
+          "id": "corner_r_bar_2",
+          "material": "core:brass_painted",
+          "params": {
+            "bevel": 0.01,
+            "size": [
+              0.07,
+              0.52,
+              0.07
+            ]
+          },
+          "primitive": "core:box"
+        },
+        {
+          "at": [
+            2.79,
+            3.13,
+            -1.31
+          ],
+          "id": "corner_r_bar_3",
+          "material": "core:brass_painted",
+          "params": {
+            "bevel": 0.01,
+            "size": [
+              0.07,
+              0.52,
+              0.07
+            ]
+          },
+          "primitive": "core:box"
+        },
+        {
+          "at": [
+            0.3,
+            0,
+            -1.1
+          ],
+          "id": "newel_r",
+          "params": {
+            "band_bevel": 0.012,
+            "band_size": [
+              0.5,
+              0.06,
+              0.48
+            ],
+            "band_y": 1.15,
+            "cap_height": 0.14,
+            "cap_radius": 0.33,
+            "cap_y": 1.21,
+            "size": [
+              0.46,
+              1.15,
+              0.44
+            ]
+          },
+          "piece": "core:stone_pillar"
+        }
+      ],
+      "remove": [
+        "spandrel",
+        "ring",
+        "deck",
+        "parapet_l",
+        "parapet_l_coping",
+        "parapet_l_post_0",
+        "parapet_l_post_0_cap",
+        "parapet_l_post_1",
+        "parapet_l_post_1_cap",
+        "parapet_r",
+        "parapet_r_coping",
+        "parapet_r_post_0",
+        "parapet_r_post_0_cap",
+        "parapet_r_post_1",
+        "parapet_r_post_1_cap",
+        "pillar_l",
+        "pillar_r"
+      ]
+    }
+  },
+  "version": 1
+}

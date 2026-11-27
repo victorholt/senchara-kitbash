@@ -1,0 +1,1121 @@
+{
+  "category": "Workstations",
+  "format": "kit",
+  "id": "core:crafting_table",
+  "outputs": {
+    "base": "assets/kit/crafting_table.glb"
+  },
+  "parts": [
+    {
+      "at": [
+        1,
+        0,
+        0.46
+      ],
+      "id": "plinth",
+      "material": "core:workshop_walnut",
+      "params": {
+        "bevel": 0.02,
+        "size": [
+          1.82,
+          0.1,
+          0.7
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        1,
+        0.1,
+        0.46
+      ],
+      "id": "body",
+      "material": "core:workshop_walnut",
+      "params": {
+        "bevel": 0.01,
+        "size": [
+          1.72,
+          0.64,
+          0.6
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        0.17,
+        0.12,
+        0.77
+      ],
+      "id": "stile_0",
+      "material": "core:workshop_walnut",
+      "params": {
+        "bevel": 0.01,
+        "size": [
+          0.08,
+          0.6,
+          0.04
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        0.72,
+        0.12,
+        0.77
+      ],
+      "id": "stile_1",
+      "material": "core:workshop_walnut",
+      "params": {
+        "bevel": 0.01,
+        "size": [
+          0.08,
+          0.6,
+          0.04
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        1.28,
+        0.12,
+        0.77
+      ],
+      "id": "stile_2",
+      "material": "core:workshop_walnut",
+      "params": {
+        "bevel": 0.01,
+        "size": [
+          0.08,
+          0.6,
+          0.04
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        1.83,
+        0.12,
+        0.77
+      ],
+      "id": "stile_3",
+      "material": "core:workshop_walnut",
+      "params": {
+        "bevel": 0.01,
+        "size": [
+          0.08,
+          0.6,
+          0.04
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        1,
+        0.12,
+        0.77
+      ],
+      "id": "rail_0",
+      "material": "core:workshop_walnut",
+      "params": {
+        "bevel": 0.01,
+        "size": [
+          1.72,
+          0.07,
+          0.04
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        1,
+        0.66,
+        0.77
+      ],
+      "id": "rail_1",
+      "material": "core:workshop_walnut",
+      "params": {
+        "bevel": 0.01,
+        "size": [
+          1.72,
+          0.07,
+          0.04
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        0.33,
+        0.19,
+        0.762
+      ],
+      "id": "groove_0",
+      "material": "core:tunnel_dark",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.012,
+          0.47,
+          0.004
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        0.56,
+        0.19,
+        0.762
+      ],
+      "id": "groove_1",
+      "material": "core:tunnel_dark",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.012,
+          0.47,
+          0.004
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        1.44,
+        0.19,
+        0.762
+      ],
+      "id": "groove_2",
+      "material": "core:tunnel_dark",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.012,
+          0.47,
+          0.004
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        1.67,
+        0.19,
+        0.762
+      ],
+      "id": "groove_3",
+      "material": "core:tunnel_dark",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.012,
+          0.47,
+          0.004
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        0.14,
+        0.0,
+        0.16
+      ],
+      "id": "corner_low_0",
+      "material": "core:brass_painted",
+      "params": {
+        "bevel": 0.02,
+        "size": [
+          0.13,
+          0.13,
+          0.13
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        0.14,
+        0.64,
+        0.16
+      ],
+      "id": "corner_high_0",
+      "material": "core:brass_painted",
+      "params": {
+        "bevel": 0.02,
+        "size": [
+          0.12,
+          0.1,
+          0.12
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        1.86,
+        0.0,
+        0.16
+      ],
+      "id": "corner_low_1",
+      "material": "core:brass_painted",
+      "params": {
+        "bevel": 0.02,
+        "size": [
+          0.13,
+          0.13,
+          0.13
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        1.86,
+        0.64,
+        0.16
+      ],
+      "id": "corner_high_1",
+      "material": "core:brass_painted",
+      "params": {
+        "bevel": 0.02,
+        "size": [
+          0.12,
+          0.1,
+          0.12
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        0.14,
+        0.0,
+        0.76
+      ],
+      "id": "corner_low_2",
+      "material": "core:brass_painted",
+      "params": {
+        "bevel": 0.02,
+        "size": [
+          0.13,
+          0.13,
+          0.13
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        0.14,
+        0.64,
+        0.76
+      ],
+      "id": "corner_high_2",
+      "material": "core:brass_painted",
+      "params": {
+        "bevel": 0.02,
+        "size": [
+          0.12,
+          0.1,
+          0.12
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        1.86,
+        0.0,
+        0.76
+      ],
+      "id": "corner_low_3",
+      "material": "core:brass_painted",
+      "params": {
+        "bevel": 0.02,
+        "size": [
+          0.13,
+          0.13,
+          0.13
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        1.86,
+        0.64,
+        0.76
+      ],
+      "id": "corner_high_3",
+      "material": "core:brass_painted",
+      "params": {
+        "bevel": 0.02,
+        "size": [
+          0.12,
+          0.1,
+          0.12
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        1,
+        0.2,
+        0.78
+      ],
+      "id": "door_frame",
+      "material": "core:iron_worn",
+      "params": {
+        "bevel": 0.015,
+        "size": [
+          0.42,
+          0.4,
+          0.04
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        1,
+        0.27,
+        0.805
+      ],
+      "id": "door_glow",
+      "material": "core:ember",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.28,
+          0.24,
+          0.01
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        0.92,
+        0.27,
+        0.81
+      ],
+      "id": "door_bar_0",
+      "material": "core:iron_worn",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.018,
+          0.24,
+          0.02
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        1.0,
+        0.27,
+        0.81
+      ],
+      "id": "door_bar_1",
+      "material": "core:iron_worn",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.018,
+          0.24,
+          0.02
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        1.08,
+        0.27,
+        0.81
+      ],
+      "id": "door_bar_2",
+      "material": "core:iron_worn",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.018,
+          0.24,
+          0.02
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        1,
+        0.53,
+        0.8
+      ],
+      "id": "door_lintel",
+      "material": "core:iron_worn",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.34,
+          0.04,
+          0.03
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        0.8,
+        0.26,
+        0.805
+      ],
+      "id": "door_hinge_0",
+      "material": "core:brass_painted",
+      "params": {
+        "height": 0.24,
+        "radius": 0.02,
+        "sides": 6,
+        "smooth": true
+      },
+      "primitive": "core:cylinder"
+    },
+    {
+      "at": [
+        1.2,
+        0.26,
+        0.805
+      ],
+      "id": "door_hinge_1",
+      "material": "core:brass_painted",
+      "params": {
+        "height": 0.24,
+        "radius": 0.02,
+        "sides": 6,
+        "smooth": true
+      },
+      "primitive": "core:cylinder"
+    },
+    {
+      "at": [
+        1,
+        0.48,
+        0.815
+      ],
+      "id": "door_latch",
+      "material": "core:brass_painted",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.08,
+          0.03,
+          0.03
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        0.44,
+        0.42,
+        0.79
+      ],
+      "id": "knob_0",
+      "material": "core:brass_painted",
+      "params": {
+        "height": 0.04,
+        "radius": 0.025,
+        "sides": 8,
+        "smooth": true
+      },
+      "primitive": "core:cylinder",
+      "rot": [
+        90,
+        0,
+        0
+      ]
+    },
+    {
+      "at": [
+        1.56,
+        0.42,
+        0.79
+      ],
+      "id": "knob_1",
+      "material": "core:brass_painted",
+      "params": {
+        "height": 0.04,
+        "radius": 0.025,
+        "sides": 8,
+        "smooth": true
+      },
+      "primitive": "core:cylinder",
+      "rot": [
+        90,
+        0,
+        0
+      ]
+    },
+    {
+      "at": [
+        1,
+        0.74,
+        0.46
+      ],
+      "id": "top",
+      "material": "core:workshop_oak",
+      "params": {
+        "bevel": 0.02,
+        "size": [
+          1.94,
+          0.09,
+          0.8
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        1,
+        0.827,
+        0.26
+      ],
+      "id": "seam_0",
+      "material": "core:tunnel_dark",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          1.9,
+          0.006,
+          0.008
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        1,
+        0.827,
+        0.46
+      ],
+      "id": "seam_1",
+      "material": "core:tunnel_dark",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          1.9,
+          0.006,
+          0.008
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        1,
+        0.827,
+        0.66
+      ],
+      "id": "seam_2",
+      "material": "core:tunnel_dark",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          1.9,
+          0.006,
+          0.008
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        0.98,
+        0.83,
+        0.46
+      ],
+      "id": "mat",
+      "material": "core:leather",
+      "params": {
+        "bevel": 0.004,
+        "size": [
+          0.8,
+          0.012,
+          0.5
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        3,
+        0
+      ]
+    },
+    {
+      "at": [
+        0.8,
+        0.842,
+        0.4
+      ],
+      "id": "cloth",
+      "material": "core:linen",
+      "params": {
+        "bevel": 0.01,
+        "size": [
+          0.3,
+          0.035,
+          0.22
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        -6,
+        0
+      ]
+    },
+    {
+      "at": [
+        0.8,
+        0.877,
+        0.36
+      ],
+      "id": "cloth_fold",
+      "material": "core:linen",
+      "params": {
+        "bevel": 0.008,
+        "size": [
+          0.3,
+          0.02,
+          0.1
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        -6,
+        0
+      ]
+    },
+    {
+      "at": [
+        1.12,
+        0.85,
+        0.52
+      ],
+      "id": "hammer_handle",
+      "material": "core:workshop_oak",
+      "params": {
+        "bevel": 0.008,
+        "size": [
+          0.3,
+          0.03,
+          0.035
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        20,
+        0
+      ]
+    },
+    {
+      "at": [
+        1.25,
+        0.842,
+        0.47
+      ],
+      "id": "hammer_head",
+      "material": "core:iron_worn",
+      "params": {
+        "bevel": 0.01,
+        "size": [
+          0.05,
+          0.05,
+          0.13
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        20,
+        0
+      ]
+    },
+    {
+      "at": [
+        1.22,
+        0.845,
+        0.3
+      ],
+      "id": "pliers_0",
+      "material": "core:iron_worn",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.26,
+          0.018,
+          0.025
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        7,
+        0
+      ]
+    },
+    {
+      "at": [
+        1.22,
+        0.845,
+        0.3
+      ],
+      "id": "pliers_1",
+      "material": "core:iron_worn",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.26,
+          0.018,
+          0.025
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        23,
+        0
+      ]
+    },
+    {
+      "at": [
+        0.3,
+        0.83,
+        0.4
+      ],
+      "id": "vise_base",
+      "material": "core:brass_painted",
+      "params": {
+        "bevel": 0.01,
+        "size": [
+          0.24,
+          0.05,
+          0.18
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        0.25,
+        0.88,
+        0.4
+      ],
+      "id": "vise_jaw_a",
+      "material": "core:brass_painted",
+      "params": {
+        "bevel": 0.01,
+        "size": [
+          0.06,
+          0.13,
+          0.18
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        0.38,
+        0.88,
+        0.4
+      ],
+      "id": "vise_jaw_b",
+      "material": "core:brass_painted",
+      "params": {
+        "bevel": 0.01,
+        "size": [
+          0.06,
+          0.13,
+          0.18
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        0.42,
+        0.94,
+        0.4
+      ],
+      "id": "vise_screw",
+      "material": "core:iron_worn",
+      "params": {
+        "height": 0.14,
+        "radius": 0.018,
+        "sides": 6,
+        "smooth": true
+      },
+      "primitive": "core:cylinder",
+      "rot": [
+        0,
+        0,
+        -90
+      ]
+    },
+    {
+      "at": [
+        0.56,
+        0.87,
+        0.4
+      ],
+      "id": "vise_bar",
+      "material": "core:iron_worn",
+      "params": {
+        "height": 0.16,
+        "radius": 0.012,
+        "sides": 6,
+        "smooth": true
+      },
+      "primitive": "core:cylinder"
+    },
+    {
+      "at": [
+        1.66,
+        0.83,
+        0.42
+      ],
+      "id": "stand",
+      "material": "core:brass_painted",
+      "params": {
+        "profile": [
+          [
+            0.16,
+            0
+          ],
+          [
+            0.16,
+            0.03
+          ],
+          [
+            0.12,
+            0.05
+          ],
+          [
+            0.07,
+            0.08
+          ],
+          [
+            0.06,
+            0.16
+          ],
+          [
+            0.1,
+            0.19
+          ],
+          [
+            0.1,
+            0.22
+          ]
+        ],
+        "sides": 12,
+        "smooth": true
+      },
+      "primitive": "core:lathe"
+    },
+    {
+      "at": [
+        1.7307,
+        1.03,
+        0.4907
+      ],
+      "id": "claw_0",
+      "material": "core:brass_painted",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.03,
+          0.2,
+          0.03
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        -10.129,
+        0,
+        10.129
+      ]
+    },
+    {
+      "at": [
+        1.5893,
+        1.03,
+        0.4907
+      ],
+      "id": "claw_1",
+      "material": "core:brass_painted",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.03,
+          0.2,
+          0.03
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        -10.129,
+        0,
+        -10.129
+      ]
+    },
+    {
+      "at": [
+        1.5893,
+        1.03,
+        0.3493
+      ],
+      "id": "claw_2",
+      "material": "core:brass_painted",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.03,
+          0.2,
+          0.03
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        10.129,
+        0,
+        -10.129
+      ]
+    },
+    {
+      "at": [
+        1.7307,
+        1.03,
+        0.3493
+      ],
+      "id": "claw_3",
+      "material": "core:brass_painted",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.03,
+          0.2,
+          0.03
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        10.129,
+        0,
+        10.129
+      ]
+    },
+    {
+      "at": [
+        1.66,
+        1.01,
+        0.42
+      ],
+      "id": "crystal",
+      "material": "core:crystal",
+      "params": {
+        "profile": [
+          [
+            0.0,
+            0
+          ],
+          [
+            0.065,
+            0.06
+          ],
+          [
+            0.085,
+            0.13
+          ],
+          [
+            0.085,
+            0.24
+          ],
+          [
+            0.055,
+            0.31
+          ],
+          [
+            0.0,
+            0.37
+          ]
+        ],
+        "sides": 6,
+        "smooth": false
+      },
+      "primitive": "core:lathe",
+      "rot": [
+        0,
+        30,
+        0
+      ]
+    }
+  ],
+  "version": 1
+}

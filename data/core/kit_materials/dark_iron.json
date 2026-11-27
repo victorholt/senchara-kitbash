@@ -1,0 +1,8 @@
+{ "format": "kit_material", "version": 1, "id": "core:dark_iron", "texel_density": 256, "roughness": 0.6,
+  "recipe": {
+    "nodes": {
+      "mottle": { "node": "core:noise", "params": { "scale": [6, 6], "octaves": 4, "persistence": 0.5, "seed": 21 } },
+      "iron":   { "node": "core:color_ramp", "input": "mottle", "params": { "stops": ["#1a1f26", "#232a33", "#2e3742"] } }
+    },
+    "output": { "albedo": "iron" } },
+  "outputs": { "albedo": "assets/kit_materials/dark_iron.png" } }

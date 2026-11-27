@@ -1,0 +1,324 @@
+{
+  "category": "Vehicles",
+  "format": "kit_piece",
+  "id": "core:steamboat_pilothouse",
+  "label": "Steamboat: Pilothouse (B04)",
+  "parts": [
+    {
+      "at": [
+        0,
+        0,
+        0
+      ],
+      "id": "cabin",
+      "material": "core:cream_panel",
+      "params": {
+        "bevel": 0.06,
+        "size": [
+          2.4,
+          1.75,
+          2.3
+        ]
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        0,
+        0,
+        0
+      ],
+      "id": "skirt",
+      "material": "core:warm_iron",
+      "params": {
+        "size": [
+          2.44,
+          0.14,
+          2.34
+        ]
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        0.1,
+        0.85,
+        0
+      ],
+      "id": "glass",
+      "material": "core:tinted_glass",
+      "params": {
+        "size": [
+          1.9,
+          0.5,
+          2.34
+        ]
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        -0.32,
+        0.83,
+        0
+      ],
+      "id": "mullion_1",
+      "material": "core:cream_panel",
+      "params": {
+        "size": [
+          0.12,
+          0.54,
+          2.36
+        ]
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        0.42,
+        0.83,
+        0
+      ],
+      "id": "mullion_2",
+      "material": "core:cream_panel",
+      "params": {
+        "size": [
+          0.12,
+          0.54,
+          2.36
+        ]
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        0,
+        0.852,
+        0
+      ],
+      "id": "front_glass",
+      "material": "core:tinted_glass",
+      "params": {
+        "size": [
+          2.44,
+          0.496,
+          1.5
+        ]
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        0,
+        0.8,
+        0
+      ],
+      "id": "sill",
+      "material": "core:brass_painted",
+      "params": {
+        "size": [
+          2.46,
+          0.05,
+          2.36
+        ]
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        -0.7,
+        0.1,
+        1.16
+      ],
+      "id": "door",
+      "material": "core:painted_oak",
+      "params": {
+        "size": [
+          0.6,
+          1.3,
+          0.04
+        ]
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        -0.7,
+        0.1,
+        -1.16
+      ],
+      "id": "door_r",
+      "material": "core:painted_oak",
+      "params": {
+        "size": [
+          0.6,
+          1.3,
+          0.04
+        ]
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        -0.48,
+        0.7,
+        1.19
+      ],
+      "id": "knob",
+      "material": "core:brass_painted",
+      "params": {
+        "size": [
+          0.06,
+          0.06,
+          0.04
+        ]
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        0,
+        1.75,
+        0
+      ],
+      "id": "roof",
+      "material": "core:roof_slate",
+      "params": {
+        "bevel": 0.04,
+        "size": [
+          2.8,
+          0.14,
+          2.7
+        ]
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        0,
+        1.72,
+        0
+      ],
+      "id": "roof_trim",
+      "material": "core:brass_painted",
+      "params": {
+        "size": [
+          2.84,
+          0.05,
+          2.74
+        ]
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        0,
+        1.89,
+        0
+      ],
+      "id": "roof_top",
+      "material": "core:roof_slate",
+      "params": {
+        "size": [
+          2.4,
+          0.1,
+          2.3
+        ]
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        0,
+        1.99,
+        0
+      ],
+      "id": "vent",
+      "material": "core:brass_painted",
+      "params": {
+        "height": 0.14,
+        "radius": 0.22,
+        "sides": 10,
+        "top_radius": 0.16
+      },
+      "primitive": "core:cylinder"
+    },
+    {
+      "at": [
+        0,
+        2.13,
+        0
+      ],
+      "id": "vent_cap",
+      "material": "core:warm_iron",
+      "params": {
+        "height": 0.06,
+        "radius": 0.18,
+        "sides": 10
+      },
+      "primitive": "core:cylinder"
+    },
+    {
+      "at": [
+        -1.28,
+        1.25,
+        0.9
+      ],
+      "id": "lamp_arm",
+      "material": "core:warm_iron",
+      "params": {
+        "size": [
+          0.18,
+          0.05,
+          0.05
+        ]
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        -1.38,
+        1.05,
+        0.9
+      ],
+      "id": "lamp",
+      "material": "core:lantern_glass",
+      "params": {
+        "size": [
+          0.16,
+          0.24,
+          0.16
+        ]
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        -1.38,
+        1.29,
+        0.9
+      ],
+      "id": "lamp_cap",
+      "material": "core:brass_painted",
+      "params": {
+        "height": 0.1,
+        "radius": 0.13,
+        "sides": 4,
+        "top_radius": 0
+      },
+      "primitive": "core:cylinder"
+    }
+  ],
+  "sockets": [
+    {
+      "at": [
+        0,
+        0,
+        0
+      ],
+      "facing": "-y",
+      "id": "base"
+    }
+  ],
+  "version": 1
+}

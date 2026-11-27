@@ -1,0 +1,352 @@
+{
+  "category": "Camp",
+  "connections": {
+    "0": {
+      "rotation": 0,
+      "variant": "straight"
+    },
+    "1": {
+      "rotation": 3,
+      "variant": "end"
+    },
+    "10": {
+      "rotation": 0,
+      "variant": "straight"
+    },
+    "11": {
+      "rotation": 2,
+      "variant": "t"
+    },
+    "12": {
+      "rotation": 1,
+      "variant": "corner"
+    },
+    "13": {
+      "rotation": 1,
+      "variant": "t"
+    },
+    "14": {
+      "rotation": 0,
+      "variant": "t"
+    },
+    "15": {
+      "rotation": 0,
+      "variant": "cross"
+    },
+    "2": {
+      "rotation": 0,
+      "variant": "end"
+    },
+    "3": {
+      "rotation": 3,
+      "variant": "corner"
+    },
+    "4": {
+      "rotation": 1,
+      "variant": "end"
+    },
+    "5": {
+      "rotation": 1,
+      "variant": "straight"
+    },
+    "6": {
+      "rotation": 0,
+      "variant": "corner"
+    },
+    "7": {
+      "rotation": 3,
+      "variant": "t"
+    },
+    "8": {
+      "rotation": 2,
+      "variant": "end"
+    },
+    "9": {
+      "rotation": 2,
+      "variant": "corner"
+    }
+  },
+  "format": "kit",
+  "id": "core:palisade",
+  "params": {
+    "height": {
+      "default": 1.9,
+      "doc": "stake height under the point",
+      "min": 0.5,
+      "type": "number"
+    },
+    "radius": {
+      "default": 0.085,
+      "min": 0.02,
+      "type": "number"
+    },
+    "stake": {
+      "default": "core:bark",
+      "doc": "kit material of the stake shafts",
+      "type": "string"
+    }
+  },
+  "parts": [
+    {
+      "at": [
+        0.5,
+        0,
+        0.5
+      ],
+      "id": "post",
+      "material": "$stake",
+      "params": {
+        "height": "$height",
+        "radius": "$radius*1.15"
+      },
+      "piece": "core:sharpened_stake"
+    },
+    {
+      "at": [
+        0.5,
+        0,
+        0.5
+      ],
+      "id": "arm_n",
+      "material": "$stake",
+      "params": {
+        "height": "$height",
+        "radius": "$radius"
+      },
+      "piece": "core:stake_row",
+      "rot": [
+        0,
+        90,
+        0
+      ]
+    },
+    {
+      "at": [
+        0.5,
+        0,
+        0.5
+      ],
+      "id": "arm_e",
+      "material": "$stake",
+      "params": {
+        "height": "$height",
+        "radius": "$radius"
+      },
+      "piece": "core:stake_row",
+      "rot": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "at": [
+        0.5,
+        0,
+        0.5
+      ],
+      "id": "arm_s",
+      "material": "$stake",
+      "params": {
+        "height": "$height",
+        "radius": "$radius"
+      },
+      "piece": "core:stake_row",
+      "rot": [
+        0,
+        -90,
+        0
+      ]
+    },
+    {
+      "at": [
+        0.5,
+        0,
+        0.5
+      ],
+      "id": "arm_w",
+      "material": "$stake",
+      "params": {
+        "height": "$height",
+        "radius": "$radius"
+      },
+      "piece": "core:stake_row",
+      "rot": [
+        0,
+        180,
+        0
+      ]
+    }
+  ],
+  "variants": {
+    "corner": {
+      "remove": [
+        "arm_n",
+        "arm_w"
+      ]
+    },
+    "cross": {},
+    "end": {
+      "remove": [
+        "arm_n",
+        "arm_s",
+        "arm_w"
+      ]
+    },
+    "gate": {
+      "add": [
+        {
+          "at": [
+            0.13,
+            0,
+            0.5
+          ],
+          "id": "gate_post",
+          "material": "$stake",
+          "params": {
+            "height": "$height+0.5",
+            "radius": 0.12,
+            "tip": 0.34
+          },
+          "piece": "core:sharpened_stake"
+        },
+        {
+          "at": [
+            0.13,
+            "$height+0.02",
+            0.5
+          ],
+          "id": "lash",
+          "material": "core:rope",
+          "params": {
+            "height": 0.1,
+            "radius": 0.14,
+            "sides": 7
+          },
+          "primitive": "core:cylinder"
+        },
+        {
+          "at": [
+            0.87,
+            0,
+            0.5
+          ],
+          "id": "gate_post_2",
+          "material": "$stake",
+          "params": {
+            "height": "$height+0.5",
+            "radius": 0.12,
+            "tip": 0.34
+          },
+          "piece": "core:sharpened_stake",
+          "rot": [
+            0,
+            15,
+            0
+          ]
+        },
+        {
+          "at": [
+            0.87,
+            "$height+0.02",
+            0.5
+          ],
+          "id": "lash_2",
+          "material": "core:rope",
+          "params": {
+            "height": 0.1,
+            "radius": 0.14,
+            "sides": 7
+          },
+          "primitive": "core:cylinder"
+        },
+        {
+          "at": [
+            0.02,
+            "$height+0.12",
+            0.5
+          ],
+          "id": "lintel",
+          "material": "$stake",
+          "params": {
+            "height": 0.96,
+            "radius": 0.085,
+            "sides": 7,
+            "smooth": true
+          },
+          "primitive": "core:cylinder",
+          "rot": [
+            90.0,
+            90.0,
+            0
+          ]
+        },
+        {
+          "at": [
+            0.36,
+            "$height-0.38",
+            0.5
+          ],
+          "id": "rag",
+          "material": "core:wool_red",
+          "params": {
+            "size": [
+              0.34,
+              0.5,
+              0.025
+            ],
+            "wobble": 0.01
+          },
+          "primitive": "core:box",
+          "rot": [
+            0,
+            0,
+            4
+          ]
+        },
+        {
+          "at": [
+            0.29,
+            "$height-0.55",
+            0.5
+          ],
+          "id": "rag_tail",
+          "material": "core:wool_red",
+          "params": {
+            "size": [
+              0.14,
+              0.18,
+              0.026
+            ],
+            "wobble": 0.01
+          },
+          "primitive": "core:box",
+          "rot": [
+            0,
+            0,
+            -6
+          ]
+        }
+      ],
+      "remove": [
+        "post",
+        "arm_n",
+        "arm_e",
+        "arm_s",
+        "arm_w"
+      ]
+    },
+    "straight": {
+      "remove": [
+        "arm_n",
+        "arm_s"
+      ]
+    },
+    "t": {
+      "remove": [
+        "arm_n"
+      ]
+    }
+  },
+  "version": 1
+}

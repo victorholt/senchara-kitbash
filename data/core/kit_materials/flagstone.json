@@ -1,0 +1,14 @@
+{ "format": "kit_material", "version": 1, "id": "core:flagstone", "texel_density": 512, "roughness": 0.9,
+  "recipe": {
+    "nodes": {
+      "cells":  { "node": "core:cells", "params": { "scale": [3, 3], "jitter": 0.6, "output": "cell", "seed": 71 } },
+      "tone":   { "node": "core:color_ramp", "input": "cells", "params": { "stops": ["#a99d8a", "#b5a995", "#c0b39d", "#cabda7"] } },
+      "edge":   { "node": "core:cells", "params": { "scale": [3, 3], "jitter": 0.6, "output": "edge", "width": 0.04, "seed": 71 } },
+      "joint":  { "node": "core:color_ramp", "input": "edge", "params": { "stops": ["#4a443b", "#cfc8ba", "#ffffff"] } },
+      "stone":  { "node": "core:blend", "inputs": ["tone", "joint"], "params": { "mode": "multiply", "amount": 1 } },
+      "grit":   { "node": "core:noise", "params": { "scale": [8, 8], "octaves": 4, "persistence": 0.6, "seed": 72 } },
+      "speck":  { "node": "core:color_ramp", "input": "grit", "params": { "stops": ["#d0cbc2", "#efebe4", "#ffffff"] } },
+      "out":    { "node": "core:blend", "inputs": ["stone", "speck"], "params": { "mode": "multiply", "amount": 1 } }
+    },
+    "output": { "albedo": "out" } },
+  "outputs": { "albedo": "assets/kit_materials/flagstone.png" } }

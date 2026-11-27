@@ -1,0 +1,2223 @@
+{
+  "category": "Buildings",
+  "format": "kit",
+  "id": "core:greenhouse",
+  "outputs": {
+    "base": "assets/kit/greenhouse.glb"
+  },
+  "parts": [
+    {
+      "at": [
+        3.0,
+        0,
+        0.12
+      ],
+      "id": "knee_n",
+      "material": "core:workshop_stone",
+      "params": {
+        "bevel": 0.02,
+        "size": [
+          5.92,
+          0.39,
+          0.22
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        3.0,
+        0.39,
+        0.12
+      ],
+      "id": "knee_cap_n",
+      "material": "core:workshop_stone",
+      "params": {
+        "bevel": 0.015,
+        "size": [
+          5.98,
+          0.07,
+          0.24
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        3.0,
+        0.45,
+        0.12
+      ],
+      "id": "rail_n_0",
+      "material": "core:dark_iron",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          5.76,
+          0.05,
+          0.05
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        3.0,
+        1.55,
+        0.12
+      ],
+      "id": "rail_n_1",
+      "material": "core:dark_iron",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          5.76,
+          0.05,
+          0.05
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        3.0,
+        1.9,
+        0.12
+      ],
+      "id": "rail_n_2",
+      "material": "core:dark_iron",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          5.76,
+          0.05,
+          0.05
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        3.0,
+        0.47,
+        0.12
+      ],
+      "id": "pane_n",
+      "material": "core:glass_pane",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          5.74,
+          1.43,
+          0.02
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        0.12,
+        0.45,
+        0.12
+      ],
+      "id": "post_n_0",
+      "material": "core:dark_iron",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.08,
+          1.5,
+          0.08
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        0.6,
+        0.45,
+        0.12
+      ],
+      "id": "mullion_n_0",
+      "material": "core:dark_iron",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.035,
+          1.45,
+          0.035
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        0.6,
+        1.95,
+        0.12
+      ],
+      "id": "crest_n_0",
+      "material": "core:dark_iron",
+      "params": {
+        "height": 0.12,
+        "radius": 0.025,
+        "sides": 4,
+        "smooth": true,
+        "top_radius": 0.0
+      },
+      "primitive": "core:cylinder"
+    },
+    {
+      "at": [
+        1.08,
+        0.45,
+        0.12
+      ],
+      "id": "post_n_1",
+      "material": "core:dark_iron",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.08,
+          1.5,
+          0.08
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        1.56,
+        0.45,
+        0.12
+      ],
+      "id": "mullion_n_1",
+      "material": "core:dark_iron",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.035,
+          1.45,
+          0.035
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        1.56,
+        1.95,
+        0.12
+      ],
+      "id": "crest_n_1",
+      "material": "core:dark_iron",
+      "params": {
+        "height": 0.12,
+        "radius": 0.025,
+        "sides": 4,
+        "smooth": true,
+        "top_radius": 0.0
+      },
+      "primitive": "core:cylinder"
+    },
+    {
+      "at": [
+        2.04,
+        0.45,
+        0.12
+      ],
+      "id": "post_n_2",
+      "material": "core:dark_iron",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.08,
+          1.5,
+          0.08
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        2.52,
+        0.45,
+        0.12
+      ],
+      "id": "mullion_n_2",
+      "material": "core:dark_iron",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.035,
+          1.45,
+          0.035
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        2.52,
+        1.95,
+        0.12
+      ],
+      "id": "crest_n_2",
+      "material": "core:dark_iron",
+      "params": {
+        "height": 0.12,
+        "radius": 0.025,
+        "sides": 4,
+        "smooth": true,
+        "top_radius": 0.0
+      },
+      "primitive": "core:cylinder"
+    },
+    {
+      "at": [
+        3.0,
+        0.45,
+        0.12
+      ],
+      "id": "post_n_3",
+      "material": "core:dark_iron",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.08,
+          1.5,
+          0.08
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        3.48,
+        0.45,
+        0.12
+      ],
+      "id": "mullion_n_3",
+      "material": "core:dark_iron",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.035,
+          1.45,
+          0.035
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        3.48,
+        1.95,
+        0.12
+      ],
+      "id": "crest_n_3",
+      "material": "core:dark_iron",
+      "params": {
+        "height": 0.12,
+        "radius": 0.025,
+        "sides": 4,
+        "smooth": true,
+        "top_radius": 0.0
+      },
+      "primitive": "core:cylinder"
+    },
+    {
+      "at": [
+        3.96,
+        0.45,
+        0.12
+      ],
+      "id": "post_n_4",
+      "material": "core:dark_iron",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.08,
+          1.5,
+          0.08
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        4.44,
+        0.45,
+        0.12
+      ],
+      "id": "mullion_n_4",
+      "material": "core:dark_iron",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.035,
+          1.45,
+          0.035
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        4.44,
+        1.95,
+        0.12
+      ],
+      "id": "crest_n_4",
+      "material": "core:dark_iron",
+      "params": {
+        "height": 0.12,
+        "radius": 0.025,
+        "sides": 4,
+        "smooth": true,
+        "top_radius": 0.0
+      },
+      "primitive": "core:cylinder"
+    },
+    {
+      "at": [
+        4.92,
+        0.45,
+        0.12
+      ],
+      "id": "post_n_5",
+      "material": "core:dark_iron",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.08,
+          1.5,
+          0.08
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        5.4,
+        0.45,
+        0.12
+      ],
+      "id": "mullion_n_5",
+      "material": "core:dark_iron",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.035,
+          1.45,
+          0.035
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        5.4,
+        1.95,
+        0.12
+      ],
+      "id": "crest_n_5",
+      "material": "core:dark_iron",
+      "params": {
+        "height": 0.12,
+        "radius": 0.025,
+        "sides": 4,
+        "smooth": true,
+        "top_radius": 0.0
+      },
+      "primitive": "core:cylinder"
+    },
+    {
+      "at": [
+        5.88,
+        0.45,
+        0.12
+      ],
+      "id": "post_n_6",
+      "material": "core:dark_iron",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.08,
+          1.5,
+          0.08
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        3.0,
+        0,
+        4.88
+      ],
+      "id": "knee_s",
+      "material": "core:workshop_stone",
+      "params": {
+        "bevel": 0.02,
+        "size": [
+          5.92,
+          0.39,
+          0.22
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        3.0,
+        0.39,
+        4.88
+      ],
+      "id": "knee_cap_s",
+      "material": "core:workshop_stone",
+      "params": {
+        "bevel": 0.015,
+        "size": [
+          5.98,
+          0.07,
+          0.24
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        3.0,
+        0.45,
+        4.88
+      ],
+      "id": "rail_s_0",
+      "material": "core:dark_iron",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          5.76,
+          0.05,
+          0.05
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        3.0,
+        1.55,
+        4.88
+      ],
+      "id": "rail_s_1",
+      "material": "core:dark_iron",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          5.76,
+          0.05,
+          0.05
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        3.0,
+        1.9,
+        4.88
+      ],
+      "id": "rail_s_2",
+      "material": "core:dark_iron",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          5.76,
+          0.05,
+          0.05
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        3.0,
+        0.47,
+        4.88
+      ],
+      "id": "pane_s",
+      "material": "core:glass_pane",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          5.74,
+          1.43,
+          0.02
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        0.12,
+        0.45,
+        4.88
+      ],
+      "id": "post_s_0",
+      "material": "core:dark_iron",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.08,
+          1.5,
+          0.08
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        0.6,
+        0.45,
+        4.88
+      ],
+      "id": "mullion_s_0",
+      "material": "core:dark_iron",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.035,
+          1.45,
+          0.035
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        0.6,
+        1.95,
+        4.88
+      ],
+      "id": "crest_s_0",
+      "material": "core:dark_iron",
+      "params": {
+        "height": 0.12,
+        "radius": 0.025,
+        "sides": 4,
+        "smooth": true,
+        "top_radius": 0.0
+      },
+      "primitive": "core:cylinder"
+    },
+    {
+      "at": [
+        1.08,
+        0.45,
+        4.88
+      ],
+      "id": "post_s_1",
+      "material": "core:dark_iron",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.08,
+          1.5,
+          0.08
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        1.56,
+        0.45,
+        4.88
+      ],
+      "id": "mullion_s_1",
+      "material": "core:dark_iron",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.035,
+          1.45,
+          0.035
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        1.56,
+        1.95,
+        4.88
+      ],
+      "id": "crest_s_1",
+      "material": "core:dark_iron",
+      "params": {
+        "height": 0.12,
+        "radius": 0.025,
+        "sides": 4,
+        "smooth": true,
+        "top_radius": 0.0
+      },
+      "primitive": "core:cylinder"
+    },
+    {
+      "at": [
+        2.04,
+        0.45,
+        4.88
+      ],
+      "id": "post_s_2",
+      "material": "core:dark_iron",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.08,
+          1.5,
+          0.08
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        2.52,
+        0.45,
+        4.88
+      ],
+      "id": "mullion_s_2",
+      "material": "core:dark_iron",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.035,
+          1.45,
+          0.035
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        2.52,
+        1.95,
+        4.88
+      ],
+      "id": "crest_s_2",
+      "material": "core:dark_iron",
+      "params": {
+        "height": 0.12,
+        "radius": 0.025,
+        "sides": 4,
+        "smooth": true,
+        "top_radius": 0.0
+      },
+      "primitive": "core:cylinder"
+    },
+    {
+      "at": [
+        3.0,
+        0.45,
+        4.88
+      ],
+      "id": "post_s_3",
+      "material": "core:dark_iron",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.08,
+          1.5,
+          0.08
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        3.48,
+        0.45,
+        4.88
+      ],
+      "id": "mullion_s_3",
+      "material": "core:dark_iron",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.035,
+          1.45,
+          0.035
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        3.48,
+        1.95,
+        4.88
+      ],
+      "id": "crest_s_3",
+      "material": "core:dark_iron",
+      "params": {
+        "height": 0.12,
+        "radius": 0.025,
+        "sides": 4,
+        "smooth": true,
+        "top_radius": 0.0
+      },
+      "primitive": "core:cylinder"
+    },
+    {
+      "at": [
+        3.96,
+        0.45,
+        4.88
+      ],
+      "id": "post_s_4",
+      "material": "core:dark_iron",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.08,
+          1.5,
+          0.08
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        4.44,
+        0.45,
+        4.88
+      ],
+      "id": "mullion_s_4",
+      "material": "core:dark_iron",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.035,
+          1.45,
+          0.035
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        4.44,
+        1.95,
+        4.88
+      ],
+      "id": "crest_s_4",
+      "material": "core:dark_iron",
+      "params": {
+        "height": 0.12,
+        "radius": 0.025,
+        "sides": 4,
+        "smooth": true,
+        "top_radius": 0.0
+      },
+      "primitive": "core:cylinder"
+    },
+    {
+      "at": [
+        4.92,
+        0.45,
+        4.88
+      ],
+      "id": "post_s_5",
+      "material": "core:dark_iron",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.08,
+          1.5,
+          0.08
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        5.4,
+        0.45,
+        4.88
+      ],
+      "id": "mullion_s_5",
+      "material": "core:dark_iron",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.035,
+          1.45,
+          0.035
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        5.4,
+        1.95,
+        4.88
+      ],
+      "id": "crest_s_5",
+      "material": "core:dark_iron",
+      "params": {
+        "height": 0.12,
+        "radius": 0.025,
+        "sides": 4,
+        "smooth": true,
+        "top_radius": 0.0
+      },
+      "primitive": "core:cylinder"
+    },
+    {
+      "at": [
+        5.88,
+        0.45,
+        4.88
+      ],
+      "id": "post_s_6",
+      "material": "core:dark_iron",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.08,
+          1.5,
+          0.08
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        5.88,
+        0,
+        2.5
+      ],
+      "id": "knee_e",
+      "material": "core:workshop_stone",
+      "params": {
+        "bevel": 0.02,
+        "size": [
+          0.22,
+          0.39,
+          4.92
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        5.88,
+        0.39,
+        2.5
+      ],
+      "id": "knee_cap_e",
+      "material": "core:workshop_stone",
+      "params": {
+        "bevel": 0.015,
+        "size": [
+          0.24,
+          0.07,
+          4.98
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        5.88,
+        0.45,
+        2.5
+      ],
+      "id": "rail_e_0",
+      "material": "core:dark_iron",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.05,
+          0.05,
+          4.76
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        5.88,
+        1.55,
+        2.5
+      ],
+      "id": "rail_e_1",
+      "material": "core:dark_iron",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.05,
+          0.05,
+          4.76
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        5.88,
+        1.9,
+        2.5
+      ],
+      "id": "rail_e_2",
+      "material": "core:dark_iron",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.05,
+          0.05,
+          4.76
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        5.88,
+        0.47,
+        2.5
+      ],
+      "id": "pane_e",
+      "material": "core:glass_pane",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.02,
+          1.43,
+          4.74
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        5.88,
+        0.45,
+        0.12
+      ],
+      "id": "post_e_0",
+      "material": "core:dark_iron",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.08,
+          1.5,
+          0.08
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        5.88,
+        0.45,
+        0.596
+      ],
+      "id": "mullion_e_0",
+      "material": "core:dark_iron",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.035,
+          1.45,
+          0.035
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        5.88,
+        1.95,
+        0.596
+      ],
+      "id": "crest_e_0",
+      "material": "core:dark_iron",
+      "params": {
+        "height": 0.12,
+        "radius": 0.025,
+        "sides": 4,
+        "smooth": true,
+        "top_radius": 0.0
+      },
+      "primitive": "core:cylinder"
+    },
+    {
+      "at": [
+        5.88,
+        0.45,
+        1.072
+      ],
+      "id": "post_e_1",
+      "material": "core:dark_iron",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.08,
+          1.5,
+          0.08
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        5.88,
+        0.45,
+        1.548
+      ],
+      "id": "mullion_e_1",
+      "material": "core:dark_iron",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.035,
+          1.45,
+          0.035
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        5.88,
+        1.95,
+        1.548
+      ],
+      "id": "crest_e_1",
+      "material": "core:dark_iron",
+      "params": {
+        "height": 0.12,
+        "radius": 0.025,
+        "sides": 4,
+        "smooth": true,
+        "top_radius": 0.0
+      },
+      "primitive": "core:cylinder"
+    },
+    {
+      "at": [
+        5.88,
+        0.45,
+        2.024
+      ],
+      "id": "post_e_2",
+      "material": "core:dark_iron",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.08,
+          1.5,
+          0.08
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        5.88,
+        0.45,
+        2.5
+      ],
+      "id": "mullion_e_2",
+      "material": "core:dark_iron",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.035,
+          1.45,
+          0.035
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        5.88,
+        1.95,
+        2.5
+      ],
+      "id": "crest_e_2",
+      "material": "core:dark_iron",
+      "params": {
+        "height": 0.12,
+        "radius": 0.025,
+        "sides": 4,
+        "smooth": true,
+        "top_radius": 0.0
+      },
+      "primitive": "core:cylinder"
+    },
+    {
+      "at": [
+        5.88,
+        0.45,
+        2.976
+      ],
+      "id": "post_e_3",
+      "material": "core:dark_iron",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.08,
+          1.5,
+          0.08
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        5.88,
+        0.45,
+        3.452
+      ],
+      "id": "mullion_e_3",
+      "material": "core:dark_iron",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.035,
+          1.45,
+          0.035
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        5.88,
+        1.95,
+        3.452
+      ],
+      "id": "crest_e_3",
+      "material": "core:dark_iron",
+      "params": {
+        "height": 0.12,
+        "radius": 0.025,
+        "sides": 4,
+        "smooth": true,
+        "top_radius": 0.0
+      },
+      "primitive": "core:cylinder"
+    },
+    {
+      "at": [
+        5.88,
+        0.45,
+        3.928
+      ],
+      "id": "post_e_4",
+      "material": "core:dark_iron",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.08,
+          1.5,
+          0.08
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        5.88,
+        0.45,
+        4.404
+      ],
+      "id": "mullion_e_4",
+      "material": "core:dark_iron",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.035,
+          1.45,
+          0.035
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        5.88,
+        1.95,
+        4.404
+      ],
+      "id": "crest_e_4",
+      "material": "core:dark_iron",
+      "params": {
+        "height": 0.12,
+        "radius": 0.025,
+        "sides": 4,
+        "smooth": true,
+        "top_radius": 0.0
+      },
+      "primitive": "core:cylinder"
+    },
+    {
+      "at": [
+        5.88,
+        0.45,
+        4.88
+      ],
+      "id": "post_e_5",
+      "material": "core:dark_iron",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.08,
+          1.5,
+          0.08
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        0.12,
+        0,
+        1.06
+      ],
+      "id": "knee_wa",
+      "material": "core:workshop_stone",
+      "params": {
+        "bevel": 0.02,
+        "size": [
+          0.22,
+          0.39,
+          2.04
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        0.12,
+        0.39,
+        1.06
+      ],
+      "id": "knee_cap_wa",
+      "material": "core:workshop_stone",
+      "params": {
+        "bevel": 0.015,
+        "size": [
+          0.24,
+          0.07,
+          2.1
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        0.12,
+        0.45,
+        1.06
+      ],
+      "id": "rail_wa_0",
+      "material": "core:dark_iron",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.05,
+          0.05,
+          1.88
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        0.12,
+        1.55,
+        1.06
+      ],
+      "id": "rail_wa_1",
+      "material": "core:dark_iron",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.05,
+          0.05,
+          1.88
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        0.12,
+        1.9,
+        1.06
+      ],
+      "id": "rail_wa_2",
+      "material": "core:dark_iron",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.05,
+          0.05,
+          1.88
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        0.12,
+        0.47,
+        1.06
+      ],
+      "id": "pane_wa",
+      "material": "core:glass_pane",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.02,
+          1.43,
+          1.86
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        0.12,
+        0.45,
+        0.12
+      ],
+      "id": "post_wa_0",
+      "material": "core:dark_iron",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.08,
+          1.5,
+          0.08
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        0.12,
+        0.45,
+        0.59
+      ],
+      "id": "mullion_wa_0",
+      "material": "core:dark_iron",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.035,
+          1.45,
+          0.035
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        0.12,
+        1.95,
+        0.59
+      ],
+      "id": "crest_wa_0",
+      "material": "core:dark_iron",
+      "params": {
+        "height": 0.12,
+        "radius": 0.025,
+        "sides": 4,
+        "smooth": true,
+        "top_radius": 0.0
+      },
+      "primitive": "core:cylinder"
+    },
+    {
+      "at": [
+        0.12,
+        0.45,
+        1.06
+      ],
+      "id": "post_wa_1",
+      "material": "core:dark_iron",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.08,
+          1.5,
+          0.08
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        0.12,
+        0.45,
+        1.53
+      ],
+      "id": "mullion_wa_1",
+      "material": "core:dark_iron",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.035,
+          1.45,
+          0.035
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        0.12,
+        1.95,
+        1.53
+      ],
+      "id": "crest_wa_1",
+      "material": "core:dark_iron",
+      "params": {
+        "height": 0.12,
+        "radius": 0.025,
+        "sides": 4,
+        "smooth": true,
+        "top_radius": 0.0
+      },
+      "primitive": "core:cylinder"
+    },
+    {
+      "at": [
+        0.12,
+        0.45,
+        2.0
+      ],
+      "id": "post_wa_2",
+      "material": "core:dark_iron",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.08,
+          1.5,
+          0.08
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        0.12,
+        0,
+        3.94
+      ],
+      "id": "knee_wb",
+      "material": "core:workshop_stone",
+      "params": {
+        "bevel": 0.02,
+        "size": [
+          0.22,
+          0.39,
+          2.04
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        0.12,
+        0.39,
+        3.94
+      ],
+      "id": "knee_cap_wb",
+      "material": "core:workshop_stone",
+      "params": {
+        "bevel": 0.015,
+        "size": [
+          0.24,
+          0.07,
+          2.1
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        0.12,
+        0.45,
+        3.94
+      ],
+      "id": "rail_wb_0",
+      "material": "core:dark_iron",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.05,
+          0.05,
+          1.88
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        0.12,
+        1.55,
+        3.94
+      ],
+      "id": "rail_wb_1",
+      "material": "core:dark_iron",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.05,
+          0.05,
+          1.88
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        0.12,
+        1.9,
+        3.94
+      ],
+      "id": "rail_wb_2",
+      "material": "core:dark_iron",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.05,
+          0.05,
+          1.88
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        0.12,
+        0.47,
+        3.94
+      ],
+      "id": "pane_wb",
+      "material": "core:glass_pane",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.02,
+          1.43,
+          1.86
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        0.12,
+        0.45,
+        3.0
+      ],
+      "id": "post_wb_0",
+      "material": "core:dark_iron",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.08,
+          1.5,
+          0.08
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        0.12,
+        0.45,
+        3.47
+      ],
+      "id": "mullion_wb_0",
+      "material": "core:dark_iron",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.035,
+          1.45,
+          0.035
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        0.12,
+        1.95,
+        3.47
+      ],
+      "id": "crest_wb_0",
+      "material": "core:dark_iron",
+      "params": {
+        "height": 0.12,
+        "radius": 0.025,
+        "sides": 4,
+        "smooth": true,
+        "top_radius": 0.0
+      },
+      "primitive": "core:cylinder"
+    },
+    {
+      "at": [
+        0.12,
+        0.45,
+        3.94
+      ],
+      "id": "post_wb_1",
+      "material": "core:dark_iron",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.08,
+          1.5,
+          0.08
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        0.12,
+        0.45,
+        4.41
+      ],
+      "id": "mullion_wb_1",
+      "material": "core:dark_iron",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.035,
+          1.45,
+          0.035
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        0.12,
+        1.95,
+        4.41
+      ],
+      "id": "crest_wb_1",
+      "material": "core:dark_iron",
+      "params": {
+        "height": 0.12,
+        "radius": 0.025,
+        "sides": 4,
+        "smooth": true,
+        "top_radius": 0.0
+      },
+      "primitive": "core:cylinder"
+    },
+    {
+      "at": [
+        0.12,
+        0.45,
+        4.88
+      ],
+      "id": "post_wb_2",
+      "material": "core:dark_iron",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.08,
+          1.5,
+          0.08
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        0.12,
+        0,
+        0.12
+      ],
+      "id": "corner_post_0",
+      "material": "core:dark_iron",
+      "params": {
+        "bevel": 0.015,
+        "size": [
+          0.12,
+          2.0,
+          0.12
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        0.12,
+        2.0,
+        0.12
+      ],
+      "id": "finial_0",
+      "material": "core:dark_iron",
+      "params": {
+        "profile": [
+          [
+            0.08,
+            0
+          ],
+          [
+            0.08,
+            0.03
+          ],
+          [
+            0.04,
+            0.05
+          ],
+          [
+            0.07,
+            0.1
+          ],
+          [
+            0.05,
+            0.15
+          ],
+          [
+            0.0,
+            0.24
+          ]
+        ],
+        "sides": 8,
+        "smooth": true
+      },
+      "primitive": "core:lathe"
+    },
+    {
+      "at": [
+        5.88,
+        0,
+        0.12
+      ],
+      "id": "corner_post_1",
+      "material": "core:dark_iron",
+      "params": {
+        "bevel": 0.015,
+        "size": [
+          0.12,
+          2.0,
+          0.12
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        5.88,
+        2.0,
+        0.12
+      ],
+      "id": "finial_1",
+      "material": "core:dark_iron",
+      "params": {
+        "profile": [
+          [
+            0.08,
+            0
+          ],
+          [
+            0.08,
+            0.03
+          ],
+          [
+            0.04,
+            0.05
+          ],
+          [
+            0.07,
+            0.1
+          ],
+          [
+            0.05,
+            0.15
+          ],
+          [
+            0.0,
+            0.24
+          ]
+        ],
+        "sides": 8,
+        "smooth": true
+      },
+      "primitive": "core:lathe"
+    },
+    {
+      "at": [
+        0.12,
+        0,
+        4.88
+      ],
+      "id": "corner_post_2",
+      "material": "core:dark_iron",
+      "params": {
+        "bevel": 0.015,
+        "size": [
+          0.12,
+          2.0,
+          0.12
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        0.12,
+        2.0,
+        4.88
+      ],
+      "id": "finial_2",
+      "material": "core:dark_iron",
+      "params": {
+        "profile": [
+          [
+            0.08,
+            0
+          ],
+          [
+            0.08,
+            0.03
+          ],
+          [
+            0.04,
+            0.05
+          ],
+          [
+            0.07,
+            0.1
+          ],
+          [
+            0.05,
+            0.15
+          ],
+          [
+            0.0,
+            0.24
+          ]
+        ],
+        "sides": 8,
+        "smooth": true
+      },
+      "primitive": "core:lathe"
+    },
+    {
+      "at": [
+        5.88,
+        0,
+        4.88
+      ],
+      "id": "corner_post_3",
+      "material": "core:dark_iron",
+      "params": {
+        "bevel": 0.015,
+        "size": [
+          0.12,
+          2.0,
+          0.12
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        5.88,
+        2.0,
+        4.88
+      ],
+      "id": "finial_3",
+      "material": "core:dark_iron",
+      "params": {
+        "profile": [
+          [
+            0.08,
+            0
+          ],
+          [
+            0.08,
+            0.03
+          ],
+          [
+            0.04,
+            0.05
+          ],
+          [
+            0.07,
+            0.1
+          ],
+          [
+            0.05,
+            0.15
+          ],
+          [
+            0.0,
+            0.24
+          ]
+        ],
+        "sides": 8,
+        "smooth": true
+      },
+      "primitive": "core:lathe"
+    },
+    {
+      "at": [
+        0.12,
+        0,
+        2.0
+      ],
+      "id": "corner_post_4",
+      "material": "core:dark_iron",
+      "params": {
+        "bevel": 0.015,
+        "size": [
+          0.12,
+          2.0,
+          0.12
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        0.12,
+        2.0,
+        2.0
+      ],
+      "id": "finial_4",
+      "material": "core:dark_iron",
+      "params": {
+        "profile": [
+          [
+            0.08,
+            0
+          ],
+          [
+            0.08,
+            0.03
+          ],
+          [
+            0.04,
+            0.05
+          ],
+          [
+            0.07,
+            0.1
+          ],
+          [
+            0.05,
+            0.15
+          ],
+          [
+            0.0,
+            0.24
+          ]
+        ],
+        "sides": 8,
+        "smooth": true
+      },
+      "primitive": "core:lathe"
+    },
+    {
+      "at": [
+        0.12,
+        0,
+        3.0
+      ],
+      "id": "corner_post_5",
+      "material": "core:dark_iron",
+      "params": {
+        "bevel": 0.015,
+        "size": [
+          0.12,
+          2.0,
+          0.12
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        0.12,
+        2.0,
+        3.0
+      ],
+      "id": "finial_5",
+      "material": "core:dark_iron",
+      "params": {
+        "profile": [
+          [
+            0.08,
+            0
+          ],
+          [
+            0.08,
+            0.03
+          ],
+          [
+            0.04,
+            0.05
+          ],
+          [
+            0.07,
+            0.1
+          ],
+          [
+            0.05,
+            0.15
+          ],
+          [
+            0.0,
+            0.24
+          ]
+        ],
+        "sides": 8,
+        "smooth": true
+      },
+      "primitive": "core:lathe"
+    },
+    {
+      "at": [
+        0.12,
+        1.9,
+        2.5
+      ],
+      "id": "door_lintel",
+      "material": "core:dark_iron",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.08,
+          0.08,
+          1.0
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        0.12,
+        0,
+        2.5
+      ],
+      "id": "door_sill",
+      "material": "core:workshop_stone",
+      "params": {
+        "bevel": 0.01,
+        "size": [
+          0.22,
+          0.04,
+          1.0
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box"
+    }
+  ],
+  "version": 1
+}

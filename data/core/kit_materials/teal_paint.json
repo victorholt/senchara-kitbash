@@ -1,0 +1,41 @@
+{
+  "format": "kit_material",
+  "id": "core:teal_paint",
+  "outputs": {
+    "albedo": "assets/kit_materials/teal_paint.png"
+  },
+  "recipe": {
+    "nodes": {
+      "paint": {
+        "input": "wear",
+        "node": "core:color_ramp",
+        "params": {
+          "stops": [
+            "#1d5254",
+            "#28696a",
+            "#33807c",
+            "#4a9690"
+          ]
+        }
+      },
+      "wear": {
+        "node": "core:noise",
+        "params": {
+          "octaves": 4,
+          "persistence": 0.5,
+          "scale": [
+            5,
+            5
+          ],
+          "seed": 4411
+        }
+      }
+    },
+    "output": {
+      "albedo": "paint"
+    }
+  },
+  "roughness": 0.65,
+  "texel_density": 256,
+  "version": 1
+}

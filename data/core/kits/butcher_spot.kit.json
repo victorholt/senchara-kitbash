@@ -1,0 +1,1151 @@
+{
+  "category": "Workstations",
+  "format": "kit",
+  "id": "core:butcher_spot",
+  "outputs": {
+    "base": "assets/kit/butcher_spot.glb"
+  },
+  "parts": [
+    {
+      "at": [
+        0.76,
+        0.28,
+        0.44
+      ],
+      "id": "trunk_stave0",
+      "material": "core:workshop_oak",
+      "params": {
+        "bevel": 0.012,
+        "size": [
+          0.56,
+          0.08,
+          0.2036
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        -0.0,
+        90
+      ]
+    },
+    {
+      "at": [
+        0.7171,
+        0.2688,
+        0.6
+      ],
+      "id": "trunk_stave1",
+      "material": "core:workshop_oak",
+      "params": {
+        "bevel": 0.012,
+        "size": [
+          0.5376,
+          0.08,
+          0.2036
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        -30.0,
+        90
+      ]
+    },
+    {
+      "at": [
+        0.6,
+        0.2576,
+        0.7171
+      ],
+      "id": "trunk_stave2",
+      "material": "core:workshop_oak",
+      "params": {
+        "bevel": 0.012,
+        "size": [
+          0.5152,
+          0.08,
+          0.2036
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        -60.0,
+        90
+      ]
+    },
+    {
+      "at": [
+        0.44,
+        0.28,
+        0.76
+      ],
+      "id": "trunk_stave3",
+      "material": "core:workshop_oak",
+      "params": {
+        "bevel": 0.012,
+        "size": [
+          0.56,
+          0.08,
+          0.2036
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        -90.0,
+        90
+      ]
+    },
+    {
+      "at": [
+        0.28,
+        0.2688,
+        0.7171
+      ],
+      "id": "trunk_stave4",
+      "material": "core:workshop_oak",
+      "params": {
+        "bevel": 0.012,
+        "size": [
+          0.5376,
+          0.08,
+          0.2036
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        -120.0,
+        90
+      ]
+    },
+    {
+      "at": [
+        0.1629,
+        0.2576,
+        0.6
+      ],
+      "id": "trunk_stave5",
+      "material": "core:workshop_oak",
+      "params": {
+        "bevel": 0.012,
+        "size": [
+          0.5152,
+          0.08,
+          0.2036
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        -150.0,
+        90
+      ]
+    },
+    {
+      "at": [
+        0.12,
+        0.28,
+        0.44
+      ],
+      "id": "trunk_stave6",
+      "material": "core:workshop_oak",
+      "params": {
+        "bevel": 0.012,
+        "size": [
+          0.56,
+          0.08,
+          0.2036
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        -180.0,
+        90
+      ]
+    },
+    {
+      "at": [
+        0.1629,
+        0.2688,
+        0.28
+      ],
+      "id": "trunk_stave7",
+      "material": "core:workshop_oak",
+      "params": {
+        "bevel": 0.012,
+        "size": [
+          0.5376,
+          0.08,
+          0.2036
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        -210.0,
+        90
+      ]
+    },
+    {
+      "at": [
+        0.28,
+        0.2576,
+        0.1629
+      ],
+      "id": "trunk_stave8",
+      "material": "core:workshop_oak",
+      "params": {
+        "bevel": 0.012,
+        "size": [
+          0.5152,
+          0.08,
+          0.2036
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        -240.0,
+        90
+      ]
+    },
+    {
+      "at": [
+        0.44,
+        0.28,
+        0.12
+      ],
+      "id": "trunk_stave9",
+      "material": "core:workshop_oak",
+      "params": {
+        "bevel": 0.012,
+        "size": [
+          0.56,
+          0.08,
+          0.2036
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        -270.0,
+        90
+      ]
+    },
+    {
+      "at": [
+        0.6,
+        0.2688,
+        0.1629
+      ],
+      "id": "trunk_stave10",
+      "material": "core:workshop_oak",
+      "params": {
+        "bevel": 0.012,
+        "size": [
+          0.5376,
+          0.08,
+          0.2036
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        -300.0,
+        90
+      ]
+    },
+    {
+      "at": [
+        0.7171,
+        0.2576,
+        0.28
+      ],
+      "id": "trunk_stave11",
+      "material": "core:workshop_oak",
+      "params": {
+        "bevel": 0.012,
+        "size": [
+          0.5152,
+          0.08,
+          0.2036
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        -330.0,
+        90
+      ]
+    },
+    {
+      "at": [
+        0.44,
+        0.0,
+        0.44
+      ],
+      "id": "trunk_core",
+      "material": "core:workshop_walnut",
+      "params": {
+        "height": 0.548,
+        "radius": 0.3,
+        "sides": 12,
+        "smooth": true
+      },
+      "primitive": "core:cylinder"
+    },
+    {
+      "at": [
+        0.44,
+        0.53,
+        0.44
+      ],
+      "id": "trunk_cap",
+      "material": "core:workshop_oak",
+      "params": {
+        "height": 0.03,
+        "radius": 0.33,
+        "sides": 12,
+        "smooth": true
+      },
+      "primitive": "core:cylinder"
+    },
+    {
+      "at": [
+        0.44,
+        0.56,
+        0.44
+      ],
+      "id": "trunk_ring0",
+      "material": "core:workshop_walnut",
+      "params": {
+        "height": 0.002,
+        "radius": 0.2574,
+        "sides": 12,
+        "smooth": true
+      },
+      "primitive": "core:cylinder"
+    },
+    {
+      "at": [
+        0.44,
+        0.56,
+        0.44
+      ],
+      "id": "trunk_ring1",
+      "material": "core:workshop_oak",
+      "params": {
+        "height": 0.004,
+        "radius": 0.2442,
+        "sides": 12,
+        "smooth": true
+      },
+      "primitive": "core:cylinder"
+    },
+    {
+      "at": [
+        0.44,
+        0.56,
+        0.44
+      ],
+      "id": "trunk_ring2",
+      "material": "core:workshop_walnut",
+      "params": {
+        "height": 0.006,
+        "radius": 0.1584,
+        "sides": 12,
+        "smooth": true
+      },
+      "primitive": "core:cylinder"
+    },
+    {
+      "at": [
+        0.44,
+        0.56,
+        0.44
+      ],
+      "id": "trunk_ring3",
+      "material": "core:workshop_oak",
+      "params": {
+        "height": 0.008,
+        "radius": 0.1452,
+        "sides": 12,
+        "smooth": true
+      },
+      "primitive": "core:cylinder"
+    },
+    {
+      "at": [
+        0.44,
+        0.56,
+        0.44
+      ],
+      "id": "trunk_ring4",
+      "material": "core:workshop_walnut",
+      "params": {
+        "height": 0.01,
+        "radius": 0.0528,
+        "sides": 12,
+        "smooth": true
+      },
+      "primitive": "core:cylinder"
+    },
+    {
+      "at": [
+        0.7519,
+        0.0,
+        0.5989
+      ],
+      "id": "trunk_root0",
+      "material": "core:workshop_oak",
+      "params": {
+        "bevel": 0.03,
+        "size": [
+          0.15,
+          0.14,
+          0.11
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        -27.0,
+        0
+      ]
+    },
+    {
+      "at": [
+        0.2811,
+        0.0,
+        0.7519
+      ],
+      "id": "trunk_root1",
+      "material": "core:workshop_oak",
+      "params": {
+        "bevel": 0.03,
+        "size": [
+          0.15,
+          0.14,
+          0.11
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        -117.0,
+        0
+      ]
+    },
+    {
+      "at": [
+        0.1281,
+        0.0,
+        0.2811
+      ],
+      "id": "trunk_root2",
+      "material": "core:workshop_oak",
+      "params": {
+        "bevel": 0.03,
+        "size": [
+          0.15,
+          0.14,
+          0.11
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        -207.0,
+        0
+      ]
+    },
+    {
+      "at": [
+        0.5989,
+        0.0,
+        0.1281
+      ],
+      "id": "trunk_root3",
+      "material": "core:workshop_oak",
+      "params": {
+        "bevel": 0.03,
+        "size": [
+          0.15,
+          0.14,
+          0.11
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        -297.0,
+        0
+      ]
+    },
+    {
+      "at": [
+        0.44,
+        0.1,
+        0.44
+      ],
+      "id": "band0",
+      "material": "core:iron_worn",
+      "params": {
+        "height": 0.06,
+        "radius": 0.365,
+        "sides": 16,
+        "smooth": true
+      },
+      "primitive": "core:cylinder"
+    },
+    {
+      "at": [
+        0.7772,
+        0.13,
+        0.5797
+      ],
+      "id": "band0_rivet0",
+      "material": "core:brass_painted",
+      "params": {
+        "height": 0.012,
+        "radius": 0.014,
+        "sides": 4,
+        "smooth": true
+      },
+      "primitive": "core:cylinder",
+      "rot": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "at": [
+        0.5797,
+        0.13,
+        0.7772
+      ],
+      "id": "band0_rivet1",
+      "material": "core:brass_painted",
+      "params": {
+        "height": 0.012,
+        "radius": 0.014,
+        "sides": 4,
+        "smooth": true
+      },
+      "primitive": "core:cylinder",
+      "rot": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "at": [
+        0.3003,
+        0.13,
+        0.7772
+      ],
+      "id": "band0_rivet2",
+      "material": "core:brass_painted",
+      "params": {
+        "height": 0.012,
+        "radius": 0.014,
+        "sides": 4,
+        "smooth": true
+      },
+      "primitive": "core:cylinder",
+      "rot": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "at": [
+        0.1028,
+        0.13,
+        0.5797
+      ],
+      "id": "band0_rivet3",
+      "material": "core:brass_painted",
+      "params": {
+        "height": 0.012,
+        "radius": 0.014,
+        "sides": 4,
+        "smooth": true
+      },
+      "primitive": "core:cylinder",
+      "rot": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "at": [
+        0.1028,
+        0.13,
+        0.3003
+      ],
+      "id": "band0_rivet4",
+      "material": "core:brass_painted",
+      "params": {
+        "height": 0.012,
+        "radius": 0.014,
+        "sides": 4,
+        "smooth": true
+      },
+      "primitive": "core:cylinder",
+      "rot": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "at": [
+        0.3003,
+        0.13,
+        0.1028
+      ],
+      "id": "band0_rivet5",
+      "material": "core:brass_painted",
+      "params": {
+        "height": 0.012,
+        "radius": 0.014,
+        "sides": 4,
+        "smooth": true
+      },
+      "primitive": "core:cylinder",
+      "rot": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "at": [
+        0.5797,
+        0.13,
+        0.1028
+      ],
+      "id": "band0_rivet6",
+      "material": "core:brass_painted",
+      "params": {
+        "height": 0.012,
+        "radius": 0.014,
+        "sides": 4,
+        "smooth": true
+      },
+      "primitive": "core:cylinder",
+      "rot": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "at": [
+        0.7772,
+        0.13,
+        0.3003
+      ],
+      "id": "band0_rivet7",
+      "material": "core:brass_painted",
+      "params": {
+        "height": 0.012,
+        "radius": 0.014,
+        "sides": 4,
+        "smooth": true
+      },
+      "primitive": "core:cylinder",
+      "rot": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "at": [
+        0.44,
+        0.38,
+        0.44
+      ],
+      "id": "band1",
+      "material": "core:iron_worn",
+      "params": {
+        "height": 0.06,
+        "radius": 0.365,
+        "sides": 16,
+        "smooth": true
+      },
+      "primitive": "core:cylinder"
+    },
+    {
+      "at": [
+        0.7772,
+        0.41,
+        0.5797
+      ],
+      "id": "band1_rivet0",
+      "material": "core:brass_painted",
+      "params": {
+        "height": 0.012,
+        "radius": 0.014,
+        "sides": 4,
+        "smooth": true
+      },
+      "primitive": "core:cylinder",
+      "rot": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "at": [
+        0.5797,
+        0.41,
+        0.7772
+      ],
+      "id": "band1_rivet1",
+      "material": "core:brass_painted",
+      "params": {
+        "height": 0.012,
+        "radius": 0.014,
+        "sides": 4,
+        "smooth": true
+      },
+      "primitive": "core:cylinder",
+      "rot": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "at": [
+        0.3003,
+        0.41,
+        0.7772
+      ],
+      "id": "band1_rivet2",
+      "material": "core:brass_painted",
+      "params": {
+        "height": 0.012,
+        "radius": 0.014,
+        "sides": 4,
+        "smooth": true
+      },
+      "primitive": "core:cylinder",
+      "rot": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "at": [
+        0.1028,
+        0.41,
+        0.5797
+      ],
+      "id": "band1_rivet3",
+      "material": "core:brass_painted",
+      "params": {
+        "height": 0.012,
+        "radius": 0.014,
+        "sides": 4,
+        "smooth": true
+      },
+      "primitive": "core:cylinder",
+      "rot": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "at": [
+        0.1028,
+        0.41,
+        0.3003
+      ],
+      "id": "band1_rivet4",
+      "material": "core:brass_painted",
+      "params": {
+        "height": 0.012,
+        "radius": 0.014,
+        "sides": 4,
+        "smooth": true
+      },
+      "primitive": "core:cylinder",
+      "rot": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "at": [
+        0.3003,
+        0.41,
+        0.1028
+      ],
+      "id": "band1_rivet5",
+      "material": "core:brass_painted",
+      "params": {
+        "height": 0.012,
+        "radius": 0.014,
+        "sides": 4,
+        "smooth": true
+      },
+      "primitive": "core:cylinder",
+      "rot": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "at": [
+        0.5797,
+        0.41,
+        0.1028
+      ],
+      "id": "band1_rivet6",
+      "material": "core:brass_painted",
+      "params": {
+        "height": 0.012,
+        "radius": 0.014,
+        "sides": 4,
+        "smooth": true
+      },
+      "primitive": "core:cylinder",
+      "rot": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "at": [
+        0.7772,
+        0.41,
+        0.3003
+      ],
+      "id": "band1_rivet7",
+      "material": "core:brass_painted",
+      "params": {
+        "height": 0.012,
+        "radius": 0.014,
+        "sides": 4,
+        "smooth": true
+      },
+      "primitive": "core:cylinder",
+      "rot": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "at": [
+        0.56,
+        0.562,
+        0.44
+      ],
+      "id": "scar0",
+      "material": "core:tunnel_dark",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.22,
+          0.004,
+          0.012
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        25,
+        0
+      ]
+    },
+    {
+      "at": [
+        0.5048,
+        0.562,
+        0.5241
+      ],
+      "id": "scar1",
+      "material": "core:tunnel_dark",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.22,
+          0.004,
+          0.012
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        -40,
+        0
+      ]
+    },
+    {
+      "at": [
+        0.3901,
+        0.562,
+        0.5309
+      ],
+      "id": "scar2",
+      "material": "core:tunnel_dark",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.22,
+          0.004,
+          0.012
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        80,
+        0
+      ]
+    },
+    {
+      "at": [
+        0.42,
+        0.46,
+        0.42
+      ],
+      "id": "blade",
+      "material": "core:steel",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.26,
+          0.3,
+          0.025
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        0.42,
+        0.76,
+        0.42
+      ],
+      "id": "spine",
+      "material": "core:iron_worn",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.27,
+          0.035,
+          0.04
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        0.57,
+        0.68,
+        0.42
+      ],
+      "id": "bolster",
+      "material": "core:iron_worn",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.05,
+          0.08,
+          0.04
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        0.59,
+        0.7,
+        0.42
+      ],
+      "id": "handle",
+      "material": "core:pale_wood",
+      "params": {
+        "height": 0.3,
+        "radius": 0.032,
+        "sides": 8,
+        "smooth": true
+      },
+      "primitive": "core:cylinder",
+      "rot": [
+        0,
+        0,
+        -62
+      ]
+    },
+    {
+      "at": [
+        0.67,
+        0.745,
+        0.42
+      ],
+      "id": "rivet_0",
+      "material": "core:brass_painted",
+      "params": {
+        "height": 0.075,
+        "radius": 0.014,
+        "sides": 6,
+        "smooth": true
+      },
+      "primitive": "core:cylinder",
+      "rot": [
+        90,
+        0,
+        0
+      ]
+    },
+    {
+      "at": [
+        0.76,
+        0.79,
+        0.42
+      ],
+      "id": "rivet_1",
+      "material": "core:brass_painted",
+      "params": {
+        "height": 0.075,
+        "radius": 0.014,
+        "sides": 6,
+        "smooth": true
+      },
+      "primitive": "core:cylinder",
+      "rot": [
+        90,
+        0,
+        0
+      ]
+    },
+    {
+      "at": [
+        0.83,
+        0,
+        0.8
+      ],
+      "id": "bucket",
+      "material": "core:workshop_oak",
+      "params": {
+        "profile": [
+          [
+            0.1,
+            0
+          ],
+          [
+            0.12,
+            0.2
+          ],
+          [
+            0.1,
+            0.2
+          ],
+          [
+            0.09,
+            0.06
+          ],
+          [
+            0.0,
+            0.06
+          ]
+        ],
+        "sides": 10,
+        "smooth": true
+      },
+      "primitive": "core:lathe"
+    },
+    {
+      "at": [
+        0.83,
+        0.06,
+        0.8
+      ],
+      "id": "bucket_water",
+      "material": "core:pool_water",
+      "params": {
+        "height": 0.09,
+        "radius": 0.1,
+        "sides": 10,
+        "smooth": true
+      },
+      "primitive": "core:cylinder"
+    },
+    {
+      "at": [
+        0.83,
+        0.03,
+        0.8
+      ],
+      "id": "bucket_band0",
+      "material": "core:iron_worn",
+      "params": {
+        "height": 0.025,
+        "radius": 0.115,
+        "sides": 10,
+        "smooth": true
+      },
+      "primitive": "core:cylinder"
+    },
+    {
+      "at": [
+        0.83,
+        0.15,
+        0.8
+      ],
+      "id": "bucket_band1",
+      "material": "core:iron_worn",
+      "params": {
+        "height": 0.025,
+        "radius": 0.127,
+        "sides": 10,
+        "smooth": true
+      },
+      "primitive": "core:cylinder"
+    }
+  ],
+  "version": 1
+}

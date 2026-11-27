@@ -1,0 +1,532 @@
+{
+  "category": "Furniture",
+  "format": "kit",
+  "id": "core:chest",
+  "outputs": {
+    "base": "assets/kit/chest.glb"
+  },
+  "parts": [
+    {
+      "at": [
+        0.5,
+        0.03,
+        0.5
+      ],
+      "id": "plank_0",
+      "material": "core:oak_painted",
+      "params": {
+        "bevel": 0.012,
+        "size": [
+          0.8,
+          0.09,
+          0.52
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        0.5,
+        0.12,
+        0.5
+      ],
+      "id": "plank_1",
+      "material": "core:oak_painted",
+      "params": {
+        "bevel": 0.012,
+        "size": [
+          0.796,
+          0.09,
+          0.516
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        0.5,
+        0.21,
+        0.5
+      ],
+      "id": "plank_2",
+      "material": "core:oak_painted",
+      "params": {
+        "bevel": 0.012,
+        "size": [
+          0.8,
+          0.09,
+          0.52
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        0.5,
+        0,
+        0.5
+      ],
+      "id": "base",
+      "material": "core:oak_dark_painted",
+      "params": {
+        "bevel": 0.01,
+        "size": [
+          0.84,
+          0.035,
+          0.56
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        0.5,
+        0.3,
+        0.5
+      ],
+      "id": "lid_rim",
+      "material": "core:oak_painted",
+      "params": {
+        "bevel": 0.012,
+        "size": [
+          0.83,
+          0.06,
+          0.55
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        0.5,
+        0.36,
+        0.5
+      ],
+      "id": "lid",
+      "material": "core:oak_painted",
+      "params": {
+        "bevel": 0.07,
+        "size": [
+          0.82,
+          0.16,
+          0.54
+        ],
+        "smooth": true
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        0.26,
+        0.0,
+        0.5
+      ],
+      "id": "band_1",
+      "material": "core:iron_rust_painted",
+      "params": {
+        "bevel": 0.008,
+        "size": [
+          0.075,
+          0.37,
+          0.56
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        0.26,
+        0.36,
+        0.5
+      ],
+      "id": "lid_band_1",
+      "material": "core:iron_rust_painted",
+      "params": {
+        "bevel": 0.06,
+        "size": [
+          0.075,
+          0.175,
+          0.555
+        ],
+        "smooth": true
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        0.26,
+        0.08,
+        0.78
+      ],
+      "id": "band_rv0_0",
+      "material": "core:brass_painted",
+      "params": {
+        "height": 0.008,
+        "radius": 0.013,
+        "sides": 5,
+        "smooth": false
+      },
+      "primitive": "core:cylinder",
+      "rot": [
+        90,
+        0,
+        0
+      ]
+    },
+    {
+      "at": [
+        0.26,
+        0.25,
+        0.78
+      ],
+      "id": "band_rv0_1",
+      "material": "core:brass_painted",
+      "params": {
+        "height": 0.008,
+        "radius": 0.013,
+        "sides": 5,
+        "smooth": false
+      },
+      "primitive": "core:cylinder",
+      "rot": [
+        90,
+        0,
+        0
+      ]
+    },
+    {
+      "at": [
+        0.74,
+        0.0,
+        0.5
+      ],
+      "id": "band_2",
+      "material": "core:iron_rust_painted",
+      "params": {
+        "bevel": 0.008,
+        "size": [
+          0.075,
+          0.37,
+          0.56
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        0.74,
+        0.36,
+        0.5
+      ],
+      "id": "lid_band_2",
+      "material": "core:iron_rust_painted",
+      "params": {
+        "bevel": 0.06,
+        "size": [
+          0.075,
+          0.175,
+          0.555
+        ],
+        "smooth": true
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        0.74,
+        0.08,
+        0.78
+      ],
+      "id": "band_rv1_0",
+      "material": "core:brass_painted",
+      "params": {
+        "height": 0.008,
+        "radius": 0.013,
+        "sides": 5,
+        "smooth": false
+      },
+      "primitive": "core:cylinder",
+      "rot": [
+        90,
+        0,
+        0
+      ]
+    },
+    {
+      "at": [
+        0.74,
+        0.25,
+        0.78
+      ],
+      "id": "band_rv1_1",
+      "material": "core:brass_painted",
+      "params": {
+        "height": 0.008,
+        "radius": 0.013,
+        "sides": 5,
+        "smooth": false
+      },
+      "primitive": "core:cylinder",
+      "rot": [
+        90,
+        0,
+        0
+      ]
+    },
+    {
+      "at": [
+        0.1,
+        0.0,
+        0.24
+      ],
+      "id": "corner_0",
+      "material": "core:iron_rust_painted",
+      "params": {
+        "bevel": 0.01,
+        "size": [
+          0.07,
+          0.36,
+          0.07
+        ],
+        "smooth": true
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        0.9,
+        0.0,
+        0.24
+      ],
+      "id": "corner_1",
+      "material": "core:iron_rust_painted",
+      "params": {
+        "bevel": 0.01,
+        "size": [
+          0.07,
+          0.36,
+          0.07
+        ],
+        "smooth": true
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        0.1,
+        0.0,
+        0.76
+      ],
+      "id": "corner_2",
+      "material": "core:iron_rust_painted",
+      "params": {
+        "bevel": 0.01,
+        "size": [
+          0.07,
+          0.36,
+          0.07
+        ],
+        "smooth": true
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        0.9,
+        0.0,
+        0.76
+      ],
+      "id": "corner_3",
+      "material": "core:iron_rust_painted",
+      "params": {
+        "bevel": 0.01,
+        "size": [
+          0.07,
+          0.36,
+          0.07
+        ],
+        "smooth": true
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        0.055,
+        0.17,
+        0.5
+      ],
+      "id": "handle_1",
+      "material": "core:iron_rust_painted",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.025,
+          0.04,
+          0.16
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        0.065,
+        0.19,
+        0.43
+      ],
+      "id": "handle_1_arm0",
+      "material": "core:iron_rust_painted",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.03,
+          0.06,
+          0.025
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        0.065,
+        0.19,
+        0.57
+      ],
+      "id": "handle_1_arm1",
+      "material": "core:iron_rust_painted",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.03,
+          0.06,
+          0.025
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        0.945,
+        0.17,
+        0.5
+      ],
+      "id": "handle_2",
+      "material": "core:iron_rust_painted",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.025,
+          0.04,
+          0.16
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        0.935,
+        0.19,
+        0.43
+      ],
+      "id": "handle_2_arm0",
+      "material": "core:iron_rust_painted",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.03,
+          0.06,
+          0.025
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        0.935,
+        0.19,
+        0.57
+      ],
+      "id": "handle_2_arm1",
+      "material": "core:iron_rust_painted",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.03,
+          0.06,
+          0.025
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        0.5,
+        0.2,
+        0.775
+      ],
+      "id": "lock",
+      "material": "core:brass_painted",
+      "params": {
+        "bevel": 0.008,
+        "size": [
+          0.14,
+          0.15,
+          0.025
+        ],
+        "smooth": true
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        0.5,
+        0.24,
+        0.79
+      ],
+      "id": "keyhole",
+      "material": "core:tunnel_dark",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.025,
+          0.05,
+          0.006
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        0.5,
+        0.33,
+        0.78
+      ],
+      "id": "hasp",
+      "material": "core:brass_painted",
+      "params": {
+        "bevel": 0.006,
+        "size": [
+          0.06,
+          0.09,
+          0.02
+        ],
+        "smooth": true
+      },
+      "primitive": "core:box"
+    }
+  ],
+  "version": 1
+}

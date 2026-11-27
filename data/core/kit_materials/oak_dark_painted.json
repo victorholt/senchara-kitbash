@@ -1,0 +1,8 @@
+{
+  "format": "kit_material",
+  "id": "core:oak_dark_painted",
+  "image": "assets/kit_materials/oak_dark_painted.png",
+  "roughness": 0.82,
+  "texel_density": 800,
+  "version": 1
+}

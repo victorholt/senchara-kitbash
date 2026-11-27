@@ -1,0 +1,8 @@
+{ "format": "kit_material", "version": 1, "id": "core:leather", "texel_density": 256, "roughness": 0.8,
+  "recipe": {
+    "nodes": {
+      "grain": { "node": "core:noise", "params": { "scale": [8, 8], "octaves": 4, "persistence": 0.5, "seed": 111 } },
+      "colour": { "node": "core:color_ramp", "input": "grain", "params": { "stops": ["#5e3420", "#7d4c2e", "#a06a3c"] } }
+    },
+    "output": { "albedo": "colour" } },
+  "outputs": { "albedo": "assets/kit_materials/leather.png" } }

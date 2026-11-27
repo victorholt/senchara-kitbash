@@ -1,0 +1,6134 @@
+{
+  "category": "Settlement",
+  "format": "kit",
+  "id": "core:settlement_town",
+  "outputs": {
+    "base": "assets/kit/settlement_town.glb"
+  },
+  "parts": [
+    {
+      "at": [
+        0,
+        0,
+        0
+      ],
+      "id": "plaza",
+      "material": "core:sandstone_dressed",
+      "params": {
+        "height": 0.05,
+        "radius": 6.6,
+        "sides": 14,
+        "smooth": false
+      },
+      "primitive": "core:cylinder"
+    },
+    {
+      "at": [
+        0,
+        0,
+        10.4
+      ],
+      "id": "road_1",
+      "material": "core:sandstone_dressed",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          2.2,
+          0.05,
+          8.0
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "at": [
+        0,
+        0,
+        0
+      ],
+      "id": "tower_base",
+      "material": "core:field_stone",
+      "params": {
+        "height": 0.5,
+        "radius": 2.0,
+        "sides": 10,
+        "smooth": false
+      },
+      "primitive": "core:cylinder"
+    },
+    {
+      "at": [
+        0,
+        0.5,
+        0
+      ],
+      "id": "tower",
+      "material": "core:quarry_stone",
+      "params": {
+        "height": 7.8,
+        "radius": 1.45,
+        "sides": 10,
+        "smooth": false,
+        "top_radius": 1.25
+      },
+      "primitive": "core:cylinder"
+    },
+    {
+      "at": [
+        0,
+        6.2,
+        0
+      ],
+      "id": "tower_band",
+      "material": "core:field_stone",
+      "params": {
+        "height": 1.2,
+        "radius": 1.42,
+        "sides": 10,
+        "smooth": false
+      },
+      "primitive": "core:cylinder"
+    },
+    {
+      "at": [
+        0.0,
+        6.8,
+        1.38
+      ],
+      "id": "clock_0",
+      "material": "core:brass_painted",
+      "params": {
+        "height": 0.08,
+        "radius": 0.55,
+        "sides": 8,
+        "smooth": false
+      },
+      "primitive": "core:cylinder",
+      "rot": [
+        90,
+        0,
+        0
+      ]
+    },
+    {
+      "at": [
+        1.38,
+        6.8,
+        0.0
+      ],
+      "id": "clock_1",
+      "material": "core:brass_painted",
+      "params": {
+        "height": 0.08,
+        "radius": 0.55,
+        "sides": 8,
+        "smooth": false
+      },
+      "primitive": "core:cylinder",
+      "rot": [
+        90,
+        90,
+        0
+      ]
+    },
+    {
+      "at": [
+        0.0,
+        6.8,
+        -1.38
+      ],
+      "id": "clock_2",
+      "material": "core:brass_painted",
+      "params": {
+        "height": 0.08,
+        "radius": 0.55,
+        "sides": 8,
+        "smooth": false
+      },
+      "primitive": "core:cylinder",
+      "rot": [
+        90,
+        180,
+        0
+      ]
+    },
+    {
+      "at": [
+        -1.38,
+        6.8,
+        -0.0
+      ],
+      "id": "clock_3",
+      "material": "core:brass_painted",
+      "params": {
+        "height": 0.08,
+        "radius": 0.55,
+        "sides": 8,
+        "smooth": false
+      },
+      "primitive": "core:cylinder",
+      "rot": [
+        90,
+        270,
+        0
+      ]
+    },
+    {
+      "at": [
+        0,
+        8.3,
+        0
+      ],
+      "id": "tower_eave",
+      "material": "core:oak_dark_painted",
+      "params": {
+        "height": 0.2,
+        "radius": 1.7,
+        "sides": 10,
+        "smooth": false
+      },
+      "primitive": "core:cylinder"
+    },
+    {
+      "at": [
+        0,
+        8.5,
+        0
+      ],
+      "id": "tower_roof",
+      "material": "core:faction_paint",
+      "params": {
+        "height": 3.6,
+        "radius": 1.7,
+        "sides": 10,
+        "smooth": false,
+        "top_radius": 0
+      },
+      "primitive": "core:cylinder"
+    },
+    {
+      "at": [
+        0,
+        12.0,
+        0
+      ],
+      "id": "tower_finial",
+      "material": "core:brass_painted",
+      "params": {
+        "height": 0.9,
+        "radius": 0.08,
+        "sides": 4,
+        "smooth": false
+      },
+      "primitive": "core:cylinder"
+    },
+    {
+      "at": [
+        0,
+        0.5,
+        1.38
+      ],
+      "id": "tower_door",
+      "material": "core:oak_dark_painted",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.7,
+          1.2,
+          0.1
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        4.1313,
+        0,
+        7.7699
+      ],
+      "id": "house_1",
+      "material": "core:plaster",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          3.2,
+          2.7,
+          2.6
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        28.0,
+        0
+      ]
+    },
+    {
+      "at": [
+        2.2165,
+        0,
+        7.4063
+      ],
+      "id": "post_1_0",
+      "material": "core:oak_dark_painted",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.2,
+          2.7,
+          0.2
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        28.0,
+        0
+      ]
+    },
+    {
+      "at": [
+        4.9007,
+        0,
+        5.9791
+      ],
+      "id": "post_1_1",
+      "material": "core:oak_dark_painted",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.2,
+          2.7,
+          0.2
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        28.0,
+        0
+      ]
+    },
+    {
+      "at": [
+        3.362,
+        0,
+        9.5607
+      ],
+      "id": "post_1_2",
+      "material": "core:oak_dark_painted",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.2,
+          2.7,
+          0.2
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        28.0,
+        0
+      ]
+    },
+    {
+      "at": [
+        6.0462,
+        0,
+        8.1335
+      ],
+      "id": "post_1_3",
+      "material": "core:oak_dark_painted",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.2,
+          2.7,
+          0.2
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        28.0,
+        0
+      ]
+    },
+    {
+      "at": [
+        4.1313,
+        2.52,
+        7.7699
+      ],
+      "id": "eave_1",
+      "material": "core:oak_dark_painted",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          3.24,
+          0.18,
+          2.64
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        28.0,
+        0
+      ]
+    },
+    {
+      "at": [
+        4.5022,
+        2.7,
+        8.4675
+      ],
+      "id": "roof_1_0",
+      "material": "core:roof_tile",
+      "params": {
+        "size": [
+          3.6,
+          2.686,
+          1.58
+        ]
+      },
+      "primitive": "core:wedge",
+      "rot": [
+        0,
+        28.0,
+        0
+      ]
+    },
+    {
+      "at": [
+        3.7605,
+        2.7,
+        7.0724
+      ],
+      "id": "roof_1_1",
+      "material": "core:roof_tile",
+      "params": {
+        "size": [
+          3.6,
+          2.686,
+          1.58
+        ]
+      },
+      "primitive": "core:wedge",
+      "rot": [
+        0,
+        208.0,
+        0
+      ]
+    },
+    {
+      "at": [
+        3.064,
+        0,
+        7.8074
+      ],
+      "id": "chimney_1",
+      "material": "core:field_stone",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.5,
+          5.1174,
+          0.5
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        28.0,
+        0
+      ]
+    },
+    {
+      "at": [
+        4.1907,
+        0,
+        9.2447
+      ],
+      "id": "door_1",
+      "material": "core:oak_dark_painted",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.55,
+          1.1,
+          0.08
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        28.0,
+        0
+      ]
+    },
+    {
+      "at": [
+        6.0251,
+        0,
+        5.1096
+      ],
+      "id": "house_2",
+      "material": "core:limewash_plaster",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          2.6,
+          3.2,
+          3.0
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        139.7,
+        0
+      ]
+    },
+    {
+      "at": [
+        6.0371,
+        0,
+        6.9817
+      ],
+      "id": "post_2_0",
+      "material": "core:oak_dark_painted",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.2,
+          3.2,
+          0.2
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        139.7,
+        0
+      ]
+    },
+    {
+      "at": [
+        4.1762,
+        0,
+        5.4035
+      ],
+      "id": "post_2_1",
+      "material": "core:oak_dark_painted",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.2,
+          3.2,
+          0.2
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        139.7,
+        0
+      ]
+    },
+    {
+      "at": [
+        7.874,
+        0,
+        4.8157
+      ],
+      "id": "post_2_2",
+      "material": "core:oak_dark_painted",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.2,
+          3.2,
+          0.2
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        139.7,
+        0
+      ]
+    },
+    {
+      "at": [
+        6.0131,
+        0,
+        3.2376
+      ],
+      "id": "post_2_3",
+      "material": "core:oak_dark_painted",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.2,
+          3.2,
+          0.2
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        139.7,
+        0
+      ]
+    },
+    {
+      "at": [
+        6.0251,
+        3.02,
+        5.1096
+      ],
+      "id": "eave_2",
+      "material": "core:oak_dark_painted",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          2.64,
+          0.18,
+          3.04
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        139.7,
+        0
+      ]
+    },
+    {
+      "at": [
+        6.6007,
+        3.2,
+        4.4309
+      ],
+      "id": "roof_2_0",
+      "material": "core:roof_slate",
+      "params": {
+        "size": [
+          3.0,
+          3.026,
+          1.78
+        ]
+      },
+      "primitive": "core:wedge",
+      "rot": [
+        0,
+        139.7,
+        0
+      ]
+    },
+    {
+      "at": [
+        5.4494,
+        3.2,
+        5.7884
+      ],
+      "id": "roof_2_1",
+      "material": "core:roof_slate",
+      "params": {
+        "size": [
+          3.0,
+          3.026,
+          1.78
+        ]
+      },
+      "primitive": "core:wedge",
+      "rot": [
+        0,
+        319.7,
+        0
+      ]
+    },
+    {
+      "at": [
+        5.0809,
+        0,
+        5.017
+      ],
+      "id": "chimney_2",
+      "material": "core:field_stone",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.5,
+          5.9234,
+          0.5
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        139.7,
+        0
+      ]
+    },
+    {
+      "at": [
+        7.8665,
+        0,
+        2.6474
+      ],
+      "id": "house_3",
+      "material": "core:plaster",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          3.2,
+          2.9,
+          2.6
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        71.4,
+        0
+      ]
+    },
+    {
+      "at": [
+        6.2254,
+        0,
+        3.6988
+      ],
+      "id": "post_3_0",
+      "material": "core:oak_dark_painted",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.2,
+          2.9,
+          0.2
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        71.4,
+        0
+      ]
+    },
+    {
+      "at": [
+        7.195,
+        0,
+        0.8176
+      ],
+      "id": "post_3_1",
+      "material": "core:oak_dark_painted",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.2,
+          2.9,
+          0.2
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        71.4,
+        0
+      ]
+    },
+    {
+      "at": [
+        8.5379,
+        0,
+        4.4771
+      ],
+      "id": "post_3_2",
+      "material": "core:oak_dark_painted",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.2,
+          2.9,
+          0.2
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        71.4,
+        0
+      ]
+    },
+    {
+      "at": [
+        9.5076,
+        0,
+        1.5959
+      ],
+      "id": "post_3_3",
+      "material": "core:oak_dark_painted",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.2,
+          2.9,
+          0.2
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        71.4,
+        0
+      ]
+    },
+    {
+      "at": [
+        7.8665,
+        2.72,
+        2.6474
+      ],
+      "id": "eave_3",
+      "material": "core:oak_dark_painted",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          3.24,
+          0.18,
+          2.64
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        71.4,
+        0
+      ]
+    },
+    {
+      "at": [
+        8.6152,
+        2.9,
+        2.8993
+      ],
+      "id": "roof_3_0",
+      "material": "core:roof_tile",
+      "params": {
+        "size": [
+          3.6,
+          2.686,
+          1.58
+        ]
+      },
+      "primitive": "core:wedge",
+      "rot": [
+        0,
+        71.4,
+        0
+      ]
+    },
+    {
+      "at": [
+        7.1177,
+        2.9,
+        2.3954
+      ],
+      "id": "roof_3_1",
+      "material": "core:roof_tile",
+      "params": {
+        "size": [
+          3.6,
+          2.686,
+          1.58
+        ]
+      },
+      "primitive": "core:wedge",
+      "rot": [
+        0,
+        251.4,
+        0
+      ]
+    },
+    {
+      "at": [
+        7.1167,
+        0,
+        3.4079
+      ],
+      "id": "chimney_3",
+      "material": "core:field_stone",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.5,
+          5.3174,
+          0.5
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        71.4,
+        0
+      ]
+    },
+    {
+      "at": [
+        8.9229,
+        0,
+        3.6781
+      ],
+      "id": "door_3",
+      "material": "core:oak_dark_painted",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.55,
+          1.1,
+          0.08
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        71.4,
+        0
+      ]
+    },
+    {
+      "at": [
+        8.7871,
+        0,
+        -0.4759
+      ],
+      "id": "house_4",
+      "material": "core:limewash_plaster",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          2.6,
+          2.7,
+          3.0
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        183.1,
+        0
+      ]
+    },
+    {
+      "at": [
+        10.0821,
+        0,
+        0.8761
+      ],
+      "id": "post_4_0",
+      "material": "core:oak_dark_painted",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.2,
+          2.7,
+          0.2
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        183.1,
+        0
+      ]
+    },
+    {
+      "at": [
+        7.6457,
+        0,
+        1.008
+      ],
+      "id": "post_4_1",
+      "material": "core:oak_dark_painted",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.2,
+          2.7,
+          0.2
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        183.1,
+        0
+      ]
+    },
+    {
+      "at": [
+        9.9285,
+        0,
+        -1.9598
+      ],
+      "id": "post_4_2",
+      "material": "core:oak_dark_painted",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.2,
+          2.7,
+          0.2
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        183.1,
+        0
+      ]
+    },
+    {
+      "at": [
+        7.4921,
+        0,
+        -1.8278
+      ],
+      "id": "post_4_3",
+      "material": "core:oak_dark_painted",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.2,
+          2.7,
+          0.2
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        183.1,
+        0
+      ]
+    },
+    {
+      "at": [
+        8.7871,
+        2.52,
+        -0.4759
+      ],
+      "id": "eave_4",
+      "material": "core:oak_dark_painted",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          2.64,
+          0.18,
+          3.04
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        183.1,
+        0
+      ]
+    },
+    {
+      "at": [
+        8.739,
+        2.7,
+        -1.3646
+      ],
+      "id": "roof_4_0",
+      "material": "core:roof_tile",
+      "params": {
+        "size": [
+          3.0,
+          3.026,
+          1.78
+        ]
+      },
+      "primitive": "core:wedge",
+      "rot": [
+        0,
+        183.1,
+        0
+      ]
+    },
+    {
+      "at": [
+        8.8353,
+        2.7,
+        0.4128
+      ],
+      "id": "roof_4_1",
+      "material": "core:roof_tile",
+      "params": {
+        "size": [
+          3.0,
+          3.026,
+          1.78
+        ]
+      },
+      "primitive": "core:wedge",
+      "rot": [
+        0,
+        363.1,
+        0
+      ]
+    },
+    {
+      "at": [
+        8.0375,
+        0,
+        0.1055
+      ],
+      "id": "chimney_4",
+      "material": "core:field_stone",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.5,
+          5.4234,
+          0.5
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        183.1,
+        0
+      ]
+    },
+    {
+      "at": [
+        7.1714,
+        0,
+        -3.3137
+      ],
+      "id": "house_5",
+      "material": "core:plaster",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          3.2,
+          3.2,
+          2.6
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        114.8,
+        0
+      ]
+    },
+    {
+      "at": [
+        6.7015,
+        0,
+        -1.4221
+      ],
+      "id": "post_5_0",
+      "material": "core:oak_dark_painted",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.2,
+          3.2,
+          0.2
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        114.8,
+        0
+      ]
+    },
+    {
+      "at": [
+        5.4264,
+        0,
+        -4.1818
+      ],
+      "id": "post_5_1",
+      "material": "core:oak_dark_painted",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.2,
+          3.2,
+          0.2
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        114.8,
+        0
+      ]
+    },
+    {
+      "at": [
+        8.9165,
+        0,
+        -2.4456
+      ],
+      "id": "post_5_2",
+      "material": "core:oak_dark_painted",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.2,
+          3.2,
+          0.2
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        114.8,
+        0
+      ]
+    },
+    {
+      "at": [
+        7.6414,
+        0,
+        -5.2052
+      ],
+      "id": "post_5_3",
+      "material": "core:oak_dark_painted",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.2,
+          3.2,
+          0.2
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        114.8,
+        0
+      ]
+    },
+    {
+      "at": [
+        7.1714,
+        3.02,
+        -3.3137
+      ],
+      "id": "eave_5",
+      "material": "core:oak_dark_painted",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          3.24,
+          0.18,
+          2.64
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        114.8,
+        0
+      ]
+    },
+    {
+      "at": [
+        7.8886,
+        3.2,
+        -3.645
+      ],
+      "id": "roof_5_0",
+      "material": "core:roof_slate",
+      "params": {
+        "size": [
+          3.6,
+          2.686,
+          1.58
+        ]
+      },
+      "primitive": "core:wedge",
+      "rot": [
+        0,
+        114.8,
+        0
+      ]
+    },
+    {
+      "at": [
+        6.4543,
+        3.2,
+        -2.9823
+      ],
+      "id": "roof_5_1",
+      "material": "core:roof_slate",
+      "params": {
+        "size": [
+          3.6,
+          2.686,
+          1.58
+        ]
+      },
+      "primitive": "core:wedge",
+      "rot": [
+        0,
+        294.8,
+        0
+      ]
+    },
+    {
+      "at": [
+        7.1493,
+        0,
+        -2.2459
+      ],
+      "id": "chimney_5",
+      "material": "core:field_stone",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.5,
+          5.6174,
+          0.5
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        114.8,
+        0
+      ]
+    },
+    {
+      "at": [
+        8.6472,
+        0,
+        -3.2906
+      ],
+      "id": "door_5",
+      "material": "core:oak_dark_painted",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.55,
+          1.1,
+          0.08
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        114.8,
+        0
+      ]
+    },
+    {
+      "at": [
+        5.7133,
+        0,
+        -6.0206
+      ],
+      "id": "house_6",
+      "material": "core:limewash_plaster",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          2.6,
+          2.9,
+          3.0
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        226.5,
+        0
+      ]
+    },
+    {
+      "at": [
+        7.5832,
+        0,
+        -5.9281
+      ],
+      "id": "post_6_0",
+      "material": "core:oak_dark_painted",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.2,
+          2.9,
+          0.2
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        226.5,
+        0
+      ]
+    },
+    {
+      "at": [
+        5.9036,
+        0,
+        -4.1582
+      ],
+      "id": "post_6_1",
+      "material": "core:oak_dark_painted",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.2,
+          2.9,
+          0.2
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        226.5,
+        0
+      ]
+    },
+    {
+      "at": [
+        5.5231,
+        0,
+        -7.883
+      ],
+      "id": "post_6_2",
+      "material": "core:oak_dark_painted",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.2,
+          2.9,
+          0.2
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        226.5,
+        0
+      ]
+    },
+    {
+      "at": [
+        3.8435,
+        0,
+        -6.1131
+      ],
+      "id": "post_6_3",
+      "material": "core:oak_dark_painted",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.2,
+          2.9,
+          0.2
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        226.5,
+        0
+      ]
+    },
+    {
+      "at": [
+        5.7133,
+        2.72,
+        -6.0206
+      ],
+      "id": "eave_6",
+      "material": "core:oak_dark_painted",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          2.64,
+          0.18,
+          3.04
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        226.5,
+        0
+      ]
+    },
+    {
+      "at": [
+        5.0678,
+        2.9,
+        -6.6332
+      ],
+      "id": "roof_6_0",
+      "material": "core:roof_tile",
+      "params": {
+        "size": [
+          3.0,
+          3.026,
+          1.78
+        ]
+      },
+      "primitive": "core:wedge",
+      "rot": [
+        0,
+        226.5,
+        0
+      ]
+    },
+    {
+      "at": [
+        6.3589,
+        2.9,
+        -5.408
+      ],
+      "id": "roof_6_1",
+      "material": "core:roof_tile",
+      "params": {
+        "size": [
+          3.0,
+          3.026,
+          1.78
+        ]
+      },
+      "primitive": "core:wedge",
+      "rot": [
+        0,
+        406.5,
+        0
+      ]
+    },
+    {
+      "at": [
+        5.5681,
+        0,
+        -5.0831
+      ],
+      "id": "chimney_6",
+      "material": "core:field_stone",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.5,
+          5.6234,
+          0.5
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        226.5,
+        0
+      ]
+    },
+    {
+      "at": [
+        3.268,
+        0,
+        -8.1707
+      ],
+      "id": "house_7",
+      "material": "core:plaster",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          3.2,
+          2.7,
+          2.6
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        158.2,
+        0
+      ]
+    },
+    {
+      "at": [
+        4.2263,
+        0,
+        -6.4734
+      ],
+      "id": "post_7_0",
+      "material": "core:oak_dark_painted",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.2,
+          2.7,
+          0.2
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        158.2,
+        0
+      ]
+    },
+    {
+      "at": [
+        1.4037,
+        0,
+        -7.6024
+      ],
+      "id": "post_7_1",
+      "material": "core:oak_dark_painted",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.2,
+          2.7,
+          0.2
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        158.2,
+        0
+      ]
+    },
+    {
+      "at": [
+        5.1324,
+        0,
+        -8.7389
+      ],
+      "id": "post_7_2",
+      "material": "core:oak_dark_painted",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.2,
+          2.7,
+          0.2
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        158.2,
+        0
+      ]
+    },
+    {
+      "at": [
+        2.3098,
+        0,
+        -9.8679
+      ],
+      "id": "post_7_3",
+      "material": "core:oak_dark_painted",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.2,
+          2.7,
+          0.2
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        158.2,
+        0
+      ]
+    },
+    {
+      "at": [
+        3.268,
+        2.52,
+        -8.1707
+      ],
+      "id": "eave_7",
+      "material": "core:oak_dark_painted",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          3.24,
+          0.18,
+          2.64
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        158.2,
+        0
+      ]
+    },
+    {
+      "at": [
+        3.5614,
+        2.7,
+        -8.9042
+      ],
+      "id": "roof_7_0",
+      "material": "core:roof_tile",
+      "params": {
+        "size": [
+          3.6,
+          2.686,
+          1.58
+        ]
+      },
+      "primitive": "core:wedge",
+      "rot": [
+        0,
+        158.2,
+        0
+      ]
+    },
+    {
+      "at": [
+        2.9747,
+        2.7,
+        -7.4372
+      ],
+      "id": "roof_7_1",
+      "material": "core:roof_tile",
+      "params": {
+        "size": [
+          3.6,
+          2.686,
+          1.58
+        ]
+      },
+      "primitive": "core:wedge",
+      "rot": [
+        0,
+        338.2,
+        0
+      ]
+    },
+    {
+      "at": [
+        3.9856,
+        0,
+        -7.3796
+      ],
+      "id": "chimney_7",
+      "material": "core:field_stone",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.5,
+          5.1174,
+          0.5
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        158.2,
+        0
+      ]
+    },
+    {
+      "at": [
+        4.3562,
+        0,
+        -9.1679
+      ],
+      "id": "door_7",
+      "material": "core:oak_dark_painted",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.55,
+          1.1,
+          0.08
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        158.2,
+        0
+      ]
+    },
+    {
+      "at": [
+        0.0138,
+        0,
+        -7.9
+      ],
+      "id": "house_8",
+      "material": "core:limewash_plaster",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          2.6,
+          3.2,
+          3.0
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        269.9,
+        0
+      ]
+    },
+    {
+      "at": [
+        1.4359,
+        0,
+        -9.1175
+      ],
+      "id": "post_8_0",
+      "material": "core:oak_dark_painted",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.2,
+          3.2,
+          0.2
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        269.9,
+        0
+      ]
+    },
+    {
+      "at": [
+        1.4317,
+        0,
+        -6.6775
+      ],
+      "id": "post_8_1",
+      "material": "core:oak_dark_painted",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.2,
+          3.2,
+          0.2
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        269.9,
+        0
+      ]
+    },
+    {
+      "at": [
+        -1.4041,
+        0,
+        -9.1225
+      ],
+      "id": "post_8_2",
+      "material": "core:oak_dark_painted",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.2,
+          3.2,
+          0.2
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        269.9,
+        0
+      ]
+    },
+    {
+      "at": [
+        -1.4083,
+        0,
+        -6.6825
+      ],
+      "id": "post_8_3",
+      "material": "core:oak_dark_painted",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.2,
+          3.2,
+          0.2
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        269.9,
+        0
+      ]
+    },
+    {
+      "at": [
+        0.0138,
+        3.02,
+        -7.9
+      ],
+      "id": "eave_8",
+      "material": "core:oak_dark_painted",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          2.64,
+          0.18,
+          3.04
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        269.9,
+        0
+      ]
+    },
+    {
+      "at": [
+        -0.8762,
+        3.2,
+        -7.9015
+      ],
+      "id": "roof_8_0",
+      "material": "core:roof_slate",
+      "params": {
+        "size": [
+          3.0,
+          3.026,
+          1.78
+        ]
+      },
+      "primitive": "core:wedge",
+      "rot": [
+        0,
+        269.9,
+        0
+      ]
+    },
+    {
+      "at": [
+        0.9038,
+        3.2,
+        -7.8984
+      ],
+      "id": "roof_8_1",
+      "material": "core:roof_slate",
+      "params": {
+        "size": [
+          3.0,
+          3.026,
+          1.78
+        ]
+      },
+      "primitive": "core:wedge",
+      "rot": [
+        0,
+        449.9,
+        0
+      ]
+    },
+    {
+      "at": [
+        0.5524,
+        0,
+        -7.119
+      ],
+      "id": "chimney_8",
+      "material": "core:field_stone",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.5,
+          5.9234,
+          0.5
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        269.9,
+        0
+      ]
+    },
+    {
+      "at": [
+        -3.0554,
+        0,
+        -7.7171
+      ],
+      "id": "house_9",
+      "material": "core:plaster",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          3.2,
+          2.9,
+          2.6
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        201.6,
+        0
+      ]
+    },
+    {
+      "at": [
+        -1.1931,
+        0,
+        -7.1424
+      ],
+      "id": "post_9_0",
+      "material": "core:oak_dark_painted",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.2,
+          2.9,
+          0.2
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        201.6,
+        0
+      ]
+    },
+    {
+      "at": [
+        -4.0196,
+        0,
+        -6.0233
+      ],
+      "id": "post_9_1",
+      "material": "core:oak_dark_painted",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.2,
+          2.9,
+          0.2
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        201.6,
+        0
+      ]
+    },
+    {
+      "at": [
+        -2.0913,
+        0,
+        -9.411
+      ],
+      "id": "post_9_2",
+      "material": "core:oak_dark_painted",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.2,
+          2.9,
+          0.2
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        201.6,
+        0
+      ]
+    },
+    {
+      "at": [
+        -4.9178,
+        0,
+        -8.2919
+      ],
+      "id": "post_9_3",
+      "material": "core:oak_dark_painted",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.2,
+          2.9,
+          0.2
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        201.6,
+        0
+      ]
+    },
+    {
+      "at": [
+        -3.0554,
+        2.72,
+        -7.7171
+      ],
+      "id": "eave_9",
+      "material": "core:oak_dark_painted",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          3.24,
+          0.18,
+          2.64
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        201.6,
+        0
+      ]
+    },
+    {
+      "at": [
+        -3.3463,
+        2.9,
+        -8.4517
+      ],
+      "id": "roof_9_0",
+      "material": "core:roof_tile",
+      "params": {
+        "size": [
+          3.6,
+          2.686,
+          1.58
+        ]
+      },
+      "primitive": "core:wedge",
+      "rot": [
+        0,
+        201.6,
+        0
+      ]
+    },
+    {
+      "at": [
+        -2.7646,
+        2.9,
+        -6.9826
+      ],
+      "id": "roof_9_1",
+      "material": "core:roof_tile",
+      "params": {
+        "size": [
+          3.6,
+          2.686,
+          1.58
+        ]
+      },
+      "primitive": "core:wedge",
+      "rot": [
+        0,
+        381.6,
+        0
+      ]
+    },
+    {
+      "at": [
+        -1.9906,
+        0,
+        -7.6354
+      ],
+      "id": "chimney_9",
+      "material": "core:field_stone",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.5,
+          5.3174,
+          0.5
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        201.6,
+        0
+      ]
+    },
+    {
+      "at": [
+        -2.95,
+        0,
+        -9.1893
+      ],
+      "id": "door_9",
+      "material": "core:oak_dark_painted",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.55,
+          1.1,
+          0.08
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        201.6,
+        0
+      ]
+    },
+    {
+      "at": [
+        -6.0352,
+        0,
+        -6.4044
+      ],
+      "id": "house_10",
+      "material": "core:limewash_plaster",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          2.6,
+          2.7,
+          3.0
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        313.3,
+        0
+      ]
+    },
+    {
+      "at": [
+        -5.8385,
+        0,
+        -8.2661
+      ],
+      "id": "post_10_0",
+      "material": "core:oak_dark_painted",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.2,
+          2.7,
+          0.2
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        313.3,
+        0
+      ]
+    },
+    {
+      "at": [
+        -4.1651,
+        0,
+        -6.4904
+      ],
+      "id": "post_10_1",
+      "material": "core:oak_dark_painted",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.2,
+          2.7,
+          0.2
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        313.3,
+        0
+      ]
+    },
+    {
+      "at": [
+        -7.9053,
+        0,
+        -6.3184
+      ],
+      "id": "post_10_2",
+      "material": "core:oak_dark_painted",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.2,
+          2.7,
+          0.2
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        313.3,
+        0
+      ]
+    },
+    {
+      "at": [
+        -6.2319,
+        0,
+        -4.5427
+      ],
+      "id": "post_10_3",
+      "material": "core:oak_dark_painted",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.2,
+          2.7,
+          0.2
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        313.3,
+        0
+      ]
+    },
+    {
+      "at": [
+        -6.0352,
+        2.52,
+        -6.4044
+      ],
+      "id": "eave_10",
+      "material": "core:oak_dark_painted",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          2.64,
+          0.18,
+          3.04
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        313.3,
+        0
+      ]
+    },
+    {
+      "at": [
+        -6.6829,
+        2.7,
+        -5.794
+      ],
+      "id": "roof_10_0",
+      "material": "core:roof_tile",
+      "params": {
+        "size": [
+          3.0,
+          3.026,
+          1.78
+        ]
+      },
+      "primitive": "core:wedge",
+      "rot": [
+        0,
+        313.3,
+        0
+      ]
+    },
+    {
+      "at": [
+        -5.3875,
+        2.7,
+        -7.0148
+      ],
+      "id": "roof_10_1",
+      "material": "core:roof_tile",
+      "params": {
+        "size": [
+          3.0,
+          3.026,
+          1.78
+        ]
+      },
+      "primitive": "core:wedge",
+      "rot": [
+        0,
+        493.3,
+        0
+      ]
+    },
+    {
+      "at": [
+        -5.1073,
+        0,
+        -6.2071
+      ],
+      "id": "chimney_10",
+      "material": "core:field_stone",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.5,
+          5.4234,
+          0.5
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        313.3,
+        0
+      ]
+    },
+    {
+      "at": [
+        -7.1598,
+        0,
+        -3.3387
+      ],
+      "id": "house_11",
+      "material": "core:plaster",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          3.2,
+          3.2,
+          2.6
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        245.0,
+        0
+      ]
+    },
+    {
+      "at": [
+        -5.4118,
+        0,
+        -4.2007
+      ],
+      "id": "post_11_0",
+      "material": "core:oak_dark_painted",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.2,
+          3.2,
+          0.2
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        245.0,
+        0
+      ]
+    },
+    {
+      "at": [
+        -6.6965,
+        0,
+        -1.4455
+      ],
+      "id": "post_11_1",
+      "material": "core:oak_dark_painted",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.2,
+          3.2,
+          0.2
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        245.0,
+        0
+      ]
+    },
+    {
+      "at": [
+        -7.6231,
+        0,
+        -5.2319
+      ],
+      "id": "post_11_2",
+      "material": "core:oak_dark_painted",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.2,
+          3.2,
+          0.2
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        245.0,
+        0
+      ]
+    },
+    {
+      "at": [
+        -8.9079,
+        0,
+        -2.4767
+      ],
+      "id": "post_11_3",
+      "material": "core:oak_dark_painted",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.2,
+          3.2,
+          0.2
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        245.0,
+        0
+      ]
+    },
+    {
+      "at": [
+        -7.1598,
+        3.02,
+        -3.3387
+      ],
+      "id": "eave_11",
+      "material": "core:oak_dark_painted",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          3.24,
+          0.18,
+          2.64
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        245.0,
+        0
+      ]
+    },
+    {
+      "at": [
+        -7.8758,
+        3.2,
+        -3.6726
+      ],
+      "id": "roof_11_0",
+      "material": "core:roof_slate",
+      "params": {
+        "size": [
+          3.6,
+          2.686,
+          1.58
+        ]
+      },
+      "primitive": "core:wedge",
+      "rot": [
+        0,
+        245.0,
+        0
+      ]
+    },
+    {
+      "at": [
+        -6.4438,
+        3.2,
+        -3.0048
+      ],
+      "id": "roof_11_1",
+      "material": "core:roof_slate",
+      "params": {
+        "size": [
+          3.6,
+          2.686,
+          1.58
+        ]
+      },
+      "primitive": "core:wedge",
+      "rot": [
+        0,
+        425.0,
+        0
+      ]
+    },
+    {
+      "at": [
+        -6.33,
+        0,
+        -4.011
+      ],
+      "id": "chimney_11",
+      "material": "core:field_stone",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.5,
+          5.6174,
+          0.5
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        245.0,
+        0
+      ]
+    },
+    {
+      "at": [
+        -8.0947,
+        0,
+        -4.4808
+      ],
+      "id": "door_11",
+      "material": "core:oak_dark_painted",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.55,
+          1.1,
+          0.08
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        245.0,
+        0
+      ]
+    },
+    {
+      "at": [
+        -8.2862,
+        0,
+        -0.4778
+      ],
+      "id": "house_12",
+      "material": "core:limewash_plaster",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          2.6,
+          2.9,
+          3.0
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        356.7,
+        0
+      ]
+    },
+    {
+      "at": [
+        -9.4225,
+        0,
+        -1.9657
+      ],
+      "id": "post_12_0",
+      "material": "core:oak_dark_painted",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.2,
+          2.9,
+          0.2
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        356.7,
+        0
+      ]
+    },
+    {
+      "at": [
+        -6.9865,
+        0,
+        -1.8252
+      ],
+      "id": "post_12_1",
+      "material": "core:oak_dark_painted",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.2,
+          2.9,
+          0.2
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        356.7,
+        0
+      ]
+    },
+    {
+      "at": [
+        -9.586,
+        0,
+        0.8696
+      ],
+      "id": "post_12_2",
+      "material": "core:oak_dark_painted",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.2,
+          2.9,
+          0.2
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        356.7,
+        0
+      ]
+    },
+    {
+      "at": [
+        -7.15,
+        0,
+        1.0101
+      ],
+      "id": "post_12_3",
+      "material": "core:oak_dark_painted",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.2,
+          2.9,
+          0.2
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        356.7,
+        0
+      ]
+    },
+    {
+      "at": [
+        -8.2862,
+        2.72,
+        -0.4778
+      ],
+      "id": "eave_12",
+      "material": "core:oak_dark_painted",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          2.64,
+          0.18,
+          3.04
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        356.7,
+        0
+      ]
+    },
+    {
+      "at": [
+        -8.3375,
+        2.9,
+        0.4107
+      ],
+      "id": "roof_12_0",
+      "material": "core:roof_tile",
+      "params": {
+        "size": [
+          3.0,
+          3.026,
+          1.78
+        ]
+      },
+      "primitive": "core:wedge",
+      "rot": [
+        0,
+        356.7,
+        0
+      ]
+    },
+    {
+      "at": [
+        -8.235,
+        2.9,
+        -1.3663
+      ],
+      "id": "roof_12_1",
+      "material": "core:roof_tile",
+      "params": {
+        "size": [
+          3.0,
+          3.026,
+          1.78
+        ]
+      },
+      "primitive": "core:wedge",
+      "rot": [
+        0,
+        536.7,
+        0
+      ]
+    },
+    {
+      "at": [
+        -7.4764,
+        0,
+        -0.972
+      ],
+      "id": "chimney_12",
+      "material": "core:field_stone",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.5,
+          5.6234,
+          0.5
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        356.7,
+        0
+      ]
+    },
+    {
+      "at": [
+        -8.3501,
+        0,
+        2.7777
+      ],
+      "id": "house_13",
+      "material": "core:plaster",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          3.2,
+          2.7,
+          2.6
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        288.4,
+        0
+      ]
+    },
+    {
+      "at": [
+        -7.6723,
+        0,
+        0.9503
+      ],
+      "id": "post_13_0",
+      "material": "core:oak_dark_painted",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.2,
+          2.7,
+          0.2
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        288.4,
+        0
+      ]
+    },
+    {
+      "at": [
+        -6.7127,
+        0,
+        3.8349
+      ],
+      "id": "post_13_1",
+      "material": "core:oak_dark_painted",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.2,
+          2.7,
+          0.2
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        288.4,
+        0
+      ]
+    },
+    {
+      "at": [
+        -9.9875,
+        0,
+        1.7205
+      ],
+      "id": "post_13_2",
+      "material": "core:oak_dark_painted",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.2,
+          2.7,
+          0.2
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        288.4,
+        0
+      ]
+    },
+    {
+      "at": [
+        -9.028,
+        0,
+        4.6051
+      ],
+      "id": "post_13_3",
+      "material": "core:oak_dark_painted",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.2,
+          2.7,
+          0.2
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        288.4,
+        0
+      ]
+    },
+    {
+      "at": [
+        -8.3501,
+        2.52,
+        2.7777
+      ],
+      "id": "eave_13",
+      "material": "core:oak_dark_painted",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          3.24,
+          0.18,
+          2.64
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        288.4,
+        0
+      ]
+    },
+    {
+      "at": [
+        -9.0997,
+        2.7,
+        3.0271
+      ],
+      "id": "roof_13_0",
+      "material": "core:roof_tile",
+      "params": {
+        "size": [
+          3.6,
+          2.686,
+          1.58
+        ]
+      },
+      "primitive": "core:wedge",
+      "rot": [
+        0,
+        288.4,
+        0
+      ]
+    },
+    {
+      "at": [
+        -7.6005,
+        2.7,
+        2.5283
+      ],
+      "id": "roof_13_1",
+      "material": "core:roof_tile",
+      "params": {
+        "size": [
+          3.6,
+          2.686,
+          1.58
+        ]
+      },
+      "primitive": "core:wedge",
+      "rot": [
+        0,
+        468.4,
+        0
+      ]
+    },
+    {
+      "at": [
+        -8.2091,
+        0,
+        1.7191
+      ],
+      "id": "chimney_13",
+      "material": "core:field_stone",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.5,
+          5.1174,
+          0.5
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        288.4,
+        0
+      ]
+    },
+    {
+      "at": [
+        -9.8141,
+        0,
+        2.5902
+      ],
+      "id": "door_13",
+      "material": "core:oak_dark_painted",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.55,
+          1.1,
+          0.08
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        288.4,
+        0
+      ]
+    },
+    {
+      "at": [
+        -6.0429,
+        0,
+        5.0886
+      ],
+      "id": "house_14",
+      "material": "core:limewash_plaster",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          2.6,
+          3.2,
+          3.0
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        400.1,
+        0
+      ]
+    },
+    {
+      "at": [
+        -7.8907,
+        0,
+        4.7882
+      ],
+      "id": "post_14_0",
+      "material": "core:oak_dark_painted",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.2,
+          3.2,
+          0.2
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        400.1,
+        0
+      ]
+    },
+    {
+      "at": [
+        -6.0243,
+        0,
+        3.2166
+      ],
+      "id": "post_14_1",
+      "material": "core:oak_dark_painted",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.2,
+          3.2,
+          0.2
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        400.1,
+        0
+      ]
+    },
+    {
+      "at": [
+        -6.0614,
+        0,
+        6.9606
+      ],
+      "id": "post_14_2",
+      "material": "core:oak_dark_painted",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.2,
+          3.2,
+          0.2
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        400.1,
+        0
+      ]
+    },
+    {
+      "at": [
+        -4.195,
+        0,
+        5.3889
+      ],
+      "id": "post_14_3",
+      "material": "core:oak_dark_painted",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.2,
+          3.2,
+          0.2
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        400.1,
+        0
+      ]
+    },
+    {
+      "at": [
+        -6.0429,
+        3.02,
+        5.0886
+      ],
+      "id": "eave_14",
+      "material": "core:oak_dark_painted",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          2.64,
+          0.18,
+          3.04
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        400.1,
+        0
+      ]
+    },
+    {
+      "at": [
+        -5.4696,
+        3.2,
+        5.7694
+      ],
+      "id": "roof_14_0",
+      "material": "core:roof_slate",
+      "params": {
+        "size": [
+          3.0,
+          3.026,
+          1.78
+        ]
+      },
+      "primitive": "core:wedge",
+      "rot": [
+        0,
+        400.1,
+        0
+      ]
+    },
+    {
+      "at": [
+        -6.6161,
+        3.2,
+        4.4078
+      ],
+      "id": "roof_14_1",
+      "material": "core:roof_slate",
+      "params": {
+        "size": [
+          3.0,
+          3.026,
+          1.78
+        ]
+      },
+      "primitive": "core:wedge",
+      "rot": [
+        0,
+        580.1,
+        0
+      ]
+    },
+    {
+      "at": [
+        -5.7941,
+        0,
+        4.1731
+      ],
+      "id": "chimney_14",
+      "material": "core:field_stone",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.5,
+          5.9234,
+          0.5
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        400.1,
+        0
+      ]
+    },
+    {
+      "at": [
+        -3.9222,
+        0,
+        7.3148
+      ],
+      "id": "house_15",
+      "material": "core:plaster",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          3.2,
+          2.9,
+          2.6
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        331.8,
+        0
+      ]
+    },
+    {
+      "at": [
+        -4.6852,
+        0,
+        5.5214
+      ],
+      "id": "post_15_0",
+      "material": "core:oak_dark_painted",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.2,
+          2.9,
+          0.2
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        331.8,
+        0
+      ]
+    },
+    {
+      "at": [
+        -2.0061,
+        0,
+        6.9579
+      ],
+      "id": "post_15_1",
+      "material": "core:oak_dark_painted",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.2,
+          2.9,
+          0.2
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        331.8,
+        0
+      ]
+    },
+    {
+      "at": [
+        -5.8383,
+        0,
+        7.6717
+      ],
+      "id": "post_15_2",
+      "material": "core:oak_dark_painted",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.2,
+          2.9,
+          0.2
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        331.8,
+        0
+      ]
+    },
+    {
+      "at": [
+        -3.1591,
+        0,
+        9.1083
+      ],
+      "id": "post_15_3",
+      "material": "core:oak_dark_painted",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.2,
+          2.9,
+          0.2
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        331.8,
+        0
+      ]
+    },
+    {
+      "at": [
+        -3.9222,
+        2.72,
+        7.3148
+      ],
+      "id": "eave_15",
+      "material": "core:oak_dark_painted",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          3.24,
+          0.18,
+          2.64
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        331.8,
+        0
+      ]
+    },
+    {
+      "at": [
+        -4.2955,
+        2.9,
+        8.011
+      ],
+      "id": "roof_15_0",
+      "material": "core:roof_tile",
+      "params": {
+        "size": [
+          3.6,
+          2.686,
+          1.58
+        ]
+      },
+      "primitive": "core:wedge",
+      "rot": [
+        0,
+        331.8,
+        0
+      ]
+    },
+    {
+      "at": [
+        -3.5489,
+        2.9,
+        6.6186
+      ],
+      "id": "roof_15_1",
+      "material": "core:roof_tile",
+      "params": {
+        "size": [
+          3.6,
+          2.686,
+          1.58
+        ]
+      },
+      "primitive": "core:wedge",
+      "rot": [
+        0,
+        511.8,
+        0
+      ]
+    },
+    {
+      "at": [
+        -4.5471,
+        0,
+        6.4487
+      ],
+      "id": "chimney_15",
+      "material": "core:field_stone",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.5,
+          5.3174,
+          0.5
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        331.8,
+        0
+      ]
+    },
+    {
+      "at": [
+        -5.1147,
+        0,
+        8.1845
+      ],
+      "id": "door_15",
+      "material": "core:oak_dark_painted",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.55,
+          1.1,
+          0.08
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        331.8,
+        0
+      ]
+    },
+    {
+      "at": [
+        9.8727,
+        0,
+        5.7
+      ],
+      "id": "house_20",
+      "material": "core:plaster",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          2.8,
+          2.4,
+          2.4
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        60,
+        0
+      ]
+    },
+    {
+      "at": [
+        8.2427,
+        0,
+        6.2832
+      ],
+      "id": "post_20_0",
+      "material": "core:oak_dark_painted",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.2,
+          2.4,
+          0.2
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        60,
+        0
+      ]
+    },
+    {
+      "at": [
+        9.5627,
+        0,
+        3.9968
+      ],
+      "id": "post_20_1",
+      "material": "core:oak_dark_painted",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.2,
+          2.4,
+          0.2
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        60,
+        0
+      ]
+    },
+    {
+      "at": [
+        10.1826,
+        0,
+        7.4032
+      ],
+      "id": "post_20_2",
+      "material": "core:oak_dark_painted",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.2,
+          2.4,
+          0.2
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        60,
+        0
+      ]
+    },
+    {
+      "at": [
+        11.5026,
+        0,
+        5.1168
+      ],
+      "id": "post_20_3",
+      "material": "core:oak_dark_painted",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.2,
+          2.4,
+          0.2
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        60,
+        0
+      ]
+    },
+    {
+      "at": [
+        9.8727,
+        2.22,
+        5.7
+      ],
+      "id": "eave_20",
+      "material": "core:oak_dark_painted",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          2.84,
+          0.18,
+          2.44
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        60,
+        0
+      ]
+    },
+    {
+      "at": [
+        10.5135,
+        2.4,
+        6.07
+      ],
+      "id": "roof_20_0",
+      "material": "core:roof_tile",
+      "params": {
+        "size": [
+          3.2,
+          2.516,
+          1.48
+        ]
+      },
+      "primitive": "core:wedge",
+      "rot": [
+        0,
+        60,
+        0
+      ]
+    },
+    {
+      "at": [
+        9.2318,
+        2.4,
+        5.33
+      ],
+      "id": "roof_20_1",
+      "material": "core:roof_tile",
+      "params": {
+        "size": [
+          3.2,
+          2.516,
+          1.48
+        ]
+      },
+      "primitive": "core:wedge",
+      "rot": [
+        0,
+        240,
+        0
+      ]
+    },
+    {
+      "at": [
+        9.9186,
+        0,
+        4.7565
+      ],
+      "id": "chimney_20",
+      "material": "core:field_stone",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.5,
+          4.6644,
+          0.5
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        60,
+        0
+      ]
+    },
+    {
+      "at": [
+        9.3383,
+        0,
+        -6.5388
+      ],
+      "id": "house_21",
+      "material": "core:plaster",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          2.8,
+          2.4,
+          2.4
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        215,
+        0
+      ]
+    },
+    {
+      "at": [
+        11.062,
+        0,
+        -6.3784
+      ],
+      "id": "post_21_0",
+      "material": "core:oak_dark_painted",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.2,
+          2.4,
+          0.2
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        215,
+        0
+      ]
+    },
+    {
+      "at": [
+        8.8995,
+        0,
+        -4.8642
+      ],
+      "id": "post_21_1",
+      "material": "core:oak_dark_painted",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.2,
+          2.4,
+          0.2
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        215,
+        0
+      ]
+    },
+    {
+      "at": [
+        9.7772,
+        0,
+        -8.2133
+      ],
+      "id": "post_21_2",
+      "material": "core:oak_dark_painted",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.2,
+          2.4,
+          0.2
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        215,
+        0
+      ]
+    },
+    {
+      "at": [
+        7.6146,
+        0,
+        -6.6991
+      ],
+      "id": "post_21_3",
+      "material": "core:oak_dark_painted",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.2,
+          2.4,
+          0.2
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        215,
+        0
+      ]
+    },
+    {
+      "at": [
+        9.3383,
+        2.22,
+        -6.5388
+      ],
+      "id": "eave_21",
+      "material": "core:oak_dark_painted",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          2.84,
+          0.18,
+          2.44
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        215,
+        0
+      ]
+    },
+    {
+      "at": [
+        8.9139,
+        2.4,
+        -7.1449
+      ],
+      "id": "roof_21_0",
+      "material": "core:roof_slate",
+      "params": {
+        "size": [
+          3.2,
+          2.516,
+          1.48
+        ]
+      },
+      "primitive": "core:wedge",
+      "rot": [
+        0,
+        215,
+        0
+      ]
+    },
+    {
+      "at": [
+        9.7628,
+        2.4,
+        -5.9326
+      ],
+      "id": "roof_21_1",
+      "material": "core:roof_slate",
+      "params": {
+        "size": [
+          3.2,
+          2.516,
+          1.48
+        ]
+      },
+      "primitive": "core:wedge",
+      "rot": [
+        0,
+        395,
+        0
+      ]
+    },
+    {
+      "at": [
+        8.898,
+        0,
+        -5.7031
+      ],
+      "id": "chimney_21",
+      "material": "core:field_stone",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.5,
+          4.6644,
+          0.5
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        215,
+        0
+      ]
+    },
+    {
+      "at": [
+        -3.899,
+        0,
+        -10.7125
+      ],
+      "id": "house_22",
+      "material": "core:plaster",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          2.8,
+          2.4,
+          2.4
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        200,
+        0
+      ]
+    },
+    {
+      "at": [
+        -2.2756,
+        0,
+        -10.1115
+      ],
+      "id": "post_22_0",
+      "material": "core:oak_dark_painted",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.2,
+          2.4,
+          0.2
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        200,
+        0
+      ]
+    },
+    {
+      "at": [
+        -4.7564,
+        0,
+        -9.2086
+      ],
+      "id": "post_22_1",
+      "material": "core:oak_dark_painted",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.2,
+          2.4,
+          0.2
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        200,
+        0
+      ]
+    },
+    {
+      "at": [
+        -3.0417,
+        0,
+        -12.2164
+      ],
+      "id": "post_22_2",
+      "material": "core:oak_dark_painted",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.2,
+          2.4,
+          0.2
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        200,
+        0
+      ]
+    },
+    {
+      "at": [
+        -5.5225,
+        0,
+        -11.3135
+      ],
+      "id": "post_22_3",
+      "material": "core:oak_dark_painted",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.2,
+          2.4,
+          0.2
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        200,
+        0
+      ]
+    },
+    {
+      "at": [
+        -3.899,
+        2.22,
+        -10.7125
+      ],
+      "id": "eave_22",
+      "material": "core:oak_dark_painted",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          2.84,
+          0.18,
+          2.44
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        200,
+        0
+      ]
+    },
+    {
+      "at": [
+        -4.1521,
+        2.4,
+        -11.4079
+      ],
+      "id": "roof_22_0",
+      "material": "core:roof_tile",
+      "params": {
+        "size": [
+          3.2,
+          2.516,
+          1.48
+        ]
+      },
+      "primitive": "core:wedge",
+      "rot": [
+        0,
+        200,
+        0
+      ]
+    },
+    {
+      "at": [
+        -3.6459,
+        2.4,
+        -10.0171
+      ],
+      "id": "roof_22_1",
+      "material": "core:roof_tile",
+      "params": {
+        "size": [
+          3.2,
+          2.516,
+          1.48
+        ]
+      },
+      "primitive": "core:wedge",
+      "rot": [
+        0,
+        380,
+        0
+      ]
+    },
+    {
+      "at": [
+        -4.5406,
+        0,
+        -10.0193
+      ],
+      "id": "chimney_22",
+      "material": "core:field_stone",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.5,
+          4.6644,
+          0.5
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        200,
+        0
+      ]
+    },
+    {
+      "at": [
+        -10.3319,
+        0,
+        -4.8178
+      ],
+      "id": "house_23",
+      "material": "core:plaster",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          2.8,
+          2.4,
+          2.4
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        335,
+        0
+      ]
+    },
+    {
+      "at": [
+        -11.0549,
+        0,
+        -6.3908
+      ],
+      "id": "post_23_0",
+      "material": "core:oak_dark_painted",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.2,
+          2.4,
+          0.2
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        335,
+        0
+      ]
+    },
+    {
+      "at": [
+        -8.6623,
+        0,
+        -5.2751
+      ],
+      "id": "post_23_1",
+      "material": "core:oak_dark_painted",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.2,
+          2.4,
+          0.2
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        335,
+        0
+      ]
+    },
+    {
+      "at": [
+        -12.0016,
+        0,
+        -4.3606
+      ],
+      "id": "post_23_2",
+      "material": "core:oak_dark_painted",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.2,
+          2.4,
+          0.2
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        335,
+        0
+      ]
+    },
+    {
+      "at": [
+        -9.6089,
+        0,
+        -3.2449
+      ],
+      "id": "post_23_3",
+      "material": "core:oak_dark_painted",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.2,
+          2.4,
+          0.2
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        335,
+        0
+      ]
+    },
+    {
+      "at": [
+        -10.3319,
+        2.22,
+        -4.8178
+      ],
+      "id": "eave_23",
+      "material": "core:oak_dark_painted",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          2.84,
+          0.18,
+          2.44
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        335,
+        0
+      ]
+    },
+    {
+      "at": [
+        -10.6446,
+        2.4,
+        -4.1472
+      ],
+      "id": "roof_23_0",
+      "material": "core:roof_slate",
+      "params": {
+        "size": [
+          3.2,
+          2.516,
+          1.48
+        ]
+      },
+      "primitive": "core:wedge",
+      "rot": [
+        0,
+        335,
+        0
+      ]
+    },
+    {
+      "at": [
+        -10.0192,
+        2.4,
+        -5.4885
+      ],
+      "id": "roof_23_1",
+      "material": "core:roof_slate",
+      "params": {
+        "size": [
+          3.2,
+          2.516,
+          1.48
+        ]
+      },
+      "primitive": "core:wedge",
+      "rot": [
+        0,
+        515,
+        0
+      ]
+    },
+    {
+      "at": [
+        -9.388,
+        0,
+        -4.8544
+      ],
+      "id": "chimney_23",
+      "material": "core:field_stone",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.5,
+          4.6644,
+          0.5
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        335,
+        0
+      ]
+    },
+    {
+      "at": [
+        -8.7329,
+        0,
+        7.3278
+      ],
+      "id": "house_24",
+      "material": "core:plaster",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          2.8,
+          2.4,
+          2.4
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        310,
+        0
+      ]
+    },
+    {
+      "at": [
+        -8.7234,
+        0,
+        5.5967
+      ],
+      "id": "post_24_0",
+      "material": "core:oak_dark_painted",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.2,
+          2.4,
+          0.2
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        310,
+        0
+      ]
+    },
+    {
+      "at": [
+        -7.0265,
+        0,
+        7.619
+      ],
+      "id": "post_24_1",
+      "material": "core:oak_dark_painted",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.2,
+          2.4,
+          0.2
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        310,
+        0
+      ]
+    },
+    {
+      "at": [
+        -10.4394,
+        0,
+        7.0365
+      ],
+      "id": "post_24_2",
+      "material": "core:oak_dark_painted",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.2,
+          2.4,
+          0.2
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        310,
+        0
+      ]
+    },
+    {
+      "at": [
+        -8.7424,
+        0,
+        9.0589
+      ],
+      "id": "post_24_3",
+      "material": "core:oak_dark_painted",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.2,
+          2.4,
+          0.2
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        310,
+        0
+      ]
+    },
+    {
+      "at": [
+        -8.7329,
+        2.22,
+        7.3278
+      ],
+      "id": "eave_24",
+      "material": "core:oak_dark_painted",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          2.84,
+          0.18,
+          2.44
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        310,
+        0
+      ]
+    },
+    {
+      "at": [
+        -9.2998,
+        2.4,
+        7.8034
+      ],
+      "id": "roof_24_0",
+      "material": "core:roof_tile",
+      "params": {
+        "size": [
+          3.2,
+          2.516,
+          1.48
+        ]
+      },
+      "primitive": "core:wedge",
+      "rot": [
+        0,
+        310,
+        0
+      ]
+    },
+    {
+      "at": [
+        -8.166,
+        2.4,
+        6.8521
+      ],
+      "id": "roof_24_1",
+      "material": "core:roof_tile",
+      "params": {
+        "size": [
+          3.2,
+          2.516,
+          1.48
+        ]
+      },
+      "primitive": "core:wedge",
+      "rot": [
+        0,
+        490,
+        0
+      ]
+    },
+    {
+      "at": [
+        -7.862,
+        0,
+        7.6936
+      ],
+      "id": "chimney_24",
+      "material": "core:field_stone",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.5,
+          4.6644,
+          0.5
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        310,
+        0
+      ]
+    },
+    {
+      "at": [
+        -10.8,
+        0,
+        7.4
+      ],
+      "id": "house_16",
+      "material": "core:limewash_plaster",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          2.8,
+          1.9,
+          2.3
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        50,
+        0
+      ]
+    },
+    {
+      "at": [
+        -12.4681,
+        0,
+        7.7234
+      ],
+      "id": "post_16_0",
+      "material": "core:oak_dark_painted",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.2,
+          1.9,
+          0.2
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        50,
+        0
+      ]
+    },
+    {
+      "at": [
+        -10.7712,
+        0,
+        5.701
+      ],
+      "id": "post_16_1",
+      "material": "core:oak_dark_painted",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.2,
+          1.9,
+          0.2
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        50,
+        0
+      ]
+    },
+    {
+      "at": [
+        -10.8288,
+        0,
+        9.099
+      ],
+      "id": "post_16_2",
+      "material": "core:oak_dark_painted",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.2,
+          1.9,
+          0.2
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        50,
+        0
+      ]
+    },
+    {
+      "at": [
+        -9.1319,
+        0,
+        7.0766
+      ],
+      "id": "post_16_3",
+      "material": "core:oak_dark_painted",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.2,
+          1.9,
+          0.2
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        50,
+        0
+      ]
+    },
+    {
+      "at": [
+        -10.8,
+        1.72,
+        7.4
+      ],
+      "id": "eave_16",
+      "material": "core:oak_dark_painted",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          2.84,
+          0.18,
+          2.34
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        50,
+        0
+      ]
+    },
+    {
+      "at": [
+        -10.2523,
+        1.9,
+        7.8596
+      ],
+      "id": "roof_16_0",
+      "material": "core:roof_slate",
+      "params": {
+        "size": [
+          3.2,
+          1.773,
+          1.43
+        ]
+      },
+      "primitive": "core:wedge",
+      "rot": [
+        0,
+        50,
+        0
+      ]
+    },
+    {
+      "at": [
+        -11.3477,
+        1.9,
+        6.9404
+      ],
+      "id": "roof_16_1",
+      "material": "core:roof_slate",
+      "params": {
+        "size": [
+          3.2,
+          1.773,
+          1.43
+        ]
+      },
+      "primitive": "core:wedge",
+      "rot": [
+        0,
+        230,
+        0
+      ]
+    },
+    {
+      "at": [
+        -10.5772,
+        0,
+        6.4904
+      ],
+      "id": "chimney_16",
+      "material": "core:field_stone",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.5,
+          3.4959,
+          0.5
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        50,
+        0
+      ]
+    },
+    {
+      "at": [
+        -10.256,
+        0,
+        8.5875
+      ],
+      "id": "door_16",
+      "material": "core:oak_dark_painted",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.55,
+          1.1,
+          0.08
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        50,
+        0
+      ]
+    },
+    {
+      "at": [
+        12.2,
+        0,
+        -6.0
+      ],
+      "id": "house_17",
+      "material": "core:limewash_plaster",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          2.8,
+          1.9,
+          2.3
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        -110,
+        0
+      ]
+    },
+    {
+      "at": [
+        13.6569,
+        0,
+        -6.8744
+      ],
+      "id": "post_17_0",
+      "material": "core:oak_dark_painted",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.2,
+          1.9,
+          0.2
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        -110,
+        0
+      ]
+    },
+    {
+      "at": [
+        12.754,
+        0,
+        -4.3936
+      ],
+      "id": "post_17_1",
+      "material": "core:oak_dark_painted",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.2,
+          1.9,
+          0.2
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        -110,
+        0
+      ]
+    },
+    {
+      "at": [
+        11.646,
+        0,
+        -7.6064
+      ],
+      "id": "post_17_2",
+      "material": "core:oak_dark_painted",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.2,
+          1.9,
+          0.2
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        -110,
+        0
+      ]
+    },
+    {
+      "at": [
+        10.7431,
+        0,
+        -5.1256
+      ],
+      "id": "post_17_3",
+      "material": "core:oak_dark_painted",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.2,
+          1.9,
+          0.2
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        -110,
+        0
+      ]
+    },
+    {
+      "at": [
+        12.2,
+        1.72,
+        -6.0
+      ],
+      "id": "eave_17",
+      "material": "core:oak_dark_painted",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          2.84,
+          0.18,
+          2.34
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        -110,
+        0
+      ]
+    },
+    {
+      "at": [
+        11.5281,
+        1.9,
+        -6.2445
+      ],
+      "id": "roof_17_0",
+      "material": "core:roof_tile",
+      "params": {
+        "size": [
+          3.2,
+          1.773,
+          1.43
+        ]
+      },
+      "primitive": "core:wedge",
+      "rot": [
+        0,
+        -110,
+        0
+      ]
+    },
+    {
+      "at": [
+        12.8719,
+        1.9,
+        -5.7555
+      ],
+      "id": "roof_17_1",
+      "material": "core:roof_tile",
+      "params": {
+        "size": [
+          3.2,
+          1.773,
+          1.43
+        ]
+      },
+      "primitive": "core:wedge",
+      "rot": [
+        0,
+        70,
+        0
+      ]
+    },
+    {
+      "at": [
+        12.3017,
+        0,
+        -5.0691
+      ],
+      "id": "chimney_17",
+      "material": "core:field_stone",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.5,
+          3.4959,
+          0.5
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        -110,
+        0
+      ]
+    },
+    {
+      "at": [
+        11.2827,
+        0,
+        -6.9298
+      ],
+      "id": "door_17",
+      "material": "core:oak_dark_painted",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.55,
+          1.1,
+          0.08
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        -110,
+        0
+      ]
+    },
+    {
+      "at": [
+        -3.2,
+        0,
+        2.6
+      ],
+      "id": "stall_0",
+      "material": "core:oak_dark_painted",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          1.4,
+          0.8,
+          0.9
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        40,
+        0
+      ]
+    },
+    {
+      "at": [
+        -3.1036,
+        1.35,
+        2.7149
+      ],
+      "id": "awning_0",
+      "material": "core:cloth_stripe",
+      "params": {
+        "size": [
+          1.6,
+          0.35,
+          1.2
+        ]
+      },
+      "primitive": "core:wedge",
+      "rot": [
+        0,
+        220,
+        0
+      ]
+    },
+    {
+      "at": [
+        -3.3827,
+        0,
+        3.4713
+      ],
+      "id": "stall_pole_0_-1",
+      "material": "core:oak_dark_painted",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.08,
+          1.4,
+          0.08
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        40,
+        0
+      ]
+    },
+    {
+      "at": [
+        -2.3102,
+        0,
+        2.5714
+      ],
+      "id": "stall_pole_0_1",
+      "material": "core:oak_dark_painted",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.08,
+          1.4,
+          0.08
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        40,
+        0
+      ]
+    },
+    {
+      "at": [
+        3.4,
+        0,
+        -2.2
+      ],
+      "id": "stall_1",
+      "material": "core:oak_dark_painted",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          1.4,
+          0.8,
+          0.9
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        220,
+        0
+      ]
+    },
+    {
+      "at": [
+        3.3036,
+        1.35,
+        -2.3149
+      ],
+      "id": "awning_1",
+      "material": "core:cloth_stripe",
+      "params": {
+        "size": [
+          1.6,
+          0.35,
+          1.2
+        ]
+      },
+      "primitive": "core:wedge",
+      "rot": [
+        0,
+        400,
+        0
+      ]
+    },
+    {
+      "at": [
+        3.5827,
+        0,
+        -3.0713
+      ],
+      "id": "stall_pole_1_-1",
+      "material": "core:oak_dark_painted",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.08,
+          1.4,
+          0.08
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        220,
+        0
+      ]
+    },
+    {
+      "at": [
+        2.5102,
+        0,
+        -2.1714
+      ],
+      "id": "stall_pole_1_1",
+      "material": "core:oak_dark_painted",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.08,
+          1.4,
+          0.08
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        220,
+        0
+      ]
+    },
+    {
+      "at": [
+        -3.0,
+        0,
+        -2.8
+      ],
+      "id": "stall_2",
+      "material": "core:oak_dark_painted",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          1.4,
+          0.8,
+          0.9
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        140,
+        0
+      ]
+    },
+    {
+      "at": [
+        -2.9036,
+        1.35,
+        -2.9149
+      ],
+      "id": "awning_2",
+      "material": "core:cloth_stripe",
+      "params": {
+        "size": [
+          1.6,
+          0.35,
+          1.2
+        ]
+      },
+      "primitive": "core:wedge",
+      "rot": [
+        0,
+        320,
+        0
+      ]
+    },
+    {
+      "at": [
+        -2.1102,
+        0,
+        -2.7714
+      ],
+      "id": "stall_pole_2_-1",
+      "material": "core:oak_dark_painted",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.08,
+          1.4,
+          0.08
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        140,
+        0
+      ]
+    },
+    {
+      "at": [
+        -3.1827,
+        0,
+        -3.6713
+      ],
+      "id": "stall_pole_2_1",
+      "material": "core:oak_dark_painted",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.08,
+          1.4,
+          0.08
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        140,
+        0
+      ]
+    },
+    {
+      "at": [
+        -5.2,
+        0,
+        -6.6
+      ],
+      "id": "stack_0",
+      "material": "core:brass_painted",
+      "params": {
+        "height": 5.0,
+        "radius": 0.32,
+        "sides": 8,
+        "smooth": false
+      },
+      "primitive": "core:cylinder"
+    },
+    {
+      "at": [
+        -5.2,
+        5.0,
+        -6.6
+      ],
+      "id": "stack_cap_0",
+      "material": "core:dark_iron",
+      "params": {
+        "height": 0.4,
+        "radius": 0.48,
+        "sides": 8,
+        "smooth": false
+      },
+      "primitive": "core:cylinder"
+    },
+    {
+      "at": [
+        6.4,
+        0,
+        -5.2
+      ],
+      "id": "stack_1",
+      "material": "core:brass_painted",
+      "params": {
+        "height": 5.0,
+        "radius": 0.32,
+        "sides": 8,
+        "smooth": false
+      },
+      "primitive": "core:cylinder"
+    },
+    {
+      "at": [
+        6.4,
+        5.0,
+        -5.2
+      ],
+      "id": "stack_cap_1",
+      "material": "core:dark_iron",
+      "params": {
+        "height": 0.4,
+        "radius": 0.48,
+        "sides": 8,
+        "smooth": false
+      },
+      "primitive": "core:cylinder"
+    },
+    {
+      "at": [
+        -8.4,
+        0,
+        10.2
+      ],
+      "id": "field_1",
+      "material": "core:painted_bark",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          4.4,
+          0.06,
+          2.8
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        25,
+        0
+      ]
+    },
+    {
+      "at": [
+        -8.8437,
+        0,
+        9.2484
+      ],
+      "id": "crop_1_0",
+      "material": "core:leaf",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          4.1,
+          0.32,
+          0.434
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        25,
+        0
+      ]
+    },
+    {
+      "at": [
+        -8.5479,
+        0,
+        9.8828
+      ],
+      "id": "crop_1_1",
+      "material": "core:leaf",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          4.1,
+          0.32,
+          0.434
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        25,
+        0
+      ]
+    },
+    {
+      "at": [
+        -8.2521,
+        0,
+        10.5172
+      ],
+      "id": "crop_1_2",
+      "material": "core:leaf",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          4.1,
+          0.32,
+          0.434
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        25,
+        0
+      ]
+    },
+    {
+      "at": [
+        -7.9563,
+        0,
+        11.1516
+      ],
+      "id": "crop_1_3",
+      "material": "core:leaf",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          4.1,
+          0.32,
+          0.434
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        25,
+        0
+      ]
+    },
+    {
+      "at": [
+        -12.0,
+        0,
+        -4.4
+      ],
+      "id": "trunk_1",
+      "material": "core:bark",
+      "params": {
+        "height": 1.0,
+        "radius": 0.2,
+        "sides": 5,
+        "smooth": false
+      },
+      "primitive": "core:cylinder"
+    },
+    {
+      "at": [
+        -12.0,
+        0.75,
+        -4.4
+      ],
+      "id": "crown_1",
+      "material": "core:leaf",
+      "params": {
+        "profile": [
+          [
+            0.5,
+            0
+          ],
+          [
+            1.2,
+            0.45
+          ],
+          [
+            1.25,
+            1.0
+          ],
+          [
+            0.85,
+            1.55
+          ],
+          [
+            0,
+            1.8
+          ]
+        ],
+        "sides": 7,
+        "smooth": true
+      },
+      "primitive": "core:lathe"
+    },
+    {
+      "at": [
+        -8.0,
+        0,
+        -10.6
+      ],
+      "id": "trunk_2",
+      "material": "core:bark",
+      "params": {
+        "height": 0.95,
+        "radius": 0.19,
+        "sides": 5,
+        "smooth": false
+      },
+      "primitive": "core:cylinder"
+    },
+    {
+      "at": [
+        -8.0,
+        0.7125,
+        -10.6
+      ],
+      "id": "crown_2",
+      "material": "core:leaf",
+      "params": {
+        "profile": [
+          [
+            0.475,
+            0
+          ],
+          [
+            1.14,
+            0.4275
+          ],
+          [
+            1.1875,
+            0.95
+          ],
+          [
+            0.8075,
+            1.4725
+          ],
+          [
+            0,
+            1.71
+          ]
+        ],
+        "sides": 7,
+        "smooth": true
+      },
+      "primitive": "core:lathe"
+    },
+    {
+      "at": [
+        4.0,
+        0,
+        -12.0
+      ],
+      "id": "trunk_3",
+      "material": "core:bark",
+      "params": {
+        "height": 1.0,
+        "radius": 0.2,
+        "sides": 5,
+        "smooth": false
+      },
+      "primitive": "core:cylinder"
+    },
+    {
+      "at": [
+        4.0,
+        0.75,
+        -12.0
+      ],
+      "id": "crown_3",
+      "material": "core:leaf",
+      "params": {
+        "profile": [
+          [
+            0.5,
+            0
+          ],
+          [
+            1.2,
+            0.45
+          ],
+          [
+            1.25,
+            1.0
+          ],
+          [
+            0.85,
+            1.55
+          ],
+          [
+            0,
+            1.8
+          ]
+        ],
+        "sides": 7,
+        "smooth": true
+      },
+      "primitive": "core:lathe"
+    },
+    {
+      "at": [
+        12.2,
+        0,
+        2.6
+      ],
+      "id": "trunk_4",
+      "material": "core:bark",
+      "params": {
+        "height": 0.9,
+        "radius": 0.18,
+        "sides": 5,
+        "smooth": false
+      },
+      "primitive": "core:cylinder"
+    },
+    {
+      "at": [
+        12.2,
+        0.675,
+        2.6
+      ],
+      "id": "crown_4",
+      "material": "core:leaf",
+      "params": {
+        "profile": [
+          [
+            0.45,
+            0
+          ],
+          [
+            1.08,
+            0.405
+          ],
+          [
+            1.125,
+            0.9
+          ],
+          [
+            0.765,
+            1.395
+          ],
+          [
+            0,
+            1.62
+          ]
+        ],
+        "sides": 7,
+        "smooth": true
+      },
+      "primitive": "core:lathe"
+    },
+    {
+      "at": [
+        9.6,
+        0,
+        9.4
+      ],
+      "id": "trunk_5",
+      "material": "core:bark",
+      "params": {
+        "height": 1.0,
+        "radius": 0.2,
+        "sides": 5,
+        "smooth": false
+      },
+      "primitive": "core:cylinder"
+    },
+    {
+      "at": [
+        9.6,
+        0.75,
+        9.4
+      ],
+      "id": "crown_5",
+      "material": "core:leaf",
+      "params": {
+        "profile": [
+          [
+            0.5,
+            0
+          ],
+          [
+            1.2,
+            0.45
+          ],
+          [
+            1.25,
+            1.0
+          ],
+          [
+            0.85,
+            1.55
+          ],
+          [
+            0,
+            1.8
+          ]
+        ],
+        "sides": 7,
+        "smooth": true
+      },
+      "primitive": "core:lathe"
+    },
+    {
+      "at": [
+        -12.4,
+        0,
+        8.0
+      ],
+      "id": "trunk_6",
+      "material": "core:bark",
+      "params": {
+        "height": 0.85,
+        "radius": 0.17,
+        "sides": 5,
+        "smooth": false
+      },
+      "primitive": "core:cylinder"
+    },
+    {
+      "at": [
+        -12.4,
+        0.6375,
+        8.0
+      ],
+      "id": "crown_6",
+      "material": "core:leaf",
+      "params": {
+        "profile": [
+          [
+            0.425,
+            0
+          ],
+          [
+            1.02,
+            0.3825
+          ],
+          [
+            1.0625,
+            0.85
+          ],
+          [
+            0.7225,
+            1.3175
+          ],
+          [
+            0,
+            1.53
+          ]
+        ],
+        "sides": 7,
+        "smooth": true
+      },
+      "primitive": "core:lathe"
+    },
+    {
+      "at": [
+        -2.4,
+        0,
+        -12.4
+      ],
+      "id": "ptrunk_1",
+      "material": "core:bark",
+      "params": {
+        "height": 0.7,
+        "radius": 0.15,
+        "sides": 5,
+        "smooth": false
+      },
+      "primitive": "core:cylinder"
+    },
+    {
+      "at": [
+        -2.4,
+        0.5,
+        -12.4
+      ],
+      "id": "pine_1_a",
+      "material": "core:leaf",
+      "params": {
+        "height": 1.9,
+        "radius": 1.0,
+        "sides": 7,
+        "smooth": true,
+        "top_radius": 0.15
+      },
+      "primitive": "core:cylinder"
+    },
+    {
+      "at": [
+        -2.4,
+        1.7,
+        -12.4
+      ],
+      "id": "pine_1_b",
+      "material": "core:leaf",
+      "params": {
+        "height": 1.7,
+        "radius": 0.7,
+        "sides": 7,
+        "smooth": true,
+        "top_radius": 0
+      },
+      "primitive": "core:cylinder"
+    },
+    {
+      "at": [
+        12.4,
+        0,
+        -8.8
+      ],
+      "id": "ptrunk_2",
+      "material": "core:bark",
+      "params": {
+        "height": 0.665,
+        "radius": 0.1425,
+        "sides": 5,
+        "smooth": false
+      },
+      "primitive": "core:cylinder"
+    },
+    {
+      "at": [
+        12.4,
+        0.475,
+        -8.8
+      ],
+      "id": "pine_2_a",
+      "material": "core:leaf",
+      "params": {
+        "height": 1.805,
+        "radius": 0.95,
+        "sides": 7,
+        "smooth": true,
+        "top_radius": 0.1425
+      },
+      "primitive": "core:cylinder"
+    },
+    {
+      "at": [
+        12.4,
+        1.615,
+        -8.8
+      ],
+      "id": "pine_2_b",
+      "material": "core:leaf",
+      "params": {
+        "height": 1.615,
+        "radius": 0.665,
+        "sides": 7,
+        "smooth": true,
+        "top_radius": 0
+      },
+      "primitive": "core:cylinder"
+    },
+    {
+      "at": [
+        -13.0,
+        0,
+        -0.6
+      ],
+      "id": "ptrunk_3",
+      "material": "core:bark",
+      "params": {
+        "height": 0.63,
+        "radius": 0.135,
+        "sides": 5,
+        "smooth": false
+      },
+      "primitive": "core:cylinder"
+    },
+    {
+      "at": [
+        -13.0,
+        0.45,
+        -0.6
+      ],
+      "id": "pine_3_a",
+      "material": "core:leaf",
+      "params": {
+        "height": 1.71,
+        "radius": 0.9,
+        "sides": 7,
+        "smooth": true,
+        "top_radius": 0.135
+      },
+      "primitive": "core:cylinder"
+    },
+    {
+      "at": [
+        -13.0,
+        1.53,
+        -0.6
+      ],
+      "id": "pine_3_b",
+      "material": "core:leaf",
+      "params": {
+        "height": 1.53,
+        "radius": 0.63,
+        "sides": 7,
+        "smooth": true,
+        "top_radius": 0
+      },
+      "primitive": "core:cylinder"
+    },
+    {
+      "at": [
+        6.0,
+        0,
+        12.2
+      ],
+      "id": "ptrunk_4",
+      "material": "core:bark",
+      "params": {
+        "height": 0.595,
+        "radius": 0.1275,
+        "sides": 5,
+        "smooth": false
+      },
+      "primitive": "core:cylinder"
+    },
+    {
+      "at": [
+        6.0,
+        0.425,
+        12.2
+      ],
+      "id": "pine_4_a",
+      "material": "core:leaf",
+      "params": {
+        "height": 1.615,
+        "radius": 0.85,
+        "sides": 7,
+        "smooth": true,
+        "top_radius": 0.1275
+      },
+      "primitive": "core:cylinder"
+    },
+    {
+      "at": [
+        6.0,
+        1.445,
+        12.2
+      ],
+      "id": "pine_4_b",
+      "material": "core:leaf",
+      "params": {
+        "height": 1.445,
+        "radius": 0.595,
+        "sides": 7,
+        "smooth": true,
+        "top_radius": 0
+      },
+      "primitive": "core:cylinder"
+    }
+  ],
+  "version": 1
+}

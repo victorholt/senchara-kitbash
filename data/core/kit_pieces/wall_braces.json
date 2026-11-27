@@ -1,0 +1,81 @@
+{
+  "category": "Walls",
+  "format": "kit_piece",
+  "id": "core:wall_braces",
+  "label": "Wall knee braces (both faces, along +X from a post)",
+  "params": {
+    "frame": {
+      "default": "core:oak_beam",
+      "type": "string"
+    },
+    "height": {
+      "default": 3.4,
+      "min": 0.5,
+      "type": "number"
+    },
+    "panel_thickness": {
+      "default": 0.16,
+      "min": 0.01,
+      "type": "number"
+    },
+    "post_width": {
+      "default": 0.28,
+      "min": 0.02,
+      "type": "number"
+    },
+    "rail": {
+      "default": 0.2,
+      "min": 0.02,
+      "type": "number"
+    }
+  },
+  "parts": [
+    {
+      "at": [
+        "$post_width*0.5+0.1874",
+        "$height-$rail-0.1874",
+        "$panel_thickness/2+0.032"
+      ],
+      "id": "brace_front",
+      "material": "$frame",
+      "params": {
+        "size": [
+          0.46,
+          0.11,
+          0.064
+        ],
+        "smooth": true
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        0,
+        45
+      ]
+    },
+    {
+      "at": [
+        "$post_width*0.5+0.1874",
+        "$height-$rail-0.1874",
+        "-$panel_thickness/2-0.032"
+      ],
+      "id": "brace_back",
+      "material": "$frame",
+      "params": {
+        "size": [
+          0.46,
+          0.11,
+          0.064
+        ],
+        "smooth": true
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        0,
+        45
+      ]
+    }
+  ],
+  "version": 1
+}

@@ -1,0 +1,288 @@
+{
+  "category": "Vehicles",
+  "format": "kit_piece",
+  "id": "core:steamboat_bow",
+  "label": "Steamboat: Bow Cap (B01)",
+  "parts": [
+    {
+      "at": [
+        0,
+        0.965,
+        1.05
+      ],
+      "id": "hull_l",
+      "material": "core:cream_panel",
+      "params": {
+        "size": [
+          1.03,
+          2.2,
+          2.1
+        ]
+      },
+      "primitive": "core:wedge",
+      "rot": [
+        0,
+        0,
+        -90
+      ]
+    },
+    {
+      "at": [
+        0,
+        0.965,
+        -1.05
+      ],
+      "id": "hull_r",
+      "material": "core:cream_panel",
+      "params": {
+        "size": [
+          1.03,
+          2.2,
+          2.1
+        ]
+      },
+      "primitive": "core:wedge",
+      "rot": [
+        180,
+        0,
+        -90
+      ]
+    },
+    {
+      "at": [
+        0,
+        0.075,
+        0.675
+      ],
+      "id": "foot_l",
+      "material": "core:warm_iron",
+      "params": {
+        "size": [
+          0.75,
+          1.364,
+          1.35
+        ]
+      },
+      "primitive": "core:wedge",
+      "rot": [
+        0,
+        0,
+        -90
+      ]
+    },
+    {
+      "at": [
+        0,
+        0.075,
+        -0.675
+      ],
+      "id": "foot_r",
+      "material": "core:warm_iron",
+      "params": {
+        "size": [
+          0.75,
+          1.364,
+          1.35
+        ]
+      },
+      "primitive": "core:wedge",
+      "rot": [
+        180,
+        0,
+        -90
+      ]
+    },
+    {
+      "at": [
+        0,
+        1.4,
+        1.07
+      ],
+      "id": "gunwale_l",
+      "material": "core:warm_iron",
+      "params": {
+        "size": [
+          0.2,
+          2.28,
+          2.14
+        ]
+      },
+      "primitive": "core:wedge",
+      "rot": [
+        0,
+        0,
+        -90
+      ]
+    },
+    {
+      "at": [
+        0,
+        1.4,
+        -1.07
+      ],
+      "id": "gunwale_r",
+      "material": "core:warm_iron",
+      "params": {
+        "size": [
+          0.2,
+          2.28,
+          2.14
+        ]
+      },
+      "primitive": "core:wedge",
+      "rot": [
+        180,
+        0,
+        -90
+      ]
+    },
+    {
+      "at": [
+        0,
+        1.54,
+        1.04
+      ],
+      "id": "deck_l",
+      "material": "core:oak_plank",
+      "params": {
+        "size": [
+          0.12,
+          2.18,
+          2.08
+        ]
+      },
+      "primitive": "core:wedge",
+      "rot": [
+        0,
+        0,
+        -90
+      ]
+    },
+    {
+      "at": [
+        0,
+        1.54,
+        -1.04
+      ],
+      "id": "deck_r",
+      "material": "core:oak_plank",
+      "params": {
+        "size": [
+          0.12,
+          2.18,
+          2.08
+        ]
+      },
+      "primitive": "core:wedge",
+      "rot": [
+        180,
+        0,
+        -90
+      ]
+    },
+    {
+      "at": [
+        2.18,
+        0.1,
+        0
+      ],
+      "id": "stem",
+      "material": "core:brass_painted",
+      "params": {
+        "size": [
+          0.12,
+          1.5,
+          0.14
+        ]
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        0.05,
+        1.6,
+        2.0
+      ],
+      "id": "rail_l",
+      "params": {
+        "height": 0.704,
+        "length": 2.864
+      },
+      "piece": "core:steamboat_rail",
+      "rot": [
+        0,
+        44.293,
+        0
+      ]
+    },
+    {
+      "at": [
+        0.05,
+        1.6,
+        -2.0
+      ],
+      "id": "rail_r",
+      "params": {
+        "height": 0.704,
+        "length": 2.864
+      },
+      "piece": "core:steamboat_rail",
+      "rot": [
+        0,
+        -44.293,
+        0
+      ]
+    },
+    {
+      "at": [
+        0.8,
+        1.6,
+        0
+      ],
+      "id": "bollard",
+      "material": "core:warm_iron",
+      "params": {
+        "height": 0.3,
+        "radius": 0.1,
+        "sides": 8
+      },
+      "primitive": "core:cylinder"
+    },
+    {
+      "at": [
+        0.8,
+        1.9,
+        0
+      ],
+      "id": "bollard_cap",
+      "material": "core:brass_painted",
+      "params": {
+        "height": 0.06,
+        "radius": 0.13,
+        "sides": 8
+      },
+      "primitive": "core:cylinder"
+    }
+  ],
+  "sockets": [
+    {
+      "at": [
+        0,
+        1.6,
+        0
+      ],
+      "facing": "-x",
+      "id": "rear"
+    },
+    {
+      "at": [
+        2.2,
+        1.6,
+        0
+      ],
+      "facing": "+x",
+      "id": "tip"
+    }
+  ],
+  "version": 1
+}

@@ -1,0 +1,791 @@
+{
+  "category": "Vehicles",
+  "format": "kit",
+  "id": "core:merchant_crawler",
+  "modular": {
+    "end": "end",
+    "end_length": 3.0,
+    "middle": "middle",
+    "start": "start",
+    "start_length": 1.2,
+    "step": 2.4
+  },
+  "outputs": {
+    "base": "assets/kit/merchant_crawler.glb",
+    "end": "assets/kit/merchant_crawler_end.glb",
+    "middle": "assets/kit/merchant_crawler_middle.glb",
+    "middle_shop": "assets/kit/merchant_crawler_middle_shop.glb",
+    "middle_shop_open": "assets/kit/merchant_crawler_middle_shop_open.glb",
+    "shop": "assets/kit/merchant_crawler_shop.glb",
+    "shop_open": "assets/kit/merchant_crawler_shop_open.glb",
+    "start": "assets/kit/merchant_crawler_start.glb"
+  },
+  "parts": [
+    {
+      "at": [
+        0,
+        0,
+        0
+      ],
+      "id": "rear",
+      "piece": "core:crawler_rear_cap"
+    },
+    {
+      "at": [
+        0.6,
+        1.83,
+        0
+      ],
+      "id": "pod",
+      "piece": "core:crawler_steam_pod"
+    },
+    {
+      "at": [
+        1.2,
+        0,
+        0
+      ],
+      "id": "bay_1_chassis",
+      "params": {
+        "length": 2.4
+      },
+      "piece": "core:crawler_cargo_chassis"
+    },
+    {
+      "at": [
+        2.4,
+        0.72,
+        0
+      ],
+      "id": "bay_1_axle",
+      "piece": "core:crawler_axle"
+    },
+    {
+      "at": [
+        2.4,
+        0.72,
+        1.05
+      ],
+      "id": "bay_1_wheel_l",
+      "params": {
+        "node": "bay_1_wheel_l"
+      },
+      "piece": "core:crawler_wheel"
+    },
+    {
+      "at": [
+        2.4,
+        0.72,
+        -1.05
+      ],
+      "id": "bay_1_wheel_r",
+      "params": {
+        "node": "bay_1_wheel_r"
+      },
+      "piece": "core:crawler_wheel"
+    },
+    {
+      "at": [
+        1.3,
+        1.55,
+        0
+      ],
+      "id": "bay_1_cover",
+      "params": {
+        "length": 2.1999999999999997
+      },
+      "piece": "core:crawler_cargo_cover"
+    },
+    {
+      "at": [
+        3.6,
+        0,
+        0
+      ],
+      "id": "bay_2_chassis",
+      "params": {
+        "length": 2.4
+      },
+      "piece": "core:crawler_cargo_chassis"
+    },
+    {
+      "at": [
+        4.8,
+        0.72,
+        0
+      ],
+      "id": "bay_2_axle",
+      "piece": "core:crawler_axle"
+    },
+    {
+      "at": [
+        4.8,
+        0.72,
+        1.05
+      ],
+      "id": "bay_2_wheel_l",
+      "params": {
+        "node": "bay_2_wheel_l"
+      },
+      "piece": "core:crawler_wheel"
+    },
+    {
+      "at": [
+        4.8,
+        0.72,
+        -1.05
+      ],
+      "id": "bay_2_wheel_r",
+      "params": {
+        "node": "bay_2_wheel_r"
+      },
+      "piece": "core:crawler_wheel"
+    },
+    {
+      "at": [
+        6.0,
+        0,
+        0
+      ],
+      "id": "cab",
+      "piece": "core:crawler_cab"
+    },
+    {
+      "at": [
+        7.3,
+        0.72,
+        0
+      ],
+      "id": "front_axle",
+      "piece": "core:crawler_axle"
+    },
+    {
+      "at": [
+        7.3,
+        0.72,
+        1.05
+      ],
+      "id": "front_wheel_l",
+      "params": {
+        "node": "front_wheel_l"
+      },
+      "piece": "core:crawler_wheel"
+    },
+    {
+      "at": [
+        7.3,
+        0.72,
+        -1.05
+      ],
+      "id": "front_wheel_r",
+      "params": {
+        "node": "front_wheel_r"
+      },
+      "piece": "core:crawler_wheel"
+    },
+    {
+      "at": [
+        7.25,
+        2.79,
+        0
+      ],
+      "id": "rack",
+      "piece": "core:crawler_roof_rack"
+    },
+    {
+      "at": [
+        7.1,
+        3.05,
+        0.15
+      ],
+      "id": "rack_crate",
+      "params": {
+        "size": 0.7
+      },
+      "piece": "core:crawler_crate",
+      "rot": [
+        0,
+        8,
+        0
+      ]
+    },
+    {
+      "at": [
+        4.25,
+        1.55,
+        0.45
+      ],
+      "id": "bay_2_crate_a",
+      "params": {
+        "size": 0.95
+      },
+      "piece": "core:crawler_crate"
+    },
+    {
+      "at": [
+        4.25,
+        1.55,
+        -0.5
+      ],
+      "id": "bay_2_crate_b",
+      "params": {
+        "size": 0.95
+      },
+      "piece": "core:crawler_crate",
+      "rot": [
+        0,
+        4,
+        0
+      ]
+    },
+    {
+      "at": [
+        5.35,
+        1.55,
+        0.0
+      ],
+      "id": "bay_2_crate_c",
+      "params": {
+        "size": 0.9
+      },
+      "piece": "core:crawler_crate",
+      "rot": [
+        0,
+        90,
+        0
+      ]
+    },
+    {
+      "at": [
+        4.22,
+        2.17,
+        0.0
+      ],
+      "id": "bay_2_crate_d",
+      "params": {
+        "size": 0.8
+      },
+      "piece": "core:crawler_crate",
+      "rot": [
+        0,
+        -6,
+        0
+      ]
+    },
+    {
+      "at": [
+        4.8,
+        2.1,
+        1.2
+      ],
+      "id": "bay_2_awning",
+      "params": {
+        "angle": 180,
+        "depth": 0.3,
+        "length": 2.1
+      },
+      "piece": "core:crawler_awning"
+    }
+  ],
+  "variants": {
+    "end": {
+      "remove": [
+        "rear",
+        "pod",
+        "bay_1_chassis",
+        "bay_1_axle",
+        "bay_1_wheel_l",
+        "bay_1_wheel_r",
+        "bay_1_cover",
+        "bay_2_chassis",
+        "bay_2_axle",
+        "bay_2_wheel_l",
+        "bay_2_wheel_r",
+        "bay_2_crate_a",
+        "bay_2_crate_b",
+        "bay_2_crate_c",
+        "bay_2_crate_d",
+        "bay_2_awning"
+      ],
+      "set": {
+        "cab.at": [
+          0,
+          0,
+          0
+        ],
+        "front_axle.at": [
+          1.3,
+          0.72,
+          0
+        ],
+        "front_wheel_l.at": [
+          1.3,
+          0.72,
+          1.05
+        ],
+        "front_wheel_r.at": [
+          1.3,
+          0.72,
+          -1.05
+        ],
+        "rack.at": [
+          1.25,
+          2.79,
+          0
+        ],
+        "rack_crate.at": [
+          1.1,
+          3.05,
+          0.15
+        ]
+      }
+    },
+    "middle": {
+      "remove": [
+        "rear",
+        "pod",
+        "bay_2_chassis",
+        "bay_2_axle",
+        "bay_2_wheel_l",
+        "bay_2_wheel_r",
+        "cab",
+        "front_axle",
+        "front_wheel_l",
+        "front_wheel_r",
+        "rack",
+        "rack_crate",
+        "bay_2_crate_a",
+        "bay_2_crate_b",
+        "bay_2_crate_c",
+        "bay_2_crate_d",
+        "bay_2_awning"
+      ],
+      "set": {
+        "bay_1_axle.at": [
+          1.2,
+          0.72,
+          0
+        ],
+        "bay_1_chassis.at": [
+          0,
+          0,
+          0
+        ],
+        "bay_1_cover.at": [
+          0.1,
+          1.55,
+          0
+        ],
+        "bay_1_wheel_l.at": [
+          1.2,
+          0.72,
+          1.05
+        ],
+        "bay_1_wheel_r.at": [
+          1.2,
+          0.72,
+          -1.05
+        ]
+      }
+    },
+    "middle_shop": {
+      "add": [
+        {
+          "at": [
+            0.1,
+            1.55,
+            0
+          ],
+          "id": "bay_1_shop",
+          "params": {
+            "length": 2.1999999999999997,
+            "width": 2.1
+          },
+          "piece": "core:crawler_shop_cassette"
+        },
+        {
+          "at": [
+            1.2,
+            2.9699999999999998,
+            1.08
+          ],
+          "id": "bay_1_awning",
+          "params": {
+            "angle": 180,
+            "length": 2.1
+          },
+          "piece": "core:crawler_awning"
+        }
+      ],
+      "remove": [
+        "rear",
+        "pod",
+        "bay_2_chassis",
+        "bay_2_axle",
+        "bay_2_wheel_l",
+        "bay_2_wheel_r",
+        "cab",
+        "front_axle",
+        "front_wheel_l",
+        "front_wheel_r",
+        "rack",
+        "rack_crate",
+        "bay_1_cover",
+        "bay_2_crate_a",
+        "bay_2_crate_b",
+        "bay_2_crate_c",
+        "bay_2_crate_d",
+        "bay_2_awning"
+      ],
+      "set": {
+        "bay_1_axle.at": [
+          1.2,
+          0.72,
+          0
+        ],
+        "bay_1_chassis.at": [
+          0.0,
+          0,
+          0
+        ],
+        "bay_1_wheel_l.at": [
+          1.2,
+          0.72,
+          1.05
+        ],
+        "bay_1_wheel_r.at": [
+          1.2,
+          0.72,
+          -1.05
+        ]
+      }
+    },
+    "middle_shop_open": {
+      "add": [
+        {
+          "at": [
+            0.1,
+            1.55,
+            0
+          ],
+          "id": "bay_1_shop",
+          "params": {
+            "length": 2.1999999999999997,
+            "width": 2.1
+          },
+          "piece": "core:crawler_shop_cassette"
+        },
+        {
+          "at": [
+            1.2,
+            2.9699999999999998,
+            1.08
+          ],
+          "id": "bay_1_awning",
+          "params": {
+            "angle": 95,
+            "length": 2.1
+          },
+          "piece": "core:crawler_awning"
+        },
+        {
+          "at": [
+            0.2,
+            0,
+            2.07
+          ],
+          "id": "bay_1_pole_1",
+          "material": "core:warm_iron",
+          "params": {
+            "size": [
+              0.05,
+              2.97,
+              0.05
+            ]
+          },
+          "primitive": "core:box"
+        },
+        {
+          "at": [
+            2.2,
+            0,
+            2.07
+          ],
+          "id": "bay_1_pole_2",
+          "material": "core:warm_iron",
+          "params": {
+            "size": [
+              0.05,
+              2.97,
+              0.05
+            ]
+          },
+          "primitive": "core:box"
+        }
+      ],
+      "remove": [
+        "rear",
+        "pod",
+        "bay_2_chassis",
+        "bay_2_axle",
+        "bay_2_wheel_l",
+        "bay_2_wheel_r",
+        "cab",
+        "front_axle",
+        "front_wheel_l",
+        "front_wheel_r",
+        "rack",
+        "rack_crate",
+        "bay_1_cover",
+        "bay_2_crate_a",
+        "bay_2_crate_b",
+        "bay_2_crate_c",
+        "bay_2_crate_d",
+        "bay_2_awning"
+      ],
+      "set": {
+        "bay_1_axle.at": [
+          1.2,
+          0.72,
+          0
+        ],
+        "bay_1_chassis.at": [
+          0.0,
+          0,
+          0
+        ],
+        "bay_1_wheel_l.at": [
+          1.2,
+          0.72,
+          1.05
+        ],
+        "bay_1_wheel_r.at": [
+          1.2,
+          0.72,
+          -1.05
+        ]
+      }
+    },
+    "shop": {
+      "add": [
+        {
+          "at": [
+            1.3,
+            1.55,
+            0
+          ],
+          "id": "bay_1_shop",
+          "params": {
+            "length": 2.1999999999999997,
+            "width": 2.1
+          },
+          "piece": "core:crawler_shop_cassette"
+        },
+        {
+          "at": [
+            2.4,
+            2.9699999999999998,
+            1.08
+          ],
+          "id": "bay_1_awning",
+          "params": {
+            "angle": 180,
+            "length": 2.1
+          },
+          "piece": "core:crawler_awning"
+        },
+        {
+          "at": [
+            3.7,
+            1.55,
+            0
+          ],
+          "id": "bay_2_shop",
+          "params": {
+            "length": 2.1999999999999997,
+            "width": 2.1
+          },
+          "piece": "core:crawler_shop_cassette"
+        },
+        {
+          "at": [
+            4.8,
+            2.9699999999999998,
+            1.08
+          ],
+          "id": "bay_2_awning",
+          "params": {
+            "angle": 180,
+            "length": 2.1
+          },
+          "piece": "core:crawler_awning"
+        }
+      ],
+      "remove": [
+        "bay_1_cover",
+        "bay_2_crate_a",
+        "bay_2_crate_b",
+        "bay_2_crate_c",
+        "bay_2_crate_d",
+        "bay_2_awning"
+      ]
+    },
+    "shop_open": {
+      "add": [
+        {
+          "at": [
+            1.3,
+            1.55,
+            0
+          ],
+          "id": "bay_1_shop",
+          "params": {
+            "length": 2.1999999999999997,
+            "width": 2.1
+          },
+          "piece": "core:crawler_shop_cassette"
+        },
+        {
+          "at": [
+            2.4,
+            2.9699999999999998,
+            1.08
+          ],
+          "id": "bay_1_awning",
+          "params": {
+            "angle": 95,
+            "length": 2.1
+          },
+          "piece": "core:crawler_awning"
+        },
+        {
+          "at": [
+            1.4,
+            0,
+            2.07
+          ],
+          "id": "bay_1_pole_1",
+          "material": "core:warm_iron",
+          "params": {
+            "size": [
+              0.05,
+              2.97,
+              0.05
+            ]
+          },
+          "primitive": "core:box"
+        },
+        {
+          "at": [
+            3.4,
+            0,
+            2.07
+          ],
+          "id": "bay_1_pole_2",
+          "material": "core:warm_iron",
+          "params": {
+            "size": [
+              0.05,
+              2.97,
+              0.05
+            ]
+          },
+          "primitive": "core:box"
+        },
+        {
+          "at": [
+            3.7,
+            1.55,
+            0
+          ],
+          "id": "bay_2_shop",
+          "params": {
+            "length": 2.1999999999999997,
+            "width": 2.1
+          },
+          "piece": "core:crawler_shop_cassette"
+        },
+        {
+          "at": [
+            4.8,
+            2.9699999999999998,
+            1.08
+          ],
+          "id": "bay_2_awning",
+          "params": {
+            "angle": 95,
+            "length": 2.1
+          },
+          "piece": "core:crawler_awning"
+        },
+        {
+          "at": [
+            3.8,
+            0,
+            2.07
+          ],
+          "id": "bay_2_pole_1",
+          "material": "core:warm_iron",
+          "params": {
+            "size": [
+              0.05,
+              2.97,
+              0.05
+            ]
+          },
+          "primitive": "core:box"
+        },
+        {
+          "at": [
+            5.8,
+            0,
+            2.07
+          ],
+          "id": "bay_2_pole_2",
+          "material": "core:warm_iron",
+          "params": {
+            "size": [
+              0.05,
+              2.97,
+              0.05
+            ]
+          },
+          "primitive": "core:box"
+        }
+      ],
+      "remove": [
+        "bay_1_cover",
+        "bay_2_crate_a",
+        "bay_2_crate_b",
+        "bay_2_crate_c",
+        "bay_2_crate_d",
+        "bay_2_awning"
+      ]
+    },
+    "start": {
+      "remove": [
+        "bay_1_chassis",
+        "bay_1_axle",
+        "bay_1_wheel_l",
+        "bay_1_wheel_r",
+        "bay_1_cover",
+        "bay_2_chassis",
+        "bay_2_axle",
+        "bay_2_wheel_l",
+        "bay_2_wheel_r",
+        "cab",
+        "front_axle",
+        "front_wheel_l",
+        "front_wheel_r",
+        "rack",
+        "rack_crate",
+        "bay_2_crate_a",
+        "bay_2_crate_b",
+        "bay_2_crate_c",
+        "bay_2_crate_d",
+        "bay_2_awning"
+      ]
+    }
+  },
+  "version": 1
+}

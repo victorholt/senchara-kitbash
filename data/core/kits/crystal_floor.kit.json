@@ -1,0 +1,54 @@
+{
+  "category": "Floors & Paths",
+  "format": "kit",
+  "id": "core:crystal_floor",
+  "outputs": {
+    "base": "assets/kit/crystal_floor_1.glb",
+    "tile_2": "assets/kit/crystal_floor_2.glb",
+    "tile_3": "assets/kit/crystal_floor_3.glb",
+    "tile_4": "assets/kit/crystal_floor_4.glb",
+    "tile_5": "assets/kit/crystal_floor_5.glb"
+  },
+  "parts": [
+    {
+      "at": [
+        0.5,
+        0.0,
+        0.5
+      ],
+      "id": "slab",
+      "material": "core:crystal_floor_1",
+      "params": {
+        "size": [
+          1.0,
+          0.02,
+          1.0
+        ]
+      },
+      "primitive": "core:box"
+    }
+  ],
+  "variants": {
+    "tile_2": {
+      "set": {
+        "slab.material": "core:crystal_floor_2"
+      }
+    },
+    "tile_3": {
+      "set": {
+        "slab.material": "core:crystal_floor_3"
+      }
+    },
+    "tile_4": {
+      "set": {
+        "slab.material": "core:crystal_floor_4"
+      }
+    },
+    "tile_5": {
+      "set": {
+        "slab.material": "core:crystal_floor_5"
+      }
+    }
+  },
+  "version": 1
+}

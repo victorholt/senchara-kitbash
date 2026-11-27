@@ -1,0 +1,8 @@
+{ "format": "kit_material", "version": 1, "id": "core:faction_paint", "texel_density": 256, "roughness": 0.9,
+  "recipe": {
+    "nodes": {
+      "grain": { "node": "core:noise", "params": { "scale": [3, 3], "octaves": 2, "persistence": 0.5, "seed": 321 } },
+      "out":   { "node": "core:color_ramp", "input": "grain", "params": { "stops": ["#e4e4e4", "#f4f4f4", "#ffffff"] } }
+    },
+    "output": { "albedo": "out" } },
+  "outputs": { "albedo": "assets/kit_materials/faction_paint.png" } }

@@ -1,0 +1,8 @@
+{ "format": "kit_material", "version": 1, "id": "core:copper", "texel_density": 256, "roughness": 0.4,
+  "recipe": {
+    "nodes": {
+      "sheen":  { "node": "core:noise", "params": { "scale": [3, 5], "octaves": 3, "persistence": 0.5, "seed": 71 } },
+      "copper": { "node": "core:color_ramp", "input": "sheen", "params": { "stops": ["#5c3a2a", "#86553e", "#ad7b5e"] } }
+    },
+    "output": { "albedo": "copper" } },
+  "outputs": { "albedo": "assets/kit_materials/copper.png" } }

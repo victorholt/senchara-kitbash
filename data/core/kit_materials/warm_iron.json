@@ -1,0 +1,8 @@
+{ "format": "kit_material", "version": 1, "id": "core:warm_iron", "texel_density": 256, "roughness": 0.65,
+  "recipe": {
+    "nodes": {
+      "mottle": { "node": "core:noise", "params": { "scale": [6, 6], "octaves": 4, "persistence": 0.5, "seed": 82 } },
+      "colour": { "node": "core:color_ramp", "input": "mottle", "params": { "stops": ["#28201b", "#352b24", "#463a31"] } }
+    },
+    "output": { "albedo": "colour" } },
+  "outputs": { "albedo": "assets/kit_materials/warm_iron.png" } }

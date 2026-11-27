@@ -1,0 +1,28 @@
+{
+  "category": "Floors & Paths",
+  "format": "kit",
+  "id": "core:stone_paving",
+  "outputs": {
+    "m0": "assets/kit/stone_paving_m0.glb",
+    "m1": "assets/kit/stone_paving_m1.glb",
+    "m10": "assets/kit/stone_paving_m10.glb",
+    "m11": "assets/kit/stone_paving_m11.glb",
+    "m12": "assets/kit/stone_paving_m12.glb",
+    "m13": "assets/kit/stone_paving_m13.glb",
+    "m14": "assets/kit/stone_paving_m14.glb",
+    "m15": "assets/kit/stone_paving.glb",
+    "m2": "assets/kit/stone_paving_m2.glb",
+    "m3": "assets/kit/stone_paving_m3.glb",
+    "m4": "assets/kit/stone_paving_m4.glb",
+    "m5": "assets/kit/stone_paving_m5.glb",
+    "m6": "assets/kit/stone_paving_m6.glb",
+    "m7": "assets/kit/stone_paving_m7.glb",
+    "m8": "assets/kit/stone_paving_m8.glb",
+    "m9": "assets/kit/stone_paving_m9.glb"
+  },
+  "params": {
+    "surface": "core:flagstone_painted"
+  },
+  "template": "core:edged_floor",
+  "version": 1
+}

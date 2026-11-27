@@ -32,7 +32,7 @@ FetchContent_MakeAvailable(json)
 file(GLOB KITBASH_CORE_SOURCES CONFIGURE_DEPENDS ${CMAKE_SOURCE_DIR}/core/*.cpp)
 add_library(kitbash_core STATIC ${KITBASH_CORE_SOURCES})
 target_include_directories(kitbash_core PUBLIC ${CMAKE_SOURCE_DIR})
-target_link_libraries(kitbash_core PUBLIC lua_static PRIVATE nlohmann_json::nlohmann_json)
+target_link_libraries(kitbash_core PUBLIC lua_static nlohmann_json::nlohmann_json)
 # shortcut: the builder's Lua is read from the source tree at run time; embed it when a game ships the library.
 target_compile_definitions(kitbash_core PRIVATE KITBASH_LUA_DIR="${CMAKE_SOURCE_DIR}/lua")
 

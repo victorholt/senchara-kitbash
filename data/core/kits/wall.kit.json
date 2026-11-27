@@ -1,0 +1,4258 @@
+{
+  "category": "Walls & Doors",
+  "connections": {
+    "0": {
+      "rotation": 0,
+      "variant": "isolated"
+    },
+    "1": {
+      "rotation": 3,
+      "variant": "end"
+    },
+    "10": {
+      "rotation": 0,
+      "variant": "straight"
+    },
+    "11": {
+      "offsets": {
+        "nn": "t_nn",
+        "np": "t_np",
+        "nz": "t_nz",
+        "pn": "t_pn",
+        "pp": "t_pp",
+        "pz": "t_pz",
+        "zn": "t_zn",
+        "zp": "t_zp",
+        "zz": "t"
+      },
+      "rotation": 2,
+      "variant": "t"
+    },
+    "12": {
+      "offsets": {
+        "nn": "corner_nn",
+        "np": "corner_np",
+        "nz": "corner_nz",
+        "pn": "corner_pn",
+        "pp": "corner_pp",
+        "pz": "corner_pz",
+        "zn": "corner_zn",
+        "zp": "corner_zp",
+        "zz": "corner"
+      },
+      "rotation": 1,
+      "variant": "corner"
+    },
+    "13": {
+      "offsets": {
+        "nn": "t_nn",
+        "np": "t_np",
+        "nz": "t_nz",
+        "pn": "t_pn",
+        "pp": "t_pp",
+        "pz": "t_pz",
+        "zn": "t_zn",
+        "zp": "t_zp",
+        "zz": "t"
+      },
+      "rotation": 1,
+      "variant": "t"
+    },
+    "14": {
+      "offsets": {
+        "nn": "t_nn",
+        "np": "t_np",
+        "nz": "t_nz",
+        "pn": "t_pn",
+        "pp": "t_pp",
+        "pz": "t_pz",
+        "zn": "t_zn",
+        "zp": "t_zp",
+        "zz": "t"
+      },
+      "rotation": 0,
+      "variant": "t"
+    },
+    "15": {
+      "offsets": {
+        "nn": "cross_nn",
+        "np": "cross_np",
+        "nz": "cross_nz",
+        "pn": "cross_pn",
+        "pp": "cross_pp",
+        "pz": "cross_pz",
+        "zn": "cross_zn",
+        "zp": "cross_zp",
+        "zz": "cross"
+      },
+      "rotation": 0,
+      "variant": "cross"
+    },
+    "2": {
+      "rotation": 0,
+      "variant": "end"
+    },
+    "3": {
+      "offsets": {
+        "nn": "corner_nn",
+        "np": "corner_np",
+        "nz": "corner_nz",
+        "pn": "corner_pn",
+        "pp": "corner_pp",
+        "pz": "corner_pz",
+        "zn": "corner_zn",
+        "zp": "corner_zp",
+        "zz": "corner"
+      },
+      "rotation": 3,
+      "variant": "corner"
+    },
+    "4": {
+      "rotation": 1,
+      "variant": "end"
+    },
+    "5": {
+      "rotation": 1,
+      "variant": "straight"
+    },
+    "6": {
+      "offsets": {
+        "nn": "corner_nn",
+        "np": "corner_np",
+        "nz": "corner_nz",
+        "pn": "corner_pn",
+        "pp": "corner_pp",
+        "pz": "corner_pz",
+        "zn": "corner_zn",
+        "zp": "corner_zp",
+        "zz": "corner"
+      },
+      "rotation": 0,
+      "variant": "corner"
+    },
+    "7": {
+      "offsets": {
+        "nn": "t_nn",
+        "np": "t_np",
+        "nz": "t_nz",
+        "pn": "t_pn",
+        "pp": "t_pp",
+        "pz": "t_pz",
+        "zn": "t_zn",
+        "zp": "t_zp",
+        "zz": "t"
+      },
+      "rotation": 3,
+      "variant": "t"
+    },
+    "8": {
+      "rotation": 2,
+      "variant": "end"
+    },
+    "9": {
+      "offsets": {
+        "nn": "corner_nn",
+        "np": "corner_np",
+        "nz": "corner_nz",
+        "pn": "corner_pn",
+        "pp": "corner_pp",
+        "pz": "corner_pz",
+        "zn": "corner_zn",
+        "zp": "corner_zp",
+        "zz": "corner"
+      },
+      "rotation": 2,
+      "variant": "corner"
+    }
+  },
+  "format": "kit",
+  "id": "core:wall",
+  "params": {
+    "braces": {
+      "default": false,
+      "doc": "knee braces under the top beam beside every post; straight cells brace their centre post, so turn mid_post on with it",
+      "type": "bool"
+    },
+    "door_height": {
+      "default": 2.8,
+      "max": 3.0,
+      "min": 1.5,
+      "type": "number"
+    },
+    "door_leaf": {
+      "default": "core:oak_plank",
+      "type": "string"
+    },
+    "footing": {
+      "default": "core:quarry_stone",
+      "doc": "the stone footing course and post plinths",
+      "type": "string"
+    },
+    "footing_height": {
+      "default": 0.26,
+      "doc": "height of the stone footing course under the sill",
+      "max": 0.8,
+      "min": 0.02,
+      "type": "number"
+    },
+    "frame": {
+      "default": "core:oak_beam",
+      "type": "string"
+    },
+    "hardware": {
+      "default": "core:dark_iron",
+      "type": "string"
+    },
+    "height": {
+      "default": 3.4,
+      "min": 2.2,
+      "type": "number"
+    },
+    "mid_post": {
+      "default": false,
+      "doc": "a post (and its braces) at the centre of every straight cell",
+      "type": "bool"
+    },
+    "panel": {
+      "default": "core:oak_plank",
+      "type": "string"
+    },
+    "panel_thickness": {
+      "default": 0.16,
+      "min": 0.01,
+      "type": "number"
+    },
+    "planks": {
+      "default": 1,
+      "doc": "horizontal board boxes in the infill; 1 (default) = one slab whose boards are the texture",
+      "max": 64,
+      "min": 1,
+      "type": "int"
+    },
+    "post_bands": {
+      "default": "core:dark_iron",
+      "doc": "the two bands round each post (at the footing and where the top beam crosses); a wall sets its frame wood to hide them",
+      "type": "string"
+    },
+    "post_width": {
+      "default": 0.28,
+      "doc": "wider than thickness, so it covers the arms where they meet",
+      "min": 0.02,
+      "type": "number"
+    },
+    "rail": {
+      "default": 0.2,
+      "min": 0.02,
+      "type": "number"
+    },
+    "thickness": {
+      "default": 0.22,
+      "min": 0.02,
+      "type": "number"
+    }
+  },
+  "parts": [
+    {
+      "at": [
+        0.5,
+        0,
+        0.5
+      ],
+      "id": "post",
+      "params": {
+        "footing": "$footing",
+        "footing_height": "$footing_height",
+        "frame": "$frame",
+        "hardware": "$post_bands",
+        "height": "$height",
+        "rail": "$rail",
+        "width": "$post_width"
+      },
+      "piece": "core:wall_post"
+    },
+    {
+      "at": [
+        0.5,
+        0,
+        0.5
+      ],
+      "id": "arm_n",
+      "params": {
+        "footing": "$footing",
+        "footing_height": "$footing_height",
+        "frame": "$frame",
+        "height": "$height",
+        "length": 0.5,
+        "panel": "$panel",
+        "panel_thickness": "$panel_thickness",
+        "planks": "$planks",
+        "rail": "$rail",
+        "thickness": "$thickness"
+      },
+      "piece": "core:wall_arm",
+      "rot": [
+        0,
+        90,
+        0
+      ]
+    },
+    {
+      "at": [
+        0.5,
+        0,
+        0.5
+      ],
+      "id": "arm_e",
+      "params": {
+        "footing": "$footing",
+        "footing_height": "$footing_height",
+        "frame": "$frame",
+        "height": "$height",
+        "length": 0.5,
+        "panel": "$panel",
+        "panel_thickness": "$panel_thickness",
+        "planks": "$planks",
+        "rail": "$rail",
+        "thickness": "$thickness"
+      },
+      "piece": "core:wall_arm"
+    },
+    {
+      "at": [
+        0.5,
+        0,
+        0.5
+      ],
+      "id": "arm_s",
+      "params": {
+        "footing": "$footing",
+        "footing_height": "$footing_height",
+        "frame": "$frame",
+        "height": "$height",
+        "length": 0.5,
+        "panel": "$panel",
+        "panel_thickness": "$panel_thickness",
+        "planks": "$planks",
+        "rail": "$rail",
+        "thickness": "$thickness"
+      },
+      "piece": "core:wall_arm",
+      "rot": [
+        0,
+        -90,
+        0
+      ]
+    },
+    {
+      "at": [
+        0.5,
+        0,
+        0.5
+      ],
+      "id": "arm_w",
+      "params": {
+        "footing": "$footing",
+        "footing_height": "$footing_height",
+        "frame": "$frame",
+        "height": "$height",
+        "length": 0.5,
+        "panel": "$panel",
+        "panel_thickness": "$panel_thickness",
+        "planks": "$planks",
+        "rail": "$rail",
+        "thickness": "$thickness"
+      },
+      "piece": "core:wall_arm",
+      "rot": [
+        0,
+        180,
+        0
+      ]
+    }
+  ],
+  "variants": {
+    "corner": {
+      "add": [
+        {
+          "at": [
+            0.5,
+            0,
+            0.5
+          ],
+          "id": "brace_e",
+          "if": "$braces",
+          "params": {
+            "frame": "$frame",
+            "height": "$height",
+            "panel_thickness": "$panel_thickness",
+            "post_width": "$post_width",
+            "rail": "$rail"
+          },
+          "piece": "core:wall_braces",
+          "rot": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "at": [
+            0.5,
+            0,
+            0.5
+          ],
+          "id": "brace_s",
+          "if": "$braces",
+          "params": {
+            "frame": "$frame",
+            "height": "$height",
+            "panel_thickness": "$panel_thickness",
+            "post_width": "$post_width",
+            "rail": "$rail"
+          },
+          "piece": "core:wall_braces",
+          "rot": [
+            0,
+            -90,
+            0
+          ]
+        }
+      ],
+      "remove": [
+        "arm_n",
+        "arm_w"
+      ]
+    },
+    "corner_nn": {
+      "add": [
+        {
+          "at": [
+            "$thickness/2",
+            0,
+            "$thickness/2"
+          ],
+          "id": "post",
+          "params": {
+            "footing": "$footing",
+            "footing_height": "$footing_height",
+            "frame": "$frame",
+            "hardware": "$post_bands",
+            "height": "$height",
+            "rail": "$rail",
+            "width": "$post_width"
+          },
+          "piece": "core:wall_post"
+        },
+        {
+          "at": [
+            "$thickness/2",
+            0,
+            "$thickness/2"
+          ],
+          "id": "arm_e",
+          "params": {
+            "footing": "$footing",
+            "footing_height": "$footing_height",
+            "frame": "$frame",
+            "height": "$height",
+            "length": "1-$thickness/2",
+            "panel": "$panel",
+            "panel_thickness": "$panel_thickness",
+            "planks": "$planks",
+            "rail": "$rail",
+            "thickness": "$thickness"
+          },
+          "piece": "core:wall_arm"
+        },
+        {
+          "at": [
+            "$thickness/2",
+            0,
+            "$thickness/2"
+          ],
+          "id": "arm_s",
+          "params": {
+            "footing": "$footing",
+            "footing_height": "$footing_height",
+            "frame": "$frame",
+            "height": "$height",
+            "length": "1-$thickness/2",
+            "panel": "$panel",
+            "panel_thickness": "$panel_thickness",
+            "planks": "$planks",
+            "rail": "$rail",
+            "thickness": "$thickness"
+          },
+          "piece": "core:wall_arm",
+          "rot": [
+            0,
+            -90,
+            0
+          ]
+        },
+        {
+          "at": [
+            "$thickness/2",
+            0,
+            "$thickness/2"
+          ],
+          "id": "brace_e",
+          "if": "$braces",
+          "params": {
+            "frame": "$frame",
+            "height": "$height",
+            "panel_thickness": "$panel_thickness",
+            "post_width": "$post_width",
+            "rail": "$rail"
+          },
+          "piece": "core:wall_braces",
+          "rot": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "at": [
+            "$thickness/2",
+            0,
+            "$thickness/2"
+          ],
+          "id": "brace_s",
+          "if": "$braces",
+          "params": {
+            "frame": "$frame",
+            "height": "$height",
+            "panel_thickness": "$panel_thickness",
+            "post_width": "$post_width",
+            "rail": "$rail"
+          },
+          "piece": "core:wall_braces",
+          "rot": [
+            0,
+            -90,
+            0
+          ]
+        }
+      ],
+      "remove": [
+        "post",
+        "arm_n",
+        "arm_e",
+        "arm_s",
+        "arm_w"
+      ]
+    },
+    "corner_np": {
+      "add": [
+        {
+          "at": [
+            "$thickness/2",
+            0,
+            "1-$thickness/2"
+          ],
+          "id": "post",
+          "params": {
+            "footing": "$footing",
+            "footing_height": "$footing_height",
+            "frame": "$frame",
+            "hardware": "$post_bands",
+            "height": "$height",
+            "rail": "$rail",
+            "width": "$post_width"
+          },
+          "piece": "core:wall_post"
+        },
+        {
+          "at": [
+            "$thickness/2",
+            0,
+            "1-$thickness/2"
+          ],
+          "id": "arm_e",
+          "params": {
+            "footing": "$footing",
+            "footing_height": "$footing_height",
+            "frame": "$frame",
+            "height": "$height",
+            "length": "1-$thickness/2",
+            "panel": "$panel",
+            "panel_thickness": "$panel_thickness",
+            "planks": "$planks",
+            "rail": "$rail",
+            "thickness": "$thickness"
+          },
+          "piece": "core:wall_arm"
+        },
+        {
+          "at": [
+            "$thickness/2",
+            0,
+            "1-$thickness/2"
+          ],
+          "id": "arm_s",
+          "params": {
+            "footing": "$footing",
+            "footing_height": "$footing_height",
+            "frame": "$frame",
+            "height": "$height",
+            "length": "$thickness/2",
+            "panel": "$panel",
+            "panel_thickness": "$panel_thickness",
+            "planks": "$planks",
+            "rail": "$rail",
+            "thickness": "$thickness"
+          },
+          "piece": "core:wall_arm",
+          "rot": [
+            0,
+            -90,
+            0
+          ]
+        },
+        {
+          "at": [
+            "$thickness/2",
+            0,
+            "1-$thickness/2"
+          ],
+          "id": "brace_e",
+          "if": "$braces",
+          "params": {
+            "frame": "$frame",
+            "height": "$height",
+            "panel_thickness": "$panel_thickness",
+            "post_width": "$post_width",
+            "rail": "$rail"
+          },
+          "piece": "core:wall_braces",
+          "rot": [
+            0,
+            0,
+            0
+          ]
+        }
+      ],
+      "remove": [
+        "post",
+        "arm_n",
+        "arm_e",
+        "arm_s",
+        "arm_w"
+      ]
+    },
+    "corner_nz": {
+      "add": [
+        {
+          "at": [
+            "$thickness/2",
+            0,
+            0.5
+          ],
+          "id": "post",
+          "params": {
+            "footing": "$footing",
+            "footing_height": "$footing_height",
+            "frame": "$frame",
+            "hardware": "$post_bands",
+            "height": "$height",
+            "rail": "$rail",
+            "width": "$post_width"
+          },
+          "piece": "core:wall_post"
+        },
+        {
+          "at": [
+            "$thickness/2",
+            0,
+            0.5
+          ],
+          "id": "arm_e",
+          "params": {
+            "footing": "$footing",
+            "footing_height": "$footing_height",
+            "frame": "$frame",
+            "height": "$height",
+            "length": "1-$thickness/2",
+            "panel": "$panel",
+            "panel_thickness": "$panel_thickness",
+            "planks": "$planks",
+            "rail": "$rail",
+            "thickness": "$thickness"
+          },
+          "piece": "core:wall_arm"
+        },
+        {
+          "at": [
+            "$thickness/2",
+            0,
+            0.5
+          ],
+          "id": "arm_s",
+          "params": {
+            "footing": "$footing",
+            "footing_height": "$footing_height",
+            "frame": "$frame",
+            "height": "$height",
+            "length": 0.5,
+            "panel": "$panel",
+            "panel_thickness": "$panel_thickness",
+            "planks": "$planks",
+            "rail": "$rail",
+            "thickness": "$thickness"
+          },
+          "piece": "core:wall_arm",
+          "rot": [
+            0,
+            -90,
+            0
+          ]
+        },
+        {
+          "at": [
+            "$thickness/2",
+            0,
+            0.5
+          ],
+          "id": "brace_e",
+          "if": "$braces",
+          "params": {
+            "frame": "$frame",
+            "height": "$height",
+            "panel_thickness": "$panel_thickness",
+            "post_width": "$post_width",
+            "rail": "$rail"
+          },
+          "piece": "core:wall_braces",
+          "rot": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "at": [
+            "$thickness/2",
+            0,
+            0.5
+          ],
+          "id": "brace_s",
+          "if": "$braces",
+          "params": {
+            "frame": "$frame",
+            "height": "$height",
+            "panel_thickness": "$panel_thickness",
+            "post_width": "$post_width",
+            "rail": "$rail"
+          },
+          "piece": "core:wall_braces",
+          "rot": [
+            0,
+            -90,
+            0
+          ]
+        }
+      ],
+      "remove": [
+        "post",
+        "arm_n",
+        "arm_e",
+        "arm_s",
+        "arm_w"
+      ]
+    },
+    "corner_pn": {
+      "add": [
+        {
+          "at": [
+            "1-$thickness/2",
+            0,
+            "$thickness/2"
+          ],
+          "id": "post",
+          "params": {
+            "footing": "$footing",
+            "footing_height": "$footing_height",
+            "frame": "$frame",
+            "hardware": "$post_bands",
+            "height": "$height",
+            "rail": "$rail",
+            "width": "$post_width"
+          },
+          "piece": "core:wall_post"
+        },
+        {
+          "at": [
+            "1-$thickness/2",
+            0,
+            "$thickness/2"
+          ],
+          "id": "arm_e",
+          "params": {
+            "footing": "$footing",
+            "footing_height": "$footing_height",
+            "frame": "$frame",
+            "height": "$height",
+            "length": "$thickness/2",
+            "panel": "$panel",
+            "panel_thickness": "$panel_thickness",
+            "planks": "$planks",
+            "rail": "$rail",
+            "thickness": "$thickness"
+          },
+          "piece": "core:wall_arm"
+        },
+        {
+          "at": [
+            "1-$thickness/2",
+            0,
+            "$thickness/2"
+          ],
+          "id": "arm_s",
+          "params": {
+            "footing": "$footing",
+            "footing_height": "$footing_height",
+            "frame": "$frame",
+            "height": "$height",
+            "length": "1-$thickness/2",
+            "panel": "$panel",
+            "panel_thickness": "$panel_thickness",
+            "planks": "$planks",
+            "rail": "$rail",
+            "thickness": "$thickness"
+          },
+          "piece": "core:wall_arm",
+          "rot": [
+            0,
+            -90,
+            0
+          ]
+        },
+        {
+          "at": [
+            "1-$thickness/2",
+            0,
+            "$thickness/2"
+          ],
+          "id": "brace_s",
+          "if": "$braces",
+          "params": {
+            "frame": "$frame",
+            "height": "$height",
+            "panel_thickness": "$panel_thickness",
+            "post_width": "$post_width",
+            "rail": "$rail"
+          },
+          "piece": "core:wall_braces",
+          "rot": [
+            0,
+            -90,
+            0
+          ]
+        }
+      ],
+      "remove": [
+        "post",
+        "arm_n",
+        "arm_e",
+        "arm_s",
+        "arm_w"
+      ]
+    },
+    "corner_pp": {
+      "add": [
+        {
+          "at": [
+            "1-$thickness/2",
+            0,
+            "1-$thickness/2"
+          ],
+          "id": "post",
+          "params": {
+            "footing": "$footing",
+            "footing_height": "$footing_height",
+            "frame": "$frame",
+            "hardware": "$post_bands",
+            "height": "$height",
+            "rail": "$rail",
+            "width": "$post_width"
+          },
+          "piece": "core:wall_post"
+        },
+        {
+          "at": [
+            "1-$thickness/2",
+            0,
+            "1-$thickness/2"
+          ],
+          "id": "arm_e",
+          "params": {
+            "footing": "$footing",
+            "footing_height": "$footing_height",
+            "frame": "$frame",
+            "height": "$height",
+            "length": "$thickness/2",
+            "panel": "$panel",
+            "panel_thickness": "$panel_thickness",
+            "planks": "$planks",
+            "rail": "$rail",
+            "thickness": "$thickness"
+          },
+          "piece": "core:wall_arm"
+        },
+        {
+          "at": [
+            "1-$thickness/2",
+            0,
+            "1-$thickness/2"
+          ],
+          "id": "arm_s",
+          "params": {
+            "footing": "$footing",
+            "footing_height": "$footing_height",
+            "frame": "$frame",
+            "height": "$height",
+            "length": "$thickness/2",
+            "panel": "$panel",
+            "panel_thickness": "$panel_thickness",
+            "planks": "$planks",
+            "rail": "$rail",
+            "thickness": "$thickness"
+          },
+          "piece": "core:wall_arm",
+          "rot": [
+            0,
+            -90,
+            0
+          ]
+        }
+      ],
+      "remove": [
+        "post",
+        "arm_n",
+        "arm_e",
+        "arm_s",
+        "arm_w"
+      ]
+    },
+    "corner_pz": {
+      "add": [
+        {
+          "at": [
+            "1-$thickness/2",
+            0,
+            0.5
+          ],
+          "id": "post",
+          "params": {
+            "footing": "$footing",
+            "footing_height": "$footing_height",
+            "frame": "$frame",
+            "hardware": "$post_bands",
+            "height": "$height",
+            "rail": "$rail",
+            "width": "$post_width"
+          },
+          "piece": "core:wall_post"
+        },
+        {
+          "at": [
+            "1-$thickness/2",
+            0,
+            0.5
+          ],
+          "id": "arm_e",
+          "params": {
+            "footing": "$footing",
+            "footing_height": "$footing_height",
+            "frame": "$frame",
+            "height": "$height",
+            "length": "$thickness/2",
+            "panel": "$panel",
+            "panel_thickness": "$panel_thickness",
+            "planks": "$planks",
+            "rail": "$rail",
+            "thickness": "$thickness"
+          },
+          "piece": "core:wall_arm"
+        },
+        {
+          "at": [
+            "1-$thickness/2",
+            0,
+            0.5
+          ],
+          "id": "arm_s",
+          "params": {
+            "footing": "$footing",
+            "footing_height": "$footing_height",
+            "frame": "$frame",
+            "height": "$height",
+            "length": 0.5,
+            "panel": "$panel",
+            "panel_thickness": "$panel_thickness",
+            "planks": "$planks",
+            "rail": "$rail",
+            "thickness": "$thickness"
+          },
+          "piece": "core:wall_arm",
+          "rot": [
+            0,
+            -90,
+            0
+          ]
+        },
+        {
+          "at": [
+            "1-$thickness/2",
+            0,
+            0.5
+          ],
+          "id": "brace_s",
+          "if": "$braces",
+          "params": {
+            "frame": "$frame",
+            "height": "$height",
+            "panel_thickness": "$panel_thickness",
+            "post_width": "$post_width",
+            "rail": "$rail"
+          },
+          "piece": "core:wall_braces",
+          "rot": [
+            0,
+            -90,
+            0
+          ]
+        }
+      ],
+      "remove": [
+        "post",
+        "arm_n",
+        "arm_e",
+        "arm_s",
+        "arm_w"
+      ]
+    },
+    "corner_zn": {
+      "add": [
+        {
+          "at": [
+            0.5,
+            0,
+            "$thickness/2"
+          ],
+          "id": "post",
+          "params": {
+            "footing": "$footing",
+            "footing_height": "$footing_height",
+            "frame": "$frame",
+            "hardware": "$post_bands",
+            "height": "$height",
+            "rail": "$rail",
+            "width": "$post_width"
+          },
+          "piece": "core:wall_post"
+        },
+        {
+          "at": [
+            0.5,
+            0,
+            "$thickness/2"
+          ],
+          "id": "arm_e",
+          "params": {
+            "footing": "$footing",
+            "footing_height": "$footing_height",
+            "frame": "$frame",
+            "height": "$height",
+            "length": 0.5,
+            "panel": "$panel",
+            "panel_thickness": "$panel_thickness",
+            "planks": "$planks",
+            "rail": "$rail",
+            "thickness": "$thickness"
+          },
+          "piece": "core:wall_arm"
+        },
+        {
+          "at": [
+            0.5,
+            0,
+            "$thickness/2"
+          ],
+          "id": "arm_s",
+          "params": {
+            "footing": "$footing",
+            "footing_height": "$footing_height",
+            "frame": "$frame",
+            "height": "$height",
+            "length": "1-$thickness/2",
+            "panel": "$panel",
+            "panel_thickness": "$panel_thickness",
+            "planks": "$planks",
+            "rail": "$rail",
+            "thickness": "$thickness"
+          },
+          "piece": "core:wall_arm",
+          "rot": [
+            0,
+            -90,
+            0
+          ]
+        },
+        {
+          "at": [
+            0.5,
+            0,
+            "$thickness/2"
+          ],
+          "id": "brace_e",
+          "if": "$braces",
+          "params": {
+            "frame": "$frame",
+            "height": "$height",
+            "panel_thickness": "$panel_thickness",
+            "post_width": "$post_width",
+            "rail": "$rail"
+          },
+          "piece": "core:wall_braces",
+          "rot": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "at": [
+            0.5,
+            0,
+            "$thickness/2"
+          ],
+          "id": "brace_s",
+          "if": "$braces",
+          "params": {
+            "frame": "$frame",
+            "height": "$height",
+            "panel_thickness": "$panel_thickness",
+            "post_width": "$post_width",
+            "rail": "$rail"
+          },
+          "piece": "core:wall_braces",
+          "rot": [
+            0,
+            -90,
+            0
+          ]
+        }
+      ],
+      "remove": [
+        "post",
+        "arm_n",
+        "arm_e",
+        "arm_s",
+        "arm_w"
+      ]
+    },
+    "corner_zp": {
+      "add": [
+        {
+          "at": [
+            0.5,
+            0,
+            "1-$thickness/2"
+          ],
+          "id": "post",
+          "params": {
+            "footing": "$footing",
+            "footing_height": "$footing_height",
+            "frame": "$frame",
+            "hardware": "$post_bands",
+            "height": "$height",
+            "rail": "$rail",
+            "width": "$post_width"
+          },
+          "piece": "core:wall_post"
+        },
+        {
+          "at": [
+            0.5,
+            0,
+            "1-$thickness/2"
+          ],
+          "id": "arm_e",
+          "params": {
+            "footing": "$footing",
+            "footing_height": "$footing_height",
+            "frame": "$frame",
+            "height": "$height",
+            "length": 0.5,
+            "panel": "$panel",
+            "panel_thickness": "$panel_thickness",
+            "planks": "$planks",
+            "rail": "$rail",
+            "thickness": "$thickness"
+          },
+          "piece": "core:wall_arm"
+        },
+        {
+          "at": [
+            0.5,
+            0,
+            "1-$thickness/2"
+          ],
+          "id": "arm_s",
+          "params": {
+            "footing": "$footing",
+            "footing_height": "$footing_height",
+            "frame": "$frame",
+            "height": "$height",
+            "length": "$thickness/2",
+            "panel": "$panel",
+            "panel_thickness": "$panel_thickness",
+            "planks": "$planks",
+            "rail": "$rail",
+            "thickness": "$thickness"
+          },
+          "piece": "core:wall_arm",
+          "rot": [
+            0,
+            -90,
+            0
+          ]
+        },
+        {
+          "at": [
+            0.5,
+            0,
+            "1-$thickness/2"
+          ],
+          "id": "brace_e",
+          "if": "$braces",
+          "params": {
+            "frame": "$frame",
+            "height": "$height",
+            "panel_thickness": "$panel_thickness",
+            "post_width": "$post_width",
+            "rail": "$rail"
+          },
+          "piece": "core:wall_braces",
+          "rot": [
+            0,
+            0,
+            0
+          ]
+        }
+      ],
+      "remove": [
+        "post",
+        "arm_n",
+        "arm_e",
+        "arm_s",
+        "arm_w"
+      ]
+    },
+    "cross": {
+      "add": [
+        {
+          "at": [
+            0.5,
+            0,
+            0.5
+          ],
+          "id": "brace_n",
+          "if": "$braces",
+          "params": {
+            "frame": "$frame",
+            "height": "$height",
+            "panel_thickness": "$panel_thickness",
+            "post_width": "$post_width",
+            "rail": "$rail"
+          },
+          "piece": "core:wall_braces",
+          "rot": [
+            0,
+            90,
+            0
+          ]
+        },
+        {
+          "at": [
+            0.5,
+            0,
+            0.5
+          ],
+          "id": "brace_e",
+          "if": "$braces",
+          "params": {
+            "frame": "$frame",
+            "height": "$height",
+            "panel_thickness": "$panel_thickness",
+            "post_width": "$post_width",
+            "rail": "$rail"
+          },
+          "piece": "core:wall_braces",
+          "rot": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "at": [
+            0.5,
+            0,
+            0.5
+          ],
+          "id": "brace_s",
+          "if": "$braces",
+          "params": {
+            "frame": "$frame",
+            "height": "$height",
+            "panel_thickness": "$panel_thickness",
+            "post_width": "$post_width",
+            "rail": "$rail"
+          },
+          "piece": "core:wall_braces",
+          "rot": [
+            0,
+            -90,
+            0
+          ]
+        },
+        {
+          "at": [
+            0.5,
+            0,
+            0.5
+          ],
+          "id": "brace_w",
+          "if": "$braces",
+          "params": {
+            "frame": "$frame",
+            "height": "$height",
+            "panel_thickness": "$panel_thickness",
+            "post_width": "$post_width",
+            "rail": "$rail"
+          },
+          "piece": "core:wall_braces",
+          "rot": [
+            0,
+            180,
+            0
+          ]
+        }
+      ]
+    },
+    "cross_nn": {
+      "add": [
+        {
+          "at": [
+            "$thickness/2",
+            0,
+            "$thickness/2"
+          ],
+          "id": "post",
+          "params": {
+            "footing": "$footing",
+            "footing_height": "$footing_height",
+            "frame": "$frame",
+            "hardware": "$post_bands",
+            "height": "$height",
+            "rail": "$rail",
+            "width": "$post_width"
+          },
+          "piece": "core:wall_post"
+        },
+        {
+          "at": [
+            "$thickness/2",
+            0,
+            "$thickness/2"
+          ],
+          "id": "arm_n",
+          "params": {
+            "footing": "$footing",
+            "footing_height": "$footing_height",
+            "frame": "$frame",
+            "height": "$height",
+            "length": "$thickness/2",
+            "panel": "$panel",
+            "panel_thickness": "$panel_thickness",
+            "planks": "$planks",
+            "rail": "$rail",
+            "thickness": "$thickness"
+          },
+          "piece": "core:wall_arm",
+          "rot": [
+            0,
+            90,
+            0
+          ]
+        },
+        {
+          "at": [
+            "$thickness/2",
+            0,
+            "$thickness/2"
+          ],
+          "id": "arm_e",
+          "params": {
+            "footing": "$footing",
+            "footing_height": "$footing_height",
+            "frame": "$frame",
+            "height": "$height",
+            "length": "1-$thickness/2",
+            "panel": "$panel",
+            "panel_thickness": "$panel_thickness",
+            "planks": "$planks",
+            "rail": "$rail",
+            "thickness": "$thickness"
+          },
+          "piece": "core:wall_arm"
+        },
+        {
+          "at": [
+            "$thickness/2",
+            0,
+            "$thickness/2"
+          ],
+          "id": "arm_s",
+          "params": {
+            "footing": "$footing",
+            "footing_height": "$footing_height",
+            "frame": "$frame",
+            "height": "$height",
+            "length": "1-$thickness/2",
+            "panel": "$panel",
+            "panel_thickness": "$panel_thickness",
+            "planks": "$planks",
+            "rail": "$rail",
+            "thickness": "$thickness"
+          },
+          "piece": "core:wall_arm",
+          "rot": [
+            0,
+            -90,
+            0
+          ]
+        },
+        {
+          "at": [
+            "$thickness/2",
+            0,
+            "$thickness/2"
+          ],
+          "id": "arm_w",
+          "params": {
+            "footing": "$footing",
+            "footing_height": "$footing_height",
+            "frame": "$frame",
+            "height": "$height",
+            "length": "$thickness/2",
+            "panel": "$panel",
+            "panel_thickness": "$panel_thickness",
+            "planks": "$planks",
+            "rail": "$rail",
+            "thickness": "$thickness"
+          },
+          "piece": "core:wall_arm",
+          "rot": [
+            0,
+            180,
+            0
+          ]
+        },
+        {
+          "at": [
+            "$thickness/2",
+            0,
+            "$thickness/2"
+          ],
+          "id": "brace_e",
+          "if": "$braces",
+          "params": {
+            "frame": "$frame",
+            "height": "$height",
+            "panel_thickness": "$panel_thickness",
+            "post_width": "$post_width",
+            "rail": "$rail"
+          },
+          "piece": "core:wall_braces",
+          "rot": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "at": [
+            "$thickness/2",
+            0,
+            "$thickness/2"
+          ],
+          "id": "brace_s",
+          "if": "$braces",
+          "params": {
+            "frame": "$frame",
+            "height": "$height",
+            "panel_thickness": "$panel_thickness",
+            "post_width": "$post_width",
+            "rail": "$rail"
+          },
+          "piece": "core:wall_braces",
+          "rot": [
+            0,
+            -90,
+            0
+          ]
+        }
+      ],
+      "remove": [
+        "post",
+        "arm_n",
+        "arm_e",
+        "arm_s",
+        "arm_w"
+      ]
+    },
+    "cross_np": {
+      "add": [
+        {
+          "at": [
+            "$thickness/2",
+            0,
+            "1-$thickness/2"
+          ],
+          "id": "post",
+          "params": {
+            "footing": "$footing",
+            "footing_height": "$footing_height",
+            "frame": "$frame",
+            "hardware": "$post_bands",
+            "height": "$height",
+            "rail": "$rail",
+            "width": "$post_width"
+          },
+          "piece": "core:wall_post"
+        },
+        {
+          "at": [
+            "$thickness/2",
+            0,
+            "1-$thickness/2"
+          ],
+          "id": "arm_n",
+          "params": {
+            "footing": "$footing",
+            "footing_height": "$footing_height",
+            "frame": "$frame",
+            "height": "$height",
+            "length": "1-$thickness/2",
+            "panel": "$panel",
+            "panel_thickness": "$panel_thickness",
+            "planks": "$planks",
+            "rail": "$rail",
+            "thickness": "$thickness"
+          },
+          "piece": "core:wall_arm",
+          "rot": [
+            0,
+            90,
+            0
+          ]
+        },
+        {
+          "at": [
+            "$thickness/2",
+            0,
+            "1-$thickness/2"
+          ],
+          "id": "arm_e",
+          "params": {
+            "footing": "$footing",
+            "footing_height": "$footing_height",
+            "frame": "$frame",
+            "height": "$height",
+            "length": "1-$thickness/2",
+            "panel": "$panel",
+            "panel_thickness": "$panel_thickness",
+            "planks": "$planks",
+            "rail": "$rail",
+            "thickness": "$thickness"
+          },
+          "piece": "core:wall_arm"
+        },
+        {
+          "at": [
+            "$thickness/2",
+            0,
+            "1-$thickness/2"
+          ],
+          "id": "arm_s",
+          "params": {
+            "footing": "$footing",
+            "footing_height": "$footing_height",
+            "frame": "$frame",
+            "height": "$height",
+            "length": "$thickness/2",
+            "panel": "$panel",
+            "panel_thickness": "$panel_thickness",
+            "planks": "$planks",
+            "rail": "$rail",
+            "thickness": "$thickness"
+          },
+          "piece": "core:wall_arm",
+          "rot": [
+            0,
+            -90,
+            0
+          ]
+        },
+        {
+          "at": [
+            "$thickness/2",
+            0,
+            "1-$thickness/2"
+          ],
+          "id": "arm_w",
+          "params": {
+            "footing": "$footing",
+            "footing_height": "$footing_height",
+            "frame": "$frame",
+            "height": "$height",
+            "length": "$thickness/2",
+            "panel": "$panel",
+            "panel_thickness": "$panel_thickness",
+            "planks": "$planks",
+            "rail": "$rail",
+            "thickness": "$thickness"
+          },
+          "piece": "core:wall_arm",
+          "rot": [
+            0,
+            180,
+            0
+          ]
+        },
+        {
+          "at": [
+            "$thickness/2",
+            0,
+            "1-$thickness/2"
+          ],
+          "id": "brace_n",
+          "if": "$braces",
+          "params": {
+            "frame": "$frame",
+            "height": "$height",
+            "panel_thickness": "$panel_thickness",
+            "post_width": "$post_width",
+            "rail": "$rail"
+          },
+          "piece": "core:wall_braces",
+          "rot": [
+            0,
+            90,
+            0
+          ]
+        },
+        {
+          "at": [
+            "$thickness/2",
+            0,
+            "1-$thickness/2"
+          ],
+          "id": "brace_e",
+          "if": "$braces",
+          "params": {
+            "frame": "$frame",
+            "height": "$height",
+            "panel_thickness": "$panel_thickness",
+            "post_width": "$post_width",
+            "rail": "$rail"
+          },
+          "piece": "core:wall_braces",
+          "rot": [
+            0,
+            0,
+            0
+          ]
+        }
+      ],
+      "remove": [
+        "post",
+        "arm_n",
+        "arm_e",
+        "arm_s",
+        "arm_w"
+      ]
+    },
+    "cross_nz": {
+      "add": [
+        {
+          "at": [
+            "$thickness/2",
+            0,
+            0.5
+          ],
+          "id": "post",
+          "params": {
+            "footing": "$footing",
+            "footing_height": "$footing_height",
+            "frame": "$frame",
+            "hardware": "$post_bands",
+            "height": "$height",
+            "rail": "$rail",
+            "width": "$post_width"
+          },
+          "piece": "core:wall_post"
+        },
+        {
+          "at": [
+            "$thickness/2",
+            0,
+            0.5
+          ],
+          "id": "arm_n",
+          "params": {
+            "footing": "$footing",
+            "footing_height": "$footing_height",
+            "frame": "$frame",
+            "height": "$height",
+            "length": 0.5,
+            "panel": "$panel",
+            "panel_thickness": "$panel_thickness",
+            "planks": "$planks",
+            "rail": "$rail",
+            "thickness": "$thickness"
+          },
+          "piece": "core:wall_arm",
+          "rot": [
+            0,
+            90,
+            0
+          ]
+        },
+        {
+          "at": [
+            "$thickness/2",
+            0,
+            0.5
+          ],
+          "id": "arm_e",
+          "params": {
+            "footing": "$footing",
+            "footing_height": "$footing_height",
+            "frame": "$frame",
+            "height": "$height",
+            "length": "1-$thickness/2",
+            "panel": "$panel",
+            "panel_thickness": "$panel_thickness",
+            "planks": "$planks",
+            "rail": "$rail",
+            "thickness": "$thickness"
+          },
+          "piece": "core:wall_arm"
+        },
+        {
+          "at": [
+            "$thickness/2",
+            0,
+            0.5
+          ],
+          "id": "arm_s",
+          "params": {
+            "footing": "$footing",
+            "footing_height": "$footing_height",
+            "frame": "$frame",
+            "height": "$height",
+            "length": 0.5,
+            "panel": "$panel",
+            "panel_thickness": "$panel_thickness",
+            "planks": "$planks",
+            "rail": "$rail",
+            "thickness": "$thickness"
+          },
+          "piece": "core:wall_arm",
+          "rot": [
+            0,
+            -90,
+            0
+          ]
+        },
+        {
+          "at": [
+            "$thickness/2",
+            0,
+            0.5
+          ],
+          "id": "arm_w",
+          "params": {
+            "footing": "$footing",
+            "footing_height": "$footing_height",
+            "frame": "$frame",
+            "height": "$height",
+            "length": "$thickness/2",
+            "panel": "$panel",
+            "panel_thickness": "$panel_thickness",
+            "planks": "$planks",
+            "rail": "$rail",
+            "thickness": "$thickness"
+          },
+          "piece": "core:wall_arm",
+          "rot": [
+            0,
+            180,
+            0
+          ]
+        },
+        {
+          "at": [
+            "$thickness/2",
+            0,
+            0.5
+          ],
+          "id": "brace_n",
+          "if": "$braces",
+          "params": {
+            "frame": "$frame",
+            "height": "$height",
+            "panel_thickness": "$panel_thickness",
+            "post_width": "$post_width",
+            "rail": "$rail"
+          },
+          "piece": "core:wall_braces",
+          "rot": [
+            0,
+            90,
+            0
+          ]
+        },
+        {
+          "at": [
+            "$thickness/2",
+            0,
+            0.5
+          ],
+          "id": "brace_e",
+          "if": "$braces",
+          "params": {
+            "frame": "$frame",
+            "height": "$height",
+            "panel_thickness": "$panel_thickness",
+            "post_width": "$post_width",
+            "rail": "$rail"
+          },
+          "piece": "core:wall_braces",
+          "rot": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "at": [
+            "$thickness/2",
+            0,
+            0.5
+          ],
+          "id": "brace_s",
+          "if": "$braces",
+          "params": {
+            "frame": "$frame",
+            "height": "$height",
+            "panel_thickness": "$panel_thickness",
+            "post_width": "$post_width",
+            "rail": "$rail"
+          },
+          "piece": "core:wall_braces",
+          "rot": [
+            0,
+            -90,
+            0
+          ]
+        }
+      ],
+      "remove": [
+        "post",
+        "arm_n",
+        "arm_e",
+        "arm_s",
+        "arm_w"
+      ]
+    },
+    "cross_pn": {
+      "add": [
+        {
+          "at": [
+            "1-$thickness/2",
+            0,
+            "$thickness/2"
+          ],
+          "id": "post",
+          "params": {
+            "footing": "$footing",
+            "footing_height": "$footing_height",
+            "frame": "$frame",
+            "hardware": "$post_bands",
+            "height": "$height",
+            "rail": "$rail",
+            "width": "$post_width"
+          },
+          "piece": "core:wall_post"
+        },
+        {
+          "at": [
+            "1-$thickness/2",
+            0,
+            "$thickness/2"
+          ],
+          "id": "arm_n",
+          "params": {
+            "footing": "$footing",
+            "footing_height": "$footing_height",
+            "frame": "$frame",
+            "height": "$height",
+            "length": "$thickness/2",
+            "panel": "$panel",
+            "panel_thickness": "$panel_thickness",
+            "planks": "$planks",
+            "rail": "$rail",
+            "thickness": "$thickness"
+          },
+          "piece": "core:wall_arm",
+          "rot": [
+            0,
+            90,
+            0
+          ]
+        },
+        {
+          "at": [
+            "1-$thickness/2",
+            0,
+            "$thickness/2"
+          ],
+          "id": "arm_e",
+          "params": {
+            "footing": "$footing",
+            "footing_height": "$footing_height",
+            "frame": "$frame",
+            "height": "$height",
+            "length": "$thickness/2",
+            "panel": "$panel",
+            "panel_thickness": "$panel_thickness",
+            "planks": "$planks",
+            "rail": "$rail",
+            "thickness": "$thickness"
+          },
+          "piece": "core:wall_arm"
+        },
+        {
+          "at": [
+            "1-$thickness/2",
+            0,
+            "$thickness/2"
+          ],
+          "id": "arm_s",
+          "params": {
+            "footing": "$footing",
+            "footing_height": "$footing_height",
+            "frame": "$frame",
+            "height": "$height",
+            "length": "1-$thickness/2",
+            "panel": "$panel",
+            "panel_thickness": "$panel_thickness",
+            "planks": "$planks",
+            "rail": "$rail",
+            "thickness": "$thickness"
+          },
+          "piece": "core:wall_arm",
+          "rot": [
+            0,
+            -90,
+            0
+          ]
+        },
+        {
+          "at": [
+            "1-$thickness/2",
+            0,
+            "$thickness/2"
+          ],
+          "id": "arm_w",
+          "params": {
+            "footing": "$footing",
+            "footing_height": "$footing_height",
+            "frame": "$frame",
+            "height": "$height",
+            "length": "1-$thickness/2",
+            "panel": "$panel",
+            "panel_thickness": "$panel_thickness",
+            "planks": "$planks",
+            "rail": "$rail",
+            "thickness": "$thickness"
+          },
+          "piece": "core:wall_arm",
+          "rot": [
+            0,
+            180,
+            0
+          ]
+        },
+        {
+          "at": [
+            "1-$thickness/2",
+            0,
+            "$thickness/2"
+          ],
+          "id": "brace_s",
+          "if": "$braces",
+          "params": {
+            "frame": "$frame",
+            "height": "$height",
+            "panel_thickness": "$panel_thickness",
+            "post_width": "$post_width",
+            "rail": "$rail"
+          },
+          "piece": "core:wall_braces",
+          "rot": [
+            0,
+            -90,
+            0
+          ]
+        },
+        {
+          "at": [
+            "1-$thickness/2",
+            0,
+            "$thickness/2"
+          ],
+          "id": "brace_w",
+          "if": "$braces",
+          "params": {
+            "frame": "$frame",
+            "height": "$height",
+            "panel_thickness": "$panel_thickness",
+            "post_width": "$post_width",
+            "rail": "$rail"
+          },
+          "piece": "core:wall_braces",
+          "rot": [
+            0,
+            180,
+            0
+          ]
+        }
+      ],
+      "remove": [
+        "post",
+        "arm_n",
+        "arm_e",
+        "arm_s",
+        "arm_w"
+      ]
+    },
+    "cross_pp": {
+      "add": [
+        {
+          "at": [
+            "1-$thickness/2",
+            0,
+            "1-$thickness/2"
+          ],
+          "id": "post",
+          "params": {
+            "footing": "$footing",
+            "footing_height": "$footing_height",
+            "frame": "$frame",
+            "hardware": "$post_bands",
+            "height": "$height",
+            "rail": "$rail",
+            "width": "$post_width"
+          },
+          "piece": "core:wall_post"
+        },
+        {
+          "at": [
+            "1-$thickness/2",
+            0,
+            "1-$thickness/2"
+          ],
+          "id": "arm_n",
+          "params": {
+            "footing": "$footing",
+            "footing_height": "$footing_height",
+            "frame": "$frame",
+            "height": "$height",
+            "length": "1-$thickness/2",
+            "panel": "$panel",
+            "panel_thickness": "$panel_thickness",
+            "planks": "$planks",
+            "rail": "$rail",
+            "thickness": "$thickness"
+          },
+          "piece": "core:wall_arm",
+          "rot": [
+            0,
+            90,
+            0
+          ]
+        },
+        {
+          "at": [
+            "1-$thickness/2",
+            0,
+            "1-$thickness/2"
+          ],
+          "id": "arm_e",
+          "params": {
+            "footing": "$footing",
+            "footing_height": "$footing_height",
+            "frame": "$frame",
+            "height": "$height",
+            "length": "$thickness/2",
+            "panel": "$panel",
+            "panel_thickness": "$panel_thickness",
+            "planks": "$planks",
+            "rail": "$rail",
+            "thickness": "$thickness"
+          },
+          "piece": "core:wall_arm"
+        },
+        {
+          "at": [
+            "1-$thickness/2",
+            0,
+            "1-$thickness/2"
+          ],
+          "id": "arm_s",
+          "params": {
+            "footing": "$footing",
+            "footing_height": "$footing_height",
+            "frame": "$frame",
+            "height": "$height",
+            "length": "$thickness/2",
+            "panel": "$panel",
+            "panel_thickness": "$panel_thickness",
+            "planks": "$planks",
+            "rail": "$rail",
+            "thickness": "$thickness"
+          },
+          "piece": "core:wall_arm",
+          "rot": [
+            0,
+            -90,
+            0
+          ]
+        },
+        {
+          "at": [
+            "1-$thickness/2",
+            0,
+            "1-$thickness/2"
+          ],
+          "id": "arm_w",
+          "params": {
+            "footing": "$footing",
+            "footing_height": "$footing_height",
+            "frame": "$frame",
+            "height": "$height",
+            "length": "1-$thickness/2",
+            "panel": "$panel",
+            "panel_thickness": "$panel_thickness",
+            "planks": "$planks",
+            "rail": "$rail",
+            "thickness": "$thickness"
+          },
+          "piece": "core:wall_arm",
+          "rot": [
+            0,
+            180,
+            0
+          ]
+        },
+        {
+          "at": [
+            "1-$thickness/2",
+            0,
+            "1-$thickness/2"
+          ],
+          "id": "brace_n",
+          "if": "$braces",
+          "params": {
+            "frame": "$frame",
+            "height": "$height",
+            "panel_thickness": "$panel_thickness",
+            "post_width": "$post_width",
+            "rail": "$rail"
+          },
+          "piece": "core:wall_braces",
+          "rot": [
+            0,
+            90,
+            0
+          ]
+        },
+        {
+          "at": [
+            "1-$thickness/2",
+            0,
+            "1-$thickness/2"
+          ],
+          "id": "brace_w",
+          "if": "$braces",
+          "params": {
+            "frame": "$frame",
+            "height": "$height",
+            "panel_thickness": "$panel_thickness",
+            "post_width": "$post_width",
+            "rail": "$rail"
+          },
+          "piece": "core:wall_braces",
+          "rot": [
+            0,
+            180,
+            0
+          ]
+        }
+      ],
+      "remove": [
+        "post",
+        "arm_n",
+        "arm_e",
+        "arm_s",
+        "arm_w"
+      ]
+    },
+    "cross_pz": {
+      "add": [
+        {
+          "at": [
+            "1-$thickness/2",
+            0,
+            0.5
+          ],
+          "id": "post",
+          "params": {
+            "footing": "$footing",
+            "footing_height": "$footing_height",
+            "frame": "$frame",
+            "hardware": "$post_bands",
+            "height": "$height",
+            "rail": "$rail",
+            "width": "$post_width"
+          },
+          "piece": "core:wall_post"
+        },
+        {
+          "at": [
+            "1-$thickness/2",
+            0,
+            0.5
+          ],
+          "id": "arm_n",
+          "params": {
+            "footing": "$footing",
+            "footing_height": "$footing_height",
+            "frame": "$frame",
+            "height": "$height",
+            "length": 0.5,
+            "panel": "$panel",
+            "panel_thickness": "$panel_thickness",
+            "planks": "$planks",
+            "rail": "$rail",
+            "thickness": "$thickness"
+          },
+          "piece": "core:wall_arm",
+          "rot": [
+            0,
+            90,
+            0
+          ]
+        },
+        {
+          "at": [
+            "1-$thickness/2",
+            0,
+            0.5
+          ],
+          "id": "arm_e",
+          "params": {
+            "footing": "$footing",
+            "footing_height": "$footing_height",
+            "frame": "$frame",
+            "height": "$height",
+            "length": "$thickness/2",
+            "panel": "$panel",
+            "panel_thickness": "$panel_thickness",
+            "planks": "$planks",
+            "rail": "$rail",
+            "thickness": "$thickness"
+          },
+          "piece": "core:wall_arm"
+        },
+        {
+          "at": [
+            "1-$thickness/2",
+            0,
+            0.5
+          ],
+          "id": "arm_s",
+          "params": {
+            "footing": "$footing",
+            "footing_height": "$footing_height",
+            "frame": "$frame",
+            "height": "$height",
+            "length": 0.5,
+            "panel": "$panel",
+            "panel_thickness": "$panel_thickness",
+            "planks": "$planks",
+            "rail": "$rail",
+            "thickness": "$thickness"
+          },
+          "piece": "core:wall_arm",
+          "rot": [
+            0,
+            -90,
+            0
+          ]
+        },
+        {
+          "at": [
+            "1-$thickness/2",
+            0,
+            0.5
+          ],
+          "id": "arm_w",
+          "params": {
+            "footing": "$footing",
+            "footing_height": "$footing_height",
+            "frame": "$frame",
+            "height": "$height",
+            "length": "1-$thickness/2",
+            "panel": "$panel",
+            "panel_thickness": "$panel_thickness",
+            "planks": "$planks",
+            "rail": "$rail",
+            "thickness": "$thickness"
+          },
+          "piece": "core:wall_arm",
+          "rot": [
+            0,
+            180,
+            0
+          ]
+        },
+        {
+          "at": [
+            "1-$thickness/2",
+            0,
+            0.5
+          ],
+          "id": "brace_n",
+          "if": "$braces",
+          "params": {
+            "frame": "$frame",
+            "height": "$height",
+            "panel_thickness": "$panel_thickness",
+            "post_width": "$post_width",
+            "rail": "$rail"
+          },
+          "piece": "core:wall_braces",
+          "rot": [
+            0,
+            90,
+            0
+          ]
+        },
+        {
+          "at": [
+            "1-$thickness/2",
+            0,
+            0.5
+          ],
+          "id": "brace_s",
+          "if": "$braces",
+          "params": {
+            "frame": "$frame",
+            "height": "$height",
+            "panel_thickness": "$panel_thickness",
+            "post_width": "$post_width",
+            "rail": "$rail"
+          },
+          "piece": "core:wall_braces",
+          "rot": [
+            0,
+            -90,
+            0
+          ]
+        },
+        {
+          "at": [
+            "1-$thickness/2",
+            0,
+            0.5
+          ],
+          "id": "brace_w",
+          "if": "$braces",
+          "params": {
+            "frame": "$frame",
+            "height": "$height",
+            "panel_thickness": "$panel_thickness",
+            "post_width": "$post_width",
+            "rail": "$rail"
+          },
+          "piece": "core:wall_braces",
+          "rot": [
+            0,
+            180,
+            0
+          ]
+        }
+      ],
+      "remove": [
+        "post",
+        "arm_n",
+        "arm_e",
+        "arm_s",
+        "arm_w"
+      ]
+    },
+    "cross_zn": {
+      "add": [
+        {
+          "at": [
+            0.5,
+            0,
+            "$thickness/2"
+          ],
+          "id": "post",
+          "params": {
+            "footing": "$footing",
+            "footing_height": "$footing_height",
+            "frame": "$frame",
+            "hardware": "$post_bands",
+            "height": "$height",
+            "rail": "$rail",
+            "width": "$post_width"
+          },
+          "piece": "core:wall_post"
+        },
+        {
+          "at": [
+            0.5,
+            0,
+            "$thickness/2"
+          ],
+          "id": "arm_n",
+          "params": {
+            "footing": "$footing",
+            "footing_height": "$footing_height",
+            "frame": "$frame",
+            "height": "$height",
+            "length": "$thickness/2",
+            "panel": "$panel",
+            "panel_thickness": "$panel_thickness",
+            "planks": "$planks",
+            "rail": "$rail",
+            "thickness": "$thickness"
+          },
+          "piece": "core:wall_arm",
+          "rot": [
+            0,
+            90,
+            0
+          ]
+        },
+        {
+          "at": [
+            0.5,
+            0,
+            "$thickness/2"
+          ],
+          "id": "arm_e",
+          "params": {
+            "footing": "$footing",
+            "footing_height": "$footing_height",
+            "frame": "$frame",
+            "height": "$height",
+            "length": 0.5,
+            "panel": "$panel",
+            "panel_thickness": "$panel_thickness",
+            "planks": "$planks",
+            "rail": "$rail",
+            "thickness": "$thickness"
+          },
+          "piece": "core:wall_arm"
+        },
+        {
+          "at": [
+            0.5,
+            0,
+            "$thickness/2"
+          ],
+          "id": "arm_s",
+          "params": {
+            "footing": "$footing",
+            "footing_height": "$footing_height",
+            "frame": "$frame",
+            "height": "$height",
+            "length": "1-$thickness/2",
+            "panel": "$panel",
+            "panel_thickness": "$panel_thickness",
+            "planks": "$planks",
+            "rail": "$rail",
+            "thickness": "$thickness"
+          },
+          "piece": "core:wall_arm",
+          "rot": [
+            0,
+            -90,
+            0
+          ]
+        },
+        {
+          "at": [
+            0.5,
+            0,
+            "$thickness/2"
+          ],
+          "id": "arm_w",
+          "params": {
+            "footing": "$footing",
+            "footing_height": "$footing_height",
+            "frame": "$frame",
+            "height": "$height",
+            "length": 0.5,
+            "panel": "$panel",
+            "panel_thickness": "$panel_thickness",
+            "planks": "$planks",
+            "rail": "$rail",
+            "thickness": "$thickness"
+          },
+          "piece": "core:wall_arm",
+          "rot": [
+            0,
+            180,
+            0
+          ]
+        },
+        {
+          "at": [
+            0.5,
+            0,
+            "$thickness/2"
+          ],
+          "id": "brace_e",
+          "if": "$braces",
+          "params": {
+            "frame": "$frame",
+            "height": "$height",
+            "panel_thickness": "$panel_thickness",
+            "post_width": "$post_width",
+            "rail": "$rail"
+          },
+          "piece": "core:wall_braces",
+          "rot": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "at": [
+            0.5,
+            0,
+            "$thickness/2"
+          ],
+          "id": "brace_s",
+          "if": "$braces",
+          "params": {
+            "frame": "$frame",
+            "height": "$height",
+            "panel_thickness": "$panel_thickness",
+            "post_width": "$post_width",
+            "rail": "$rail"
+          },
+          "piece": "core:wall_braces",
+          "rot": [
+            0,
+            -90,
+            0
+          ]
+        },
+        {
+          "at": [
+            0.5,
+            0,
+            "$thickness/2"
+          ],
+          "id": "brace_w",
+          "if": "$braces",
+          "params": {
+            "frame": "$frame",
+            "height": "$height",
+            "panel_thickness": "$panel_thickness",
+            "post_width": "$post_width",
+            "rail": "$rail"
+          },
+          "piece": "core:wall_braces",
+          "rot": [
+            0,
+            180,
+            0
+          ]
+        }
+      ],
+      "remove": [
+        "post",
+        "arm_n",
+        "arm_e",
+        "arm_s",
+        "arm_w"
+      ]
+    },
+    "cross_zp": {
+      "add": [
+        {
+          "at": [
+            0.5,
+            0,
+            "1-$thickness/2"
+          ],
+          "id": "post",
+          "params": {
+            "footing": "$footing",
+            "footing_height": "$footing_height",
+            "frame": "$frame",
+            "hardware": "$post_bands",
+            "height": "$height",
+            "rail": "$rail",
+            "width": "$post_width"
+          },
+          "piece": "core:wall_post"
+        },
+        {
+          "at": [
+            0.5,
+            0,
+            "1-$thickness/2"
+          ],
+          "id": "arm_n",
+          "params": {
+            "footing": "$footing",
+            "footing_height": "$footing_height",
+            "frame": "$frame",
+            "height": "$height",
+            "length": "1-$thickness/2",
+            "panel": "$panel",
+            "panel_thickness": "$panel_thickness",
+            "planks": "$planks",
+            "rail": "$rail",
+            "thickness": "$thickness"
+          },
+          "piece": "core:wall_arm",
+          "rot": [
+            0,
+            90,
+            0
+          ]
+        },
+        {
+          "at": [
+            0.5,
+            0,
+            "1-$thickness/2"
+          ],
+          "id": "arm_e",
+          "params": {
+            "footing": "$footing",
+            "footing_height": "$footing_height",
+            "frame": "$frame",
+            "height": "$height",
+            "length": 0.5,
+            "panel": "$panel",
+            "panel_thickness": "$panel_thickness",
+            "planks": "$planks",
+            "rail": "$rail",
+            "thickness": "$thickness"
+          },
+          "piece": "core:wall_arm"
+        },
+        {
+          "at": [
+            0.5,
+            0,
+            "1-$thickness/2"
+          ],
+          "id": "arm_s",
+          "params": {
+            "footing": "$footing",
+            "footing_height": "$footing_height",
+            "frame": "$frame",
+            "height": "$height",
+            "length": "$thickness/2",
+            "panel": "$panel",
+            "panel_thickness": "$panel_thickness",
+            "planks": "$planks",
+            "rail": "$rail",
+            "thickness": "$thickness"
+          },
+          "piece": "core:wall_arm",
+          "rot": [
+            0,
+            -90,
+            0
+          ]
+        },
+        {
+          "at": [
+            0.5,
+            0,
+            "1-$thickness/2"
+          ],
+          "id": "arm_w",
+          "params": {
+            "footing": "$footing",
+            "footing_height": "$footing_height",
+            "frame": "$frame",
+            "height": "$height",
+            "length": 0.5,
+            "panel": "$panel",
+            "panel_thickness": "$panel_thickness",
+            "planks": "$planks",
+            "rail": "$rail",
+            "thickness": "$thickness"
+          },
+          "piece": "core:wall_arm",
+          "rot": [
+            0,
+            180,
+            0
+          ]
+        },
+        {
+          "at": [
+            0.5,
+            0,
+            "1-$thickness/2"
+          ],
+          "id": "brace_n",
+          "if": "$braces",
+          "params": {
+            "frame": "$frame",
+            "height": "$height",
+            "panel_thickness": "$panel_thickness",
+            "post_width": "$post_width",
+            "rail": "$rail"
+          },
+          "piece": "core:wall_braces",
+          "rot": [
+            0,
+            90,
+            0
+          ]
+        },
+        {
+          "at": [
+            0.5,
+            0,
+            "1-$thickness/2"
+          ],
+          "id": "brace_e",
+          "if": "$braces",
+          "params": {
+            "frame": "$frame",
+            "height": "$height",
+            "panel_thickness": "$panel_thickness",
+            "post_width": "$post_width",
+            "rail": "$rail"
+          },
+          "piece": "core:wall_braces",
+          "rot": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "at": [
+            0.5,
+            0,
+            "1-$thickness/2"
+          ],
+          "id": "brace_w",
+          "if": "$braces",
+          "params": {
+            "frame": "$frame",
+            "height": "$height",
+            "panel_thickness": "$panel_thickness",
+            "post_width": "$post_width",
+            "rail": "$rail"
+          },
+          "piece": "core:wall_braces",
+          "rot": [
+            0,
+            180,
+            0
+          ]
+        }
+      ],
+      "remove": [
+        "post",
+        "arm_n",
+        "arm_e",
+        "arm_s",
+        "arm_w"
+      ]
+    },
+    "door": {
+      "add": [
+        {
+          "at": [
+            0,
+            0,
+            0.5
+          ],
+          "id": "door",
+          "params": {
+            "door_height": "$door_height",
+            "door_leaf": "$door_leaf",
+            "footing": "$footing",
+            "footing_height": "$footing_height",
+            "frame": "$frame",
+            "hardware": "$hardware",
+            "height": "$height",
+            "panel": "$panel",
+            "panel_thickness": "$panel_thickness",
+            "rail": "$rail",
+            "thickness": "$thickness"
+          },
+          "piece": "core:wall_door"
+        }
+      ],
+      "remove": [
+        "post",
+        "arm_n",
+        "arm_e",
+        "arm_s",
+        "arm_w"
+      ]
+    },
+    "end": {
+      "add": [
+        {
+          "at": [
+            0.5,
+            0,
+            0.5
+          ],
+          "id": "brace_e",
+          "if": "$braces",
+          "params": {
+            "frame": "$frame",
+            "height": "$height",
+            "panel_thickness": "$panel_thickness",
+            "post_width": "$post_width",
+            "rail": "$rail"
+          },
+          "piece": "core:wall_braces",
+          "rot": [
+            0,
+            0,
+            0
+          ]
+        }
+      ],
+      "remove": [
+        "arm_n",
+        "arm_s",
+        "arm_w"
+      ]
+    },
+    "isolated": {
+      "add": [
+        {
+          "at": [
+            0,
+            0,
+            0.5
+          ],
+          "id": "run",
+          "params": {
+            "footing": "$footing",
+            "footing_height": "$footing_height",
+            "frame": "$frame",
+            "height": "$height",
+            "length": 1,
+            "panel": "$panel",
+            "panel_thickness": "$panel_thickness",
+            "planks": "$planks",
+            "rail": "$rail",
+            "thickness": "$thickness"
+          },
+          "piece": "core:wall_arm"
+        },
+        {
+          "at": [
+            0.14,
+            0,
+            0.5
+          ],
+          "id": "post_a",
+          "params": {
+            "footing": "$footing",
+            "footing_height": "$footing_height",
+            "frame": "$frame",
+            "hardware": "$post_bands",
+            "height": "$height",
+            "rail": "$rail",
+            "width": "$post_width"
+          },
+          "piece": "core:wall_post"
+        },
+        {
+          "at": [
+            0.86,
+            0,
+            0.5
+          ],
+          "id": "post_b",
+          "params": {
+            "footing": "$footing",
+            "footing_height": "$footing_height",
+            "frame": "$frame",
+            "hardware": "$post_bands",
+            "height": "$height",
+            "rail": "$rail",
+            "width": "$post_width"
+          },
+          "piece": "core:wall_post"
+        }
+      ],
+      "remove": [
+        "post",
+        "arm_n",
+        "arm_e",
+        "arm_s",
+        "arm_w"
+      ]
+    },
+    "straight": {
+      "add": [
+        {
+          "at": [
+            0,
+            0,
+            0.5
+          ],
+          "id": "run",
+          "params": {
+            "footing": "$footing",
+            "footing_height": "$footing_height",
+            "frame": "$frame",
+            "height": "$height",
+            "length": 1,
+            "panel": "$panel",
+            "panel_thickness": "$panel_thickness",
+            "planks": "$planks",
+            "rail": "$rail",
+            "thickness": "$thickness"
+          },
+          "piece": "core:wall_arm"
+        },
+        {
+          "at": [
+            0.5,
+            0,
+            0.5
+          ],
+          "id": "mid_post",
+          "if": "$mid_post",
+          "params": {
+            "footing": "$footing",
+            "footing_height": "$footing_height",
+            "frame": "$frame",
+            "hardware": "$post_bands",
+            "height": "$height",
+            "rail": "$rail",
+            "width": "$post_width"
+          },
+          "piece": "core:wall_post"
+        },
+        {
+          "at": [
+            0.5,
+            0,
+            0.5
+          ],
+          "id": "brace_e",
+          "if": "$braces",
+          "params": {
+            "frame": "$frame",
+            "height": "$height",
+            "panel_thickness": "$panel_thickness",
+            "post_width": "$post_width",
+            "rail": "$rail"
+          },
+          "piece": "core:wall_braces",
+          "rot": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "at": [
+            0.5,
+            0,
+            0.5
+          ],
+          "id": "brace_w",
+          "if": "$braces",
+          "params": {
+            "frame": "$frame",
+            "height": "$height",
+            "panel_thickness": "$panel_thickness",
+            "post_width": "$post_width",
+            "rail": "$rail"
+          },
+          "piece": "core:wall_braces",
+          "rot": [
+            0,
+            180,
+            0
+          ]
+        }
+      ],
+      "remove": [
+        "post",
+        "arm_n",
+        "arm_e",
+        "arm_s",
+        "arm_w"
+      ]
+    },
+    "t": {
+      "add": [
+        {
+          "at": [
+            0.5,
+            0,
+            0.5
+          ],
+          "id": "brace_e",
+          "if": "$braces",
+          "params": {
+            "frame": "$frame",
+            "height": "$height",
+            "panel_thickness": "$panel_thickness",
+            "post_width": "$post_width",
+            "rail": "$rail"
+          },
+          "piece": "core:wall_braces",
+          "rot": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "at": [
+            0.5,
+            0,
+            0.5
+          ],
+          "id": "brace_s",
+          "if": "$braces",
+          "params": {
+            "frame": "$frame",
+            "height": "$height",
+            "panel_thickness": "$panel_thickness",
+            "post_width": "$post_width",
+            "rail": "$rail"
+          },
+          "piece": "core:wall_braces",
+          "rot": [
+            0,
+            -90,
+            0
+          ]
+        },
+        {
+          "at": [
+            0.5,
+            0,
+            0.5
+          ],
+          "id": "brace_w",
+          "if": "$braces",
+          "params": {
+            "frame": "$frame",
+            "height": "$height",
+            "panel_thickness": "$panel_thickness",
+            "post_width": "$post_width",
+            "rail": "$rail"
+          },
+          "piece": "core:wall_braces",
+          "rot": [
+            0,
+            180,
+            0
+          ]
+        }
+      ],
+      "remove": [
+        "arm_n"
+      ]
+    },
+    "t_nn": {
+      "add": [
+        {
+          "at": [
+            "$thickness/2",
+            0,
+            "$thickness/2"
+          ],
+          "id": "post",
+          "params": {
+            "footing": "$footing",
+            "footing_height": "$footing_height",
+            "frame": "$frame",
+            "hardware": "$post_bands",
+            "height": "$height",
+            "rail": "$rail",
+            "width": "$post_width"
+          },
+          "piece": "core:wall_post"
+        },
+        {
+          "at": [
+            "$thickness/2",
+            0,
+            "$thickness/2"
+          ],
+          "id": "arm_e",
+          "params": {
+            "footing": "$footing",
+            "footing_height": "$footing_height",
+            "frame": "$frame",
+            "height": "$height",
+            "length": "1-$thickness/2",
+            "panel": "$panel",
+            "panel_thickness": "$panel_thickness",
+            "planks": "$planks",
+            "rail": "$rail",
+            "thickness": "$thickness"
+          },
+          "piece": "core:wall_arm"
+        },
+        {
+          "at": [
+            "$thickness/2",
+            0,
+            "$thickness/2"
+          ],
+          "id": "arm_s",
+          "params": {
+            "footing": "$footing",
+            "footing_height": "$footing_height",
+            "frame": "$frame",
+            "height": "$height",
+            "length": "1-$thickness/2",
+            "panel": "$panel",
+            "panel_thickness": "$panel_thickness",
+            "planks": "$planks",
+            "rail": "$rail",
+            "thickness": "$thickness"
+          },
+          "piece": "core:wall_arm",
+          "rot": [
+            0,
+            -90,
+            0
+          ]
+        },
+        {
+          "at": [
+            "$thickness/2",
+            0,
+            "$thickness/2"
+          ],
+          "id": "arm_w",
+          "params": {
+            "footing": "$footing",
+            "footing_height": "$footing_height",
+            "frame": "$frame",
+            "height": "$height",
+            "length": "$thickness/2",
+            "panel": "$panel",
+            "panel_thickness": "$panel_thickness",
+            "planks": "$planks",
+            "rail": "$rail",
+            "thickness": "$thickness"
+          },
+          "piece": "core:wall_arm",
+          "rot": [
+            0,
+            180,
+            0
+          ]
+        },
+        {
+          "at": [
+            "$thickness/2",
+            0,
+            "$thickness/2"
+          ],
+          "id": "brace_e",
+          "if": "$braces",
+          "params": {
+            "frame": "$frame",
+            "height": "$height",
+            "panel_thickness": "$panel_thickness",
+            "post_width": "$post_width",
+            "rail": "$rail"
+          },
+          "piece": "core:wall_braces",
+          "rot": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "at": [
+            "$thickness/2",
+            0,
+            "$thickness/2"
+          ],
+          "id": "brace_s",
+          "if": "$braces",
+          "params": {
+            "frame": "$frame",
+            "height": "$height",
+            "panel_thickness": "$panel_thickness",
+            "post_width": "$post_width",
+            "rail": "$rail"
+          },
+          "piece": "core:wall_braces",
+          "rot": [
+            0,
+            -90,
+            0
+          ]
+        }
+      ],
+      "remove": [
+        "post",
+        "arm_n",
+        "arm_e",
+        "arm_s",
+        "arm_w"
+      ]
+    },
+    "t_np": {
+      "add": [
+        {
+          "at": [
+            "$thickness/2",
+            0,
+            "1-$thickness/2"
+          ],
+          "id": "post",
+          "params": {
+            "footing": "$footing",
+            "footing_height": "$footing_height",
+            "frame": "$frame",
+            "hardware": "$post_bands",
+            "height": "$height",
+            "rail": "$rail",
+            "width": "$post_width"
+          },
+          "piece": "core:wall_post"
+        },
+        {
+          "at": [
+            "$thickness/2",
+            0,
+            "1-$thickness/2"
+          ],
+          "id": "arm_e",
+          "params": {
+            "footing": "$footing",
+            "footing_height": "$footing_height",
+            "frame": "$frame",
+            "height": "$height",
+            "length": "1-$thickness/2",
+            "panel": "$panel",
+            "panel_thickness": "$panel_thickness",
+            "planks": "$planks",
+            "rail": "$rail",
+            "thickness": "$thickness"
+          },
+          "piece": "core:wall_arm"
+        },
+        {
+          "at": [
+            "$thickness/2",
+            0,
+            "1-$thickness/2"
+          ],
+          "id": "arm_s",
+          "params": {
+            "footing": "$footing",
+            "footing_height": "$footing_height",
+            "frame": "$frame",
+            "height": "$height",
+            "length": "$thickness/2",
+            "panel": "$panel",
+            "panel_thickness": "$panel_thickness",
+            "planks": "$planks",
+            "rail": "$rail",
+            "thickness": "$thickness"
+          },
+          "piece": "core:wall_arm",
+          "rot": [
+            0,
+            -90,
+            0
+          ]
+        },
+        {
+          "at": [
+            "$thickness/2",
+            0,
+            "1-$thickness/2"
+          ],
+          "id": "arm_w",
+          "params": {
+            "footing": "$footing",
+            "footing_height": "$footing_height",
+            "frame": "$frame",
+            "height": "$height",
+            "length": "$thickness/2",
+            "panel": "$panel",
+            "panel_thickness": "$panel_thickness",
+            "planks": "$planks",
+            "rail": "$rail",
+            "thickness": "$thickness"
+          },
+          "piece": "core:wall_arm",
+          "rot": [
+            0,
+            180,
+            0
+          ]
+        },
+        {
+          "at": [
+            "$thickness/2",
+            0,
+            "1-$thickness/2"
+          ],
+          "id": "brace_e",
+          "if": "$braces",
+          "params": {
+            "frame": "$frame",
+            "height": "$height",
+            "panel_thickness": "$panel_thickness",
+            "post_width": "$post_width",
+            "rail": "$rail"
+          },
+          "piece": "core:wall_braces",
+          "rot": [
+            0,
+            0,
+            0
+          ]
+        }
+      ],
+      "remove": [
+        "post",
+        "arm_n",
+        "arm_e",
+        "arm_s",
+        "arm_w"
+      ]
+    },
+    "t_nz": {
+      "add": [
+        {
+          "at": [
+            "$thickness/2",
+            0,
+            0.5
+          ],
+          "id": "post",
+          "params": {
+            "footing": "$footing",
+            "footing_height": "$footing_height",
+            "frame": "$frame",
+            "hardware": "$post_bands",
+            "height": "$height",
+            "rail": "$rail",
+            "width": "$post_width"
+          },
+          "piece": "core:wall_post"
+        },
+        {
+          "at": [
+            "$thickness/2",
+            0,
+            0.5
+          ],
+          "id": "arm_e",
+          "params": {
+            "footing": "$footing",
+            "footing_height": "$footing_height",
+            "frame": "$frame",
+            "height": "$height",
+            "length": "1-$thickness/2",
+            "panel": "$panel",
+            "panel_thickness": "$panel_thickness",
+            "planks": "$planks",
+            "rail": "$rail",
+            "thickness": "$thickness"
+          },
+          "piece": "core:wall_arm"
+        },
+        {
+          "at": [
+            "$thickness/2",
+            0,
+            0.5
+          ],
+          "id": "arm_s",
+          "params": {
+            "footing": "$footing",
+            "footing_height": "$footing_height",
+            "frame": "$frame",
+            "height": "$height",
+            "length": 0.5,
+            "panel": "$panel",
+            "panel_thickness": "$panel_thickness",
+            "planks": "$planks",
+            "rail": "$rail",
+            "thickness": "$thickness"
+          },
+          "piece": "core:wall_arm",
+          "rot": [
+            0,
+            -90,
+            0
+          ]
+        },
+        {
+          "at": [
+            "$thickness/2",
+            0,
+            0.5
+          ],
+          "id": "arm_w",
+          "params": {
+            "footing": "$footing",
+            "footing_height": "$footing_height",
+            "frame": "$frame",
+            "height": "$height",
+            "length": "$thickness/2",
+            "panel": "$panel",
+            "panel_thickness": "$panel_thickness",
+            "planks": "$planks",
+            "rail": "$rail",
+            "thickness": "$thickness"
+          },
+          "piece": "core:wall_arm",
+          "rot": [
+            0,
+            180,
+            0
+          ]
+        },
+        {
+          "at": [
+            "$thickness/2",
+            0,
+            0.5
+          ],
+          "id": "brace_e",
+          "if": "$braces",
+          "params": {
+            "frame": "$frame",
+            "height": "$height",
+            "panel_thickness": "$panel_thickness",
+            "post_width": "$post_width",
+            "rail": "$rail"
+          },
+          "piece": "core:wall_braces",
+          "rot": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "at": [
+            "$thickness/2",
+            0,
+            0.5
+          ],
+          "id": "brace_s",
+          "if": "$braces",
+          "params": {
+            "frame": "$frame",
+            "height": "$height",
+            "panel_thickness": "$panel_thickness",
+            "post_width": "$post_width",
+            "rail": "$rail"
+          },
+          "piece": "core:wall_braces",
+          "rot": [
+            0,
+            -90,
+            0
+          ]
+        }
+      ],
+      "remove": [
+        "post",
+        "arm_n",
+        "arm_e",
+        "arm_s",
+        "arm_w"
+      ]
+    },
+    "t_pn": {
+      "add": [
+        {
+          "at": [
+            "1-$thickness/2",
+            0,
+            "$thickness/2"
+          ],
+          "id": "post",
+          "params": {
+            "footing": "$footing",
+            "footing_height": "$footing_height",
+            "frame": "$frame",
+            "hardware": "$post_bands",
+            "height": "$height",
+            "rail": "$rail",
+            "width": "$post_width"
+          },
+          "piece": "core:wall_post"
+        },
+        {
+          "at": [
+            "1-$thickness/2",
+            0,
+            "$thickness/2"
+          ],
+          "id": "arm_e",
+          "params": {
+            "footing": "$footing",
+            "footing_height": "$footing_height",
+            "frame": "$frame",
+            "height": "$height",
+            "length": "$thickness/2",
+            "panel": "$panel",
+            "panel_thickness": "$panel_thickness",
+            "planks": "$planks",
+            "rail": "$rail",
+            "thickness": "$thickness"
+          },
+          "piece": "core:wall_arm"
+        },
+        {
+          "at": [
+            "1-$thickness/2",
+            0,
+            "$thickness/2"
+          ],
+          "id": "arm_s",
+          "params": {
+            "footing": "$footing",
+            "footing_height": "$footing_height",
+            "frame": "$frame",
+            "height": "$height",
+            "length": "1-$thickness/2",
+            "panel": "$panel",
+            "panel_thickness": "$panel_thickness",
+            "planks": "$planks",
+            "rail": "$rail",
+            "thickness": "$thickness"
+          },
+          "piece": "core:wall_arm",
+          "rot": [
+            0,
+            -90,
+            0
+          ]
+        },
+        {
+          "at": [
+            "1-$thickness/2",
+            0,
+            "$thickness/2"
+          ],
+          "id": "arm_w",
+          "params": {
+            "footing": "$footing",
+            "footing_height": "$footing_height",
+            "frame": "$frame",
+            "height": "$height",
+            "length": "1-$thickness/2",
+            "panel": "$panel",
+            "panel_thickness": "$panel_thickness",
+            "planks": "$planks",
+            "rail": "$rail",
+            "thickness": "$thickness"
+          },
+          "piece": "core:wall_arm",
+          "rot": [
+            0,
+            180,
+            0
+          ]
+        },
+        {
+          "at": [
+            "1-$thickness/2",
+            0,
+            "$thickness/2"
+          ],
+          "id": "brace_s",
+          "if": "$braces",
+          "params": {
+            "frame": "$frame",
+            "height": "$height",
+            "panel_thickness": "$panel_thickness",
+            "post_width": "$post_width",
+            "rail": "$rail"
+          },
+          "piece": "core:wall_braces",
+          "rot": [
+            0,
+            -90,
+            0
+          ]
+        },
+        {
+          "at": [
+            "1-$thickness/2",
+            0,
+            "$thickness/2"
+          ],
+          "id": "brace_w",
+          "if": "$braces",
+          "params": {
+            "frame": "$frame",
+            "height": "$height",
+            "panel_thickness": "$panel_thickness",
+            "post_width": "$post_width",
+            "rail": "$rail"
+          },
+          "piece": "core:wall_braces",
+          "rot": [
+            0,
+            180,
+            0
+          ]
+        }
+      ],
+      "remove": [
+        "post",
+        "arm_n",
+        "arm_e",
+        "arm_s",
+        "arm_w"
+      ]
+    },
+    "t_pp": {
+      "add": [
+        {
+          "at": [
+            "1-$thickness/2",
+            0,
+            "1-$thickness/2"
+          ],
+          "id": "post",
+          "params": {
+            "footing": "$footing",
+            "footing_height": "$footing_height",
+            "frame": "$frame",
+            "hardware": "$post_bands",
+            "height": "$height",
+            "rail": "$rail",
+            "width": "$post_width"
+          },
+          "piece": "core:wall_post"
+        },
+        {
+          "at": [
+            "1-$thickness/2",
+            0,
+            "1-$thickness/2"
+          ],
+          "id": "arm_e",
+          "params": {
+            "footing": "$footing",
+            "footing_height": "$footing_height",
+            "frame": "$frame",
+            "height": "$height",
+            "length": "$thickness/2",
+            "panel": "$panel",
+            "panel_thickness": "$panel_thickness",
+            "planks": "$planks",
+            "rail": "$rail",
+            "thickness": "$thickness"
+          },
+          "piece": "core:wall_arm"
+        },
+        {
+          "at": [
+            "1-$thickness/2",
+            0,
+            "1-$thickness/2"
+          ],
+          "id": "arm_s",
+          "params": {
+            "footing": "$footing",
+            "footing_height": "$footing_height",
+            "frame": "$frame",
+            "height": "$height",
+            "length": "$thickness/2",
+            "panel": "$panel",
+            "panel_thickness": "$panel_thickness",
+            "planks": "$planks",
+            "rail": "$rail",
+            "thickness": "$thickness"
+          },
+          "piece": "core:wall_arm",
+          "rot": [
+            0,
+            -90,
+            0
+          ]
+        },
+        {
+          "at": [
+            "1-$thickness/2",
+            0,
+            "1-$thickness/2"
+          ],
+          "id": "arm_w",
+          "params": {
+            "footing": "$footing",
+            "footing_height": "$footing_height",
+            "frame": "$frame",
+            "height": "$height",
+            "length": "1-$thickness/2",
+            "panel": "$panel",
+            "panel_thickness": "$panel_thickness",
+            "planks": "$planks",
+            "rail": "$rail",
+            "thickness": "$thickness"
+          },
+          "piece": "core:wall_arm",
+          "rot": [
+            0,
+            180,
+            0
+          ]
+        },
+        {
+          "at": [
+            "1-$thickness/2",
+            0,
+            "1-$thickness/2"
+          ],
+          "id": "brace_w",
+          "if": "$braces",
+          "params": {
+            "frame": "$frame",
+            "height": "$height",
+            "panel_thickness": "$panel_thickness",
+            "post_width": "$post_width",
+            "rail": "$rail"
+          },
+          "piece": "core:wall_braces",
+          "rot": [
+            0,
+            180,
+            0
+          ]
+        }
+      ],
+      "remove": [
+        "post",
+        "arm_n",
+        "arm_e",
+        "arm_s",
+        "arm_w"
+      ]
+    },
+    "t_pz": {
+      "add": [
+        {
+          "at": [
+            "1-$thickness/2",
+            0,
+            0.5
+          ],
+          "id": "post",
+          "params": {
+            "footing": "$footing",
+            "footing_height": "$footing_height",
+            "frame": "$frame",
+            "hardware": "$post_bands",
+            "height": "$height",
+            "rail": "$rail",
+            "width": "$post_width"
+          },
+          "piece": "core:wall_post"
+        },
+        {
+          "at": [
+            "1-$thickness/2",
+            0,
+            0.5
+          ],
+          "id": "arm_e",
+          "params": {
+            "footing": "$footing",
+            "footing_height": "$footing_height",
+            "frame": "$frame",
+            "height": "$height",
+            "length": "$thickness/2",
+            "panel": "$panel",
+            "panel_thickness": "$panel_thickness",
+            "planks": "$planks",
+            "rail": "$rail",
+            "thickness": "$thickness"
+          },
+          "piece": "core:wall_arm"
+        },
+        {
+          "at": [
+            "1-$thickness/2",
+            0,
+            0.5
+          ],
+          "id": "arm_s",
+          "params": {
+            "footing": "$footing",
+            "footing_height": "$footing_height",
+            "frame": "$frame",
+            "height": "$height",
+            "length": 0.5,
+            "panel": "$panel",
+            "panel_thickness": "$panel_thickness",
+            "planks": "$planks",
+            "rail": "$rail",
+            "thickness": "$thickness"
+          },
+          "piece": "core:wall_arm",
+          "rot": [
+            0,
+            -90,
+            0
+          ]
+        },
+        {
+          "at": [
+            "1-$thickness/2",
+            0,
+            0.5
+          ],
+          "id": "arm_w",
+          "params": {
+            "footing": "$footing",
+            "footing_height": "$footing_height",
+            "frame": "$frame",
+            "height": "$height",
+            "length": "1-$thickness/2",
+            "panel": "$panel",
+            "panel_thickness": "$panel_thickness",
+            "planks": "$planks",
+            "rail": "$rail",
+            "thickness": "$thickness"
+          },
+          "piece": "core:wall_arm",
+          "rot": [
+            0,
+            180,
+            0
+          ]
+        },
+        {
+          "at": [
+            "1-$thickness/2",
+            0,
+            0.5
+          ],
+          "id": "brace_s",
+          "if": "$braces",
+          "params": {
+            "frame": "$frame",
+            "height": "$height",
+            "panel_thickness": "$panel_thickness",
+            "post_width": "$post_width",
+            "rail": "$rail"
+          },
+          "piece": "core:wall_braces",
+          "rot": [
+            0,
+            -90,
+            0
+          ]
+        },
+        {
+          "at": [
+            "1-$thickness/2",
+            0,
+            0.5
+          ],
+          "id": "brace_w",
+          "if": "$braces",
+          "params": {
+            "frame": "$frame",
+            "height": "$height",
+            "panel_thickness": "$panel_thickness",
+            "post_width": "$post_width",
+            "rail": "$rail"
+          },
+          "piece": "core:wall_braces",
+          "rot": [
+            0,
+            180,
+            0
+          ]
+        }
+      ],
+      "remove": [
+        "post",
+        "arm_n",
+        "arm_e",
+        "arm_s",
+        "arm_w"
+      ]
+    },
+    "t_zn": {
+      "add": [
+        {
+          "at": [
+            0.5,
+            0,
+            "$thickness/2"
+          ],
+          "id": "post",
+          "params": {
+            "footing": "$footing",
+            "footing_height": "$footing_height",
+            "frame": "$frame",
+            "hardware": "$post_bands",
+            "height": "$height",
+            "rail": "$rail",
+            "width": "$post_width"
+          },
+          "piece": "core:wall_post"
+        },
+        {
+          "at": [
+            0.5,
+            0,
+            "$thickness/2"
+          ],
+          "id": "arm_e",
+          "params": {
+            "footing": "$footing",
+            "footing_height": "$footing_height",
+            "frame": "$frame",
+            "height": "$height",
+            "length": 0.5,
+            "panel": "$panel",
+            "panel_thickness": "$panel_thickness",
+            "planks": "$planks",
+            "rail": "$rail",
+            "thickness": "$thickness"
+          },
+          "piece": "core:wall_arm"
+        },
+        {
+          "at": [
+            0.5,
+            0,
+            "$thickness/2"
+          ],
+          "id": "arm_s",
+          "params": {
+            "footing": "$footing",
+            "footing_height": "$footing_height",
+            "frame": "$frame",
+            "height": "$height",
+            "length": "1-$thickness/2",
+            "panel": "$panel",
+            "panel_thickness": "$panel_thickness",
+            "planks": "$planks",
+            "rail": "$rail",
+            "thickness": "$thickness"
+          },
+          "piece": "core:wall_arm",
+          "rot": [
+            0,
+            -90,
+            0
+          ]
+        },
+        {
+          "at": [
+            0.5,
+            0,
+            "$thickness/2"
+          ],
+          "id": "arm_w",
+          "params": {
+            "footing": "$footing",
+            "footing_height": "$footing_height",
+            "frame": "$frame",
+            "height": "$height",
+            "length": 0.5,
+            "panel": "$panel",
+            "panel_thickness": "$panel_thickness",
+            "planks": "$planks",
+            "rail": "$rail",
+            "thickness": "$thickness"
+          },
+          "piece": "core:wall_arm",
+          "rot": [
+            0,
+            180,
+            0
+          ]
+        },
+        {
+          "at": [
+            0.5,
+            0,
+            "$thickness/2"
+          ],
+          "id": "brace_e",
+          "if": "$braces",
+          "params": {
+            "frame": "$frame",
+            "height": "$height",
+            "panel_thickness": "$panel_thickness",
+            "post_width": "$post_width",
+            "rail": "$rail"
+          },
+          "piece": "core:wall_braces",
+          "rot": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "at": [
+            0.5,
+            0,
+            "$thickness/2"
+          ],
+          "id": "brace_s",
+          "if": "$braces",
+          "params": {
+            "frame": "$frame",
+            "height": "$height",
+            "panel_thickness": "$panel_thickness",
+            "post_width": "$post_width",
+            "rail": "$rail"
+          },
+          "piece": "core:wall_braces",
+          "rot": [
+            0,
+            -90,
+            0
+          ]
+        },
+        {
+          "at": [
+            0.5,
+            0,
+            "$thickness/2"
+          ],
+          "id": "brace_w",
+          "if": "$braces",
+          "params": {
+            "frame": "$frame",
+            "height": "$height",
+            "panel_thickness": "$panel_thickness",
+            "post_width": "$post_width",
+            "rail": "$rail"
+          },
+          "piece": "core:wall_braces",
+          "rot": [
+            0,
+            180,
+            0
+          ]
+        }
+      ],
+      "remove": [
+        "post",
+        "arm_n",
+        "arm_e",
+        "arm_s",
+        "arm_w"
+      ]
+    },
+    "t_zp": {
+      "add": [
+        {
+          "at": [
+            0.5,
+            0,
+            "1-$thickness/2"
+          ],
+          "id": "post",
+          "params": {
+            "footing": "$footing",
+            "footing_height": "$footing_height",
+            "frame": "$frame",
+            "hardware": "$post_bands",
+            "height": "$height",
+            "rail": "$rail",
+            "width": "$post_width"
+          },
+          "piece": "core:wall_post"
+        },
+        {
+          "at": [
+            0.5,
+            0,
+            "1-$thickness/2"
+          ],
+          "id": "arm_e",
+          "params": {
+            "footing": "$footing",
+            "footing_height": "$footing_height",
+            "frame": "$frame",
+            "height": "$height",
+            "length": 0.5,
+            "panel": "$panel",
+            "panel_thickness": "$panel_thickness",
+            "planks": "$planks",
+            "rail": "$rail",
+            "thickness": "$thickness"
+          },
+          "piece": "core:wall_arm"
+        },
+        {
+          "at": [
+            0.5,
+            0,
+            "1-$thickness/2"
+          ],
+          "id": "arm_s",
+          "params": {
+            "footing": "$footing",
+            "footing_height": "$footing_height",
+            "frame": "$frame",
+            "height": "$height",
+            "length": "$thickness/2",
+            "panel": "$panel",
+            "panel_thickness": "$panel_thickness",
+            "planks": "$planks",
+            "rail": "$rail",
+            "thickness": "$thickness"
+          },
+          "piece": "core:wall_arm",
+          "rot": [
+            0,
+            -90,
+            0
+          ]
+        },
+        {
+          "at": [
+            0.5,
+            0,
+            "1-$thickness/2"
+          ],
+          "id": "arm_w",
+          "params": {
+            "footing": "$footing",
+            "footing_height": "$footing_height",
+            "frame": "$frame",
+            "height": "$height",
+            "length": 0.5,
+            "panel": "$panel",
+            "panel_thickness": "$panel_thickness",
+            "planks": "$planks",
+            "rail": "$rail",
+            "thickness": "$thickness"
+          },
+          "piece": "core:wall_arm",
+          "rot": [
+            0,
+            180,
+            0
+          ]
+        },
+        {
+          "at": [
+            0.5,
+            0,
+            "1-$thickness/2"
+          ],
+          "id": "brace_e",
+          "if": "$braces",
+          "params": {
+            "frame": "$frame",
+            "height": "$height",
+            "panel_thickness": "$panel_thickness",
+            "post_width": "$post_width",
+            "rail": "$rail"
+          },
+          "piece": "core:wall_braces",
+          "rot": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "at": [
+            0.5,
+            0,
+            "1-$thickness/2"
+          ],
+          "id": "brace_w",
+          "if": "$braces",
+          "params": {
+            "frame": "$frame",
+            "height": "$height",
+            "panel_thickness": "$panel_thickness",
+            "post_width": "$post_width",
+            "rail": "$rail"
+          },
+          "piece": "core:wall_braces",
+          "rot": [
+            0,
+            180,
+            0
+          ]
+        }
+      ],
+      "remove": [
+        "post",
+        "arm_n",
+        "arm_e",
+        "arm_s",
+        "arm_w"
+      ]
+    }
+  },
+  "version": 1
+}

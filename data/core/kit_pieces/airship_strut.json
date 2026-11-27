@@ -1,0 +1,106 @@
+{
+  "category": "Vehicles",
+  "format": "kit_piece",
+  "id": "core:airship_strut",
+  "label": "Airship: Suspension Strut (A07)",
+  "params": {
+    "height": {
+      "default": 1.8,
+      "doc": "strut length (m)",
+      "max": 4,
+      "min": 0.2,
+      "type": "number"
+    }
+  },
+  "parts": [
+    {
+      "at": [
+        0,
+        0,
+        0
+      ],
+      "id": "foot",
+      "material": "core:brass_painted",
+      "params": {
+        "size": [
+          0.46,
+          0.1,
+          0.42
+        ]
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        0,
+        0,
+        0
+      ],
+      "id": "rod",
+      "material": "core:warm_iron",
+      "params": {
+        "size": [
+          0.3,
+          "$height",
+          0.34
+        ]
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        0,
+        0.15,
+        0
+      ],
+      "id": "web",
+      "material": "core:warm_iron",
+      "params": {
+        "size": [
+          0.1,
+          "$height-0.3",
+          0.38
+        ]
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        0,
+        "$height-0.1",
+        0
+      ],
+      "id": "head",
+      "material": "core:brass_painted",
+      "params": {
+        "size": [
+          0.5,
+          0.12,
+          0.44
+        ]
+      },
+      "primitive": "core:box"
+    }
+  ],
+  "sockets": [
+    {
+      "at": [
+        0,
+        0,
+        0
+      ],
+      "facing": "-y",
+      "id": "base"
+    },
+    {
+      "at": [
+        0,
+        "$height",
+        0
+      ],
+      "facing": "+y",
+      "id": "top"
+    }
+  ],
+  "version": 1
+}

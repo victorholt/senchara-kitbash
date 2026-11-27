@@ -1,0 +1,114 @@
+{
+  "category": "Vehicles",
+  "format": "kit_piece",
+  "id": "core:airship_tail_fin",
+  "label": "Airship: Tail Fin (A09; rotate about X)",
+  "params": {
+    "height": {
+      "default": 1.7,
+      "doc": "fin height (m)",
+      "max": 4,
+      "min": 0.3,
+      "type": "number"
+    },
+    "offset": {
+      "default": 0.5,
+      "doc": "root distance from the envelope axis (m)",
+      "max": 3,
+      "min": 0,
+      "type": "number"
+    }
+  },
+  "parts": [
+    {
+      "at": [
+        0,
+        "$offset",
+        0
+      ],
+      "id": "fin",
+      "material": "core:brass_painted",
+      "params": {
+        "size": [
+          0.08,
+          "$height",
+          2.3
+        ]
+      },
+      "primitive": "core:wedge",
+      "rot": [
+        0,
+        90,
+        0
+      ]
+    },
+    {
+      "at": [
+        0,
+        "$offset",
+        0
+      ],
+      "id": "root",
+      "material": "core:warm_iron",
+      "params": {
+        "size": [
+          2.3,
+          0.14,
+          0.2
+        ]
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        -1.11,
+        "$offset",
+        0
+      ],
+      "id": "trailing",
+      "material": "core:warm_iron",
+      "params": {
+        "size": [
+          0.16,
+          "$height",
+          0.18
+        ]
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        0,
+        "$offset+$height*0.5-0.06",
+        0
+      ],
+      "id": "leading",
+      "material": "core:warm_iron",
+      "params": {
+        "size": [
+          2.86,
+          0.12,
+          0.16
+        ]
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        0,
+        -36.5
+      ]
+    }
+  ],
+  "sockets": [
+    {
+      "at": [
+        0,
+        "$offset",
+        0
+      ],
+      "facing": "-y",
+      "id": "root"
+    }
+  ],
+  "version": 1
+}

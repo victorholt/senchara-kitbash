@@ -1,0 +1,990 @@
+{
+  "category": "Furniture",
+  "format": "kit",
+  "id": "core:bed",
+  "params": {
+    "blanket": {
+      "default": "core:quilt_red",
+      "type": "string"
+    },
+    "frame": {
+      "default": "core:iron_rust_painted",
+      "type": "string"
+    },
+    "panel": {
+      "default": "core:oak_painted",
+      "type": "string"
+    },
+    "sheet": {
+      "default": "core:canvas",
+      "type": "string"
+    }
+  },
+  "parts": [
+    {
+      "at": [
+        0.095,
+        0,
+        0.095
+      ],
+      "id": "head_l_block",
+      "material": "$frame",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.18,
+          0.08,
+          0.18
+        ],
+        "smooth": true
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        0.095,
+        0.08,
+        0.095
+      ],
+      "id": "head_l_post",
+      "material": "$frame",
+      "params": {
+        "bevel": 0.025,
+        "size": [
+          0.15,
+          0.84,
+          0.15
+        ],
+        "smooth": true
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        0.095,
+        0.92,
+        0.095
+      ],
+      "id": "head_l_cap",
+      "material": "$frame",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.18,
+          0.06,
+          0.18
+        ],
+        "smooth": true
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        0.095,
+        0.97,
+        0.095
+      ],
+      "id": "head_l_knob",
+      "material": "core:brass_painted",
+      "params": {
+        "profile": [
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0495,
+            0.0205
+          ],
+          [
+            0.07,
+            0.07
+          ],
+          [
+            0.0495,
+            0.1195
+          ],
+          [
+            0.0,
+            0.14
+          ]
+        ],
+        "sides": 8,
+        "smooth": true
+      },
+      "primitive": "core:lathe"
+    },
+    {
+      "at": [
+        0.095,
+        0,
+        1.905
+      ],
+      "id": "foot_l_block",
+      "material": "$frame",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.18,
+          0.08,
+          0.18
+        ],
+        "smooth": true
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        0.095,
+        0.08,
+        1.905
+      ],
+      "id": "foot_l_post",
+      "material": "$frame",
+      "params": {
+        "bevel": 0.025,
+        "size": [
+          0.15,
+          0.5,
+          0.15
+        ],
+        "smooth": true
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        0.095,
+        0.58,
+        1.905
+      ],
+      "id": "foot_l_cap",
+      "material": "$frame",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.18,
+          0.06,
+          0.18
+        ],
+        "smooth": true
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        0.095,
+        0.63,
+        1.905
+      ],
+      "id": "foot_l_knob",
+      "material": "core:brass_painted",
+      "params": {
+        "profile": [
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0495,
+            0.0205
+          ],
+          [
+            0.07,
+            0.07
+          ],
+          [
+            0.0495,
+            0.1195
+          ],
+          [
+            0.0,
+            0.14
+          ]
+        ],
+        "sides": 8,
+        "smooth": true
+      },
+      "primitive": "core:lathe"
+    },
+    {
+      "at": [
+        0.905,
+        0,
+        0.095
+      ],
+      "id": "head_r_block",
+      "material": "$frame",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.18,
+          0.08,
+          0.18
+        ],
+        "smooth": true
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        0.905,
+        0.08,
+        0.095
+      ],
+      "id": "head_r_post",
+      "material": "$frame",
+      "params": {
+        "bevel": 0.025,
+        "size": [
+          0.15,
+          0.84,
+          0.15
+        ],
+        "smooth": true
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        0.905,
+        0.92,
+        0.095
+      ],
+      "id": "head_r_cap",
+      "material": "$frame",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.18,
+          0.06,
+          0.18
+        ],
+        "smooth": true
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        0.905,
+        0.97,
+        0.095
+      ],
+      "id": "head_r_knob",
+      "material": "core:brass_painted",
+      "params": {
+        "profile": [
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0495,
+            0.0205
+          ],
+          [
+            0.07,
+            0.07
+          ],
+          [
+            0.0495,
+            0.1195
+          ],
+          [
+            0.0,
+            0.14
+          ]
+        ],
+        "sides": 8,
+        "smooth": true
+      },
+      "primitive": "core:lathe"
+    },
+    {
+      "at": [
+        0.905,
+        0,
+        1.905
+      ],
+      "id": "foot_r_block",
+      "material": "$frame",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.18,
+          0.08,
+          0.18
+        ],
+        "smooth": true
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        0.905,
+        0.08,
+        1.905
+      ],
+      "id": "foot_r_post",
+      "material": "$frame",
+      "params": {
+        "bevel": 0.025,
+        "size": [
+          0.15,
+          0.5,
+          0.15
+        ],
+        "smooth": true
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        0.905,
+        0.58,
+        1.905
+      ],
+      "id": "foot_r_cap",
+      "material": "$frame",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.18,
+          0.06,
+          0.18
+        ],
+        "smooth": true
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        0.905,
+        0.63,
+        1.905
+      ],
+      "id": "foot_r_knob",
+      "material": "core:brass_painted",
+      "params": {
+        "profile": [
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0495,
+            0.0205
+          ],
+          [
+            0.07,
+            0.07
+          ],
+          [
+            0.0495,
+            0.1195
+          ],
+          [
+            0.0,
+            0.14
+          ]
+        ],
+        "sides": 8,
+        "smooth": true
+      },
+      "primitive": "core:lathe"
+    },
+    {
+      "at": [
+        0.5,
+        0.24,
+        0.075
+      ],
+      "id": "head_panel",
+      "material": "$panel",
+      "params": {
+        "bevel": 0.008,
+        "size": [
+          0.71,
+          0.56,
+          0.05
+        ],
+        "smooth": true
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        0.325,
+        0.3,
+        0.103
+      ],
+      "id": "head_seam0",
+      "material": "$frame",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.012,
+          0.44,
+          0.006
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        0.5,
+        0.3,
+        0.103
+      ],
+      "id": "head_seam1",
+      "material": "$frame",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.012,
+          0.44,
+          0.006
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        0.675,
+        0.3,
+        0.103
+      ],
+      "id": "head_seam2",
+      "material": "$frame",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.012,
+          0.44,
+          0.006
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        0.5,
+        0.76,
+        0.075
+      ],
+      "id": "head_rail_top",
+      "material": "$frame",
+      "params": {
+        "bevel": 0.012,
+        "size": [
+          0.72,
+          0.08,
+          0.085
+        ],
+        "smooth": true
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        0.5,
+        0.8,
+        0.118
+      ],
+      "id": "head_rail_top_rv",
+      "material": "core:brass_painted",
+      "params": {
+        "height": 0.012,
+        "radius": 0.018,
+        "sides": 5,
+        "smooth": false
+      },
+      "primitive": "core:cylinder",
+      "rot": [
+        90,
+        0,
+        0
+      ]
+    },
+    {
+      "at": [
+        0.5,
+        0.2,
+        0.075
+      ],
+      "id": "head_rail_low",
+      "material": "$frame",
+      "params": {
+        "bevel": 0.012,
+        "size": [
+          0.72,
+          0.07,
+          0.085
+        ],
+        "smooth": true
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        0.5,
+        0.235,
+        0.118
+      ],
+      "id": "head_rail_low_rv",
+      "material": "core:brass_painted",
+      "params": {
+        "height": 0.012,
+        "radius": 0.018,
+        "sides": 5,
+        "smooth": false
+      },
+      "primitive": "core:cylinder",
+      "rot": [
+        90,
+        0,
+        0
+      ]
+    },
+    {
+      "at": [
+        0.5,
+        0.17,
+        1.925
+      ],
+      "id": "foot_panel",
+      "material": "$panel",
+      "params": {
+        "bevel": 0.008,
+        "size": [
+          0.71,
+          0.26,
+          0.045
+        ],
+        "smooth": true
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        0.325,
+        0.19,
+        1.95
+      ],
+      "id": "foot_seam0",
+      "material": "$frame",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.012,
+          0.22,
+          0.006
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        0.5,
+        0.19,
+        1.95
+      ],
+      "id": "foot_seam1",
+      "material": "$frame",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.012,
+          0.22,
+          0.006
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        0.675,
+        0.19,
+        1.95
+      ],
+      "id": "foot_seam2",
+      "material": "$frame",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.012,
+          0.22,
+          0.006
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        0.5,
+        0.42,
+        1.925
+      ],
+      "id": "foot_rail_top",
+      "material": "$frame",
+      "params": {
+        "bevel": 0.012,
+        "size": [
+          0.72,
+          0.07,
+          0.075
+        ],
+        "smooth": true
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        0.5,
+        0.455,
+        1.963
+      ],
+      "id": "foot_rail_top_rv",
+      "material": "core:brass_painted",
+      "params": {
+        "height": 0.012,
+        "radius": 0.018,
+        "sides": 5,
+        "smooth": false
+      },
+      "primitive": "core:cylinder",
+      "rot": [
+        90,
+        0,
+        0
+      ]
+    },
+    {
+      "at": [
+        0.5,
+        0.12,
+        1.925
+      ],
+      "id": "foot_rail_low",
+      "material": "$frame",
+      "params": {
+        "bevel": 0.012,
+        "size": [
+          0.72,
+          0.06,
+          0.075
+        ],
+        "smooth": true
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        0.5,
+        0.15,
+        1.963
+      ],
+      "id": "foot_rail_low_rv",
+      "material": "core:brass_painted",
+      "params": {
+        "height": 0.012,
+        "radius": 0.018,
+        "sides": 5,
+        "smooth": false
+      },
+      "primitive": "core:cylinder",
+      "rot": [
+        90,
+        0,
+        0
+      ]
+    },
+    {
+      "at": [
+        0.075,
+        0.12,
+        1.0
+      ],
+      "id": "side_rail_l",
+      "material": "$frame",
+      "params": {
+        "bevel": 0.012,
+        "size": [
+          0.07,
+          0.12,
+          1.7
+        ],
+        "smooth": true
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        0.039,
+        0.18,
+        0.6
+      ],
+      "id": "side_l_rv0",
+      "material": "core:brass_painted",
+      "params": {
+        "height": 0.012,
+        "radius": 0.018,
+        "sides": 5,
+        "smooth": false
+      },
+      "primitive": "core:cylinder",
+      "rot": [
+        0,
+        0,
+        90
+      ]
+    },
+    {
+      "at": [
+        0.039,
+        0.18,
+        1.4
+      ],
+      "id": "side_l_rv1",
+      "material": "core:brass_painted",
+      "params": {
+        "height": 0.012,
+        "radius": 0.018,
+        "sides": 5,
+        "smooth": false
+      },
+      "primitive": "core:cylinder",
+      "rot": [
+        0,
+        0,
+        90
+      ]
+    },
+    {
+      "at": [
+        0.925,
+        0.12,
+        1.0
+      ],
+      "id": "side_rail_r",
+      "material": "$frame",
+      "params": {
+        "bevel": 0.012,
+        "size": [
+          0.07,
+          0.12,
+          1.7
+        ],
+        "smooth": true
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        0.961,
+        0.18,
+        0.6
+      ],
+      "id": "side_r_rv0",
+      "material": "core:brass_painted",
+      "params": {
+        "height": 0.012,
+        "radius": 0.018,
+        "sides": 5,
+        "smooth": false
+      },
+      "primitive": "core:cylinder",
+      "rot": [
+        0,
+        0,
+        -90
+      ]
+    },
+    {
+      "at": [
+        0.961,
+        0.18,
+        1.4
+      ],
+      "id": "side_r_rv1",
+      "material": "core:brass_painted",
+      "params": {
+        "height": 0.012,
+        "radius": 0.018,
+        "sides": 5,
+        "smooth": false
+      },
+      "primitive": "core:cylinder",
+      "rot": [
+        0,
+        0,
+        -90
+      ]
+    },
+    {
+      "at": [
+        0.5,
+        0.16,
+        1.0
+      ],
+      "id": "mattress",
+      "material": "$sheet",
+      "params": {
+        "bevel": 0.05,
+        "size": [
+          0.8,
+          0.2,
+          1.72
+        ],
+        "smooth": true
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        0.5,
+        0.345,
+        0.3
+      ],
+      "id": "pillow",
+      "material": "$sheet",
+      "params": {
+        "bevel": 0.065,
+        "size": [
+          0.58,
+          0.14,
+          0.3
+        ],
+        "smooth": true
+      },
+      "primitive": "core:box",
+      "rot": [
+        10,
+        0,
+        0
+      ]
+    },
+    {
+      "at": [
+        0.5,
+        0.34,
+        1.28
+      ],
+      "id": "blanket",
+      "material": "$blanket",
+      "params": {
+        "bevel": 0.025,
+        "size": [
+          0.9,
+          0.06,
+          1.24
+        ],
+        "smooth": true
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        0.5,
+        0.35,
+        0.72
+      ],
+      "id": "sheet_fold",
+      "material": "$sheet",
+      "params": {
+        "bevel": 0.035,
+        "size": [
+          0.9,
+          0.075,
+          0.3
+        ],
+        "smooth": true
+      },
+      "primitive": "core:box",
+      "rot": [
+        -3,
+        0,
+        0
+      ]
+    },
+    {
+      "at": [
+        0.055,
+        0.1,
+        1.28
+      ],
+      "id": "blanket_side_l",
+      "material": "$blanket",
+      "params": {
+        "bevel": 0.012,
+        "size": [
+          0.03,
+          0.27,
+          1.22
+        ],
+        "smooth": true
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        0,
+        -4
+      ]
+    },
+    {
+      "at": [
+        0.945,
+        0.1,
+        1.28
+      ],
+      "id": "blanket_side_r",
+      "material": "$blanket",
+      "params": {
+        "bevel": 0.012,
+        "size": [
+          0.03,
+          0.27,
+          1.22
+        ],
+        "smooth": true
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        0,
+        4
+      ]
+    },
+    {
+      "at": [
+        0.5,
+        0.19,
+        1.885
+      ],
+      "id": "blanket_foot",
+      "material": "$blanket",
+      "params": {
+        "bevel": 0.012,
+        "size": [
+          0.8,
+          0.18,
+          0.03
+        ],
+        "smooth": true
+      },
+      "primitive": "core:box",
+      "rot": [
+        -5,
+        0,
+        0
+      ]
+    }
+  ],
+  "version": 1
+}

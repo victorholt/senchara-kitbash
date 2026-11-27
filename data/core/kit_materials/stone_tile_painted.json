@@ -1,0 +1,8 @@
+{
+  "format": "kit_material",
+  "id": "core:stone_tile_painted",
+  "image": "assets/kit_materials/stone_tile_painted.png",
+  "roughness": 0.88,
+  "texel_density": 512,
+  "version": 1
+}

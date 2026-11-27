@@ -1,0 +1,2 @@
+{ "format": "kit_material", "version": 1, "id": "core:vault_stone", "texel_density": 400, "roughness": 0.9,
+  "image": "assets/kit_materials/vault_stone.png" }

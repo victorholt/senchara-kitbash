@@ -1,0 +1,11 @@
+{ "format": "kit_material", "version": 1, "id": "core:honey_oak_floor", "texel_density": 512, "roughness": 0.8,
+  "recipe": {
+    "nodes": {
+      "boards": { "node": "core:planks", "params": { "rows": 6, "segments": 1, "gap": 0.05, "stagger": 0.5, "variation": 0.22, "seed": 101 } },
+      "board_tone": { "node": "core:color_ramp", "input": "boards", "params": { "stops": ["#3f2d1b", "#8f6a44", "#a67e54", "#b88f62"] } },
+      "grain":  { "node": "core:noise", "params": { "scale": [2, 16], "octaves": 3, "persistence": 0.55, "seed": 102 } },
+      "grain_tone": { "node": "core:color_ramp", "input": "grain", "params": { "stops": ["#d8c4a8", "#f2e6d4", "#ffffff"] } },
+      "out":    { "node": "core:blend", "inputs": ["board_tone", "grain_tone"], "params": { "mode": "multiply", "amount": 1 } }
+    },
+    "output": { "albedo": "out" } },
+  "outputs": { "albedo": "assets/kit_materials/honey_oak_floor.png" } }

@@ -1,0 +1,182 @@
+{
+  "category": "Walls & Doors",
+  "format": "kit",
+  "id": "core:wood_pillar",
+  "outputs": {
+    "base": "assets/kit/wood_pillar.glb"
+  },
+  "parts": [
+    {
+      "at": [
+        0.5,
+        0,
+        0.5
+      ],
+      "id": "footing",
+      "material": "core:quarry_stone",
+      "params": {
+        "size": [
+          0.44,
+          0.3,
+          0.44
+        ],
+        "smooth": true,
+        "wobble": 0.012
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        0.5,
+        0.3,
+        0.5
+      ],
+      "id": "shaft",
+      "material": "core:oak_dark_painted",
+      "params": {
+        "bevel": 0.04,
+        "size": [
+          0.26,
+          1.92,
+          0.26
+        ]
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        0.5,
+        0.36,
+        0.5
+      ],
+      "id": "band_lo",
+      "material": "core:dark_iron",
+      "params": {
+        "size": [
+          0.29,
+          0.13,
+          0.29
+        ]
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        0.5,
+        1.92,
+        0.5
+      ],
+      "id": "band_hi",
+      "material": "core:dark_iron",
+      "params": {
+        "size": [
+          0.29,
+          0.13,
+          0.29
+        ]
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        0.5,
+        2.22,
+        0.5
+      ],
+      "id": "capital",
+      "material": "core:oak_dark_painted",
+      "params": {
+        "size": [
+          0.34,
+          0.08,
+          0.34
+        ],
+        "smooth": true
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        0.5,
+        2.3,
+        0.5
+      ],
+      "id": "corbel",
+      "material": "core:oak_dark_painted",
+      "params": {
+        "bevel": 0.03,
+        "size": [
+          0.66,
+          0.11,
+          0.2
+        ]
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        0.66,
+        2.13,
+        0.5
+      ],
+      "id": "bracket_e",
+      "material": "core:oak_dark_painted",
+      "params": {
+        "size": [
+          0.24,
+          0.09,
+          0.17
+        ],
+        "smooth": true
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        0,
+        45
+      ]
+    },
+    {
+      "at": [
+        0.34,
+        2.13,
+        0.5
+      ],
+      "id": "bracket_w",
+      "material": "core:oak_dark_painted",
+      "params": {
+        "size": [
+          0.24,
+          0.09,
+          0.17
+        ],
+        "smooth": true
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        0,
+        -45
+      ]
+    },
+    {
+      "at": [
+        0.5,
+        2.41,
+        0.5
+      ],
+      "id": "top",
+      "material": "core:oak_dark_painted",
+      "params": {
+        "bevel": 0.02,
+        "size": [
+          0.4,
+          0.09,
+          0.4
+        ]
+      },
+      "primitive": "core:box"
+    }
+  ],
+  "version": 1
+}

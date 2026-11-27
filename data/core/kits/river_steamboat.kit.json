@@ -1,0 +1,322 @@
+{
+  "category": "Vehicles",
+  "format": "kit",
+  "id": "core:river_steamboat",
+  "modular": {
+    "end": "end",
+    "end_length": 7.8,
+    "middle": "middle",
+    "start": "start",
+    "start_length": 0.4,
+    "step": 2.7
+  },
+  "outputs": {
+    "base": "assets/kit/river_steamboat.glb",
+    "end": "assets/kit/river_steamboat_end.glb",
+    "middle": "assets/kit/river_steamboat_middle.glb",
+    "start": "assets/kit/river_steamboat_start.glb"
+  },
+  "parts": [
+    {
+      "at": [
+        0,
+        0,
+        0
+      ],
+      "id": "stern",
+      "piece": "core:steamboat_stern"
+    },
+    {
+      "at": [
+        -2.12,
+        -0.35,
+        0
+      ],
+      "id": "rudder",
+      "piece": "core:steamboat_rudder"
+    },
+    {
+      "at": [
+        0.4,
+        0,
+        0
+      ],
+      "id": "bay_1_hull",
+      "params": {
+        "length": 2.7
+      },
+      "piece": "core:steamboat_hull_bay"
+    },
+    {
+      "at": [
+        0.65,
+        1.6,
+        0
+      ],
+      "id": "bay_1_canopy",
+      "params": {
+        "length": 2.2
+      },
+      "piece": "core:steamboat_canopy"
+    },
+    {
+      "at": [
+        1.4,
+        1.6,
+        0.55
+      ],
+      "id": "bay_1_crate_a",
+      "piece": "core:steamboat_crate"
+    },
+    {
+      "at": [
+        2.6,
+        1.6,
+        -0.5
+      ],
+      "id": "bay_1_crate_b",
+      "params": {
+        "size": 0.8
+      },
+      "piece": "core:steamboat_crate",
+      "rot": [
+        0,
+        12,
+        0
+      ]
+    },
+    {
+      "at": [
+        1.5,
+        2.23,
+        0.5
+      ],
+      "id": "bay_1_crate_c",
+      "params": {
+        "size": 0.65
+      },
+      "piece": "core:steamboat_crate",
+      "rot": [
+        0,
+        -8,
+        0
+      ]
+    },
+    {
+      "at": [
+        3.1,
+        0,
+        0
+      ],
+      "id": "hull",
+      "params": {
+        "length": 5.6
+      },
+      "piece": "core:steamboat_hull_bay"
+    },
+    {
+      "at": [
+        4.6,
+        1.6,
+        0
+      ],
+      "id": "pod",
+      "piece": "core:steamboat_steam_pod"
+    },
+    {
+      "at": [
+        4.6,
+        3.18,
+        0
+      ],
+      "id": "funnel",
+      "piece": "core:steamboat_funnel"
+    },
+    {
+      "at": [
+        4.6,
+        0.65,
+        2.1
+      ],
+      "id": "bracket_l",
+      "piece": "core:steamboat_wheel_bracket"
+    },
+    {
+      "at": [
+        4.6,
+        0.65,
+        -2.1
+      ],
+      "id": "bracket_r",
+      "piece": "core:steamboat_wheel_bracket",
+      "rot": [
+        0,
+        180,
+        0
+      ]
+    },
+    {
+      "at": [
+        4.6,
+        0.65,
+        2.46
+      ],
+      "id": "wheel_l",
+      "params": {
+        "node": "paddle_l"
+      },
+      "piece": "core:steamboat_paddle_wheel"
+    },
+    {
+      "at": [
+        4.6,
+        0.65,
+        -2.46
+      ],
+      "id": "wheel_r",
+      "params": {
+        "node": "paddle_r"
+      },
+      "piece": "core:steamboat_paddle_wheel"
+    },
+    {
+      "at": [
+        7.4,
+        1.6,
+        0
+      ],
+      "id": "pilothouse",
+      "piece": "core:steamboat_pilothouse"
+    },
+    {
+      "at": [
+        8.7,
+        0,
+        0
+      ],
+      "id": "bow",
+      "piece": "core:steamboat_bow"
+    }
+  ],
+  "variants": {
+    "end": {
+      "remove": [
+        "stern",
+        "rudder",
+        "bay_1_hull",
+        "bay_1_canopy",
+        "bay_1_crate_a",
+        "bay_1_crate_b",
+        "bay_1_crate_c"
+      ],
+      "set": {
+        "bow.at": [
+          5.6,
+          0,
+          0
+        ],
+        "bracket_l.at": [
+          1.5,
+          0.65,
+          2.1
+        ],
+        "bracket_r.at": [
+          1.5,
+          0.65,
+          -2.1
+        ],
+        "funnel.at": [
+          1.5,
+          3.18,
+          0
+        ],
+        "hull.at": [
+          0,
+          0,
+          0
+        ],
+        "pilothouse.at": [
+          4.3,
+          1.6,
+          0
+        ],
+        "pod.at": [
+          1.5,
+          1.6,
+          0
+        ],
+        "wheel_l.at": [
+          1.5,
+          0.65,
+          2.46
+        ],
+        "wheel_r.at": [
+          1.5,
+          0.65,
+          -2.46
+        ]
+      }
+    },
+    "middle": {
+      "remove": [
+        "stern",
+        "rudder",
+        "hull",
+        "pod",
+        "funnel",
+        "bracket_l",
+        "bracket_r",
+        "wheel_l",
+        "wheel_r",
+        "pilothouse",
+        "bow"
+      ],
+      "set": {
+        "bay_1_canopy.at": [
+          0.25,
+          1.6,
+          0
+        ],
+        "bay_1_crate_a.at": [
+          1.0,
+          1.6,
+          0.55
+        ],
+        "bay_1_crate_b.at": [
+          2.2,
+          1.6,
+          -0.5
+        ],
+        "bay_1_crate_c.at": [
+          1.1,
+          2.23,
+          0.5
+        ],
+        "bay_1_hull.at": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    "start": {
+      "remove": [
+        "bay_1_hull",
+        "bay_1_canopy",
+        "bay_1_crate_a",
+        "bay_1_crate_b",
+        "bay_1_crate_c",
+        "hull",
+        "pod",
+        "funnel",
+        "bracket_l",
+        "bracket_r",
+        "wheel_l",
+        "wheel_r",
+        "pilothouse",
+        "bow"
+      ]
+    }
+  },
+  "version": 1
+}

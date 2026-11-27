@@ -1,0 +1,8 @@
+{
+  "format": "kit_material",
+  "id": "core:oak_boards",
+  "image": "assets/kit_materials/oak_boards.png",
+  "roughness": 0.85,
+  "texel_density": 512,
+  "version": 1
+}

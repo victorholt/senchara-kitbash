@@ -1,0 +1,15 @@
+{ "format": "kit_material", "version": 1, "id": "core:copper_plate", "texel_density": 256, "roughness": 0.35,
+  "recipe": {
+    "nodes": {
+      "plates": { "node": "core:planks", "params": { "rows": 2, "segments": 2, "gap": 0.025, "stagger": 0, "variation": 0.25, "seed": 231 } },
+      "bevel":  { "node": "core:edge_wear", "input": "plates", "params": { "width": 10, "amount": 0.7 } },
+      "metal":  { "node": "core:color_ramp", "input": "bevel", "params": { "stops": ["#1e0a04", "#4a1c0c", "#7c3618", "#a8522a", "#c86c3a", "#e08a52"] } },
+      "sheen":  { "node": "core:noise", "params": { "scale": [1, 2], "octaves": 3, "persistence": 0.5, "seed": 232 } },
+      "glint":  { "node": "core:color_ramp", "input": "sheen", "params": { "stops": ["#a08070", "#dcc4b8", "#ffffff", "#ffffff"] } },
+      "a":      { "node": "core:blend", "inputs": ["metal", "glint"], "params": { "mode": "multiply", "amount": 1 } },
+      "patina": { "node": "core:noise", "params": { "scale": [4, 4], "octaves": 5, "persistence": 0.6, "seed": 233 } },
+      "green":  { "node": "core:color_ramp", "input": "patina", "params": { "stops": ["#000000", "#000000", "#000000", "#000000", "#1a4a40", "#3a8a78"] } },
+      "out":    { "node": "core:blend", "inputs": ["a", "green"], "params": { "mode": "screen", "amount": 0.6 } }
+    },
+    "output": { "albedo": "out" } },
+  "outputs": { "albedo": "assets/kit_materials/copper_plate.png" } }

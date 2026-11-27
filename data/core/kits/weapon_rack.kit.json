@@ -1,0 +1,1292 @@
+{
+  "category": "Camp",
+  "format": "kit",
+  "id": "core:weapon_rack",
+  "outputs": {
+    "base": "assets/kit/weapon_rack.glb"
+  },
+  "parts": [
+    {
+      "at": [
+        0.13,
+        0,
+        0.5
+      ],
+      "id": "skid_0",
+      "material": "core:workshop_oak",
+      "params": {
+        "bevel": 0.02,
+        "size": [
+          0.12,
+          0.09,
+          0.94
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        0.13,
+        0.05,
+        0.12
+      ],
+      "id": "leg_0_0",
+      "material": "core:workshop_oak",
+      "params": {
+        "bevel": 0.015,
+        "size": [
+          0.11,
+          1.2211,
+          0.11
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        16.636,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "at": [
+        0.13,
+        0.05,
+        0.88
+      ],
+      "id": "leg_0_1",
+      "material": "core:workshop_oak",
+      "params": {
+        "bevel": 0.015,
+        "size": [
+          0.11,
+          1.2211,
+          0.11
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        16.636,
+        180.0,
+        0.0
+      ]
+    },
+    {
+      "at": [
+        0.13,
+        1.14,
+        0.5
+      ],
+      "id": "cap_0",
+      "material": "core:workshop_oak",
+      "params": {
+        "bevel": 0.02,
+        "size": [
+          0.15,
+          0.2,
+          0.2
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        0.07,
+        0.3,
+        0.26
+      ],
+      "id": "bolt_0_0",
+      "material": "core:iron_worn",
+      "params": {
+        "height": 0.13,
+        "radius": 0.022,
+        "sides": 6,
+        "smooth": true
+      },
+      "primitive": "core:cylinder",
+      "rot": [
+        0,
+        0,
+        -90
+      ]
+    },
+    {
+      "at": [
+        0.07,
+        0.3,
+        0.74
+      ],
+      "id": "bolt_0_1",
+      "material": "core:iron_worn",
+      "params": {
+        "height": 0.13,
+        "radius": 0.022,
+        "sides": 6,
+        "smooth": true
+      },
+      "primitive": "core:cylinder",
+      "rot": [
+        0,
+        0,
+        -90
+      ]
+    },
+    {
+      "at": [
+        1.87,
+        0,
+        0.5
+      ],
+      "id": "skid_1",
+      "material": "core:workshop_oak",
+      "params": {
+        "bevel": 0.02,
+        "size": [
+          0.12,
+          0.09,
+          0.94
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        1.87,
+        0.05,
+        0.12
+      ],
+      "id": "leg_1_0",
+      "material": "core:workshop_oak",
+      "params": {
+        "bevel": 0.015,
+        "size": [
+          0.11,
+          1.2211,
+          0.11
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        16.636,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "at": [
+        1.87,
+        0.05,
+        0.88
+      ],
+      "id": "leg_1_1",
+      "material": "core:workshop_oak",
+      "params": {
+        "bevel": 0.015,
+        "size": [
+          0.11,
+          1.2211,
+          0.11
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        16.636,
+        180.0,
+        0.0
+      ]
+    },
+    {
+      "at": [
+        1.87,
+        1.14,
+        0.5
+      ],
+      "id": "cap_1",
+      "material": "core:workshop_oak",
+      "params": {
+        "bevel": 0.02,
+        "size": [
+          0.15,
+          0.2,
+          0.2
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        1.81,
+        0.3,
+        0.26
+      ],
+      "id": "bolt_1_0",
+      "material": "core:iron_worn",
+      "params": {
+        "height": 0.13,
+        "radius": 0.022,
+        "sides": 6,
+        "smooth": true
+      },
+      "primitive": "core:cylinder",
+      "rot": [
+        0,
+        0,
+        -90
+      ]
+    },
+    {
+      "at": [
+        1.81,
+        0.3,
+        0.74
+      ],
+      "id": "bolt_1_1",
+      "material": "core:iron_worn",
+      "params": {
+        "height": 0.13,
+        "radius": 0.022,
+        "sides": 6,
+        "smooth": true
+      },
+      "primitive": "core:cylinder",
+      "rot": [
+        0,
+        0,
+        -90
+      ]
+    },
+    {
+      "at": [
+        1.0,
+        1.16,
+        0.5
+      ],
+      "id": "top_bar",
+      "material": "core:workshop_oak",
+      "params": {
+        "bevel": 0.015,
+        "size": [
+          1.66,
+          0.11,
+          0.12
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        1.0,
+        0.1,
+        0.6
+      ],
+      "id": "foot_bar",
+      "material": "core:workshop_oak",
+      "params": {
+        "bevel": 0.015,
+        "size": [
+          1.66,
+          0.09,
+          0.2
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        0.32,
+        0.19,
+        0.6
+      ],
+      "id": "slot_0",
+      "material": "core:workshop_walnut",
+      "params": {
+        "bevel": 0.008,
+        "size": [
+          0.04,
+          0.06,
+          0.2
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        0.546,
+        0.19,
+        0.6
+      ],
+      "id": "slot_1",
+      "material": "core:workshop_walnut",
+      "params": {
+        "bevel": 0.008,
+        "size": [
+          0.04,
+          0.06,
+          0.2
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        0.772,
+        0.19,
+        0.6
+      ],
+      "id": "slot_2",
+      "material": "core:workshop_walnut",
+      "params": {
+        "bevel": 0.008,
+        "size": [
+          0.04,
+          0.06,
+          0.2
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        0.998,
+        0.19,
+        0.6
+      ],
+      "id": "slot_3",
+      "material": "core:workshop_walnut",
+      "params": {
+        "bevel": 0.008,
+        "size": [
+          0.04,
+          0.06,
+          0.2
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        1.224,
+        0.19,
+        0.6
+      ],
+      "id": "slot_4",
+      "material": "core:workshop_walnut",
+      "params": {
+        "bevel": 0.008,
+        "size": [
+          0.04,
+          0.06,
+          0.2
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        1.45,
+        0.19,
+        0.6
+      ],
+      "id": "slot_5",
+      "material": "core:workshop_walnut",
+      "params": {
+        "bevel": 0.008,
+        "size": [
+          0.04,
+          0.06,
+          0.2
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        1.676,
+        0.19,
+        0.6
+      ],
+      "id": "slot_6",
+      "material": "core:workshop_walnut",
+      "params": {
+        "bevel": 0.008,
+        "size": [
+          0.04,
+          0.06,
+          0.2
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        0.38,
+        0.17,
+        0.66
+      ],
+      "id": "spear_0",
+      "material": "core:workshop_walnut",
+      "params": {
+        "height": 1.4733,
+        "radius": 0.028,
+        "sides": 6,
+        "smooth": true
+      },
+      "primitive": "core:cylinder",
+      "rot": [
+        10.195,
+        175.601,
+        0.0
+      ]
+    },
+    {
+      "at": [
+        0.3959,
+        1.3247,
+        0.4529
+      ],
+      "id": "spear_wrap_0",
+      "material": "core:wool_red",
+      "params": {
+        "height": 0.24,
+        "radius": 0.036,
+        "sides": 6,
+        "smooth": true
+      },
+      "primitive": "core:cylinder",
+      "rot": [
+        10.195,
+        175.601,
+        0.0
+      ]
+    },
+    {
+      "at": [
+        0.399,
+        1.5511,
+        0.4124
+      ],
+      "id": "spear_collar_0",
+      "material": "core:iron_worn",
+      "params": {
+        "height": 0.08,
+        "radius": 0.036,
+        "sides": 6,
+        "smooth": true
+      },
+      "primitive": "core:cylinder",
+      "rot": [
+        10.195,
+        175.601,
+        0.0
+      ]
+    },
+    {
+      "at": [
+        0.4005,
+        1.6594,
+        0.3929
+      ],
+      "id": "spear_tip_0",
+      "material": "core:steel",
+      "params": {
+        "profile": [
+          [
+            0.03,
+            0
+          ],
+          [
+            0.085,
+            0.11
+          ],
+          [
+            0.05,
+            0.28
+          ],
+          [
+            0,
+            0.42
+          ]
+        ],
+        "sides": 4,
+        "smooth": true,
+        "squash": 0.3
+      },
+      "primitive": "core:lathe",
+      "rot": [
+        10.195,
+        175.601,
+        0.0
+      ]
+    },
+    {
+      "at": [
+        0.57,
+        0.17,
+        0.66
+      ],
+      "id": "spear_1",
+      "material": "core:workshop_walnut",
+      "params": {
+        "height": 1.4731,
+        "radius": 0.028,
+        "sides": 6,
+        "smooth": true
+      },
+      "primitive": "core:cylinder",
+      "rot": [
+        10.166,
+        180.0,
+        0.0
+      ]
+    },
+    {
+      "at": [
+        0.57,
+        1.3247,
+        0.4529
+      ],
+      "id": "spear_wrap_1",
+      "material": "core:wool_red",
+      "params": {
+        "height": 0.24,
+        "radius": 0.036,
+        "sides": 6,
+        "smooth": true
+      },
+      "primitive": "core:cylinder",
+      "rot": [
+        10.166,
+        180.0,
+        0.0
+      ]
+    },
+    {
+      "at": [
+        0.57,
+        1.5511,
+        0.4124
+      ],
+      "id": "spear_collar_1",
+      "material": "core:iron_worn",
+      "params": {
+        "height": 0.08,
+        "radius": 0.036,
+        "sides": 6,
+        "smooth": true
+      },
+      "primitive": "core:cylinder",
+      "rot": [
+        10.166,
+        180.0,
+        0.0
+      ]
+    },
+    {
+      "at": [
+        0.57,
+        1.6594,
+        0.3929
+      ],
+      "id": "spear_tip_1",
+      "material": "core:steel",
+      "params": {
+        "profile": [
+          [
+            0.03,
+            0
+          ],
+          [
+            0.085,
+            0.11
+          ],
+          [
+            0.05,
+            0.28
+          ],
+          [
+            0,
+            0.42
+          ]
+        ],
+        "sides": 4,
+        "smooth": true,
+        "squash": 0.3
+      },
+      "primitive": "core:lathe",
+      "rot": [
+        10.166,
+        180.0,
+        0.0
+      ]
+    },
+    {
+      "at": [
+        0.76,
+        0.17,
+        0.66
+      ],
+      "id": "spear_2",
+      "material": "core:workshop_walnut",
+      "params": {
+        "height": 1.4733,
+        "radius": 0.028,
+        "sides": 6,
+        "smooth": true
+      },
+      "primitive": "core:cylinder",
+      "rot": [
+        10.195,
+        -175.601,
+        0.0
+      ]
+    },
+    {
+      "at": [
+        0.7441,
+        1.3247,
+        0.4529
+      ],
+      "id": "spear_wrap_2",
+      "material": "core:wool_red",
+      "params": {
+        "height": 0.24,
+        "radius": 0.036,
+        "sides": 6,
+        "smooth": true
+      },
+      "primitive": "core:cylinder",
+      "rot": [
+        10.195,
+        -175.601,
+        0.0
+      ]
+    },
+    {
+      "at": [
+        0.741,
+        1.5511,
+        0.4124
+      ],
+      "id": "spear_collar_2",
+      "material": "core:iron_worn",
+      "params": {
+        "height": 0.08,
+        "radius": 0.036,
+        "sides": 6,
+        "smooth": true
+      },
+      "primitive": "core:cylinder",
+      "rot": [
+        10.195,
+        -175.601,
+        0.0
+      ]
+    },
+    {
+      "at": [
+        0.7395,
+        1.6594,
+        0.3929
+      ],
+      "id": "spear_tip_2",
+      "material": "core:steel",
+      "params": {
+        "profile": [
+          [
+            0.03,
+            0
+          ],
+          [
+            0.085,
+            0.11
+          ],
+          [
+            0.05,
+            0.28
+          ],
+          [
+            0,
+            0.42
+          ]
+        ],
+        "sides": 4,
+        "smooth": true,
+        "squash": 0.3
+      },
+      "primitive": "core:lathe",
+      "rot": [
+        10.195,
+        -175.601,
+        0.0
+      ]
+    },
+    {
+      "at": [
+        0.98,
+        0.16,
+        0.63
+      ],
+      "id": "sword_blade_0",
+      "material": "core:steel",
+      "params": {
+        "profile": [
+          [
+            0,
+            0
+          ],
+          [
+            0.065,
+            0.14
+          ],
+          [
+            0.06,
+            0.66
+          ]
+        ],
+        "sides": 4,
+        "smooth": true,
+        "squash": 0.2
+      },
+      "primitive": "core:lathe",
+      "rot": [
+        9.462,
+        180.0,
+        0.0
+      ]
+    },
+    {
+      "at": [
+        0.98,
+        0.7864,
+        0.5256
+      ],
+      "id": "sword_guard_0",
+      "material": "core:brass_painted",
+      "params": {
+        "bevel": 0.012,
+        "size": [
+          0.26,
+          0.05,
+          0.06
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        9.462,
+        180.0,
+        0.0
+      ]
+    },
+    {
+      "at": [
+        0.98,
+        0.8307,
+        0.5182
+      ],
+      "id": "sword_grip_0",
+      "material": "core:leather",
+      "params": {
+        "height": 0.18,
+        "radius": 0.024,
+        "sides": 6,
+        "smooth": true
+      },
+      "primitive": "core:cylinder",
+      "rot": [
+        9.462,
+        180.0,
+        0.0
+      ]
+    },
+    {
+      "at": [
+        0.98,
+        0.9984,
+        0.4903
+      ],
+      "id": "sword_pommel_0",
+      "material": "core:brass_painted",
+      "params": {
+        "profile": [
+          [
+            0.025,
+            0
+          ],
+          [
+            0.055,
+            0.035
+          ],
+          [
+            0.04,
+            0.08
+          ],
+          [
+            0,
+            0.09
+          ]
+        ],
+        "sides": 6,
+        "smooth": true
+      },
+      "primitive": "core:lathe",
+      "rot": [
+        9.462,
+        180.0,
+        0.0
+      ]
+    },
+    {
+      "at": [
+        1.2,
+        0.16,
+        0.63
+      ],
+      "id": "sword_blade_1",
+      "material": "core:steel",
+      "params": {
+        "profile": [
+          [
+            0,
+            0
+          ],
+          [
+            0.065,
+            0.14
+          ],
+          [
+            0.06,
+            0.66
+          ]
+        ],
+        "sides": 4,
+        "smooth": true,
+        "squash": 0.2
+      },
+      "primitive": "core:lathe",
+      "rot": [
+        9.462,
+        180.0,
+        0.0
+      ]
+    },
+    {
+      "at": [
+        1.2,
+        0.7864,
+        0.5256
+      ],
+      "id": "sword_guard_1",
+      "material": "core:brass_painted",
+      "params": {
+        "bevel": 0.012,
+        "size": [
+          0.26,
+          0.05,
+          0.06
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        9.462,
+        180.0,
+        0.0
+      ]
+    },
+    {
+      "at": [
+        1.2,
+        0.8307,
+        0.5182
+      ],
+      "id": "sword_grip_1",
+      "material": "core:leather",
+      "params": {
+        "height": 0.18,
+        "radius": 0.024,
+        "sides": 6,
+        "smooth": true
+      },
+      "primitive": "core:cylinder",
+      "rot": [
+        9.462,
+        180.0,
+        0.0
+      ]
+    },
+    {
+      "at": [
+        1.2,
+        0.9984,
+        0.4903
+      ],
+      "id": "sword_pommel_1",
+      "material": "core:brass_painted",
+      "params": {
+        "profile": [
+          [
+            0.025,
+            0
+          ],
+          [
+            0.055,
+            0.035
+          ],
+          [
+            0.04,
+            0.08
+          ],
+          [
+            0,
+            0.09
+          ]
+        ],
+        "sides": 6,
+        "smooth": true
+      },
+      "primitive": "core:lathe",
+      "rot": [
+        9.462,
+        180.0,
+        0.0
+      ]
+    },
+    {
+      "at": [
+        1.575,
+        0.4752,
+        0.7206
+      ],
+      "id": "shield_rim",
+      "material": "core:iron_worn",
+      "params": {
+        "height": 0.045,
+        "radius": 0.42,
+        "sides": 18,
+        "smooth": true
+      },
+      "primitive": "core:cylinder",
+      "rot": [
+        76,
+        0,
+        0
+      ]
+    },
+    {
+      "at": [
+        1.575,
+        0.48,
+        0.74
+      ],
+      "id": "shield",
+      "material": "core:workshop_oak",
+      "params": {
+        "height": 0.05,
+        "radius": 0.37,
+        "sides": 18,
+        "smooth": true
+      },
+      "primitive": "core:cylinder",
+      "rot": [
+        76,
+        0,
+        0
+      ]
+    },
+    {
+      "at": [
+        1.455,
+        0.1525,
+        0.8732
+      ],
+      "id": "shield_plank_line_0",
+      "material": "core:workshop_walnut",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.016,
+          0.7,
+          0.006
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        -14,
+        0,
+        0
+      ]
+    },
+    {
+      "at": [
+        1.695,
+        0.1525,
+        0.8732
+      ],
+      "id": "shield_plank_line_1",
+      "material": "core:workshop_walnut",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.016,
+          0.7,
+          0.006
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        -14,
+        0,
+        0
+      ]
+    },
+    {
+      "at": [
+        1.8064,
+        0.2245,
+        0.8552
+      ],
+      "id": "shield_stripe",
+      "material": "core:red_paint",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.18,
+          0.72,
+          0.012
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        -14,
+        0,
+        40
+      ]
+    },
+    {
+      "at": [
+        1.575,
+        0.4921,
+        0.7885
+      ],
+      "id": "shield_boss",
+      "material": "core:iron_worn",
+      "params": {
+        "profile": [
+          [
+            0.085,
+            0
+          ],
+          [
+            0.08,
+            0.025
+          ],
+          [
+            0.05,
+            0.055
+          ],
+          [
+            0,
+            0.07
+          ]
+        ],
+        "sides": 10,
+        "smooth": true
+      },
+      "primitive": "core:lathe",
+      "rot": [
+        76,
+        0,
+        0
+      ]
+    },
+    {
+      "at": [
+        1.9399,
+        0.3394,
+        0.8008
+      ],
+      "id": "shield_rivet_0",
+      "material": "core:iron_worn",
+      "params": {
+        "height": 0.02,
+        "radius": 0.022,
+        "sides": 5,
+        "smooth": true
+      },
+      "primitive": "core:cylinder",
+      "rot": [
+        76,
+        0,
+        0
+      ]
+    },
+    {
+      "at": [
+        1.7262,
+        0.132,
+        0.8525
+      ],
+      "id": "shield_rivet_1",
+      "material": "core:iron_worn",
+      "params": {
+        "height": 0.02,
+        "radius": 0.022,
+        "sides": 5,
+        "smooth": true
+      },
+      "primitive": "core:cylinder",
+      "rot": [
+        76,
+        0,
+        0
+      ]
+    },
+    {
+      "at": [
+        1.4238,
+        0.132,
+        0.8525
+      ],
+      "id": "shield_rivet_2",
+      "material": "core:iron_worn",
+      "params": {
+        "height": 0.02,
+        "radius": 0.022,
+        "sides": 5,
+        "smooth": true
+      },
+      "primitive": "core:cylinder",
+      "rot": [
+        76,
+        0,
+        0
+      ]
+    },
+    {
+      "at": [
+        1.2101,
+        0.3394,
+        0.8008
+      ],
+      "id": "shield_rivet_3",
+      "material": "core:iron_worn",
+      "params": {
+        "height": 0.02,
+        "radius": 0.022,
+        "sides": 5,
+        "smooth": true
+      },
+      "primitive": "core:cylinder",
+      "rot": [
+        76,
+        0,
+        0
+      ]
+    },
+    {
+      "at": [
+        1.2101,
+        0.6327,
+        0.7277
+      ],
+      "id": "shield_rivet_4",
+      "material": "core:iron_worn",
+      "params": {
+        "height": 0.02,
+        "radius": 0.022,
+        "sides": 5,
+        "smooth": true
+      },
+      "primitive": "core:cylinder",
+      "rot": [
+        76,
+        0,
+        0
+      ]
+    },
+    {
+      "at": [
+        1.4238,
+        0.8401,
+        0.676
+      ],
+      "id": "shield_rivet_5",
+      "material": "core:iron_worn",
+      "params": {
+        "height": 0.02,
+        "radius": 0.022,
+        "sides": 5,
+        "smooth": true
+      },
+      "primitive": "core:cylinder",
+      "rot": [
+        76,
+        0,
+        0
+      ]
+    },
+    {
+      "at": [
+        1.7262,
+        0.8401,
+        0.676
+      ],
+      "id": "shield_rivet_6",
+      "material": "core:iron_worn",
+      "params": {
+        "height": 0.02,
+        "radius": 0.022,
+        "sides": 5,
+        "smooth": true
+      },
+      "primitive": "core:cylinder",
+      "rot": [
+        76,
+        0,
+        0
+      ]
+    },
+    {
+      "at": [
+        1.9399,
+        0.6327,
+        0.7277
+      ],
+      "id": "shield_rivet_7",
+      "material": "core:iron_worn",
+      "params": {
+        "height": 0.02,
+        "radius": 0.022,
+        "sides": 5,
+        "smooth": true
+      },
+      "primitive": "core:cylinder",
+      "rot": [
+        76,
+        0,
+        0
+      ]
+    }
+  ],
+  "version": 1
+}

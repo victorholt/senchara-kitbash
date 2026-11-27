@@ -1,0 +1,43 @@
+{
+  "emission": 0.7,
+  "format": "kit_material",
+  "id": "core:glow_picture",
+  "outputs": {
+    "albedo": "assets/kit_materials/glow_picture.png"
+  },
+  "recipe": {
+    "nodes": {
+      "clouds": {
+        "node": "core:noise",
+        "params": {
+          "octaves": 4,
+          "persistence": 0.55,
+          "scale": [
+            3,
+            2
+          ],
+          "seed": 2311
+        }
+      },
+      "sky": {
+        "input": "clouds",
+        "node": "core:color_ramp",
+        "params": {
+          "stops": [
+            "#2f6fb8",
+            "#4b92d4",
+            "#7cb8e6",
+            "#cfe6f0",
+            "#f6dcb8"
+          ]
+        }
+      }
+    },
+    "output": {
+      "albedo": "sky"
+    }
+  },
+  "roughness": 0.15,
+  "texel_density": 64,
+  "version": 1
+}

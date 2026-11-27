@@ -1,0 +1,2380 @@
+{
+  "category": "Buildings",
+  "format": "kit",
+  "id": "core:market_stall",
+  "outputs": {
+    "base": "assets/kit/market_stall.glb",
+    "striped": "assets/kit/market_stall_striped.glb"
+  },
+  "parts": [
+    {
+      "at": [
+        1.5,
+        0,
+        0.25
+      ],
+      "id": "deck_0",
+      "material": "core:workshop_oak",
+      "params": {
+        "bevel": 0.015,
+        "size": [
+          2.92,
+          0.12,
+          0.29
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        1.5,
+        0,
+        0.55
+      ],
+      "id": "deck_1",
+      "material": "core:workshop_oak",
+      "params": {
+        "bevel": 0.015,
+        "size": [
+          2.92,
+          0.12,
+          0.29
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        1.5,
+        0,
+        0.85
+      ],
+      "id": "deck_2",
+      "material": "core:workshop_oak",
+      "params": {
+        "bevel": 0.015,
+        "size": [
+          2.92,
+          0.12,
+          0.29
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        1.5,
+        0,
+        1.15
+      ],
+      "id": "deck_3",
+      "material": "core:workshop_oak",
+      "params": {
+        "bevel": 0.015,
+        "size": [
+          2.92,
+          0.12,
+          0.29
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        1.5,
+        0,
+        1.45
+      ],
+      "id": "deck_4",
+      "material": "core:workshop_oak",
+      "params": {
+        "bevel": 0.015,
+        "size": [
+          2.92,
+          0.12,
+          0.29
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        1.5,
+        0,
+        1.75
+      ],
+      "id": "deck_5",
+      "material": "core:workshop_oak",
+      "params": {
+        "bevel": 0.015,
+        "size": [
+          2.92,
+          0.12,
+          0.29
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        1.5,
+        0,
+        0.05
+      ],
+      "id": "edge_b",
+      "material": "core:workshop_walnut",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          3.0,
+          0.14,
+          0.1
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        1.5,
+        0,
+        1.95
+      ],
+      "id": "edge_f",
+      "material": "core:workshop_walnut",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          3.0,
+          0.14,
+          0.1
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        0.14,
+        0.12,
+        0.14
+      ],
+      "id": "post_b0",
+      "material": "core:workshop_walnut",
+      "params": {
+        "bevel": 0.02,
+        "size": [
+          0.15,
+          2.5,
+          0.15
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        0.14,
+        2.62,
+        0.14
+      ],
+      "id": "post_cap_b0",
+      "material": "core:workshop_walnut",
+      "params": {
+        "bevel": 0.025,
+        "size": [
+          0.19,
+          0.13,
+          0.19
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        0.14,
+        0.13,
+        0.14
+      ],
+      "id": "collar_lo_b0",
+      "material": "core:brass_painted",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.18,
+          0.08,
+          0.18
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        0.14,
+        2.46,
+        0.14
+      ],
+      "id": "collar_hi_b0",
+      "material": "core:brass_painted",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.18,
+          0.08,
+          0.18
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        2.86,
+        0.12,
+        0.14
+      ],
+      "id": "post_b1",
+      "material": "core:workshop_walnut",
+      "params": {
+        "bevel": 0.02,
+        "size": [
+          0.15,
+          2.5,
+          0.15
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        2.86,
+        2.62,
+        0.14
+      ],
+      "id": "post_cap_b1",
+      "material": "core:workshop_walnut",
+      "params": {
+        "bevel": 0.025,
+        "size": [
+          0.19,
+          0.13,
+          0.19
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        2.86,
+        0.13,
+        0.14
+      ],
+      "id": "collar_lo_b1",
+      "material": "core:brass_painted",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.18,
+          0.08,
+          0.18
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        2.86,
+        2.46,
+        0.14
+      ],
+      "id": "collar_hi_b1",
+      "material": "core:brass_painted",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.18,
+          0.08,
+          0.18
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        0.14,
+        0.12,
+        1.06
+      ],
+      "id": "post_f0",
+      "material": "core:workshop_walnut",
+      "params": {
+        "bevel": 0.02,
+        "size": [
+          0.15,
+          2.16,
+          0.15
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        0.14,
+        2.28,
+        1.06
+      ],
+      "id": "post_cap_f0",
+      "material": "core:workshop_walnut",
+      "params": {
+        "bevel": 0.025,
+        "size": [
+          0.19,
+          0.13,
+          0.19
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        0.14,
+        0.13,
+        1.06
+      ],
+      "id": "collar_lo_f0",
+      "material": "core:brass_painted",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.18,
+          0.08,
+          0.18
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        0.14,
+        2.12,
+        1.06
+      ],
+      "id": "collar_hi_f0",
+      "material": "core:brass_painted",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.18,
+          0.08,
+          0.18
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        2.86,
+        0.12,
+        1.06
+      ],
+      "id": "post_f1",
+      "material": "core:workshop_walnut",
+      "params": {
+        "bevel": 0.02,
+        "size": [
+          0.15,
+          2.16,
+          0.15
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        2.86,
+        2.28,
+        1.06
+      ],
+      "id": "post_cap_f1",
+      "material": "core:workshop_walnut",
+      "params": {
+        "bevel": 0.025,
+        "size": [
+          0.19,
+          0.13,
+          0.19
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        2.86,
+        0.13,
+        1.06
+      ],
+      "id": "collar_lo_f1",
+      "material": "core:brass_painted",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.18,
+          0.08,
+          0.18
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        2.86,
+        2.12,
+        1.06
+      ],
+      "id": "collar_hi_f1",
+      "material": "core:brass_painted",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.18,
+          0.08,
+          0.18
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        1.5,
+        2.48,
+        0.14
+      ],
+      "id": "beam_b",
+      "material": "core:workshop_walnut",
+      "params": {
+        "bevel": 0.015,
+        "size": [
+          2.82,
+          0.12,
+          0.12
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        0.6,
+        2.47,
+        0.14
+      ],
+      "id": "clip_0",
+      "material": "core:brass_painted",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.07,
+          0.15,
+          0.15
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        1.5,
+        2.47,
+        0.14
+      ],
+      "id": "clip_1",
+      "material": "core:brass_painted",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.07,
+          0.15,
+          0.15
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        2.4,
+        2.47,
+        0.14
+      ],
+      "id": "clip_2",
+      "material": "core:brass_painted",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.07,
+          0.15,
+          0.15
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        1.5,
+        2.6,
+        0.08
+      ],
+      "id": "canopy",
+      "material": "core:canvas",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          3.0,
+          1.1402,
+          0.035
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        111.615,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "at": [
+        1.5,
+        2.04,
+        1.15
+      ],
+      "id": "valance",
+      "material": "core:canvas",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          3.0,
+          0.16,
+          0.03
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        0.1875,
+        2.04,
+        1.146
+      ],
+      "id": "trim_0",
+      "material": "core:wool_red",
+      "params": {
+        "height": 0.02,
+        "radius": 0.186,
+        "sides": 6,
+        "smooth": false
+      },
+      "primitive": "core:cylinder",
+      "rot": [
+        90,
+        0,
+        0
+      ]
+    },
+    {
+      "at": [
+        0.1875,
+        2.04,
+        1.153
+      ],
+      "id": "scallop_0",
+      "material": "core:canvas",
+      "params": {
+        "height": 0.02,
+        "radius": 0.17,
+        "sides": 6,
+        "smooth": false
+      },
+      "primitive": "core:cylinder",
+      "rot": [
+        90,
+        0,
+        0
+      ]
+    },
+    {
+      "at": [
+        0.5625,
+        2.04,
+        1.146
+      ],
+      "id": "trim_1",
+      "material": "core:wool_red",
+      "params": {
+        "height": 0.02,
+        "radius": 0.186,
+        "sides": 6,
+        "smooth": false
+      },
+      "primitive": "core:cylinder",
+      "rot": [
+        90,
+        0,
+        0
+      ]
+    },
+    {
+      "at": [
+        0.5625,
+        2.04,
+        1.153
+      ],
+      "id": "scallop_1",
+      "material": "core:canvas",
+      "params": {
+        "height": 0.02,
+        "radius": 0.17,
+        "sides": 6,
+        "smooth": false
+      },
+      "primitive": "core:cylinder",
+      "rot": [
+        90,
+        0,
+        0
+      ]
+    },
+    {
+      "at": [
+        0.9375,
+        2.04,
+        1.146
+      ],
+      "id": "trim_2",
+      "material": "core:wool_red",
+      "params": {
+        "height": 0.02,
+        "radius": 0.186,
+        "sides": 6,
+        "smooth": false
+      },
+      "primitive": "core:cylinder",
+      "rot": [
+        90,
+        0,
+        0
+      ]
+    },
+    {
+      "at": [
+        0.9375,
+        2.04,
+        1.153
+      ],
+      "id": "scallop_2",
+      "material": "core:canvas",
+      "params": {
+        "height": 0.02,
+        "radius": 0.17,
+        "sides": 6,
+        "smooth": false
+      },
+      "primitive": "core:cylinder",
+      "rot": [
+        90,
+        0,
+        0
+      ]
+    },
+    {
+      "at": [
+        1.3125,
+        2.04,
+        1.146
+      ],
+      "id": "trim_3",
+      "material": "core:wool_red",
+      "params": {
+        "height": 0.02,
+        "radius": 0.186,
+        "sides": 6,
+        "smooth": false
+      },
+      "primitive": "core:cylinder",
+      "rot": [
+        90,
+        0,
+        0
+      ]
+    },
+    {
+      "at": [
+        1.3125,
+        2.04,
+        1.153
+      ],
+      "id": "scallop_3",
+      "material": "core:canvas",
+      "params": {
+        "height": 0.02,
+        "radius": 0.17,
+        "sides": 6,
+        "smooth": false
+      },
+      "primitive": "core:cylinder",
+      "rot": [
+        90,
+        0,
+        0
+      ]
+    },
+    {
+      "at": [
+        1.6875,
+        2.04,
+        1.146
+      ],
+      "id": "trim_4",
+      "material": "core:wool_red",
+      "params": {
+        "height": 0.02,
+        "radius": 0.186,
+        "sides": 6,
+        "smooth": false
+      },
+      "primitive": "core:cylinder",
+      "rot": [
+        90,
+        0,
+        0
+      ]
+    },
+    {
+      "at": [
+        1.6875,
+        2.04,
+        1.153
+      ],
+      "id": "scallop_4",
+      "material": "core:canvas",
+      "params": {
+        "height": 0.02,
+        "radius": 0.17,
+        "sides": 6,
+        "smooth": false
+      },
+      "primitive": "core:cylinder",
+      "rot": [
+        90,
+        0,
+        0
+      ]
+    },
+    {
+      "at": [
+        2.0625,
+        2.04,
+        1.146
+      ],
+      "id": "trim_5",
+      "material": "core:wool_red",
+      "params": {
+        "height": 0.02,
+        "radius": 0.186,
+        "sides": 6,
+        "smooth": false
+      },
+      "primitive": "core:cylinder",
+      "rot": [
+        90,
+        0,
+        0
+      ]
+    },
+    {
+      "at": [
+        2.0625,
+        2.04,
+        1.153
+      ],
+      "id": "scallop_5",
+      "material": "core:canvas",
+      "params": {
+        "height": 0.02,
+        "radius": 0.17,
+        "sides": 6,
+        "smooth": false
+      },
+      "primitive": "core:cylinder",
+      "rot": [
+        90,
+        0,
+        0
+      ]
+    },
+    {
+      "at": [
+        2.4375,
+        2.04,
+        1.146
+      ],
+      "id": "trim_6",
+      "material": "core:wool_red",
+      "params": {
+        "height": 0.02,
+        "radius": 0.186,
+        "sides": 6,
+        "smooth": false
+      },
+      "primitive": "core:cylinder",
+      "rot": [
+        90,
+        0,
+        0
+      ]
+    },
+    {
+      "at": [
+        2.4375,
+        2.04,
+        1.153
+      ],
+      "id": "scallop_6",
+      "material": "core:canvas",
+      "params": {
+        "height": 0.02,
+        "radius": 0.17,
+        "sides": 6,
+        "smooth": false
+      },
+      "primitive": "core:cylinder",
+      "rot": [
+        90,
+        0,
+        0
+      ]
+    },
+    {
+      "at": [
+        2.8125,
+        2.04,
+        1.146
+      ],
+      "id": "trim_7",
+      "material": "core:wool_red",
+      "params": {
+        "height": 0.02,
+        "radius": 0.186,
+        "sides": 6,
+        "smooth": false
+      },
+      "primitive": "core:cylinder",
+      "rot": [
+        90,
+        0,
+        0
+      ]
+    },
+    {
+      "at": [
+        2.8125,
+        2.04,
+        1.153
+      ],
+      "id": "scallop_7",
+      "material": "core:canvas",
+      "params": {
+        "height": 0.02,
+        "radius": 0.17,
+        "sides": 6,
+        "smooth": false
+      },
+      "primitive": "core:cylinder",
+      "rot": [
+        90,
+        0,
+        0
+      ]
+    },
+    {
+      "at": [
+        0.42,
+        0.12,
+        0.3
+      ],
+      "id": "upright_0",
+      "material": "core:workshop_walnut",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.07,
+          1.6,
+          0.07
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        1.5,
+        0.12,
+        0.3
+      ],
+      "id": "upright_1",
+      "material": "core:workshop_walnut",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.07,
+          1.6,
+          0.07
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        2.58,
+        0.12,
+        0.3
+      ],
+      "id": "upright_2",
+      "material": "core:workshop_walnut",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.07,
+          1.6,
+          0.07
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        1.5,
+        0.62,
+        0.3
+      ],
+      "id": "shelf_0",
+      "material": "core:workshop_oak",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          2.36,
+          0.05,
+          0.36
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        1.5,
+        1.06,
+        0.3
+      ],
+      "id": "shelf_1",
+      "material": "core:workshop_oak",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          2.36,
+          0.05,
+          0.36
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        1.5,
+        1.5,
+        0.3
+      ],
+      "id": "shelf_2",
+      "material": "core:workshop_oak",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          2.36,
+          0.05,
+          0.36
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        0.62,
+        0.67,
+        0.3
+      ],
+      "id": "good_00",
+      "material": "core:roof_tile",
+      "params": {
+        "profile": [
+          [
+            0.08,
+            0
+          ],
+          [
+            0.125,
+            0.1
+          ],
+          [
+            0.09,
+            0.22
+          ],
+          [
+            0.06,
+            0.29
+          ]
+        ],
+        "sides": 6,
+        "smooth": true
+      },
+      "primitive": "core:lathe"
+    },
+    {
+      "at": [
+        0.86,
+        0.67,
+        0.3
+      ],
+      "id": "good_01",
+      "material": "core:enamel",
+      "params": {
+        "profile": [
+          [
+            0.08,
+            0
+          ],
+          [
+            0.125,
+            0.1
+          ],
+          [
+            0.09,
+            0.22
+          ],
+          [
+            0.06,
+            0.29
+          ]
+        ],
+        "sides": 6,
+        "smooth": true
+      },
+      "primitive": "core:lathe"
+    },
+    {
+      "at": [
+        1.25,
+        0.67,
+        0.3
+      ],
+      "id": "good_02_0",
+      "material": "core:linen",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.28,
+          0.075,
+          0.22
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        1.265,
+        0.75,
+        0.3
+      ],
+      "id": "good_02_1",
+      "material": "core:linen",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.28,
+          0.075,
+          0.22
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        1.85,
+        0.67,
+        0.3
+      ],
+      "id": "good_03_0",
+      "material": "core:wool_red",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.28,
+          0.075,
+          0.22
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        1.865,
+        0.75,
+        0.3
+      ],
+      "id": "good_03_1",
+      "material": "core:wool_red",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.28,
+          0.075,
+          0.22
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        2.2,
+        0.67,
+        0.3
+      ],
+      "id": "good_04",
+      "material": "core:roof_tile",
+      "params": {
+        "profile": [
+          [
+            0.08,
+            0
+          ],
+          [
+            0.125,
+            0.1
+          ],
+          [
+            0.09,
+            0.22
+          ],
+          [
+            0.06,
+            0.29
+          ]
+        ],
+        "sides": 6,
+        "smooth": true
+      },
+      "primitive": "core:lathe"
+    },
+    {
+      "at": [
+        0.66,
+        1.11,
+        0.3
+      ],
+      "id": "good_05",
+      "material": "core:enamel",
+      "params": {
+        "profile": [
+          [
+            0.08,
+            0
+          ],
+          [
+            0.125,
+            0.1
+          ],
+          [
+            0.09,
+            0.22
+          ],
+          [
+            0.06,
+            0.29
+          ]
+        ],
+        "sides": 6,
+        "smooth": true
+      },
+      "primitive": "core:lathe"
+    },
+    {
+      "at": [
+        1.0,
+        1.11,
+        0.3
+      ],
+      "id": "good_06",
+      "material": "core:jade",
+      "params": {
+        "profile": [
+          [
+            0.055,
+            0
+          ],
+          [
+            0.06,
+            0.13
+          ],
+          [
+            0.022,
+            0.19
+          ],
+          [
+            0.022,
+            0.27
+          ]
+        ],
+        "sides": 5,
+        "smooth": true
+      },
+      "primitive": "core:lathe"
+    },
+    {
+      "at": [
+        1.82,
+        1.11,
+        0.3
+      ],
+      "id": "good_07_0",
+      "material": "core:crystal_calm",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.28,
+          0.075,
+          0.22
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        1.835,
+        1.19,
+        0.3
+      ],
+      "id": "good_07_1",
+      "material": "core:crystal_calm",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.28,
+          0.075,
+          0.22
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        2.1,
+        1.11,
+        0.3
+      ],
+      "id": "good_08_0",
+      "material": "core:wool_red",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.28,
+          0.075,
+          0.22
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        2.115,
+        1.19,
+        0.3
+      ],
+      "id": "good_08_1",
+      "material": "core:wool_red",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.28,
+          0.075,
+          0.22
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        2.4,
+        1.11,
+        0.3
+      ],
+      "id": "good_09",
+      "material": "core:roof_tile",
+      "params": {
+        "profile": [
+          [
+            0.08,
+            0
+          ],
+          [
+            0.125,
+            0.1
+          ],
+          [
+            0.09,
+            0.22
+          ],
+          [
+            0.06,
+            0.29
+          ]
+        ],
+        "sides": 6,
+        "smooth": true
+      },
+      "primitive": "core:lathe"
+    },
+    {
+      "at": [
+        0.8,
+        1.55,
+        0.3
+      ],
+      "id": "good_10",
+      "material": "core:roof_tile",
+      "params": {
+        "profile": [
+          [
+            0.08,
+            0
+          ],
+          [
+            0.125,
+            0.1
+          ],
+          [
+            0.09,
+            0.22
+          ],
+          [
+            0.06,
+            0.29
+          ]
+        ],
+        "sides": 6,
+        "smooth": true
+      },
+      "primitive": "core:lathe"
+    },
+    {
+      "at": [
+        1.75,
+        1.55,
+        0.3
+      ],
+      "id": "good_11",
+      "material": "core:jade",
+      "params": {
+        "profile": [
+          [
+            0.055,
+            0
+          ],
+          [
+            0.06,
+            0.13
+          ],
+          [
+            0.022,
+            0.19
+          ],
+          [
+            0.022,
+            0.27
+          ]
+        ],
+        "sides": 5,
+        "smooth": true
+      },
+      "primitive": "core:lathe"
+    },
+    {
+      "at": [
+        1.92,
+        1.55,
+        0.3
+      ],
+      "id": "good_12",
+      "material": "core:crystal_calm",
+      "params": {
+        "profile": [
+          [
+            0.055,
+            0
+          ],
+          [
+            0.06,
+            0.13
+          ],
+          [
+            0.022,
+            0.19
+          ],
+          [
+            0.022,
+            0.27
+          ]
+        ],
+        "sides": 5,
+        "smooth": true
+      },
+      "primitive": "core:lathe"
+    },
+    {
+      "at": [
+        2.3,
+        1.55,
+        0.3
+      ],
+      "id": "good_13",
+      "material": "core:brass_painted",
+      "params": {
+        "bevel": 0.02,
+        "size": [
+          0.2,
+          0.18,
+          0.16
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        2.3,
+        1.64,
+        0.39
+      ],
+      "id": "good_13_cog",
+      "material": "core:iron_worn",
+      "params": {
+        "height": 0.02,
+        "radius": 0.06,
+        "sides": 8,
+        "smooth": true
+      },
+      "primitive": "core:cylinder",
+      "rot": [
+        90,
+        0,
+        0
+      ]
+    },
+    {
+      "at": [
+        1.5,
+        0.12,
+        1.42
+      ],
+      "id": "counter",
+      "material": "core:workshop_walnut",
+      "params": {
+        "bevel": 0.015,
+        "size": [
+          2.44,
+          0.8,
+          0.4
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        0.45,
+        0.18,
+        1.625
+      ],
+      "id": "counter_plank_0",
+      "material": "core:workshop_oak",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.31,
+          0.66,
+          0.02
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        0.8,
+        0.18,
+        1.625
+      ],
+      "id": "counter_plank_1",
+      "material": "core:workshop_oak",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.31,
+          0.66,
+          0.02
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        1.15,
+        0.18,
+        1.625
+      ],
+      "id": "counter_plank_2",
+      "material": "core:workshop_oak",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.31,
+          0.66,
+          0.02
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        1.5,
+        0.18,
+        1.625
+      ],
+      "id": "counter_plank_3",
+      "material": "core:workshop_oak",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.31,
+          0.66,
+          0.02
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        1.85,
+        0.18,
+        1.625
+      ],
+      "id": "counter_plank_4",
+      "material": "core:workshop_oak",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.31,
+          0.66,
+          0.02
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        2.2,
+        0.18,
+        1.625
+      ],
+      "id": "counter_plank_5",
+      "material": "core:workshop_oak",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.31,
+          0.66,
+          0.02
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        2.55,
+        0.18,
+        1.625
+      ],
+      "id": "counter_plank_6",
+      "material": "core:workshop_oak",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.31,
+          0.66,
+          0.02
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        1.5,
+        0.92,
+        1.42
+      ],
+      "id": "counter_top",
+      "material": "core:workshop_oak",
+      "params": {
+        "bevel": 0.015,
+        "size": [
+          2.6,
+          0.07,
+          0.52
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        0.6,
+        0.99,
+        1.4
+      ],
+      "id": "crate",
+      "material": "core:workshop_oak",
+      "params": {
+        "bevel": 0.014,
+        "size": [
+          0.46,
+          0.2,
+          0.36
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        5,
+        0
+      ]
+    },
+    {
+      "at": [
+        0.6,
+        1.15,
+        1.4
+      ],
+      "id": "crate_band",
+      "material": "core:iron_worn",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.48,
+          0.035,
+          0.38
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        5,
+        0
+      ]
+    },
+    {
+      "at": [
+        0.49,
+        1.15,
+        1.33
+      ],
+      "id": "fruit_0",
+      "material": "core:wool_red",
+      "params": {
+        "profile": [
+          [
+            0.0,
+            0
+          ],
+          [
+            0.075,
+            0.05
+          ],
+          [
+            0.055,
+            0.12
+          ],
+          [
+            0,
+            0.13
+          ]
+        ],
+        "sides": 5,
+        "smooth": true
+      },
+      "primitive": "core:lathe"
+    },
+    {
+      "at": [
+        0.7,
+        1.15,
+        1.32
+      ],
+      "id": "fruit_1",
+      "material": "core:roof_tile",
+      "params": {
+        "profile": [
+          [
+            0.0,
+            0
+          ],
+          [
+            0.075,
+            0.05
+          ],
+          [
+            0.055,
+            0.12
+          ],
+          [
+            0,
+            0.13
+          ]
+        ],
+        "sides": 5,
+        "smooth": true
+      },
+      "primitive": "core:lathe"
+    },
+    {
+      "at": [
+        0.52,
+        1.15,
+        1.48
+      ],
+      "id": "fruit_2",
+      "material": "core:roof_tile",
+      "params": {
+        "profile": [
+          [
+            0.0,
+            0
+          ],
+          [
+            0.075,
+            0.05
+          ],
+          [
+            0.055,
+            0.12
+          ],
+          [
+            0,
+            0.13
+          ]
+        ],
+        "sides": 5,
+        "smooth": true
+      },
+      "primitive": "core:lathe"
+    },
+    {
+      "at": [
+        0.71,
+        1.15,
+        1.47
+      ],
+      "id": "fruit_3",
+      "material": "core:wool_red",
+      "params": {
+        "profile": [
+          [
+            0.0,
+            0
+          ],
+          [
+            0.075,
+            0.05
+          ],
+          [
+            0.055,
+            0.12
+          ],
+          [
+            0,
+            0.13
+          ]
+        ],
+        "sides": 5,
+        "smooth": true
+      },
+      "primitive": "core:lathe"
+    },
+    {
+      "at": [
+        1.1,
+        0.99,
+        1.42
+      ],
+      "id": "basket",
+      "material": "core:rope",
+      "params": {
+        "profile": [
+          [
+            0.0,
+            0
+          ],
+          [
+            0.14,
+            0
+          ],
+          [
+            0.18,
+            0.06
+          ],
+          [
+            0.2,
+            0.17
+          ],
+          [
+            0.19,
+            0.18
+          ]
+        ],
+        "sides": 10,
+        "smooth": true
+      },
+      "primitive": "core:lathe"
+    },
+    {
+      "at": [
+        0.93,
+        1.16,
+        1.42
+      ],
+      "id": "basket_handle_a",
+      "material": "core:rope",
+      "params": {
+        "height": 0.286,
+        "radius": 0.015,
+        "sides": 4,
+        "smooth": true
+      },
+      "primitive": "core:cylinder",
+      "rot": [
+        36.469,
+        90.0,
+        0.0
+      ]
+    },
+    {
+      "at": [
+        1.27,
+        1.16,
+        1.42
+      ],
+      "id": "basket_handle_b",
+      "material": "core:rope",
+      "params": {
+        "height": 0.286,
+        "radius": 0.015,
+        "sides": 4,
+        "smooth": true
+      },
+      "primitive": "core:cylinder",
+      "rot": [
+        36.469,
+        -90.0,
+        0.0
+      ]
+    },
+    {
+      "at": [
+        1.48,
+        1.08,
+        1.22
+      ],
+      "id": "cloth_roll",
+      "material": "core:wool_red",
+      "params": {
+        "height": 0.44,
+        "radius": 0.09,
+        "sides": 10,
+        "smooth": true
+      },
+      "primitive": "core:cylinder",
+      "rot": [
+        90,
+        20,
+        0
+      ]
+    },
+    {
+      "at": [
+        2.0,
+        0.99,
+        1.4
+      ],
+      "id": "gadget_base",
+      "material": "core:brass_painted",
+      "params": {
+        "profile": [
+          [
+            0.18,
+            0
+          ],
+          [
+            0.18,
+            0.05
+          ],
+          [
+            0.12,
+            0.09
+          ],
+          [
+            0.14,
+            0.18
+          ]
+        ],
+        "sides": 8,
+        "smooth": true
+      },
+      "primitive": "core:lathe"
+    },
+    {
+      "at": [
+        2.0,
+        1.16,
+        1.4
+      ],
+      "id": "gadget_crystal",
+      "material": "core:crystal",
+      "params": {
+        "height": 0.4,
+        "radius": 0.08,
+        "sides": 6,
+        "smooth": true,
+        "top_radius": 0.0
+      },
+      "primitive": "core:cylinder"
+    },
+    {
+      "at": [
+        1.83,
+        1.04,
+        1.4
+      ],
+      "id": "gadget_arm_0",
+      "material": "core:brass_painted",
+      "params": {
+        "height": 0.34,
+        "radius": 0.025,
+        "sides": 6,
+        "smooth": true
+      },
+      "primitive": "core:cylinder"
+    },
+    {
+      "at": [
+        1.83,
+        1.38,
+        1.4
+      ],
+      "id": "gadget_knob_0",
+      "material": "core:brass_painted",
+      "params": {
+        "height": 0.05,
+        "radius": 0.045,
+        "sides": 6,
+        "smooth": true
+      },
+      "primitive": "core:cylinder"
+    },
+    {
+      "at": [
+        2.17,
+        1.04,
+        1.4
+      ],
+      "id": "gadget_arm_1",
+      "material": "core:brass_painted",
+      "params": {
+        "height": 0.34,
+        "radius": 0.025,
+        "sides": 6,
+        "smooth": true
+      },
+      "primitive": "core:cylinder"
+    },
+    {
+      "at": [
+        2.17,
+        1.38,
+        1.4
+      ],
+      "id": "gadget_knob_1",
+      "material": "core:brass_painted",
+      "params": {
+        "height": 0.05,
+        "radius": 0.045,
+        "sides": 6,
+        "smooth": true
+      },
+      "primitive": "core:cylinder"
+    },
+    {
+      "at": [
+        2.355,
+        0.99,
+        1.42
+      ],
+      "id": "ledger_0",
+      "material": "core:leather",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.19,
+          0.04,
+          0.3
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        0,
+        -8
+      ]
+    },
+    {
+      "at": [
+        2.36,
+        1.025,
+        1.42
+      ],
+      "id": "ledger_page_0",
+      "material": "core:linen",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.17,
+          0.018,
+          0.28
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        0,
+        -8
+      ]
+    },
+    {
+      "at": [
+        2.545,
+        0.99,
+        1.42
+      ],
+      "id": "ledger_1",
+      "material": "core:leather",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.19,
+          0.04,
+          0.3
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        0,
+        8
+      ]
+    },
+    {
+      "at": [
+        2.54,
+        1.025,
+        1.42
+      ],
+      "id": "ledger_page_1",
+      "material": "core:linen",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.17,
+          0.018,
+          0.28
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        0,
+        8
+      ]
+    },
+    {
+      "at": [
+        0.04,
+        0.87,
+        1.06
+      ],
+      "id": "rope0",
+      "material": "core:rope",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.06,
+          0.05,
+          0.1851
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        0.0,
+        0,
+        0
+      ]
+    },
+    {
+      "at": [
+        0.04,
+        0.785,
+        1.2072
+      ],
+      "id": "rope1",
+      "material": "core:rope",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.06,
+          0.05,
+          0.1851
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        60.0,
+        0,
+        0
+      ]
+    },
+    {
+      "at": [
+        0.04,
+        0.615,
+        1.2072
+      ],
+      "id": "rope2",
+      "material": "core:rope",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.06,
+          0.05,
+          0.1851
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        120.0,
+        0,
+        0
+      ]
+    },
+    {
+      "at": [
+        0.04,
+        0.53,
+        1.06
+      ],
+      "id": "rope3",
+      "material": "core:rope",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.06,
+          0.05,
+          0.1851
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        180.0,
+        0,
+        0
+      ]
+    },
+    {
+      "at": [
+        0.04,
+        0.615,
+        0.9128
+      ],
+      "id": "rope4",
+      "material": "core:rope",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.06,
+          0.05,
+          0.1851
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        240.0,
+        0,
+        0
+      ]
+    },
+    {
+      "at": [
+        0.04,
+        0.785,
+        0.9128
+      ],
+      "id": "rope5",
+      "material": "core:rope",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.06,
+          0.05,
+          0.1851
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        300.0,
+        0,
+        0
+      ]
+    },
+    {
+      "at": [
+        0.32,
+        0.12,
+        1.76
+      ],
+      "id": "sack",
+      "material": "core:leather",
+      "params": {
+        "profile": [
+          [
+            0.0,
+            0
+          ],
+          [
+            0.15,
+            0
+          ],
+          [
+            0.18,
+            0.1
+          ],
+          [
+            0.15,
+            0.24
+          ],
+          [
+            0.07,
+            0.3
+          ],
+          [
+            0.05,
+            0.34
+          ],
+          [
+            0.08,
+            0.38
+          ],
+          [
+            0,
+            0.38
+          ]
+        ],
+        "sides": 6,
+        "smooth": true
+      },
+      "primitive": "core:lathe"
+    }
+  ],
+  "variants": {
+    "striped": {
+      "set": {
+        "canopy.material": "core:cloth_stripe",
+        "scallop_0.material": "core:cloth_stripe",
+        "scallop_1.material": "core:cloth_stripe",
+        "scallop_2.material": "core:cloth_stripe",
+        "scallop_3.material": "core:cloth_stripe",
+        "scallop_4.material": "core:cloth_stripe",
+        "scallop_5.material": "core:cloth_stripe",
+        "scallop_6.material": "core:cloth_stripe",
+        "scallop_7.material": "core:cloth_stripe",
+        "valance.material": "core:cloth_stripe"
+      }
+    }
+  },
+  "version": 1
+}

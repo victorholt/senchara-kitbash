@@ -1,0 +1,2805 @@
+{
+  "category": "Bridges",
+  "connections": {
+    "0": {
+      "rotation": 0,
+      "sides": {
+        "1": "isolated_n",
+        "4": "isolated_s",
+        "5": "isolated_ns"
+      },
+      "variant": "isolated"
+    },
+    "1": {
+      "rotation": 3,
+      "sides": {
+        "1": "end_n",
+        "4": "end_s",
+        "5": "end_ns"
+      },
+      "variant": "end"
+    },
+    "10": {
+      "rotation": 0,
+      "sides": {
+        "1": "middle_n",
+        "4": "middle_s",
+        "5": "middle_ns"
+      },
+      "variant": "middle"
+    },
+    "11": {
+      "rotation": 0,
+      "sides": {
+        "1": "middle_n",
+        "4": "middle_s",
+        "5": "middle_ns"
+      },
+      "variant": "middle"
+    },
+    "12": {
+      "rotation": 0,
+      "sides": {
+        "1": "middle_n",
+        "4": "middle_s",
+        "5": "middle_ns"
+      },
+      "variant": "middle"
+    },
+    "13": {
+      "rotation": 0,
+      "sides": {
+        "1": "middle_n",
+        "4": "middle_s",
+        "5": "middle_ns"
+      },
+      "variant": "middle"
+    },
+    "14": {
+      "rotation": 0,
+      "sides": {
+        "1": "middle_n",
+        "4": "middle_s",
+        "5": "middle_ns"
+      },
+      "variant": "middle"
+    },
+    "15": {
+      "rotation": 0,
+      "sides": {
+        "1": "middle_n",
+        "4": "middle_s",
+        "5": "middle_ns"
+      },
+      "variant": "middle"
+    },
+    "2": {
+      "rotation": 0,
+      "sides": {
+        "1": "end_n",
+        "4": "end_s",
+        "5": "end_ns"
+      },
+      "variant": "end"
+    },
+    "3": {
+      "rotation": 0,
+      "sides": {
+        "1": "middle_n",
+        "4": "middle_s",
+        "5": "middle_ns"
+      },
+      "variant": "middle"
+    },
+    "4": {
+      "rotation": 1,
+      "sides": {
+        "1": "end_n",
+        "4": "end_s",
+        "5": "end_ns"
+      },
+      "variant": "end"
+    },
+    "5": {
+      "rotation": 1,
+      "sides": {
+        "1": "middle_n",
+        "4": "middle_s",
+        "5": "middle_ns"
+      },
+      "variant": "middle"
+    },
+    "6": {
+      "rotation": 0,
+      "sides": {
+        "1": "middle_n",
+        "4": "middle_s",
+        "5": "middle_ns"
+      },
+      "variant": "middle"
+    },
+    "7": {
+      "rotation": 0,
+      "sides": {
+        "1": "middle_n",
+        "4": "middle_s",
+        "5": "middle_ns"
+      },
+      "variant": "middle"
+    },
+    "8": {
+      "rotation": 2,
+      "sides": {
+        "1": "end_n",
+        "4": "end_s",
+        "5": "end_ns"
+      },
+      "variant": "end"
+    },
+    "9": {
+      "rotation": 0,
+      "sides": {
+        "1": "middle_n",
+        "4": "middle_s",
+        "5": "middle_ns"
+      },
+      "variant": "middle"
+    }
+  },
+  "format": "kit",
+  "id": "core:stone_span",
+  "params": {
+    "block_material": {
+      "default": "core:sandstone_ashlar",
+      "doc": "parapets, abutments and the spandrel",
+      "type": "string"
+    },
+    "carved_newels": {
+      "default": true,
+      "doc": "end posts are dressed shafts on an ashlar plinth with a brass pyramid cap and finial",
+      "type": "bool"
+    },
+    "deck_material": {
+      "default": "core:flagstone_painted",
+      "doc": "the deck's kit material",
+      "type": "string"
+    },
+    "dressed_material": {
+      "default": "core:sandstone_dressed",
+      "doc": "coping, string courses and the arch ring",
+      "type": "string"
+    },
+    "plain_newels": {
+      "default": false,
+      "doc": "end posts are plain blocks in the kit materials",
+      "type": "bool"
+    },
+    "rise": {
+      "default": 0.85,
+      "doc": "the arch's height above spring_y: at most (span - 0.4) / 2, and below the deck",
+      "max": 3.0,
+      "min": 0.1,
+      "type": "number"
+    },
+    "span": {
+      "default": 6.0,
+      "doc": "the bridge's length in cells: the end piece's arch reaches this far from its bank edge",
+      "max": 24.0,
+      "min": 1.0,
+      "type": "number"
+    },
+    "spring_y": {
+      "default": -1.3,
+      "doc": "the arch's springing line (y of its feet at the banks): set it near the water",
+      "max": -0.6,
+      "min": -3.5,
+      "type": "number"
+    },
+    "support_depth": {
+      "default": 3.8,
+      "doc": "metres the abutments reach below the deck (Y0): at least the deepest bed served",
+      "max": 4.0,
+      "min": 0.3,
+      "type": "number"
+    }
+  },
+  "parts": [
+    {
+      "at": [
+        0.5,
+        -0.2,
+        0.5
+      ],
+      "id": "deck",
+      "material": "$deck_material",
+      "params": {
+        "size": [
+          1.0,
+          0.26,
+          1.7
+        ]
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        0.5,
+        0.06,
+        -0.24
+      ],
+      "id": "parapet_n",
+      "material": "$block_material",
+      "params": {
+        "size": [
+          1.0,
+          0.42,
+          0.22
+        ]
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        0.25,
+        0.48,
+        -0.24
+      ],
+      "id": "coping_n",
+      "material": "$dressed_material",
+      "params": {
+        "bevel": 0.02,
+        "size": [
+          0.49,
+          0.09,
+          0.3
+        ]
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        0.75,
+        0.48,
+        -0.24
+      ],
+      "id": "coping_n_1",
+      "material": "$dressed_material",
+      "params": {
+        "bevel": 0.02,
+        "size": [
+          0.49,
+          0.09,
+          0.3
+        ]
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        0.5,
+        -0.3,
+        -0.31
+      ],
+      "id": "string_n",
+      "material": "$dressed_material",
+      "params": {
+        "size": [
+          1.0,
+          0.1,
+          0.12
+        ]
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        0.5,
+        0.06,
+        1.24
+      ],
+      "id": "parapet_s",
+      "material": "$block_material",
+      "params": {
+        "size": [
+          1.0,
+          0.42,
+          0.22
+        ]
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        0.25,
+        0.48,
+        1.24
+      ],
+      "id": "coping_s",
+      "material": "$dressed_material",
+      "params": {
+        "bevel": 0.02,
+        "size": [
+          0.49,
+          0.09,
+          0.3
+        ]
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        0.75,
+        0.48,
+        1.24
+      ],
+      "id": "coping_s_1",
+      "material": "$dressed_material",
+      "params": {
+        "bevel": 0.02,
+        "size": [
+          0.49,
+          0.09,
+          0.3
+        ]
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        0.5,
+        -0.3,
+        1.31
+      ],
+      "id": "string_s",
+      "material": "$dressed_material",
+      "params": {
+        "size": [
+          1.0,
+          0.1,
+          0.12
+        ]
+      },
+      "primitive": "core:box"
+    }
+  ],
+  "variants": {
+    "end": {
+      "add": [
+        {
+          "at": [
+            0.2,
+            "0-$support_depth",
+            0.5
+          ],
+          "id": "abutment_w",
+          "material": "$block_material",
+          "params": {
+            "size": [
+              0.4,
+              "$support_depth-0.2",
+              1.7
+            ]
+          },
+          "primitive": "core:box"
+        },
+        {
+          "at": [
+            0.22,
+            0.06,
+            -0.22
+          ],
+          "id": "newel_n_w_plinth",
+          "if": "$carved_newels",
+          "material": "$block_material",
+          "params": {
+            "bevel": 0.02,
+            "size": [
+              0.44,
+              0.16,
+              0.44
+            ]
+          },
+          "primitive": "core:box"
+        },
+        {
+          "at": [
+            0.22,
+            0.22,
+            -0.22
+          ],
+          "id": "newel_n_w",
+          "if": "$carved_newels",
+          "material": "$dressed_material",
+          "params": {
+            "bevel": 0.025,
+            "size": [
+              0.36,
+              0.56,
+              0.36
+            ]
+          },
+          "primitive": "core:box"
+        },
+        {
+          "at": [
+            0.03900000000000001,
+            0.33,
+            -0.22
+          ],
+          "id": "newel_n_w_panel_x",
+          "if": "$carved_newels",
+          "material": "$block_material",
+          "params": {
+            "size": [
+              0.02,
+              0.32,
+              0.2
+            ]
+          },
+          "primitive": "core:box"
+        },
+        {
+          "at": [
+            0.22,
+            0.33,
+            -0.401
+          ],
+          "id": "newel_n_w_panel_z",
+          "if": "$carved_newels",
+          "material": "$block_material",
+          "params": {
+            "size": [
+              0.2,
+              0.32,
+              0.02
+            ]
+          },
+          "primitive": "core:box"
+        },
+        {
+          "at": [
+            0.22,
+            0.78,
+            -0.22
+          ],
+          "id": "newel_n_w_collar",
+          "if": "$carved_newels",
+          "material": "$dressed_material",
+          "params": {
+            "bevel": 0.02,
+            "size": [
+              0.44,
+              0.08,
+              0.44
+            ]
+          },
+          "primitive": "core:box"
+        },
+        {
+          "at": [
+            0.22,
+            0.86,
+            -0.22
+          ],
+          "id": "newel_n_w_cap",
+          "if": "$carved_newels",
+          "material": "core:brass_painted",
+          "params": {
+            "height": 0.2,
+            "radius": 0.3,
+            "top_radius": 0.03
+          },
+          "piece": "core:pyramid_cap"
+        },
+        {
+          "at": [
+            0.22,
+            1.05,
+            -0.22
+          ],
+          "id": "newel_n_w_finial",
+          "if": "$carved_newels",
+          "material": "core:brass_painted",
+          "params": {
+            "height": 0.08,
+            "radius": 0.04,
+            "sides": 6
+          },
+          "primitive": "core:cylinder"
+        },
+        {
+          "at": [
+            0.22,
+            0.06,
+            -0.22
+          ],
+          "id": "newel_n_w_block",
+          "if": "$plain_newels",
+          "material": "$block_material",
+          "params": {
+            "size": [
+              0.4,
+              0.62,
+              0.4
+            ]
+          },
+          "primitive": "core:box"
+        },
+        {
+          "at": [
+            0.22,
+            0.68,
+            -0.22
+          ],
+          "id": "newel_n_w_slab",
+          "if": "$plain_newels",
+          "material": "$dressed_material",
+          "params": {
+            "bevel": 0.025,
+            "size": [
+              0.46,
+              0.12,
+              0.46
+            ]
+          },
+          "primitive": "core:box"
+        },
+        {
+          "at": [
+            0.22,
+            0.06,
+            1.22
+          ],
+          "id": "newel_s_w_plinth",
+          "if": "$carved_newels",
+          "material": "$block_material",
+          "params": {
+            "bevel": 0.02,
+            "size": [
+              0.44,
+              0.16,
+              0.44
+            ]
+          },
+          "primitive": "core:box"
+        },
+        {
+          "at": [
+            0.22,
+            0.22,
+            1.22
+          ],
+          "id": "newel_s_w",
+          "if": "$carved_newels",
+          "material": "$dressed_material",
+          "params": {
+            "bevel": 0.025,
+            "size": [
+              0.36,
+              0.56,
+              0.36
+            ]
+          },
+          "primitive": "core:box"
+        },
+        {
+          "at": [
+            0.03900000000000001,
+            0.33,
+            1.22
+          ],
+          "id": "newel_s_w_panel_x",
+          "if": "$carved_newels",
+          "material": "$block_material",
+          "params": {
+            "size": [
+              0.02,
+              0.32,
+              0.2
+            ]
+          },
+          "primitive": "core:box"
+        },
+        {
+          "at": [
+            0.22,
+            0.33,
+            1.401
+          ],
+          "id": "newel_s_w_panel_z",
+          "if": "$carved_newels",
+          "material": "$block_material",
+          "params": {
+            "size": [
+              0.2,
+              0.32,
+              0.02
+            ]
+          },
+          "primitive": "core:box"
+        },
+        {
+          "at": [
+            0.22,
+            0.78,
+            1.22
+          ],
+          "id": "newel_s_w_collar",
+          "if": "$carved_newels",
+          "material": "$dressed_material",
+          "params": {
+            "bevel": 0.02,
+            "size": [
+              0.44,
+              0.08,
+              0.44
+            ]
+          },
+          "primitive": "core:box"
+        },
+        {
+          "at": [
+            0.22,
+            0.86,
+            1.22
+          ],
+          "id": "newel_s_w_cap",
+          "if": "$carved_newels",
+          "material": "core:brass_painted",
+          "params": {
+            "height": 0.2,
+            "radius": 0.3,
+            "top_radius": 0.03
+          },
+          "piece": "core:pyramid_cap"
+        },
+        {
+          "at": [
+            0.22,
+            1.05,
+            1.22
+          ],
+          "id": "newel_s_w_finial",
+          "if": "$carved_newels",
+          "material": "core:brass_painted",
+          "params": {
+            "height": 0.08,
+            "radius": 0.04,
+            "sides": 6
+          },
+          "primitive": "core:cylinder"
+        },
+        {
+          "at": [
+            0.22,
+            0.06,
+            1.22
+          ],
+          "id": "newel_s_w_block",
+          "if": "$plain_newels",
+          "material": "$block_material",
+          "params": {
+            "size": [
+              0.4,
+              0.62,
+              0.4
+            ]
+          },
+          "primitive": "core:box"
+        },
+        {
+          "at": [
+            0.22,
+            0.68,
+            1.22
+          ],
+          "id": "newel_s_w_slab",
+          "if": "$plain_newels",
+          "material": "$dressed_material",
+          "params": {
+            "bevel": 0.025,
+            "size": [
+              0.46,
+              0.12,
+              0.46
+            ]
+          },
+          "primitive": "core:box"
+        },
+        {
+          "at": [
+            0,
+            "$spring_y",
+            0.9
+          ],
+          "generator": "core:arch_wall",
+          "id": "spandrel",
+          "material": "$block_material",
+          "params": {
+            "clearance": 0.04,
+            "column": 0.2,
+            "depth": 0.8,
+            "height": "0-0.2-$spring_y",
+            "length": "$span",
+            "rise": "$rise",
+            "span": "$span-0.4"
+          }
+        },
+        {
+          "at": [
+            0.2,
+            "$spring_y",
+            0.93
+          ],
+          "generator": "core:arch_ring",
+          "id": "ring",
+          "material": "$dressed_material",
+          "params": {
+            "bevel": 0.03,
+            "blocks": 13,
+            "depth": 0.86,
+            "rise": "$rise",
+            "span": "$span-0.4",
+            "thickness": 0.3
+          }
+        }
+      ]
+    },
+    "end_n": {
+      "add": [
+        {
+          "at": [
+            0.2,
+            "0-$support_depth",
+            0.675
+          ],
+          "id": "abutment_w",
+          "material": "$block_material",
+          "params": {
+            "size": [
+              0.4,
+              "$support_depth-0.2",
+              1.35
+            ]
+          },
+          "primitive": "core:box"
+        },
+        {
+          "at": [
+            0.22,
+            0.06,
+            1.22
+          ],
+          "id": "newel_s_w_plinth",
+          "if": "$carved_newels",
+          "material": "$block_material",
+          "params": {
+            "bevel": 0.02,
+            "size": [
+              0.44,
+              0.16,
+              0.44
+            ]
+          },
+          "primitive": "core:box"
+        },
+        {
+          "at": [
+            0.22,
+            0.22,
+            1.22
+          ],
+          "id": "newel_s_w",
+          "if": "$carved_newels",
+          "material": "$dressed_material",
+          "params": {
+            "bevel": 0.025,
+            "size": [
+              0.36,
+              0.56,
+              0.36
+            ]
+          },
+          "primitive": "core:box"
+        },
+        {
+          "at": [
+            0.03900000000000001,
+            0.33,
+            1.22
+          ],
+          "id": "newel_s_w_panel_x",
+          "if": "$carved_newels",
+          "material": "$block_material",
+          "params": {
+            "size": [
+              0.02,
+              0.32,
+              0.2
+            ]
+          },
+          "primitive": "core:box"
+        },
+        {
+          "at": [
+            0.22,
+            0.33,
+            1.401
+          ],
+          "id": "newel_s_w_panel_z",
+          "if": "$carved_newels",
+          "material": "$block_material",
+          "params": {
+            "size": [
+              0.2,
+              0.32,
+              0.02
+            ]
+          },
+          "primitive": "core:box"
+        },
+        {
+          "at": [
+            0.22,
+            0.78,
+            1.22
+          ],
+          "id": "newel_s_w_collar",
+          "if": "$carved_newels",
+          "material": "$dressed_material",
+          "params": {
+            "bevel": 0.02,
+            "size": [
+              0.44,
+              0.08,
+              0.44
+            ]
+          },
+          "primitive": "core:box"
+        },
+        {
+          "at": [
+            0.22,
+            0.86,
+            1.22
+          ],
+          "id": "newel_s_w_cap",
+          "if": "$carved_newels",
+          "material": "core:brass_painted",
+          "params": {
+            "height": 0.2,
+            "radius": 0.3,
+            "top_radius": 0.03
+          },
+          "piece": "core:pyramid_cap"
+        },
+        {
+          "at": [
+            0.22,
+            1.05,
+            1.22
+          ],
+          "id": "newel_s_w_finial",
+          "if": "$carved_newels",
+          "material": "core:brass_painted",
+          "params": {
+            "height": 0.08,
+            "radius": 0.04,
+            "sides": 6
+          },
+          "primitive": "core:cylinder"
+        },
+        {
+          "at": [
+            0.22,
+            0.06,
+            1.22
+          ],
+          "id": "newel_s_w_block",
+          "if": "$plain_newels",
+          "material": "$block_material",
+          "params": {
+            "size": [
+              0.4,
+              0.62,
+              0.4
+            ]
+          },
+          "primitive": "core:box"
+        },
+        {
+          "at": [
+            0.22,
+            0.68,
+            1.22
+          ],
+          "id": "newel_s_w_slab",
+          "if": "$plain_newels",
+          "material": "$dressed_material",
+          "params": {
+            "bevel": 0.025,
+            "size": [
+              0.46,
+              0.12,
+              0.46
+            ]
+          },
+          "primitive": "core:box"
+        },
+        {
+          "at": [
+            0,
+            "$spring_y",
+            0.9
+          ],
+          "generator": "core:arch_wall",
+          "id": "spandrel",
+          "material": "$block_material",
+          "params": {
+            "clearance": 0.04,
+            "column": 0.2,
+            "depth": 0.8,
+            "height": "0-0.2-$spring_y",
+            "length": "$span",
+            "rise": "$rise",
+            "span": "$span-0.4"
+          }
+        },
+        {
+          "at": [
+            0.2,
+            "$spring_y",
+            0.93
+          ],
+          "generator": "core:arch_ring",
+          "id": "ring",
+          "material": "$dressed_material",
+          "params": {
+            "bevel": 0.03,
+            "blocks": 13,
+            "depth": 0.86,
+            "rise": "$rise",
+            "span": "$span-0.4",
+            "thickness": 0.3
+          }
+        }
+      ],
+      "remove": [
+        "parapet_n",
+        "coping_n",
+        "coping_n_1",
+        "string_n"
+      ],
+      "set": {
+        "deck.at.3": 0.675,
+        "deck.params.size.3": 1.35
+      }
+    },
+    "end_ns": {
+      "add": [
+        {
+          "at": [
+            0.2,
+            "0-$support_depth",
+            0.5
+          ],
+          "id": "abutment_w",
+          "material": "$block_material",
+          "params": {
+            "size": [
+              0.4,
+              "$support_depth-0.2",
+              1.0
+            ]
+          },
+          "primitive": "core:box"
+        },
+        {
+          "at": [
+            0,
+            "$spring_y",
+            0.9
+          ],
+          "generator": "core:arch_wall",
+          "id": "spandrel",
+          "material": "$block_material",
+          "params": {
+            "clearance": 0.04,
+            "column": 0.2,
+            "depth": 0.8,
+            "height": "0-0.2-$spring_y",
+            "length": "$span",
+            "rise": "$rise",
+            "span": "$span-0.4"
+          }
+        },
+        {
+          "at": [
+            0.2,
+            "$spring_y",
+            0.93
+          ],
+          "generator": "core:arch_ring",
+          "id": "ring",
+          "material": "$dressed_material",
+          "params": {
+            "bevel": 0.03,
+            "blocks": 13,
+            "depth": 0.86,
+            "rise": "$rise",
+            "span": "$span-0.4",
+            "thickness": 0.3
+          }
+        }
+      ],
+      "remove": [
+        "parapet_n",
+        "coping_n",
+        "coping_n_1",
+        "string_n",
+        "parapet_s",
+        "coping_s",
+        "coping_s_1",
+        "string_s"
+      ],
+      "set": {
+        "deck.at.3": 0.5,
+        "deck.params.size.3": 1.0
+      }
+    },
+    "end_s": {
+      "add": [
+        {
+          "at": [
+            0.2,
+            "0-$support_depth",
+            0.325
+          ],
+          "id": "abutment_w",
+          "material": "$block_material",
+          "params": {
+            "size": [
+              0.4,
+              "$support_depth-0.2",
+              1.35
+            ]
+          },
+          "primitive": "core:box"
+        },
+        {
+          "at": [
+            0.22,
+            0.06,
+            -0.22
+          ],
+          "id": "newel_n_w_plinth",
+          "if": "$carved_newels",
+          "material": "$block_material",
+          "params": {
+            "bevel": 0.02,
+            "size": [
+              0.44,
+              0.16,
+              0.44
+            ]
+          },
+          "primitive": "core:box"
+        },
+        {
+          "at": [
+            0.22,
+            0.22,
+            -0.22
+          ],
+          "id": "newel_n_w",
+          "if": "$carved_newels",
+          "material": "$dressed_material",
+          "params": {
+            "bevel": 0.025,
+            "size": [
+              0.36,
+              0.56,
+              0.36
+            ]
+          },
+          "primitive": "core:box"
+        },
+        {
+          "at": [
+            0.03900000000000001,
+            0.33,
+            -0.22
+          ],
+          "id": "newel_n_w_panel_x",
+          "if": "$carved_newels",
+          "material": "$block_material",
+          "params": {
+            "size": [
+              0.02,
+              0.32,
+              0.2
+            ]
+          },
+          "primitive": "core:box"
+        },
+        {
+          "at": [
+            0.22,
+            0.33,
+            -0.401
+          ],
+          "id": "newel_n_w_panel_z",
+          "if": "$carved_newels",
+          "material": "$block_material",
+          "params": {
+            "size": [
+              0.2,
+              0.32,
+              0.02
+            ]
+          },
+          "primitive": "core:box"
+        },
+        {
+          "at": [
+            0.22,
+            0.78,
+            -0.22
+          ],
+          "id": "newel_n_w_collar",
+          "if": "$carved_newels",
+          "material": "$dressed_material",
+          "params": {
+            "bevel": 0.02,
+            "size": [
+              0.44,
+              0.08,
+              0.44
+            ]
+          },
+          "primitive": "core:box"
+        },
+        {
+          "at": [
+            0.22,
+            0.86,
+            -0.22
+          ],
+          "id": "newel_n_w_cap",
+          "if": "$carved_newels",
+          "material": "core:brass_painted",
+          "params": {
+            "height": 0.2,
+            "radius": 0.3,
+            "top_radius": 0.03
+          },
+          "piece": "core:pyramid_cap"
+        },
+        {
+          "at": [
+            0.22,
+            1.05,
+            -0.22
+          ],
+          "id": "newel_n_w_finial",
+          "if": "$carved_newels",
+          "material": "core:brass_painted",
+          "params": {
+            "height": 0.08,
+            "radius": 0.04,
+            "sides": 6
+          },
+          "primitive": "core:cylinder"
+        },
+        {
+          "at": [
+            0.22,
+            0.06,
+            -0.22
+          ],
+          "id": "newel_n_w_block",
+          "if": "$plain_newels",
+          "material": "$block_material",
+          "params": {
+            "size": [
+              0.4,
+              0.62,
+              0.4
+            ]
+          },
+          "primitive": "core:box"
+        },
+        {
+          "at": [
+            0.22,
+            0.68,
+            -0.22
+          ],
+          "id": "newel_n_w_slab",
+          "if": "$plain_newels",
+          "material": "$dressed_material",
+          "params": {
+            "bevel": 0.025,
+            "size": [
+              0.46,
+              0.12,
+              0.46
+            ]
+          },
+          "primitive": "core:box"
+        },
+        {
+          "at": [
+            0,
+            "$spring_y",
+            0.9
+          ],
+          "generator": "core:arch_wall",
+          "id": "spandrel",
+          "material": "$block_material",
+          "params": {
+            "clearance": 0.04,
+            "column": 0.2,
+            "depth": 0.8,
+            "height": "0-0.2-$spring_y",
+            "length": "$span",
+            "rise": "$rise",
+            "span": "$span-0.4"
+          }
+        },
+        {
+          "at": [
+            0.2,
+            "$spring_y",
+            0.93
+          ],
+          "generator": "core:arch_ring",
+          "id": "ring",
+          "material": "$dressed_material",
+          "params": {
+            "bevel": 0.03,
+            "blocks": 13,
+            "depth": 0.86,
+            "rise": "$rise",
+            "span": "$span-0.4",
+            "thickness": 0.3
+          }
+        }
+      ],
+      "remove": [
+        "parapet_s",
+        "coping_s",
+        "coping_s_1",
+        "string_s"
+      ],
+      "set": {
+        "deck.at.3": 0.325,
+        "deck.params.size.3": 1.35
+      }
+    },
+    "isolated": {
+      "add": [
+        {
+          "at": [
+            0.2,
+            "0-$support_depth",
+            0.5
+          ],
+          "id": "abutment_w",
+          "material": "$block_material",
+          "params": {
+            "size": [
+              0.4,
+              "$support_depth-0.2",
+              1.7
+            ]
+          },
+          "primitive": "core:box"
+        },
+        {
+          "at": [
+            0.22,
+            0.06,
+            -0.22
+          ],
+          "id": "newel_n_w_plinth",
+          "if": "$carved_newels",
+          "material": "$block_material",
+          "params": {
+            "bevel": 0.02,
+            "size": [
+              0.44,
+              0.16,
+              0.44
+            ]
+          },
+          "primitive": "core:box"
+        },
+        {
+          "at": [
+            0.22,
+            0.22,
+            -0.22
+          ],
+          "id": "newel_n_w",
+          "if": "$carved_newels",
+          "material": "$dressed_material",
+          "params": {
+            "bevel": 0.025,
+            "size": [
+              0.36,
+              0.56,
+              0.36
+            ]
+          },
+          "primitive": "core:box"
+        },
+        {
+          "at": [
+            0.03900000000000001,
+            0.33,
+            -0.22
+          ],
+          "id": "newel_n_w_panel_x",
+          "if": "$carved_newels",
+          "material": "$block_material",
+          "params": {
+            "size": [
+              0.02,
+              0.32,
+              0.2
+            ]
+          },
+          "primitive": "core:box"
+        },
+        {
+          "at": [
+            0.22,
+            0.33,
+            -0.401
+          ],
+          "id": "newel_n_w_panel_z",
+          "if": "$carved_newels",
+          "material": "$block_material",
+          "params": {
+            "size": [
+              0.2,
+              0.32,
+              0.02
+            ]
+          },
+          "primitive": "core:box"
+        },
+        {
+          "at": [
+            0.22,
+            0.78,
+            -0.22
+          ],
+          "id": "newel_n_w_collar",
+          "if": "$carved_newels",
+          "material": "$dressed_material",
+          "params": {
+            "bevel": 0.02,
+            "size": [
+              0.44,
+              0.08,
+              0.44
+            ]
+          },
+          "primitive": "core:box"
+        },
+        {
+          "at": [
+            0.22,
+            0.86,
+            -0.22
+          ],
+          "id": "newel_n_w_cap",
+          "if": "$carved_newels",
+          "material": "core:brass_painted",
+          "params": {
+            "height": 0.2,
+            "radius": 0.3,
+            "top_radius": 0.03
+          },
+          "piece": "core:pyramid_cap"
+        },
+        {
+          "at": [
+            0.22,
+            1.05,
+            -0.22
+          ],
+          "id": "newel_n_w_finial",
+          "if": "$carved_newels",
+          "material": "core:brass_painted",
+          "params": {
+            "height": 0.08,
+            "radius": 0.04,
+            "sides": 6
+          },
+          "primitive": "core:cylinder"
+        },
+        {
+          "at": [
+            0.22,
+            0.06,
+            -0.22
+          ],
+          "id": "newel_n_w_block",
+          "if": "$plain_newels",
+          "material": "$block_material",
+          "params": {
+            "size": [
+              0.4,
+              0.62,
+              0.4
+            ]
+          },
+          "primitive": "core:box"
+        },
+        {
+          "at": [
+            0.22,
+            0.68,
+            -0.22
+          ],
+          "id": "newel_n_w_slab",
+          "if": "$plain_newels",
+          "material": "$dressed_material",
+          "params": {
+            "bevel": 0.025,
+            "size": [
+              0.46,
+              0.12,
+              0.46
+            ]
+          },
+          "primitive": "core:box"
+        },
+        {
+          "at": [
+            0.22,
+            0.06,
+            1.22
+          ],
+          "id": "newel_s_w_plinth",
+          "if": "$carved_newels",
+          "material": "$block_material",
+          "params": {
+            "bevel": 0.02,
+            "size": [
+              0.44,
+              0.16,
+              0.44
+            ]
+          },
+          "primitive": "core:box"
+        },
+        {
+          "at": [
+            0.22,
+            0.22,
+            1.22
+          ],
+          "id": "newel_s_w",
+          "if": "$carved_newels",
+          "material": "$dressed_material",
+          "params": {
+            "bevel": 0.025,
+            "size": [
+              0.36,
+              0.56,
+              0.36
+            ]
+          },
+          "primitive": "core:box"
+        },
+        {
+          "at": [
+            0.03900000000000001,
+            0.33,
+            1.22
+          ],
+          "id": "newel_s_w_panel_x",
+          "if": "$carved_newels",
+          "material": "$block_material",
+          "params": {
+            "size": [
+              0.02,
+              0.32,
+              0.2
+            ]
+          },
+          "primitive": "core:box"
+        },
+        {
+          "at": [
+            0.22,
+            0.33,
+            1.401
+          ],
+          "id": "newel_s_w_panel_z",
+          "if": "$carved_newels",
+          "material": "$block_material",
+          "params": {
+            "size": [
+              0.2,
+              0.32,
+              0.02
+            ]
+          },
+          "primitive": "core:box"
+        },
+        {
+          "at": [
+            0.22,
+            0.78,
+            1.22
+          ],
+          "id": "newel_s_w_collar",
+          "if": "$carved_newels",
+          "material": "$dressed_material",
+          "params": {
+            "bevel": 0.02,
+            "size": [
+              0.44,
+              0.08,
+              0.44
+            ]
+          },
+          "primitive": "core:box"
+        },
+        {
+          "at": [
+            0.22,
+            0.86,
+            1.22
+          ],
+          "id": "newel_s_w_cap",
+          "if": "$carved_newels",
+          "material": "core:brass_painted",
+          "params": {
+            "height": 0.2,
+            "radius": 0.3,
+            "top_radius": 0.03
+          },
+          "piece": "core:pyramid_cap"
+        },
+        {
+          "at": [
+            0.22,
+            1.05,
+            1.22
+          ],
+          "id": "newel_s_w_finial",
+          "if": "$carved_newels",
+          "material": "core:brass_painted",
+          "params": {
+            "height": 0.08,
+            "radius": 0.04,
+            "sides": 6
+          },
+          "primitive": "core:cylinder"
+        },
+        {
+          "at": [
+            0.22,
+            0.06,
+            1.22
+          ],
+          "id": "newel_s_w_block",
+          "if": "$plain_newels",
+          "material": "$block_material",
+          "params": {
+            "size": [
+              0.4,
+              0.62,
+              0.4
+            ]
+          },
+          "primitive": "core:box"
+        },
+        {
+          "at": [
+            0.22,
+            0.68,
+            1.22
+          ],
+          "id": "newel_s_w_slab",
+          "if": "$plain_newels",
+          "material": "$dressed_material",
+          "params": {
+            "bevel": 0.025,
+            "size": [
+              0.46,
+              0.12,
+              0.46
+            ]
+          },
+          "primitive": "core:box"
+        },
+        {
+          "at": [
+            0.8,
+            "0-$support_depth",
+            0.5
+          ],
+          "id": "abutment_e",
+          "material": "$block_material",
+          "params": {
+            "size": [
+              0.4,
+              "$support_depth-0.2",
+              1.7
+            ]
+          },
+          "primitive": "core:box"
+        },
+        {
+          "at": [
+            0.78,
+            0.06,
+            -0.22
+          ],
+          "id": "newel_n_e_plinth",
+          "if": "$carved_newels",
+          "material": "$block_material",
+          "params": {
+            "bevel": 0.02,
+            "size": [
+              0.44,
+              0.16,
+              0.44
+            ]
+          },
+          "primitive": "core:box"
+        },
+        {
+          "at": [
+            0.78,
+            0.22,
+            -0.22
+          ],
+          "id": "newel_n_e",
+          "if": "$carved_newels",
+          "material": "$dressed_material",
+          "params": {
+            "bevel": 0.025,
+            "size": [
+              0.36,
+              0.56,
+              0.36
+            ]
+          },
+          "primitive": "core:box"
+        },
+        {
+          "at": [
+            0.9610000000000001,
+            0.33,
+            -0.22
+          ],
+          "id": "newel_n_e_panel_x",
+          "if": "$carved_newels",
+          "material": "$block_material",
+          "params": {
+            "size": [
+              0.02,
+              0.32,
+              0.2
+            ]
+          },
+          "primitive": "core:box"
+        },
+        {
+          "at": [
+            0.78,
+            0.33,
+            -0.401
+          ],
+          "id": "newel_n_e_panel_z",
+          "if": "$carved_newels",
+          "material": "$block_material",
+          "params": {
+            "size": [
+              0.2,
+              0.32,
+              0.02
+            ]
+          },
+          "primitive": "core:box"
+        },
+        {
+          "at": [
+            0.78,
+            0.78,
+            -0.22
+          ],
+          "id": "newel_n_e_collar",
+          "if": "$carved_newels",
+          "material": "$dressed_material",
+          "params": {
+            "bevel": 0.02,
+            "size": [
+              0.44,
+              0.08,
+              0.44
+            ]
+          },
+          "primitive": "core:box"
+        },
+        {
+          "at": [
+            0.78,
+            0.86,
+            -0.22
+          ],
+          "id": "newel_n_e_cap",
+          "if": "$carved_newels",
+          "material": "core:brass_painted",
+          "params": {
+            "height": 0.2,
+            "radius": 0.3,
+            "top_radius": 0.03
+          },
+          "piece": "core:pyramid_cap"
+        },
+        {
+          "at": [
+            0.78,
+            1.05,
+            -0.22
+          ],
+          "id": "newel_n_e_finial",
+          "if": "$carved_newels",
+          "material": "core:brass_painted",
+          "params": {
+            "height": 0.08,
+            "radius": 0.04,
+            "sides": 6
+          },
+          "primitive": "core:cylinder"
+        },
+        {
+          "at": [
+            0.78,
+            0.06,
+            -0.22
+          ],
+          "id": "newel_n_e_block",
+          "if": "$plain_newels",
+          "material": "$block_material",
+          "params": {
+            "size": [
+              0.4,
+              0.62,
+              0.4
+            ]
+          },
+          "primitive": "core:box"
+        },
+        {
+          "at": [
+            0.78,
+            0.68,
+            -0.22
+          ],
+          "id": "newel_n_e_slab",
+          "if": "$plain_newels",
+          "material": "$dressed_material",
+          "params": {
+            "bevel": 0.025,
+            "size": [
+              0.46,
+              0.12,
+              0.46
+            ]
+          },
+          "primitive": "core:box"
+        },
+        {
+          "at": [
+            0.78,
+            0.06,
+            1.22
+          ],
+          "id": "newel_s_e_plinth",
+          "if": "$carved_newels",
+          "material": "$block_material",
+          "params": {
+            "bevel": 0.02,
+            "size": [
+              0.44,
+              0.16,
+              0.44
+            ]
+          },
+          "primitive": "core:box"
+        },
+        {
+          "at": [
+            0.78,
+            0.22,
+            1.22
+          ],
+          "id": "newel_s_e",
+          "if": "$carved_newels",
+          "material": "$dressed_material",
+          "params": {
+            "bevel": 0.025,
+            "size": [
+              0.36,
+              0.56,
+              0.36
+            ]
+          },
+          "primitive": "core:box"
+        },
+        {
+          "at": [
+            0.9610000000000001,
+            0.33,
+            1.22
+          ],
+          "id": "newel_s_e_panel_x",
+          "if": "$carved_newels",
+          "material": "$block_material",
+          "params": {
+            "size": [
+              0.02,
+              0.32,
+              0.2
+            ]
+          },
+          "primitive": "core:box"
+        },
+        {
+          "at": [
+            0.78,
+            0.33,
+            1.401
+          ],
+          "id": "newel_s_e_panel_z",
+          "if": "$carved_newels",
+          "material": "$block_material",
+          "params": {
+            "size": [
+              0.2,
+              0.32,
+              0.02
+            ]
+          },
+          "primitive": "core:box"
+        },
+        {
+          "at": [
+            0.78,
+            0.78,
+            1.22
+          ],
+          "id": "newel_s_e_collar",
+          "if": "$carved_newels",
+          "material": "$dressed_material",
+          "params": {
+            "bevel": 0.02,
+            "size": [
+              0.44,
+              0.08,
+              0.44
+            ]
+          },
+          "primitive": "core:box"
+        },
+        {
+          "at": [
+            0.78,
+            0.86,
+            1.22
+          ],
+          "id": "newel_s_e_cap",
+          "if": "$carved_newels",
+          "material": "core:brass_painted",
+          "params": {
+            "height": 0.2,
+            "radius": 0.3,
+            "top_radius": 0.03
+          },
+          "piece": "core:pyramid_cap"
+        },
+        {
+          "at": [
+            0.78,
+            1.05,
+            1.22
+          ],
+          "id": "newel_s_e_finial",
+          "if": "$carved_newels",
+          "material": "core:brass_painted",
+          "params": {
+            "height": 0.08,
+            "radius": 0.04,
+            "sides": 6
+          },
+          "primitive": "core:cylinder"
+        },
+        {
+          "at": [
+            0.78,
+            0.06,
+            1.22
+          ],
+          "id": "newel_s_e_block",
+          "if": "$plain_newels",
+          "material": "$block_material",
+          "params": {
+            "size": [
+              0.4,
+              0.62,
+              0.4
+            ]
+          },
+          "primitive": "core:box"
+        },
+        {
+          "at": [
+            0.78,
+            0.68,
+            1.22
+          ],
+          "id": "newel_s_e_slab",
+          "if": "$plain_newels",
+          "material": "$dressed_material",
+          "params": {
+            "bevel": 0.025,
+            "size": [
+              0.46,
+              0.12,
+              0.46
+            ]
+          },
+          "primitive": "core:box"
+        }
+      ]
+    },
+    "isolated_n": {
+      "add": [
+        {
+          "at": [
+            0.2,
+            "0-$support_depth",
+            0.675
+          ],
+          "id": "abutment_w",
+          "material": "$block_material",
+          "params": {
+            "size": [
+              0.4,
+              "$support_depth-0.2",
+              1.35
+            ]
+          },
+          "primitive": "core:box"
+        },
+        {
+          "at": [
+            0.22,
+            0.06,
+            1.22
+          ],
+          "id": "newel_s_w_plinth",
+          "if": "$carved_newels",
+          "material": "$block_material",
+          "params": {
+            "bevel": 0.02,
+            "size": [
+              0.44,
+              0.16,
+              0.44
+            ]
+          },
+          "primitive": "core:box"
+        },
+        {
+          "at": [
+            0.22,
+            0.22,
+            1.22
+          ],
+          "id": "newel_s_w",
+          "if": "$carved_newels",
+          "material": "$dressed_material",
+          "params": {
+            "bevel": 0.025,
+            "size": [
+              0.36,
+              0.56,
+              0.36
+            ]
+          },
+          "primitive": "core:box"
+        },
+        {
+          "at": [
+            0.03900000000000001,
+            0.33,
+            1.22
+          ],
+          "id": "newel_s_w_panel_x",
+          "if": "$carved_newels",
+          "material": "$block_material",
+          "params": {
+            "size": [
+              0.02,
+              0.32,
+              0.2
+            ]
+          },
+          "primitive": "core:box"
+        },
+        {
+          "at": [
+            0.22,
+            0.33,
+            1.401
+          ],
+          "id": "newel_s_w_panel_z",
+          "if": "$carved_newels",
+          "material": "$block_material",
+          "params": {
+            "size": [
+              0.2,
+              0.32,
+              0.02
+            ]
+          },
+          "primitive": "core:box"
+        },
+        {
+          "at": [
+            0.22,
+            0.78,
+            1.22
+          ],
+          "id": "newel_s_w_collar",
+          "if": "$carved_newels",
+          "material": "$dressed_material",
+          "params": {
+            "bevel": 0.02,
+            "size": [
+              0.44,
+              0.08,
+              0.44
+            ]
+          },
+          "primitive": "core:box"
+        },
+        {
+          "at": [
+            0.22,
+            0.86,
+            1.22
+          ],
+          "id": "newel_s_w_cap",
+          "if": "$carved_newels",
+          "material": "core:brass_painted",
+          "params": {
+            "height": 0.2,
+            "radius": 0.3,
+            "top_radius": 0.03
+          },
+          "piece": "core:pyramid_cap"
+        },
+        {
+          "at": [
+            0.22,
+            1.05,
+            1.22
+          ],
+          "id": "newel_s_w_finial",
+          "if": "$carved_newels",
+          "material": "core:brass_painted",
+          "params": {
+            "height": 0.08,
+            "radius": 0.04,
+            "sides": 6
+          },
+          "primitive": "core:cylinder"
+        },
+        {
+          "at": [
+            0.22,
+            0.06,
+            1.22
+          ],
+          "id": "newel_s_w_block",
+          "if": "$plain_newels",
+          "material": "$block_material",
+          "params": {
+            "size": [
+              0.4,
+              0.62,
+              0.4
+            ]
+          },
+          "primitive": "core:box"
+        },
+        {
+          "at": [
+            0.22,
+            0.68,
+            1.22
+          ],
+          "id": "newel_s_w_slab",
+          "if": "$plain_newels",
+          "material": "$dressed_material",
+          "params": {
+            "bevel": 0.025,
+            "size": [
+              0.46,
+              0.12,
+              0.46
+            ]
+          },
+          "primitive": "core:box"
+        },
+        {
+          "at": [
+            0.8,
+            "0-$support_depth",
+            0.675
+          ],
+          "id": "abutment_e",
+          "material": "$block_material",
+          "params": {
+            "size": [
+              0.4,
+              "$support_depth-0.2",
+              1.35
+            ]
+          },
+          "primitive": "core:box"
+        },
+        {
+          "at": [
+            0.78,
+            0.06,
+            1.22
+          ],
+          "id": "newel_s_e_plinth",
+          "if": "$carved_newels",
+          "material": "$block_material",
+          "params": {
+            "bevel": 0.02,
+            "size": [
+              0.44,
+              0.16,
+              0.44
+            ]
+          },
+          "primitive": "core:box"
+        },
+        {
+          "at": [
+            0.78,
+            0.22,
+            1.22
+          ],
+          "id": "newel_s_e",
+          "if": "$carved_newels",
+          "material": "$dressed_material",
+          "params": {
+            "bevel": 0.025,
+            "size": [
+              0.36,
+              0.56,
+              0.36
+            ]
+          },
+          "primitive": "core:box"
+        },
+        {
+          "at": [
+            0.9610000000000001,
+            0.33,
+            1.22
+          ],
+          "id": "newel_s_e_panel_x",
+          "if": "$carved_newels",
+          "material": "$block_material",
+          "params": {
+            "size": [
+              0.02,
+              0.32,
+              0.2
+            ]
+          },
+          "primitive": "core:box"
+        },
+        {
+          "at": [
+            0.78,
+            0.33,
+            1.401
+          ],
+          "id": "newel_s_e_panel_z",
+          "if": "$carved_newels",
+          "material": "$block_material",
+          "params": {
+            "size": [
+              0.2,
+              0.32,
+              0.02
+            ]
+          },
+          "primitive": "core:box"
+        },
+        {
+          "at": [
+            0.78,
+            0.78,
+            1.22
+          ],
+          "id": "newel_s_e_collar",
+          "if": "$carved_newels",
+          "material": "$dressed_material",
+          "params": {
+            "bevel": 0.02,
+            "size": [
+              0.44,
+              0.08,
+              0.44
+            ]
+          },
+          "primitive": "core:box"
+        },
+        {
+          "at": [
+            0.78,
+            0.86,
+            1.22
+          ],
+          "id": "newel_s_e_cap",
+          "if": "$carved_newels",
+          "material": "core:brass_painted",
+          "params": {
+            "height": 0.2,
+            "radius": 0.3,
+            "top_radius": 0.03
+          },
+          "piece": "core:pyramid_cap"
+        },
+        {
+          "at": [
+            0.78,
+            1.05,
+            1.22
+          ],
+          "id": "newel_s_e_finial",
+          "if": "$carved_newels",
+          "material": "core:brass_painted",
+          "params": {
+            "height": 0.08,
+            "radius": 0.04,
+            "sides": 6
+          },
+          "primitive": "core:cylinder"
+        },
+        {
+          "at": [
+            0.78,
+            0.06,
+            1.22
+          ],
+          "id": "newel_s_e_block",
+          "if": "$plain_newels",
+          "material": "$block_material",
+          "params": {
+            "size": [
+              0.4,
+              0.62,
+              0.4
+            ]
+          },
+          "primitive": "core:box"
+        },
+        {
+          "at": [
+            0.78,
+            0.68,
+            1.22
+          ],
+          "id": "newel_s_e_slab",
+          "if": "$plain_newels",
+          "material": "$dressed_material",
+          "params": {
+            "bevel": 0.025,
+            "size": [
+              0.46,
+              0.12,
+              0.46
+            ]
+          },
+          "primitive": "core:box"
+        }
+      ],
+      "remove": [
+        "parapet_n",
+        "coping_n",
+        "coping_n_1",
+        "string_n"
+      ],
+      "set": {
+        "deck.at.3": 0.675,
+        "deck.params.size.3": 1.35
+      }
+    },
+    "isolated_ns": {
+      "add": [
+        {
+          "at": [
+            0.2,
+            "0-$support_depth",
+            0.5
+          ],
+          "id": "abutment_w",
+          "material": "$block_material",
+          "params": {
+            "size": [
+              0.4,
+              "$support_depth-0.2",
+              1.0
+            ]
+          },
+          "primitive": "core:box"
+        },
+        {
+          "at": [
+            0.8,
+            "0-$support_depth",
+            0.5
+          ],
+          "id": "abutment_e",
+          "material": "$block_material",
+          "params": {
+            "size": [
+              0.4,
+              "$support_depth-0.2",
+              1.0
+            ]
+          },
+          "primitive": "core:box"
+        }
+      ],
+      "remove": [
+        "parapet_n",
+        "coping_n",
+        "coping_n_1",
+        "string_n",
+        "parapet_s",
+        "coping_s",
+        "coping_s_1",
+        "string_s"
+      ],
+      "set": {
+        "deck.at.3": 0.5,
+        "deck.params.size.3": 1.0
+      }
+    },
+    "isolated_s": {
+      "add": [
+        {
+          "at": [
+            0.2,
+            "0-$support_depth",
+            0.325
+          ],
+          "id": "abutment_w",
+          "material": "$block_material",
+          "params": {
+            "size": [
+              0.4,
+              "$support_depth-0.2",
+              1.35
+            ]
+          },
+          "primitive": "core:box"
+        },
+        {
+          "at": [
+            0.22,
+            0.06,
+            -0.22
+          ],
+          "id": "newel_n_w_plinth",
+          "if": "$carved_newels",
+          "material": "$block_material",
+          "params": {
+            "bevel": 0.02,
+            "size": [
+              0.44,
+              0.16,
+              0.44
+            ]
+          },
+          "primitive": "core:box"
+        },
+        {
+          "at": [
+            0.22,
+            0.22,
+            -0.22
+          ],
+          "id": "newel_n_w",
+          "if": "$carved_newels",
+          "material": "$dressed_material",
+          "params": {
+            "bevel": 0.025,
+            "size": [
+              0.36,
+              0.56,
+              0.36
+            ]
+          },
+          "primitive": "core:box"
+        },
+        {
+          "at": [
+            0.03900000000000001,
+            0.33,
+            -0.22
+          ],
+          "id": "newel_n_w_panel_x",
+          "if": "$carved_newels",
+          "material": "$block_material",
+          "params": {
+            "size": [
+              0.02,
+              0.32,
+              0.2
+            ]
+          },
+          "primitive": "core:box"
+        },
+        {
+          "at": [
+            0.22,
+            0.33,
+            -0.401
+          ],
+          "id": "newel_n_w_panel_z",
+          "if": "$carved_newels",
+          "material": "$block_material",
+          "params": {
+            "size": [
+              0.2,
+              0.32,
+              0.02
+            ]
+          },
+          "primitive": "core:box"
+        },
+        {
+          "at": [
+            0.22,
+            0.78,
+            -0.22
+          ],
+          "id": "newel_n_w_collar",
+          "if": "$carved_newels",
+          "material": "$dressed_material",
+          "params": {
+            "bevel": 0.02,
+            "size": [
+              0.44,
+              0.08,
+              0.44
+            ]
+          },
+          "primitive": "core:box"
+        },
+        {
+          "at": [
+            0.22,
+            0.86,
+            -0.22
+          ],
+          "id": "newel_n_w_cap",
+          "if": "$carved_newels",
+          "material": "core:brass_painted",
+          "params": {
+            "height": 0.2,
+            "radius": 0.3,
+            "top_radius": 0.03
+          },
+          "piece": "core:pyramid_cap"
+        },
+        {
+          "at": [
+            0.22,
+            1.05,
+            -0.22
+          ],
+          "id": "newel_n_w_finial",
+          "if": "$carved_newels",
+          "material": "core:brass_painted",
+          "params": {
+            "height": 0.08,
+            "radius": 0.04,
+            "sides": 6
+          },
+          "primitive": "core:cylinder"
+        },
+        {
+          "at": [
+            0.22,
+            0.06,
+            -0.22
+          ],
+          "id": "newel_n_w_block",
+          "if": "$plain_newels",
+          "material": "$block_material",
+          "params": {
+            "size": [
+              0.4,
+              0.62,
+              0.4
+            ]
+          },
+          "primitive": "core:box"
+        },
+        {
+          "at": [
+            0.22,
+            0.68,
+            -0.22
+          ],
+          "id": "newel_n_w_slab",
+          "if": "$plain_newels",
+          "material": "$dressed_material",
+          "params": {
+            "bevel": 0.025,
+            "size": [
+              0.46,
+              0.12,
+              0.46
+            ]
+          },
+          "primitive": "core:box"
+        },
+        {
+          "at": [
+            0.8,
+            "0-$support_depth",
+            0.325
+          ],
+          "id": "abutment_e",
+          "material": "$block_material",
+          "params": {
+            "size": [
+              0.4,
+              "$support_depth-0.2",
+              1.35
+            ]
+          },
+          "primitive": "core:box"
+        },
+        {
+          "at": [
+            0.78,
+            0.06,
+            -0.22
+          ],
+          "id": "newel_n_e_plinth",
+          "if": "$carved_newels",
+          "material": "$block_material",
+          "params": {
+            "bevel": 0.02,
+            "size": [
+              0.44,
+              0.16,
+              0.44
+            ]
+          },
+          "primitive": "core:box"
+        },
+        {
+          "at": [
+            0.78,
+            0.22,
+            -0.22
+          ],
+          "id": "newel_n_e",
+          "if": "$carved_newels",
+          "material": "$dressed_material",
+          "params": {
+            "bevel": 0.025,
+            "size": [
+              0.36,
+              0.56,
+              0.36
+            ]
+          },
+          "primitive": "core:box"
+        },
+        {
+          "at": [
+            0.9610000000000001,
+            0.33,
+            -0.22
+          ],
+          "id": "newel_n_e_panel_x",
+          "if": "$carved_newels",
+          "material": "$block_material",
+          "params": {
+            "size": [
+              0.02,
+              0.32,
+              0.2
+            ]
+          },
+          "primitive": "core:box"
+        },
+        {
+          "at": [
+            0.78,
+            0.33,
+            -0.401
+          ],
+          "id": "newel_n_e_panel_z",
+          "if": "$carved_newels",
+          "material": "$block_material",
+          "params": {
+            "size": [
+              0.2,
+              0.32,
+              0.02
+            ]
+          },
+          "primitive": "core:box"
+        },
+        {
+          "at": [
+            0.78,
+            0.78,
+            -0.22
+          ],
+          "id": "newel_n_e_collar",
+          "if": "$carved_newels",
+          "material": "$dressed_material",
+          "params": {
+            "bevel": 0.02,
+            "size": [
+              0.44,
+              0.08,
+              0.44
+            ]
+          },
+          "primitive": "core:box"
+        },
+        {
+          "at": [
+            0.78,
+            0.86,
+            -0.22
+          ],
+          "id": "newel_n_e_cap",
+          "if": "$carved_newels",
+          "material": "core:brass_painted",
+          "params": {
+            "height": 0.2,
+            "radius": 0.3,
+            "top_radius": 0.03
+          },
+          "piece": "core:pyramid_cap"
+        },
+        {
+          "at": [
+            0.78,
+            1.05,
+            -0.22
+          ],
+          "id": "newel_n_e_finial",
+          "if": "$carved_newels",
+          "material": "core:brass_painted",
+          "params": {
+            "height": 0.08,
+            "radius": 0.04,
+            "sides": 6
+          },
+          "primitive": "core:cylinder"
+        },
+        {
+          "at": [
+            0.78,
+            0.06,
+            -0.22
+          ],
+          "id": "newel_n_e_block",
+          "if": "$plain_newels",
+          "material": "$block_material",
+          "params": {
+            "size": [
+              0.4,
+              0.62,
+              0.4
+            ]
+          },
+          "primitive": "core:box"
+        },
+        {
+          "at": [
+            0.78,
+            0.68,
+            -0.22
+          ],
+          "id": "newel_n_e_slab",
+          "if": "$plain_newels",
+          "material": "$dressed_material",
+          "params": {
+            "bevel": 0.025,
+            "size": [
+              0.46,
+              0.12,
+              0.46
+            ]
+          },
+          "primitive": "core:box"
+        }
+      ],
+      "remove": [
+        "parapet_s",
+        "coping_s",
+        "coping_s_1",
+        "string_s"
+      ],
+      "set": {
+        "deck.at.3": 0.325,
+        "deck.params.size.3": 1.35
+      }
+    },
+    "middle": {},
+    "middle_n": {
+      "remove": [
+        "parapet_n",
+        "coping_n",
+        "coping_n_1",
+        "string_n"
+      ],
+      "set": {
+        "deck.at.3": 0.675,
+        "deck.params.size.3": 1.35
+      }
+    },
+    "middle_ns": {
+      "remove": [
+        "parapet_n",
+        "coping_n",
+        "coping_n_1",
+        "string_n",
+        "parapet_s",
+        "coping_s",
+        "coping_s_1",
+        "string_s"
+      ],
+      "set": {
+        "deck.at.3": 0.5,
+        "deck.params.size.3": 1.0
+      }
+    },
+    "middle_s": {
+      "remove": [
+        "parapet_s",
+        "coping_s",
+        "coping_s_1",
+        "string_s"
+      ],
+      "set": {
+        "deck.at.3": 0.325,
+        "deck.params.size.3": 1.35
+      }
+    }
+  },
+  "version": 1
+}

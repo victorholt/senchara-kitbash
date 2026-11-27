@@ -1,0 +1,21 @@
+{
+  "category": "Fences",
+  "format": "kit",
+  "id": "core:wood_fence",
+  "outputs": {
+    "corner": "assets/kit/wood_fence_corner.glb",
+    "cross": "assets/kit/wood_fence_cross.glb",
+    "end": "assets/kit/wood_fence_end.glb",
+    "gate": "assets/kit/wood_fence_gate.glb",
+    "straight": "assets/kit/wood_fence_straight.glb",
+    "t": "assets/kit/wood_fence_t.glb"
+  },
+  "params": {
+    "hardware": "core:dark_iron",
+    "leaf": "core:oak_boards",
+    "post": "core:oak_painted",
+    "rail": "core:oak_painted"
+  },
+  "template": "core:fence",
+  "version": 1
+}

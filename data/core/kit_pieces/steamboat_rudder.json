@@ -1,0 +1,104 @@
+{
+  "category": "Vehicles",
+  "format": "kit_piece",
+  "id": "core:steamboat_rudder",
+  "label": "Steamboat: Rudder (B09)",
+  "parts": [
+    {
+      "at": [
+        0,
+        0,
+        0
+      ],
+      "id": "post",
+      "material": "core:warm_iron",
+      "params": {
+        "height": 1.5,
+        "radius": 0.07,
+        "sides": 6
+      },
+      "primitive": "core:cylinder"
+    },
+    {
+      "at": [
+        -0.38,
+        0,
+        0
+      ],
+      "id": "blade",
+      "material": "core:warm_iron",
+      "params": {
+        "bevel": 0.03,
+        "size": [
+          0.7,
+          1.0,
+          0.08
+        ]
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        -0.02,
+        0.25,
+        0
+      ],
+      "id": "pintle_1",
+      "material": "core:brass_painted",
+      "params": {
+        "size": [
+          0.14,
+          0.1,
+          0.14
+        ]
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        -0.02,
+        0.85,
+        0
+      ],
+      "id": "pintle_2",
+      "material": "core:brass_painted",
+      "params": {
+        "size": [
+          0.14,
+          0.1,
+          0.14
+        ]
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        -0.06,
+        1.35,
+        0
+      ],
+      "id": "strap",
+      "material": "core:warm_iron",
+      "params": {
+        "size": [
+          0.3,
+          0.14,
+          0.2
+        ]
+      },
+      "primitive": "core:box"
+    }
+  ],
+  "sockets": [
+    {
+      "at": [
+        0,
+        0,
+        0
+      ],
+      "facing": "+x",
+      "id": "mount"
+    }
+  ],
+  "version": 1
+}

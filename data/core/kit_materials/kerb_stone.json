@@ -1,0 +1,11 @@
+{ "format": "kit_material", "version": 1, "id": "core:kerb_stone", "texel_density": 256, "roughness": 0.92,
+  "recipe": {
+    "nodes": {
+      "tone":  { "node": "core:cells", "params": { "scale": [4, 4], "jitter": 1, "output": "cell", "seed": 211 } },
+      "stone": { "node": "core:color_ramp", "input": "tone", "params": { "stops": ["#8f8676", "#a09684", "#ada391", "#b9af9c"] } },
+      "grit":  { "node": "core:noise", "params": { "scale": [10, 10], "octaves": 4, "persistence": 0.6, "seed": 212 } },
+      "speck": { "node": "core:color_ramp", "input": "grit", "params": { "stops": ["#c4beb3", "#e8e3da", "#ffffff"] } },
+      "out":   { "node": "core:blend", "inputs": ["stone", "speck"], "params": { "mode": "multiply", "amount": 1 } }
+    },
+    "output": { "albedo": "out" } },
+  "outputs": { "albedo": "assets/kit_materials/kerb_stone.png" } }

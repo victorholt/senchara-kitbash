@@ -1,0 +1,11 @@
+{ "format": "kit_material", "version": 1, "id": "core:field_stone", "texel_density": 256, "roughness": 0.92,
+  "recipe": {
+    "nodes": {
+      "mottle": { "node": "core:noise", "params": { "scale": [4, 4], "octaves": 4, "persistence": 0.55, "seed": 341 } },
+      "tone":   { "node": "core:color_ramp", "input": "mottle", "params": { "stops": ["#776d64", "#91867c", "#aa9f94"] } },
+      "chips":  { "node": "core:cells", "params": { "scale": [5, 5], "jitter": 1, "output": "edge", "width": 0.02, "seed": 342 } },
+      "chip_tone": { "node": "core:color_ramp", "input": "chips", "params": { "stops": ["#8a8078", "#ffffff", "#ffffff"] } },
+      "out":    { "node": "core:blend", "inputs": ["tone", "chip_tone"], "params": { "mode": "multiply", "amount": 0.6 } }
+    },
+    "output": { "albedo": "out" } },
+  "outputs": { "albedo": "assets/kit_materials/field_stone.png" } }

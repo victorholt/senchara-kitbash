@@ -1,0 +1,12 @@
+{ "format": "kit_material", "version": 1, "id": "core:stone_tile", "texel_density": 512, "roughness": 0.88,
+  "recipe": {
+    "nodes": {
+      "tiles":  { "node": "core:planks", "params": { "rows": 2, "segments": 2, "gap": 0.035, "stagger": 0, "variation": 0.12, "seed": 111 } },
+      "worn":   { "node": "core:edge_wear", "input": "tiles", "params": { "width": 3, "amount": 0.25 } },
+      "stone":  { "node": "core:color_ramp", "input": "worn", "params": { "stops": ["#7d7a74", "#aeaba3", "#c3c0b8", "#d0cdc5"] } },
+      "grit":   { "node": "core:noise", "params": { "scale": [8, 8], "octaves": 4, "persistence": 0.6, "seed": 112 } },
+      "speck":  { "node": "core:color_ramp", "input": "grit", "params": { "stops": ["#d4d1ca", "#f3f1ec", "#ffffff"] } },
+      "out":    { "node": "core:blend", "inputs": ["stone", "speck"], "params": { "mode": "multiply", "amount": 1 } }
+    },
+    "output": { "albedo": "out" } },
+  "outputs": { "albedo": "assets/kit_materials/stone_tile.png" } }

@@ -1,0 +1,19 @@
+{
+  "category": "Camp",
+  "format": "kit",
+  "id": "core:palisade_stakes",
+  "outputs": {
+    "corner": "assets/kit/palisade_stakes_corner.glb",
+    "cross": "assets/kit/palisade_stakes_cross.glb",
+    "end": "assets/kit/palisade_stakes_end.glb",
+    "gate": "assets/kit/palisade_stakes_gate.glb",
+    "straight": "assets/kit/palisade_stakes_straight.glb",
+    "t": "assets/kit/palisade_stakes_t.glb"
+  },
+  "params": {
+    "radius": 0.105,
+    "stake": "core:oak_dark_painted"
+  },
+  "template": "core:palisade",
+  "version": 1
+}

@@ -1,0 +1,8 @@
+{ "format": "kit_material", "version": 1, "id": "core:oak_beam", "texel_density": 256, "roughness": 0.9,
+  "recipe": {
+    "nodes": {
+      "grain": { "node": "core:noise", "params": { "scale": [3, 18], "octaves": 4, "persistence": 0.5, "seed": 11 } },
+      "out":   { "node": "core:color_ramp", "input": "grain", "params": { "stops": ["#3f2a19", "#5b3d25", "#6e4b2e"] } }
+    },
+    "output": { "albedo": "out" } },
+  "outputs": { "albedo": "assets/kit_materials/oak_beam.png" } }

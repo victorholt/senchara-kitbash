@@ -1,0 +1,8 @@
+{ "format": "kit_material", "version": 1, "id": "core:rubber", "texel_density": 256, "roughness": 0.9,
+  "recipe": {
+    "nodes": {
+      "tread":  { "node": "core:noise", "params": { "scale": [4, 12], "octaves": 3, "persistence": 0.5, "seed": 95 } },
+      "colour": { "node": "core:color_ramp", "input": "tread", "params": { "stops": ["#141416", "#1e1f22", "#2a2b2f"] } }
+    },
+    "output": { "albedo": "colour" } },
+  "outputs": { "albedo": "assets/kit_materials/rubber.png" } }

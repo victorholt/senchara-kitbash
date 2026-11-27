@@ -1,0 +1,2 @@
+{ "format": "kit_material", "version": 1, "id": "core:flowstone", "texel_density": 480, "roughness": 0.75,
+  "image": "assets/kit_materials/flowstone.png" }

@@ -1,0 +1,12 @@
+{ "format": "kit_material", "version": 1, "id": "core:cream_panel", "texel_density": 256, "roughness": 0.55,
+  "recipe": {
+    "nodes": {
+      "panels": { "node": "core:planks", "params": { "rows": 3, "segments": 2, "gap": 0.025, "stagger": 0, "variation": 0.12, "seed": 91 } },
+      "seams":  { "node": "core:edge_wear", "input": "panels", "params": { "width": 3, "amount": 0.25 } },
+      "paint":  { "node": "core:color_ramp", "input": "seams", "params": { "stops": ["#a08a6a", "#d8c098", "#e3cda5", "#ecdab6"] } },
+      "grain":  { "node": "core:noise", "params": { "scale": [6, 6], "octaves": 3, "persistence": 0.45, "seed": 92 } },
+      "tone":   { "node": "core:color_ramp", "input": "grain", "params": { "stops": ["#e9e1d2", "#f8f4ec", "#ffffff"] } },
+      "out":    { "node": "core:blend", "inputs": ["paint", "tone"], "params": { "mode": "multiply", "amount": 1 } }
+    },
+    "output": { "albedo": "out" } },
+  "outputs": { "albedo": "assets/kit_materials/cream_panel.png" } }

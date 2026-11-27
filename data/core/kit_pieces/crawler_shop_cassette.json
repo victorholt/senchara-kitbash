@@ -1,0 +1,349 @@
+{
+  "category": "Vehicles",
+  "format": "kit_piece",
+  "id": "core:crawler_shop_cassette",
+  "label": "Crawler: Shop Cassette (C08; drawers on +Z, swaps with C07)",
+  "params": {
+    "height": {
+      "default": 1.4,
+      "doc": "cassette height (m)",
+      "max": 3,
+      "min": 0.6,
+      "type": "number"
+    },
+    "length": {
+      "default": 2.4,
+      "doc": "cassette length along +X (m)",
+      "max": 6,
+      "min": 0.5,
+      "type": "number"
+    },
+    "width": {
+      "default": 1.9,
+      "doc": "cassette width (m)",
+      "max": 3,
+      "min": 0.8,
+      "type": "number"
+    }
+  },
+  "parts": [
+    {
+      "at": [
+        "$length*0.5",
+        0,
+        0
+      ],
+      "id": "body",
+      "material": "core:cream_panel",
+      "params": {
+        "bevel": 0.05,
+        "size": [
+          "$length",
+          "$height",
+          "$width"
+        ]
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        "$length*0.5",
+        "$height",
+        0
+      ],
+      "id": "roof",
+      "material": "core:warm_iron",
+      "params": {
+        "bevel": 0.02,
+        "size": [
+          "$length+0.08",
+          0.1,
+          "$width+0.08"
+        ]
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        "$length*0.5",
+        0,
+        0
+      ],
+      "id": "base_band",
+      "material": "core:warm_iron",
+      "params": {
+        "size": [
+          "$length+0.04",
+          0.08,
+          "$width+0.04"
+        ]
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        "$length*0.17",
+        "$height*0.12",
+        "$width*0.5+0.01"
+      ],
+      "id": "drawer_0_0",
+      "material": "core:painted_oak",
+      "params": {
+        "bevel": 0.01,
+        "size": [
+          "$length*0.3",
+          "$height*0.28",
+          0.04
+        ]
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        "$length*0.5",
+        "$height*0.12",
+        "$width*0.5+0.01"
+      ],
+      "id": "drawer_0_1",
+      "material": "core:painted_oak",
+      "params": {
+        "bevel": 0.01,
+        "size": [
+          "$length*0.3",
+          "$height*0.28",
+          0.04
+        ]
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        "$length*0.83",
+        "$height*0.12",
+        "$width*0.5+0.01"
+      ],
+      "id": "drawer_0_2",
+      "material": "core:painted_oak",
+      "params": {
+        "bevel": 0.01,
+        "size": [
+          "$length*0.3",
+          "$height*0.28",
+          0.04
+        ]
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        "$length*0.17",
+        "$height*0.42",
+        "$width*0.5+0.01"
+      ],
+      "id": "drawer_1_0",
+      "material": "core:painted_oak",
+      "params": {
+        "bevel": 0.01,
+        "size": [
+          "$length*0.3",
+          "$height*0.28",
+          0.04
+        ]
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        "$length*0.5",
+        "$height*0.42",
+        "$width*0.5+0.01"
+      ],
+      "id": "drawer_1_1",
+      "material": "core:painted_oak",
+      "params": {
+        "bevel": 0.01,
+        "size": [
+          "$length*0.3",
+          "$height*0.28",
+          0.04
+        ]
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        "$length*0.83",
+        "$height*0.42",
+        "$width*0.5+0.01"
+      ],
+      "id": "drawer_1_2",
+      "material": "core:painted_oak",
+      "params": {
+        "bevel": 0.01,
+        "size": [
+          "$length*0.3",
+          "$height*0.28",
+          0.04
+        ]
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        "$length*0.17",
+        "$height*0.24",
+        "$width*0.5+0.04"
+      ],
+      "id": "handle_0_0",
+      "material": "core:brass_painted",
+      "params": {
+        "size": [
+          0.18,
+          0.04,
+          0.04
+        ]
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        "$length*0.5",
+        "$height*0.24",
+        "$width*0.5+0.04"
+      ],
+      "id": "handle_0_1",
+      "material": "core:brass_painted",
+      "params": {
+        "size": [
+          0.18,
+          0.04,
+          0.04
+        ]
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        "$length*0.83",
+        "$height*0.24",
+        "$width*0.5+0.04"
+      ],
+      "id": "handle_0_2",
+      "material": "core:brass_painted",
+      "params": {
+        "size": [
+          0.18,
+          0.04,
+          0.04
+        ]
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        "$length*0.17",
+        "$height*0.54",
+        "$width*0.5+0.04"
+      ],
+      "id": "handle_1_0",
+      "material": "core:brass_painted",
+      "params": {
+        "size": [
+          0.18,
+          0.04,
+          0.04
+        ]
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        "$length*0.5",
+        "$height*0.54",
+        "$width*0.5+0.04"
+      ],
+      "id": "handle_1_1",
+      "material": "core:brass_painted",
+      "params": {
+        "size": [
+          0.18,
+          0.04,
+          0.04
+        ]
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        "$length*0.83",
+        "$height*0.54",
+        "$width*0.5+0.04"
+      ],
+      "id": "handle_1_2",
+      "material": "core:brass_painted",
+      "params": {
+        "size": [
+          0.18,
+          0.04,
+          0.04
+        ]
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        "$length*0.5",
+        "$height*0.7",
+        "-$width*0.5-0.01"
+      ],
+      "id": "sign",
+      "material": "core:brass_painted",
+      "params": {
+        "size": [
+          "$length*0.45",
+          0.24,
+          0.03
+        ]
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        "$length*0.5",
+        "$height*0.35",
+        "-$width*0.5-0.01"
+      ],
+      "id": "display",
+      "material": "core:crystal",
+      "params": {
+        "size": [
+          "$length*0.3",
+          0.2,
+          0.04
+        ]
+      },
+      "primitive": "core:box"
+    }
+  ],
+  "sockets": [
+    {
+      "at": [
+        "$length*0.5",
+        0,
+        0
+      ],
+      "facing": "-y",
+      "id": "base"
+    },
+    {
+      "at": [
+        "$length*0.5",
+        "$height",
+        "$width*0.5+0.03"
+      ],
+      "facing": "+z",
+      "id": "awning"
+    }
+  ],
+  "version": 1
+}

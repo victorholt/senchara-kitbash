@@ -1,0 +1,8 @@
+{ "format": "kit_material", "version": 1, "id": "core:rope", "texel_density": 256, "roughness": 0.95,
+  "recipe": {
+    "nodes": {
+      "twist": { "node": "core:noise", "params": { "scale": [28, 4], "octaves": 3, "persistence": 0.5, "seed": 41 } },
+      "fibre": { "node": "core:color_ramp", "input": "twist", "params": { "stops": ["#7a6440", "#a68a5a", "#c9ae7c"] } }
+    },
+    "output": { "albedo": "fibre" } },
+  "outputs": { "albedo": "assets/kit_materials/rope.png" } }

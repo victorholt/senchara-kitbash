@@ -1,0 +1,8 @@
+{
+  "format": "kit_material",
+  "id": "core:mossy_ashlar",
+  "image": "assets/kit_materials/mossy_ashlar.png",
+  "roughness": 0.9,
+  "texel_density": 256,
+  "version": 1
+}

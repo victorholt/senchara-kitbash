@@ -1,0 +1,1594 @@
+{
+  "category": "Props",
+  "format": "kit",
+  "id": "core:sculpture",
+  "outputs": {
+    "base": "assets/kit/sculpture.glb"
+  },
+  "parts": [
+    {
+      "at": [
+        1.0,
+        0,
+        1.0
+      ],
+      "id": "plinth_core",
+      "material": "core:stone_painted",
+      "params": {
+        "height": 0.4,
+        "radius": 0.72,
+        "sides": 16,
+        "smooth": true
+      },
+      "primitive": "core:cylinder"
+    },
+    {
+      "at": [
+        1.82,
+        0.008,
+        1.0
+      ],
+      "id": "plinth_0_0",
+      "material": "core:stone_painted",
+      "params": {
+        "bevel": 0.03,
+        "size": [
+          0.357,
+          0.22,
+          0.26
+        ],
+        "smooth": true,
+        "wobble": 0.008
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        90.0,
+        0
+      ]
+    },
+    {
+      "at": [
+        1.95,
+        0.06,
+        1.0
+      ],
+      "id": "inlay_0_0",
+      "material": "core:brass_painted",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.2142,
+          0.08,
+          0.014
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        90.0,
+        0
+      ]
+    },
+    {
+      "at": [
+        1.7388,
+        0.008,
+        1.3558
+      ],
+      "id": "plinth_0_1",
+      "material": "core:stone_painted",
+      "params": {
+        "bevel": 0.03,
+        "size": [
+          0.357,
+          0.22,
+          0.26
+        ],
+        "smooth": true,
+        "wobble": 0.008
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        64.286,
+        0
+      ]
+    },
+    {
+      "at": [
+        1.5113,
+        0.008,
+        1.6411
+      ],
+      "id": "plinth_0_2",
+      "material": "core:stone_painted",
+      "params": {
+        "bevel": 0.03,
+        "size": [
+          0.357,
+          0.22,
+          0.26
+        ],
+        "smooth": true,
+        "wobble": 0.008
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        38.571,
+        0
+      ]
+    },
+    {
+      "at": [
+        1.5923,
+        0.06,
+        1.7427
+      ],
+      "id": "inlay_0_2",
+      "material": "core:brass_painted",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.2142,
+          0.08,
+          0.014
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        38.571,
+        0
+      ]
+    },
+    {
+      "at": [
+        1.1825,
+        0.008,
+        1.7994
+      ],
+      "id": "plinth_0_3",
+      "material": "core:stone_painted",
+      "params": {
+        "bevel": 0.03,
+        "size": [
+          0.357,
+          0.22,
+          0.26
+        ],
+        "smooth": true,
+        "wobble": 0.008
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        12.857,
+        0
+      ]
+    },
+    {
+      "at": [
+        0.8175,
+        0.008,
+        1.7994
+      ],
+      "id": "plinth_0_4",
+      "material": "core:stone_painted",
+      "params": {
+        "bevel": 0.03,
+        "size": [
+          0.357,
+          0.22,
+          0.26
+        ],
+        "smooth": true,
+        "wobble": 0.008
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        -12.857,
+        0
+      ]
+    },
+    {
+      "at": [
+        0.7886,
+        0.06,
+        1.9262
+      ],
+      "id": "inlay_0_4",
+      "material": "core:brass_painted",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.2142,
+          0.08,
+          0.014
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        -12.857,
+        0
+      ]
+    },
+    {
+      "at": [
+        0.4887,
+        0.008,
+        1.6411
+      ],
+      "id": "plinth_0_5",
+      "material": "core:stone_painted",
+      "params": {
+        "bevel": 0.03,
+        "size": [
+          0.357,
+          0.22,
+          0.26
+        ],
+        "smooth": true,
+        "wobble": 0.008
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        -38.571,
+        0
+      ]
+    },
+    {
+      "at": [
+        0.2612,
+        0.008,
+        1.3558
+      ],
+      "id": "plinth_0_6",
+      "material": "core:stone_painted",
+      "params": {
+        "bevel": 0.03,
+        "size": [
+          0.357,
+          0.22,
+          0.26
+        ],
+        "smooth": true,
+        "wobble": 0.008
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        -64.286,
+        0
+      ]
+    },
+    {
+      "at": [
+        0.1441,
+        0.06,
+        1.4122
+      ],
+      "id": "inlay_0_6",
+      "material": "core:brass_painted",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.2142,
+          0.08,
+          0.014
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        -64.286,
+        0
+      ]
+    },
+    {
+      "at": [
+        0.18,
+        0.008,
+        1.0
+      ],
+      "id": "plinth_0_7",
+      "material": "core:stone_painted",
+      "params": {
+        "bevel": 0.03,
+        "size": [
+          0.357,
+          0.22,
+          0.26
+        ],
+        "smooth": true,
+        "wobble": 0.008
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        -90.0,
+        0
+      ]
+    },
+    {
+      "at": [
+        0.2612,
+        0.008,
+        0.6442
+      ],
+      "id": "plinth_0_8",
+      "material": "core:stone_painted",
+      "params": {
+        "bevel": 0.03,
+        "size": [
+          0.357,
+          0.22,
+          0.26
+        ],
+        "smooth": true,
+        "wobble": 0.008
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        -115.714,
+        0
+      ]
+    },
+    {
+      "at": [
+        0.1441,
+        0.06,
+        0.5878
+      ],
+      "id": "inlay_0_8",
+      "material": "core:brass_painted",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.2142,
+          0.08,
+          0.014
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        -115.714,
+        0
+      ]
+    },
+    {
+      "at": [
+        0.4887,
+        0.008,
+        0.3589
+      ],
+      "id": "plinth_0_9",
+      "material": "core:stone_painted",
+      "params": {
+        "bevel": 0.03,
+        "size": [
+          0.357,
+          0.22,
+          0.26
+        ],
+        "smooth": true,
+        "wobble": 0.008
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        -141.429,
+        0
+      ]
+    },
+    {
+      "at": [
+        0.8175,
+        0.008,
+        0.2006
+      ],
+      "id": "plinth_0_10",
+      "material": "core:stone_painted",
+      "params": {
+        "bevel": 0.03,
+        "size": [
+          0.357,
+          0.22,
+          0.26
+        ],
+        "smooth": true,
+        "wobble": 0.008
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        -167.143,
+        0
+      ]
+    },
+    {
+      "at": [
+        0.7886,
+        0.06,
+        0.0738
+      ],
+      "id": "inlay_0_10",
+      "material": "core:brass_painted",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.2142,
+          0.08,
+          0.014
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        -167.143,
+        0
+      ]
+    },
+    {
+      "at": [
+        1.1825,
+        0.008,
+        0.2006
+      ],
+      "id": "plinth_0_11",
+      "material": "core:stone_painted",
+      "params": {
+        "bevel": 0.03,
+        "size": [
+          0.357,
+          0.22,
+          0.26
+        ],
+        "smooth": true,
+        "wobble": 0.008
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        -192.857,
+        0
+      ]
+    },
+    {
+      "at": [
+        1.5113,
+        0.008,
+        0.3589
+      ],
+      "id": "plinth_0_12",
+      "material": "core:stone_painted",
+      "params": {
+        "bevel": 0.03,
+        "size": [
+          0.357,
+          0.22,
+          0.26
+        ],
+        "smooth": true,
+        "wobble": 0.008
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        -218.571,
+        0
+      ]
+    },
+    {
+      "at": [
+        1.5923,
+        0.06,
+        0.2573
+      ],
+      "id": "inlay_0_12",
+      "material": "core:brass_painted",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.2142,
+          0.08,
+          0.014
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        -218.571,
+        0
+      ]
+    },
+    {
+      "at": [
+        1.7388,
+        0.008,
+        0.6442
+      ],
+      "id": "plinth_0_13",
+      "material": "core:stone_painted",
+      "params": {
+        "bevel": 0.03,
+        "size": [
+          0.357,
+          0.22,
+          0.26
+        ],
+        "smooth": true,
+        "wobble": 0.008
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        -244.286,
+        0
+      ]
+    },
+    {
+      "at": [
+        1.5796,
+        0.22,
+        1.1553
+      ],
+      "id": "plinth_1_0",
+      "material": "core:stone_painted",
+      "params": {
+        "bevel": 0.03,
+        "size": [
+          0.3047,
+          0.2,
+          0.26
+        ],
+        "smooth": true,
+        "wobble": 0.008
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        75.0,
+        0
+      ]
+    },
+    {
+      "at": [
+        1.4243,
+        0.22,
+        1.4243
+      ],
+      "id": "plinth_1_1",
+      "material": "core:stone_painted",
+      "params": {
+        "bevel": 0.03,
+        "size": [
+          0.3047,
+          0.2,
+          0.26
+        ],
+        "smooth": true,
+        "wobble": 0.008
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        45.0,
+        0
+      ]
+    },
+    {
+      "at": [
+        1.5162,
+        0.28,
+        1.5162
+      ],
+      "id": "inlay_1_1",
+      "material": "core:brass_painted",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.1828,
+          0.08,
+          0.014
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        45.0,
+        0
+      ]
+    },
+    {
+      "at": [
+        1.1553,
+        0.22,
+        1.5796
+      ],
+      "id": "plinth_1_2",
+      "material": "core:stone_painted",
+      "params": {
+        "bevel": 0.03,
+        "size": [
+          0.3047,
+          0.2,
+          0.26
+        ],
+        "smooth": true,
+        "wobble": 0.008
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        15.0,
+        0
+      ]
+    },
+    {
+      "at": [
+        0.8447,
+        0.22,
+        1.5796
+      ],
+      "id": "plinth_1_3",
+      "material": "core:stone_painted",
+      "params": {
+        "bevel": 0.03,
+        "size": [
+          0.3047,
+          0.2,
+          0.26
+        ],
+        "smooth": true,
+        "wobble": 0.008
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        -15.0,
+        0
+      ]
+    },
+    {
+      "at": [
+        0.8111,
+        0.28,
+        1.7051
+      ],
+      "id": "inlay_1_3",
+      "material": "core:brass_painted",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.1828,
+          0.08,
+          0.014
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        -15.0,
+        0
+      ]
+    },
+    {
+      "at": [
+        0.5757,
+        0.22,
+        1.4243
+      ],
+      "id": "plinth_1_4",
+      "material": "core:stone_painted",
+      "params": {
+        "bevel": 0.03,
+        "size": [
+          0.3047,
+          0.2,
+          0.26
+        ],
+        "smooth": true,
+        "wobble": 0.008
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        -45.0,
+        0
+      ]
+    },
+    {
+      "at": [
+        0.4204,
+        0.22,
+        1.1553
+      ],
+      "id": "plinth_1_5",
+      "material": "core:stone_painted",
+      "params": {
+        "bevel": 0.03,
+        "size": [
+          0.3047,
+          0.2,
+          0.26
+        ],
+        "smooth": true,
+        "wobble": 0.008
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        -75.0,
+        0
+      ]
+    },
+    {
+      "at": [
+        0.2949,
+        0.28,
+        1.1889
+      ],
+      "id": "inlay_1_5",
+      "material": "core:brass_painted",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.1828,
+          0.08,
+          0.014
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        -75.0,
+        0
+      ]
+    },
+    {
+      "at": [
+        0.4204,
+        0.22,
+        0.8447
+      ],
+      "id": "plinth_1_6",
+      "material": "core:stone_painted",
+      "params": {
+        "bevel": 0.03,
+        "size": [
+          0.3047,
+          0.2,
+          0.26
+        ],
+        "smooth": true,
+        "wobble": 0.008
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        -105.0,
+        0
+      ]
+    },
+    {
+      "at": [
+        0.5757,
+        0.22,
+        0.5757
+      ],
+      "id": "plinth_1_7",
+      "material": "core:stone_painted",
+      "params": {
+        "bevel": 0.03,
+        "size": [
+          0.3047,
+          0.2,
+          0.26
+        ],
+        "smooth": true,
+        "wobble": 0.008
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        -135.0,
+        0
+      ]
+    },
+    {
+      "at": [
+        0.4838,
+        0.28,
+        0.4838
+      ],
+      "id": "inlay_1_7",
+      "material": "core:brass_painted",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.1828,
+          0.08,
+          0.014
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        -135.0,
+        0
+      ]
+    },
+    {
+      "at": [
+        0.8447,
+        0.22,
+        0.4204
+      ],
+      "id": "plinth_1_8",
+      "material": "core:stone_painted",
+      "params": {
+        "bevel": 0.03,
+        "size": [
+          0.3047,
+          0.2,
+          0.26
+        ],
+        "smooth": true,
+        "wobble": 0.008
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        -165.0,
+        0
+      ]
+    },
+    {
+      "at": [
+        1.1553,
+        0.22,
+        0.4204
+      ],
+      "id": "plinth_1_9",
+      "material": "core:stone_painted",
+      "params": {
+        "bevel": 0.03,
+        "size": [
+          0.3047,
+          0.2,
+          0.26
+        ],
+        "smooth": true,
+        "wobble": 0.008
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        -195.0,
+        0
+      ]
+    },
+    {
+      "at": [
+        1.1889,
+        0.28,
+        0.2949
+      ],
+      "id": "inlay_1_9",
+      "material": "core:brass_painted",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.1828,
+          0.08,
+          0.014
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        -195.0,
+        0
+      ]
+    },
+    {
+      "at": [
+        1.4243,
+        0.22,
+        0.5757
+      ],
+      "id": "plinth_1_10",
+      "material": "core:stone_painted",
+      "params": {
+        "bevel": 0.03,
+        "size": [
+          0.3047,
+          0.2,
+          0.26
+        ],
+        "smooth": true,
+        "wobble": 0.008
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        -225.0,
+        0
+      ]
+    },
+    {
+      "at": [
+        1.5796,
+        0.22,
+        0.8447
+      ],
+      "id": "plinth_1_11",
+      "material": "core:stone_painted",
+      "params": {
+        "bevel": 0.03,
+        "size": [
+          0.3047,
+          0.2,
+          0.26
+        ],
+        "smooth": true,
+        "wobble": 0.008
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        -255.0,
+        0
+      ]
+    },
+    {
+      "at": [
+        1.7051,
+        0.28,
+        0.8111
+      ],
+      "id": "inlay_1_11",
+      "material": "core:brass_painted",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.1828,
+          0.08,
+          0.014
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        -255.0,
+        0
+      ]
+    },
+    {
+      "at": [
+        1.0,
+        0.42,
+        0.83
+      ],
+      "id": "robe_pool",
+      "material": "core:stone_painted",
+      "params": {
+        "profile": [
+          [
+            0.5,
+            0
+          ],
+          [
+            0.52,
+            0.08
+          ],
+          [
+            0.47,
+            0.22
+          ],
+          [
+            0.37,
+            0.36
+          ],
+          [
+            0.28,
+            0.44
+          ]
+        ],
+        "sides": 14,
+        "smooth": true,
+        "squash": 0.9
+      },
+      "primitive": "core:lathe"
+    },
+    {
+      "at": [
+        0.85,
+        0.57,
+        0.87
+      ],
+      "id": "thigh_0",
+      "material": "core:stone_painted",
+      "params": {
+        "profile": [
+          [
+            0.0,
+            0
+          ],
+          [
+            0.1,
+            0.03
+          ],
+          [
+            0.15,
+            0.12
+          ],
+          [
+            0.15,
+            0.42
+          ],
+          [
+            0.11,
+            0.51
+          ],
+          [
+            0.0,
+            0.55
+          ]
+        ],
+        "sides": 10,
+        "smooth": true
+      },
+      "primitive": "core:lathe",
+      "rot": [
+        90,
+        0,
+        0
+      ]
+    },
+    {
+      "at": [
+        0.6,
+        0.42,
+        0.85
+      ],
+      "id": "fold_0",
+      "material": "core:stone_painted",
+      "params": {
+        "bevel": 0.04,
+        "size": [
+          0.1,
+          0.32,
+          0.3
+        ],
+        "smooth": true
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        -15,
+        10
+      ]
+    },
+    {
+      "at": [
+        1.15,
+        0.57,
+        0.87
+      ],
+      "id": "thigh_1",
+      "material": "core:stone_painted",
+      "params": {
+        "profile": [
+          [
+            0.0,
+            0
+          ],
+          [
+            0.1,
+            0.03
+          ],
+          [
+            0.15,
+            0.12
+          ],
+          [
+            0.15,
+            0.42
+          ],
+          [
+            0.11,
+            0.51
+          ],
+          [
+            0.0,
+            0.55
+          ]
+        ],
+        "sides": 10,
+        "smooth": true
+      },
+      "primitive": "core:lathe",
+      "rot": [
+        90,
+        0,
+        0
+      ]
+    },
+    {
+      "at": [
+        1.4,
+        0.42,
+        0.85
+      ],
+      "id": "fold_1",
+      "material": "core:stone_painted",
+      "params": {
+        "bevel": 0.04,
+        "size": [
+          0.1,
+          0.32,
+          0.3
+        ],
+        "smooth": true
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        15,
+        -10
+      ]
+    },
+    {
+      "at": [
+        1.0,
+        0.78,
+        0.87
+      ],
+      "id": "torso",
+      "material": "core:stone_painted",
+      "params": {
+        "profile": [
+          [
+            0.32,
+            0
+          ],
+          [
+            0.3,
+            0.15
+          ],
+          [
+            0.26,
+            0.32
+          ],
+          [
+            0.2,
+            0.44
+          ]
+        ],
+        "sides": 12,
+        "smooth": true,
+        "squash": 0.72
+      },
+      "primitive": "core:lathe",
+      "rot": [
+        6,
+        0,
+        0
+      ]
+    },
+    {
+      "at": [
+        1.0,
+        0.88,
+        0.88
+      ],
+      "id": "belt",
+      "material": "core:brass_painted",
+      "params": {
+        "profile": [
+          [
+            0.31,
+            0
+          ],
+          [
+            0.31,
+            0.06
+          ]
+        ],
+        "sides": 12,
+        "smooth": true,
+        "squash": 0.74
+      },
+      "primitive": "core:lathe",
+      "rot": [
+        6,
+        0,
+        0
+      ]
+    },
+    {
+      "at": [
+        1.0,
+        0.875,
+        1.1
+      ],
+      "id": "buckle",
+      "material": "core:brass_painted",
+      "params": {
+        "bevel": 0.01,
+        "size": [
+          0.09,
+          0.08,
+          0.03
+        ],
+        "smooth": true
+      },
+      "primitive": "core:box",
+      "rot": [
+        6,
+        0,
+        0
+      ]
+    },
+    {
+      "at": [
+        0.93,
+        0.92,
+        1.07
+      ],
+      "id": "hem_0",
+      "material": "core:brass_painted",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.04,
+          0.3,
+          0.03
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        6,
+        0,
+        -6
+      ]
+    },
+    {
+      "at": [
+        1.07,
+        0.92,
+        1.07
+      ],
+      "id": "hem_1",
+      "material": "core:brass_painted",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.04,
+          0.3,
+          0.03
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        6,
+        0,
+        6
+      ]
+    },
+    {
+      "at": [
+        1.0,
+        1.14,
+        0.89
+      ],
+      "id": "shoulders",
+      "material": "core:stone_painted",
+      "params": {
+        "bevel": 0.085,
+        "size": [
+          0.64,
+          0.18,
+          0.36
+        ],
+        "smooth": true,
+        "wobble": 0.006
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        1.0,
+        1.22,
+        0.88
+      ],
+      "id": "hood",
+      "material": "core:stone_painted",
+      "params": {
+        "profile": [
+          [
+            0.28,
+            0
+          ],
+          [
+            0.31,
+            0.08
+          ],
+          [
+            0.3,
+            0.2
+          ],
+          [
+            0.23,
+            0.32
+          ],
+          [
+            0.1,
+            0.42
+          ],
+          [
+            0.0,
+            0.45
+          ]
+        ],
+        "sides": 12,
+        "smooth": true,
+        "squash": 0.9
+      },
+      "primitive": "core:lathe",
+      "rot": [
+        16,
+        0,
+        0
+      ]
+    },
+    {
+      "at": [
+        1.0,
+        1.25,
+        1.14
+      ],
+      "id": "face",
+      "material": "core:tunnel_dark",
+      "params": {
+        "bevel": 0.03,
+        "size": [
+          0.22,
+          0.24,
+          0.07
+        ],
+        "smooth": true
+      },
+      "primitive": "core:box",
+      "rot": [
+        16,
+        0,
+        0
+      ]
+    },
+    {
+      "at": [
+        0.7,
+        1.22,
+        0.91
+      ],
+      "id": "sleeve_0",
+      "material": "core:stone_painted",
+      "params": {
+        "bevel": 0.06,
+        "size": [
+          0.17,
+          0.2891,
+          0.18
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        146.105,
+        7.125,
+        0
+      ]
+    },
+    {
+      "at": [
+        0.72,
+        0.98,
+        1.07
+      ],
+      "id": "forearm_0",
+      "material": "core:stone_painted",
+      "params": {
+        "bevel": 0.06,
+        "size": [
+          0.16,
+          0.3458,
+          0.22
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        66.12,
+        34.695,
+        0
+      ]
+    },
+    {
+      "at": [
+        0.9,
+        1.12,
+        1.33
+      ],
+      "id": "cuff_trim_0",
+      "material": "core:brass_painted",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.18,
+          0.0322,
+          0.24
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        79.257,
+        18.435,
+        0
+      ]
+    },
+    {
+      "at": [
+        1.3,
+        1.22,
+        0.91
+      ],
+      "id": "sleeve_1",
+      "material": "core:stone_painted",
+      "params": {
+        "bevel": 0.06,
+        "size": [
+          0.17,
+          0.2891,
+          0.18
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        146.105,
+        -7.125,
+        0
+      ]
+    },
+    {
+      "at": [
+        1.28,
+        0.98,
+        1.07
+      ],
+      "id": "forearm_1",
+      "material": "core:stone_painted",
+      "params": {
+        "bevel": 0.06,
+        "size": [
+          0.16,
+          0.3458,
+          0.22
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        66.12,
+        -34.695,
+        0
+      ]
+    },
+    {
+      "at": [
+        1.1,
+        1.12,
+        1.33
+      ],
+      "id": "cuff_trim_1",
+      "material": "core:brass_painted",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.18,
+          0.0322,
+          0.24
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        79.257,
+        -18.435,
+        0
+      ]
+    },
+    {
+      "at": [
+        1.0,
+        1.14,
+        1.37
+      ],
+      "id": "hands",
+      "material": "core:stone_painted",
+      "params": {
+        "bevel": 0.035,
+        "size": [
+          0.22,
+          0.1,
+          0.16
+        ],
+        "smooth": true
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        1.0,
+        1.22,
+        1.38
+      ],
+      "id": "crystal",
+      "material": "core:crystal",
+      "params": {
+        "profile": [
+          [
+            0.0,
+            0
+          ],
+          [
+            0.11,
+            0.11
+          ],
+          [
+            0.11,
+            0.308
+          ],
+          [
+            0.0,
+            0.44
+          ]
+        ],
+        "sides": 6,
+        "smooth": false
+      },
+      "primitive": "core:lathe",
+      "rot": [
+        0,
+        15,
+        0
+      ]
+    }
+  ],
+  "version": 1
+}

@@ -1,0 +1,126 @@
+{
+  "category": "Vehicles",
+  "format": "kit_piece",
+  "id": "core:steamboat_wheel_bracket",
+  "label": "Steamboat: Wheel Bracket (B06; mirror with rot [0,180,0])",
+  "params": {
+    "radius": {
+      "default": 1.3,
+      "doc": "wheel radius (m)",
+      "max": 3,
+      "min": 0.3,
+      "type": "number"
+    }
+  },
+  "parts": [
+    {
+      "at": [
+        0,
+        -0.45,
+        -0.02
+      ],
+      "id": "plate",
+      "material": "core:warm_iron",
+      "params": {
+        "size": [
+          0.7,
+          0.9,
+          0.1
+        ]
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        0,
+        -0.14,
+        0.2
+      ],
+      "id": "arm",
+      "material": "core:warm_iron",
+      "params": {
+        "size": [
+          0.28,
+          0.28,
+          0.5
+        ]
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        0,
+        0,
+        0.36
+      ],
+      "id": "bearing",
+      "material": "core:brass_painted",
+      "params": {
+        "height": 0.22,
+        "radius": 0.17,
+        "sides": 10
+      },
+      "primitive": "core:cylinder",
+      "rot": [
+        90,
+        0,
+        0
+      ]
+    },
+    {
+      "at": [
+        0,
+        "$radius+0.08",
+        0.28
+      ],
+      "id": "guard",
+      "material": "core:warm_iron",
+      "params": {
+        "size": [
+          "$radius*1.7",
+          0.12,
+          0.66
+        ]
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        0,
+        "$radius+0.06",
+        0.28
+      ],
+      "id": "guard_trim",
+      "material": "core:brass_painted",
+      "params": {
+        "size": [
+          "$radius*1.72",
+          0.04,
+          0.7
+        ]
+      },
+      "primitive": "core:box"
+    }
+  ],
+  "sockets": [
+    {
+      "at": [
+        0,
+        0,
+        0.36
+      ],
+      "facing": "+z",
+      "id": "axle"
+    },
+    {
+      "at": [
+        0,
+        0,
+        0
+      ],
+      "facing": "-z",
+      "id": "hull"
+    }
+  ],
+  "version": 1
+}

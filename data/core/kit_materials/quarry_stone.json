@@ -1,0 +1,2 @@
+{ "format": "kit_material", "version": 1, "id": "core:quarry_stone", "texel_density": 640, "roughness": 0.9,
+  "image": "assets/kit_materials/quarry_stone.png" }

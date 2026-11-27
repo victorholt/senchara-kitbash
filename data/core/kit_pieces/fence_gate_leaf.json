@@ -1,0 +1,185 @@
+{
+  "category": "Fences",
+  "format": "kit_piece",
+  "id": "core:fence_gate_leaf",
+  "label": "Fence gate leaf (hinge at x = 0; use with \"node\": \"door_leaf\")",
+  "params": {
+    "frame": {
+      "default": "core:oak_plank",
+      "doc": "the Z-brace rails over the boards",
+      "type": "string"
+    },
+    "hardware": {
+      "default": "core:dark_iron",
+      "type": "string"
+    },
+    "leaf": {
+      "default": "core:oak_plank",
+      "type": "string"
+    }
+  },
+  "parts": [
+    {
+      "at": [
+        0.34,
+        0.1,
+        0
+      ],
+      "id": "boards",
+      "material": "$leaf",
+      "params": {
+        "size": [
+          0.68,
+          0.86,
+          0.035
+        ]
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        0.34,
+        0.16,
+        0.03
+      ],
+      "id": "rail_low",
+      "material": "$frame",
+      "params": {
+        "size": [
+          0.68,
+          0.1,
+          0.03
+        ],
+        "smooth": true
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        0.34,
+        0.8,
+        0.03
+      ],
+      "id": "rail_top",
+      "material": "$frame",
+      "params": {
+        "size": [
+          0.68,
+          0.1,
+          0.03
+        ],
+        "smooth": true
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        0.3473,
+        0.4436,
+        0.03
+      ],
+      "id": "brace",
+      "material": "$frame",
+      "params": {
+        "size": [
+          0.74,
+          0.08,
+          0.028
+        ],
+        "smooth": true
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        0,
+        48.0
+      ]
+    },
+    {
+      "at": [
+        0.12,
+        0.17,
+        0.05
+      ],
+      "id": "hinge_low_front",
+      "material": "$hardware",
+      "params": {
+        "size": [
+          0.26,
+          0.045,
+          0.012
+        ]
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        0.12,
+        0.81,
+        0.05
+      ],
+      "id": "hinge_top_front",
+      "material": "$hardware",
+      "params": {
+        "size": [
+          0.26,
+          0.045,
+          0.012
+        ]
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        0.12,
+        0.17,
+        -0.024
+      ],
+      "id": "hinge_low_back",
+      "material": "$hardware",
+      "params": {
+        "size": [
+          0.26,
+          0.045,
+          0.012
+        ]
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        0.12,
+        0.81,
+        -0.024
+      ],
+      "id": "hinge_top_back",
+      "material": "$hardware",
+      "params": {
+        "size": [
+          0.26,
+          0.045,
+          0.012
+        ]
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        0.67,
+        0.55,
+        0.0
+      ],
+      "id": "latch",
+      "material": "$hardware",
+      "params": {
+        "size": [
+          0.12,
+          0.04,
+          0.09
+        ]
+      },
+      "primitive": "core:box"
+    }
+  ],
+  "version": 1
+}

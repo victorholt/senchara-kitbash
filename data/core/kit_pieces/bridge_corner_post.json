@@ -1,0 +1,91 @@
+{
+  "category": "Lighting",
+  "format": "kit_piece",
+  "id": "core:bridge_corner_post",
+  "label": "Bridge corner lamp post",
+  "parts": [
+    {
+      "id": "corner",
+      "material": "core:sandstone_dressed",
+      "params": {
+        "bevel": 0.03,
+        "size": [
+          0.6,
+          2.65,
+          0.56
+        ]
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        0,
+        2.65,
+        0
+      ],
+      "id": "band",
+      "material": "core:dark_iron",
+      "params": {
+        "bevel": 0.015,
+        "size": [
+          0.64,
+          0.08,
+          0.6
+        ]
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        0,
+        2.73,
+        0
+      ],
+      "id": "plate",
+      "material": "core:brass",
+      "params": {
+        "bevel": 0.012,
+        "size": [
+          0.5,
+          0.05,
+          0.46
+        ]
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        0,
+        2.78,
+        0
+      ],
+      "generator": "core:post_lantern",
+      "id": "lamp",
+      "material": "core:dark_iron",
+      "params": {
+        "column": 0.55
+      }
+    }
+  ],
+  "sockets": [
+    {
+      "at": [
+        0,
+        0,
+        0
+      ],
+      "facing": "-y",
+      "id": "base"
+    },
+    {
+      "at": [
+        0,
+        3.97,
+        0
+      ],
+      "facing": "+y",
+      "id": "top"
+    }
+  ],
+  "version": 1
+}

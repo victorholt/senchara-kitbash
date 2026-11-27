@@ -1,0 +1,8 @@
+{
+  "format": "kit_material",
+  "id": "core:flagstone_painted",
+  "image": "assets/kit_materials/flagstone_painted.png",
+  "roughness": 0.9,
+  "texel_density": 512,
+  "version": 1
+}

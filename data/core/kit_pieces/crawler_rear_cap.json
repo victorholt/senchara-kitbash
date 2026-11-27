@@ -1,0 +1,184 @@
+{
+  "category": "Vehicles",
+  "format": "kit_piece",
+  "id": "core:crawler_rear_cap",
+  "label": "Crawler: Rear Cap (C03)",
+  "parts": [
+    {
+      "at": [
+        0.6,
+        0.78,
+        0
+      ],
+      "id": "frame",
+      "material": "core:warm_iron",
+      "params": {
+        "size": [
+          1.2,
+          0.3,
+          1.6
+        ]
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        0.65,
+        0.88,
+        0
+      ],
+      "id": "housing",
+      "material": "core:cream_panel",
+      "params": {
+        "bevel": 0.07,
+        "size": [
+          1.1,
+          1.02,
+          2.3
+        ]
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        0.6,
+        1.75,
+        0
+      ],
+      "id": "deck",
+      "material": "core:warm_iron",
+      "params": {
+        "size": [
+          1.2,
+          0.08,
+          2.34
+        ]
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        0.12,
+        0.78,
+        1.1
+      ],
+      "id": "post_l",
+      "material": "core:warm_iron",
+      "params": {
+        "size": [
+          0.18,
+          1.07,
+          0.14
+        ]
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        0.12,
+        0.78,
+        -1.1
+      ],
+      "id": "post_r",
+      "material": "core:warm_iron",
+      "params": {
+        "size": [
+          0.18,
+          1.07,
+          0.14
+        ]
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        0.02,
+        0.56,
+        0
+      ],
+      "id": "bumper",
+      "material": "core:warm_iron",
+      "params": {
+        "bevel": 0.04,
+        "size": [
+          0.24,
+          0.3,
+          2.36
+        ]
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        0.0,
+        1.03,
+        0
+      ],
+      "id": "plate",
+      "material": "core:brass_painted",
+      "params": {
+        "size": [
+          0.06,
+          0.26,
+          0.8
+        ]
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        -0.02,
+        1.08,
+        0.88
+      ],
+      "id": "light_l",
+      "material": "core:ember",
+      "params": {
+        "size": [
+          0.06,
+          0.14,
+          0.3
+        ]
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        -0.02,
+        1.08,
+        -0.88
+      ],
+      "id": "light_r",
+      "material": "core:ember",
+      "params": {
+        "size": [
+          0.06,
+          0.14,
+          0.3
+        ]
+      },
+      "primitive": "core:box"
+    }
+  ],
+  "sockets": [
+    {
+      "at": [
+        1.2,
+        1.55,
+        0
+      ],
+      "facing": "+x",
+      "id": "front"
+    },
+    {
+      "at": [
+        0.6,
+        1.83,
+        0
+      ],
+      "facing": "+y",
+      "id": "pod"
+    }
+  ],
+  "version": 1
+}

@@ -1,0 +1,13 @@
+{
+  "category": "Furniture",
+  "format": "kit",
+  "id": "core:red_bed",
+  "outputs": {
+    "base": "assets/kit/red_bed.glb"
+  },
+  "params": {
+    "blanket": "core:quilt_red"
+  },
+  "template": "core:bed",
+  "version": 1
+}

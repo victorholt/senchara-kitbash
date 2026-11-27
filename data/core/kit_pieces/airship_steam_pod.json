@@ -1,0 +1,223 @@
+{
+  "category": "Vehicles",
+  "format": "kit_piece",
+  "id": "core:airship_steam_pod",
+  "label": "Airship: Aether-Steam Pod (A11)",
+  "parts": [
+    {
+      "at": [
+        -0.38,
+        0,
+        0
+      ],
+      "id": "foot_1",
+      "material": "core:brass_painted",
+      "params": {
+        "size": [
+          0.16,
+          0.2,
+          0.62
+        ]
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        0.38,
+        0,
+        0
+      ],
+      "id": "foot_2",
+      "material": "core:brass_painted",
+      "params": {
+        "size": [
+          0.16,
+          0.2,
+          0.62
+        ]
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        -0.55,
+        0.52,
+        0
+      ],
+      "id": "body",
+      "material": "core:cream_panel",
+      "params": {
+        "height": 1.1,
+        "radius": 0.36,
+        "sides": 10,
+        "smooth": true
+      },
+      "primitive": "core:cylinder",
+      "rot": [
+        0,
+        0,
+        -90
+      ]
+    },
+    {
+      "at": [
+        -0.72,
+        0.52,
+        0
+      ],
+      "id": "end_1",
+      "material": "core:warm_iron",
+      "params": {
+        "height": 0.17,
+        "radius": 0.22,
+        "sides": 10,
+        "smooth": true,
+        "top_radius": 0.34
+      },
+      "primitive": "core:cylinder",
+      "rot": [
+        0,
+        0,
+        -90
+      ]
+    },
+    {
+      "at": [
+        0.55,
+        0.52,
+        0
+      ],
+      "id": "end_2",
+      "material": "core:warm_iron",
+      "params": {
+        "height": 0.17,
+        "radius": 0.34,
+        "sides": 10,
+        "smooth": true,
+        "top_radius": 0.22
+      },
+      "primitive": "core:cylinder",
+      "rot": [
+        0,
+        0,
+        -90
+      ]
+    },
+    {
+      "at": [
+        -0.5,
+        0.52,
+        0
+      ],
+      "id": "band_1",
+      "material": "core:brass_painted",
+      "params": {
+        "height": 0.08,
+        "radius": 0.385,
+        "sides": 10
+      },
+      "primitive": "core:cylinder",
+      "rot": [
+        0,
+        0,
+        -90
+      ]
+    },
+    {
+      "at": [
+        0.42,
+        0.52,
+        0
+      ],
+      "id": "band_2",
+      "material": "core:brass_painted",
+      "params": {
+        "height": 0.08,
+        "radius": 0.385,
+        "sides": 10
+      },
+      "primitive": "core:cylinder",
+      "rot": [
+        0,
+        0,
+        -90
+      ]
+    },
+    {
+      "at": [
+        0,
+        0.32,
+        0.33
+      ],
+      "id": "frame",
+      "material": "core:brass_painted",
+      "params": {
+        "size": [
+          0.42,
+          0.4,
+          0.06
+        ]
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        0,
+        0.37,
+        0.36
+      ],
+      "id": "crystal",
+      "material": "core:crystal",
+      "params": {
+        "size": [
+          0.3,
+          0.3,
+          0.05
+        ]
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        -0.25,
+        0.84,
+        0
+      ],
+      "id": "valve_1",
+      "material": "core:brass_painted",
+      "params": {
+        "height": 0.14,
+        "radius": 0.09,
+        "sides": 8
+      },
+      "primitive": "core:cylinder"
+    },
+    {
+      "at": [
+        0.25,
+        0.84,
+        0
+      ],
+      "id": "valve_2",
+      "material": "core:brass_painted",
+      "params": {
+        "height": 0.14,
+        "radius": 0.09,
+        "sides": 8
+      },
+      "primitive": "core:cylinder"
+    }
+  ],
+  "sockets": [
+    {
+      "at": [
+        0,
+        0,
+        0
+      ],
+      "facing": "-y",
+      "id": "base"
+    }
+  ],
+  "version": 1
+}

@@ -1,0 +1,300 @@
+{
+  "category": "Vehicles",
+  "format": "kit_piece",
+  "id": "core:steamboat_stern",
+  "label": "Steamboat: Stern Cap (B03)",
+  "parts": [
+    {
+      "at": [
+        0.2,
+        0.45,
+        0
+      ],
+      "id": "upper",
+      "material": "core:cream_panel",
+      "params": {
+        "size": [
+          0.4,
+          1.03,
+          4.2
+        ]
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        0.2,
+        -0.3,
+        0
+      ],
+      "id": "belly",
+      "material": "core:warm_iron",
+      "params": {
+        "size": [
+          0.4,
+          0.75,
+          2.7
+        ]
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        0.2,
+        0.45,
+        1.725
+      ],
+      "id": "bilge_l",
+      "material": "core:warm_iron",
+      "params": {
+        "size": [
+          0.4,
+          0.75,
+          0.75
+        ]
+      },
+      "primitive": "core:wedge",
+      "rot": [
+        0,
+        0,
+        180
+      ]
+    },
+    {
+      "at": [
+        0.2,
+        0.45,
+        -1.725
+      ],
+      "id": "bilge_r",
+      "material": "core:warm_iron",
+      "params": {
+        "size": [
+          0.4,
+          0.75,
+          0.75
+        ]
+      },
+      "primitive": "core:wedge",
+      "rot": [
+        180,
+        0,
+        0
+      ]
+    },
+    {
+      "at": [
+        0,
+        -0.298,
+        0
+      ],
+      "id": "round_lo",
+      "material": "core:warm_iron",
+      "params": {
+        "height": 0.746,
+        "radius": 1.35,
+        "sides": 14,
+        "smooth": true,
+        "top_radius": 2.1
+      },
+      "primitive": "core:cylinder"
+    },
+    {
+      "at": [
+        0,
+        0.452,
+        0
+      ],
+      "id": "round_hi",
+      "material": "core:cream_panel",
+      "params": {
+        "height": 1.026,
+        "radius": 2.1,
+        "sides": 14,
+        "smooth": true
+      },
+      "primitive": "core:cylinder"
+    },
+    {
+      "at": [
+        0,
+        1.242,
+        0
+      ],
+      "id": "gunwale",
+      "material": "core:warm_iron",
+      "params": {
+        "height": 0.296,
+        "radius": 2.24,
+        "sides": 14
+      },
+      "primitive": "core:cylinder"
+    },
+    {
+      "at": [
+        0,
+        1.482,
+        0
+      ],
+      "id": "deck",
+      "material": "core:oak_plank",
+      "params": {
+        "height": 0.116,
+        "radius": 2.08,
+        "sides": 14
+      },
+      "primitive": "core:cylinder"
+    },
+    {
+      "at": [
+        0.2,
+        1.24,
+        0
+      ],
+      "id": "gunwale_s",
+      "material": "core:warm_iron",
+      "params": {
+        "size": [
+          0.4,
+          0.3,
+          4.48
+        ]
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        0.2,
+        1.48,
+        0
+      ],
+      "id": "deck_s",
+      "material": "core:oak_plank",
+      "params": {
+        "size": [
+          0.4,
+          0.12,
+          4.16
+        ]
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        0,
+        1.6,
+        2.02
+      ],
+      "id": "rail_l",
+      "params": {
+        "length": 0.4
+      },
+      "piece": "core:steamboat_rail"
+    },
+    {
+      "at": [
+        0,
+        1.6,
+        -2.02
+      ],
+      "id": "rail_r",
+      "params": {
+        "length": 0.4
+      },
+      "piece": "core:steamboat_rail"
+    },
+    {
+      "at": [
+        0.0,
+        1.6,
+        2.02
+      ],
+      "id": "rail_1",
+      "params": {
+        "height": 0.704,
+        "length": 1.546
+      },
+      "piece": "core:steamboat_rail",
+      "rot": [
+        0,
+        157.5,
+        0
+      ]
+    },
+    {
+      "at": [
+        -1.4284,
+        1.6,
+        1.4284
+      ],
+      "id": "rail_2",
+      "params": {
+        "height": 0.704,
+        "length": 1.546
+      },
+      "piece": "core:steamboat_rail",
+      "rot": [
+        0,
+        112.5,
+        0
+      ]
+    },
+    {
+      "at": [
+        -2.02,
+        1.6,
+        0.0
+      ],
+      "id": "rail_3",
+      "params": {
+        "height": 0.704,
+        "length": 1.546
+      },
+      "piece": "core:steamboat_rail",
+      "rot": [
+        0,
+        67.5,
+        0
+      ]
+    },
+    {
+      "at": [
+        -1.4284,
+        1.6,
+        -1.4284
+      ],
+      "id": "rail_4",
+      "params": {
+        "height": 0.704,
+        "length": 1.546
+      },
+      "piece": "core:steamboat_rail",
+      "rot": [
+        0,
+        22.5,
+        0
+      ]
+    }
+  ],
+  "sockets": [
+    {
+      "at": [
+        0.4,
+        1.6,
+        0
+      ],
+      "facing": "+x",
+      "id": "front"
+    },
+    {
+      "at": [
+        -2.1,
+        0,
+        0
+      ],
+      "facing": "-x",
+      "id": "rudder"
+    }
+  ],
+  "version": 1
+}

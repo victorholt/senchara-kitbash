@@ -1,0 +1,214 @@
+{
+  "category": "Vehicles",
+  "format": "kit_piece",
+  "id": "core:crawler_steam_pod",
+  "label": "Crawler: Aether-Steam Pod (C06; upright, windows facing +Z and -Z)",
+  "parts": [
+    {
+      "at": [
+        0,
+        0,
+        0
+      ],
+      "id": "saddle",
+      "material": "core:brass_painted",
+      "params": {
+        "size": [
+          0.7,
+          0.14,
+          1.0
+        ]
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        0,
+        0.14,
+        0
+      ],
+      "id": "base",
+      "material": "core:warm_iron",
+      "params": {
+        "height": 0.16,
+        "radius": 0.44,
+        "sides": 10,
+        "top_radius": 0.48
+      },
+      "primitive": "core:cylinder"
+    },
+    {
+      "at": [
+        0,
+        0.3,
+        0
+      ],
+      "id": "body",
+      "material": "core:brass_painted",
+      "params": {
+        "height": 0.9,
+        "radius": 0.46,
+        "sides": 10,
+        "smooth": true
+      },
+      "primitive": "core:cylinder"
+    },
+    {
+      "at": [
+        0,
+        0.5,
+        0
+      ],
+      "id": "band_1",
+      "material": "core:warm_iron",
+      "params": {
+        "height": 0.08,
+        "radius": 0.49,
+        "sides": 10
+      },
+      "primitive": "core:cylinder"
+    },
+    {
+      "at": [
+        0,
+        0.95,
+        0
+      ],
+      "id": "band_2",
+      "material": "core:warm_iron",
+      "params": {
+        "height": 0.08,
+        "radius": 0.49,
+        "sides": 10
+      },
+      "primitive": "core:cylinder"
+    },
+    {
+      "at": [
+        0,
+        1.2,
+        0
+      ],
+      "id": "dome",
+      "material": "core:brass_painted",
+      "params": {
+        "height": 0.24,
+        "radius": 0.46,
+        "sides": 10,
+        "smooth": true,
+        "top_radius": 0.2
+      },
+      "primitive": "core:cylinder"
+    },
+    {
+      "at": [
+        0,
+        1.44,
+        0
+      ],
+      "id": "valve",
+      "material": "core:brass_painted",
+      "params": {
+        "height": 0.14,
+        "radius": 0.1,
+        "sides": 8
+      },
+      "primitive": "core:cylinder"
+    },
+    {
+      "at": [
+        0,
+        1.58,
+        0
+      ],
+      "id": "valve_cap",
+      "material": "core:warm_iron",
+      "params": {
+        "height": 0.05,
+        "radius": 0.14,
+        "sides": 8
+      },
+      "primitive": "core:cylinder"
+    },
+    {
+      "at": [
+        0,
+        0.6,
+        0.42
+      ],
+      "id": "frame_l",
+      "material": "core:brass_painted",
+      "params": {
+        "size": [
+          0.36,
+          0.38,
+          0.1
+        ]
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        0,
+        0.65,
+        0.47
+      ],
+      "id": "crystal_l",
+      "material": "core:crystal",
+      "params": {
+        "size": [
+          0.24,
+          0.28,
+          0.04
+        ]
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        0,
+        0.6,
+        -0.42
+      ],
+      "id": "frame_r",
+      "material": "core:brass_painted",
+      "params": {
+        "size": [
+          0.36,
+          0.38,
+          0.1
+        ]
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        0,
+        0.65,
+        -0.47
+      ],
+      "id": "crystal_r",
+      "material": "core:crystal",
+      "params": {
+        "size": [
+          0.24,
+          0.28,
+          0.04
+        ]
+      },
+      "primitive": "core:box"
+    }
+  ],
+  "sockets": [
+    {
+      "at": [
+        0,
+        0,
+        0
+      ],
+      "facing": "-y",
+      "id": "base"
+    }
+  ],
+  "version": 1
+}

@@ -1,0 +1,30 @@
+{
+  "category": "Floors & Paths",
+  "format": "kit",
+  "id": "core:dirt_road_edge",
+  "outputs": {
+    "m0": "assets/kit/dirt_road_edge_m0.glb",
+    "m1": "assets/kit/dirt_road_edge_m1.glb",
+    "m10": "assets/kit/dirt_road_edge_m10.glb",
+    "m11": "assets/kit/dirt_road_edge_m11.glb",
+    "m12": "assets/kit/dirt_road_edge_m12.glb",
+    "m13": "assets/kit/dirt_road_edge_m13.glb",
+    "m14": "assets/kit/dirt_road_edge_m14.glb",
+    "m2": "assets/kit/dirt_road_edge_m2.glb",
+    "m3": "assets/kit/dirt_road_edge_m3.glb",
+    "m4": "assets/kit/dirt_road_edge_m4.glb",
+    "m5": "assets/kit/dirt_road_edge_m5.glb",
+    "m6": "assets/kit/dirt_road_edge_m6.glb",
+    "m7": "assets/kit/dirt_road_edge_m7.glb",
+    "m8": "assets/kit/dirt_road_edge_m8.glb",
+    "m9": "assets/kit/dirt_road_edge_m9.glb"
+  },
+  "params": {
+    "edge_depth": 0.21,
+    "edge_height": 0.11,
+    "edge_out": 0.0,
+    "slab": false
+  },
+  "template": "core:edged_floor",
+  "version": 1
+}

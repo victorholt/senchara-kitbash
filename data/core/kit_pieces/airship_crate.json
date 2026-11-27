@@ -1,0 +1,123 @@
+{
+  "category": "Vehicles",
+  "format": "kit_piece",
+  "id": "core:airship_crate",
+  "label": "Airship: Cargo Crate (A12)",
+  "params": {
+    "size": {
+      "default": 0.7,
+      "doc": "crate length (m)",
+      "max": 2,
+      "min": 0.2,
+      "type": "number"
+    }
+  },
+  "parts": [
+    {
+      "at": [
+        0,
+        0,
+        0
+      ],
+      "id": "crate",
+      "material": "core:painted_oak",
+      "params": {
+        "size": [
+          "$size",
+          "$size*0.8",
+          "$size*0.75"
+        ]
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        0,
+        0,
+        0
+      ],
+      "id": "rim_lo",
+      "material": "core:warm_iron",
+      "params": {
+        "size": [
+          "$size+0.02",
+          0.06,
+          "$size*0.75+0.02"
+        ]
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        0,
+        "$size*0.8-0.06",
+        0
+      ],
+      "id": "rim_hi",
+      "material": "core:warm_iron",
+      "params": {
+        "size": [
+          "$size+0.02",
+          0.06,
+          "$size*0.75+0.02"
+        ]
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        "-$size*0.25",
+        0,
+        0
+      ],
+      "id": "strap_1",
+      "material": "core:brass_painted",
+      "params": {
+        "size": [
+          0.06,
+          "$size*0.8+0.01",
+          "$size*0.75+0.03"
+        ]
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        "$size*0.25",
+        0,
+        0
+      ],
+      "id": "strap_2",
+      "material": "core:brass_painted",
+      "params": {
+        "size": [
+          0.06,
+          "$size*0.8+0.01",
+          "$size*0.75+0.03"
+        ]
+      },
+      "primitive": "core:box"
+    }
+  ],
+  "sockets": [
+    {
+      "at": [
+        0,
+        0,
+        0
+      ],
+      "facing": "-y",
+      "id": "base"
+    },
+    {
+      "at": [
+        0,
+        "$size*0.8",
+        0
+      ],
+      "facing": "+y",
+      "id": "top"
+    }
+  ],
+  "version": 1
+}

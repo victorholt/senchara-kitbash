@@ -1,0 +1,819 @@
+{
+  "category": "Props",
+  "format": "kit",
+  "id": "core:log_stack",
+  "outputs": {
+    "base": "assets/kit/log_stack.glb"
+  },
+  "parts": [
+    {
+      "at": [
+        0.295,
+        0.1,
+        0.175
+      ],
+      "id": "log0",
+      "material": "core:painted_bark",
+      "params": {
+        "height": 0.62,
+        "radius": 0.0992,
+        "sides": 10,
+        "smooth": true,
+        "top_radius": 0.0918,
+        "wobble": 0.006
+      },
+      "primitive": "core:cylinder",
+      "rot": [
+        90,
+        0,
+        0
+      ]
+    },
+    {
+      "at": [
+        0.295,
+        0.1,
+        0.791
+      ],
+      "id": "log0_end",
+      "material": "core:pale_wood",
+      "params": {
+        "height": 0.014,
+        "radius": 0.0848,
+        "sides": 10,
+        "smooth": false,
+        "wobble": 0.004
+      },
+      "primitive": "core:cylinder",
+      "rot": [
+        90,
+        0,
+        0
+      ]
+    },
+    {
+      "at": [
+        0.295,
+        0.1,
+        0.795
+      ],
+      "id": "log0_ring",
+      "material": "core:oak_plank",
+      "params": {
+        "height": 0.014,
+        "radius": 0.0516,
+        "sides": 8,
+        "smooth": false
+      },
+      "primitive": "core:cylinder",
+      "rot": [
+        90,
+        0,
+        0
+      ]
+    },
+    {
+      "at": [
+        0.295,
+        0.1,
+        0.799
+      ],
+      "id": "log0_heart",
+      "material": "core:pale_wood",
+      "params": {
+        "height": 0.014,
+        "radius": 0.0277,
+        "sides": 6,
+        "smooth": false
+      },
+      "primitive": "core:cylinder",
+      "rot": [
+        90,
+        0,
+        0
+      ]
+    },
+    {
+      "at": [
+        0.295,
+        0.1,
+        0.165
+      ],
+      "id": "log0_back",
+      "material": "core:pale_wood",
+      "params": {
+        "height": 0.014,
+        "radius": 0.0793,
+        "sides": 8,
+        "smooth": false
+      },
+      "primitive": "core:cylinder",
+      "rot": [
+        90,
+        0,
+        0
+      ]
+    },
+    {
+      "at": [
+        0.5,
+        0.1,
+        0.19
+      ],
+      "id": "log1",
+      "material": "core:painted_bark",
+      "params": {
+        "height": 0.62,
+        "radius": 0.0962,
+        "sides": 10,
+        "smooth": true,
+        "top_radius": 0.0925,
+        "wobble": 0.006
+      },
+      "primitive": "core:cylinder",
+      "rot": [
+        90,
+        0,
+        0
+      ]
+    },
+    {
+      "at": [
+        0.5,
+        0.1,
+        0.806
+      ],
+      "id": "log1_end",
+      "material": "core:pale_wood",
+      "params": {
+        "height": 0.014,
+        "radius": 0.0823,
+        "sides": 10,
+        "smooth": false,
+        "wobble": 0.004
+      },
+      "primitive": "core:cylinder",
+      "rot": [
+        90,
+        0,
+        0
+      ]
+    },
+    {
+      "at": [
+        0.5,
+        0.1,
+        0.81
+      ],
+      "id": "log1_ring",
+      "material": "core:oak_plank",
+      "params": {
+        "height": 0.014,
+        "radius": 0.0501,
+        "sides": 8,
+        "smooth": false
+      },
+      "primitive": "core:cylinder",
+      "rot": [
+        90,
+        0,
+        0
+      ]
+    },
+    {
+      "at": [
+        0.5,
+        0.1,
+        0.814
+      ],
+      "id": "log1_heart",
+      "material": "core:pale_wood",
+      "params": {
+        "height": 0.014,
+        "radius": 0.0269,
+        "sides": 6,
+        "smooth": false
+      },
+      "primitive": "core:cylinder",
+      "rot": [
+        90,
+        0,
+        0
+      ]
+    },
+    {
+      "at": [
+        0.5,
+        0.1,
+        0.18
+      ],
+      "id": "log1_back",
+      "material": "core:pale_wood",
+      "params": {
+        "height": 0.014,
+        "radius": 0.077,
+        "sides": 8,
+        "smooth": false
+      },
+      "primitive": "core:cylinder",
+      "rot": [
+        90,
+        0,
+        0
+      ]
+    },
+    {
+      "at": [
+        0.705,
+        0.1,
+        0.205
+      ],
+      "id": "log2",
+      "material": "core:painted_bark",
+      "params": {
+        "height": 0.62,
+        "radius": 0.0951,
+        "sides": 10,
+        "smooth": true,
+        "top_radius": 0.0889,
+        "wobble": 0.006
+      },
+      "primitive": "core:cylinder",
+      "rot": [
+        90,
+        0,
+        0
+      ]
+    },
+    {
+      "at": [
+        0.705,
+        0.1,
+        0.821
+      ],
+      "id": "log2_end",
+      "material": "core:pale_wood",
+      "params": {
+        "height": 0.014,
+        "radius": 0.0813,
+        "sides": 10,
+        "smooth": false,
+        "wobble": 0.004
+      },
+      "primitive": "core:cylinder",
+      "rot": [
+        90,
+        0,
+        0
+      ]
+    },
+    {
+      "at": [
+        0.705,
+        0.1,
+        0.825
+      ],
+      "id": "log2_ring",
+      "material": "core:oak_plank",
+      "params": {
+        "height": 0.014,
+        "radius": 0.0495,
+        "sides": 8,
+        "smooth": false
+      },
+      "primitive": "core:cylinder",
+      "rot": [
+        90,
+        0,
+        0
+      ]
+    },
+    {
+      "at": [
+        0.705,
+        0.1,
+        0.829
+      ],
+      "id": "log2_heart",
+      "material": "core:pale_wood",
+      "params": {
+        "height": 0.014,
+        "radius": 0.0265,
+        "sides": 6,
+        "smooth": false
+      },
+      "primitive": "core:cylinder",
+      "rot": [
+        90,
+        0,
+        0
+      ]
+    },
+    {
+      "at": [
+        0.705,
+        0.1,
+        0.195
+      ],
+      "id": "log2_back",
+      "material": "core:pale_wood",
+      "params": {
+        "height": 0.014,
+        "radius": 0.076,
+        "sides": 8,
+        "smooth": false
+      },
+      "primitive": "core:cylinder",
+      "rot": [
+        90,
+        0,
+        0
+      ]
+    },
+    {
+      "at": [
+        0.398,
+        0.268,
+        0.195
+      ],
+      "id": "log3",
+      "material": "core:painted_bark",
+      "params": {
+        "height": 0.58,
+        "radius": 0.1013,
+        "sides": 10,
+        "smooth": true,
+        "top_radius": 0.0917,
+        "wobble": 0.006
+      },
+      "primitive": "core:cylinder",
+      "rot": [
+        90,
+        0,
+        0
+      ]
+    },
+    {
+      "at": [
+        0.398,
+        0.268,
+        0.771
+      ],
+      "id": "log3_end",
+      "material": "core:pale_wood",
+      "params": {
+        "height": 0.014,
+        "radius": 0.0867,
+        "sides": 10,
+        "smooth": false,
+        "wobble": 0.004
+      },
+      "primitive": "core:cylinder",
+      "rot": [
+        90,
+        0,
+        0
+      ]
+    },
+    {
+      "at": [
+        0.398,
+        0.268,
+        0.775
+      ],
+      "id": "log3_ring",
+      "material": "core:oak_plank",
+      "params": {
+        "height": 0.014,
+        "radius": 0.0528,
+        "sides": 8,
+        "smooth": false
+      },
+      "primitive": "core:cylinder",
+      "rot": [
+        90,
+        0,
+        0
+      ]
+    },
+    {
+      "at": [
+        0.398,
+        0.268,
+        0.779
+      ],
+      "id": "log3_heart",
+      "material": "core:pale_wood",
+      "params": {
+        "height": 0.014,
+        "radius": 0.0283,
+        "sides": 6,
+        "smooth": false
+      },
+      "primitive": "core:cylinder",
+      "rot": [
+        90,
+        0,
+        0
+      ]
+    },
+    {
+      "at": [
+        0.398,
+        0.268,
+        0.185
+      ],
+      "id": "log3_back",
+      "material": "core:pale_wood",
+      "params": {
+        "height": 0.014,
+        "radius": 0.081,
+        "sides": 8,
+        "smooth": false
+      },
+      "primitive": "core:cylinder",
+      "rot": [
+        90,
+        0,
+        0
+      ]
+    },
+    {
+      "at": [
+        0.602,
+        0.268,
+        0.225
+      ],
+      "id": "log4",
+      "material": "core:painted_bark",
+      "params": {
+        "height": 0.58,
+        "radius": 0.0989,
+        "sides": 10,
+        "smooth": true,
+        "top_radius": 0.0933,
+        "wobble": 0.006
+      },
+      "primitive": "core:cylinder",
+      "rot": [
+        90,
+        0,
+        0
+      ]
+    },
+    {
+      "at": [
+        0.602,
+        0.268,
+        0.801
+      ],
+      "id": "log4_end",
+      "material": "core:pale_wood",
+      "params": {
+        "height": 0.014,
+        "radius": 0.0846,
+        "sides": 10,
+        "smooth": false,
+        "wobble": 0.004
+      },
+      "primitive": "core:cylinder",
+      "rot": [
+        90,
+        0,
+        0
+      ]
+    },
+    {
+      "at": [
+        0.602,
+        0.268,
+        0.805
+      ],
+      "id": "log4_ring",
+      "material": "core:oak_plank",
+      "params": {
+        "height": 0.014,
+        "radius": 0.0515,
+        "sides": 8,
+        "smooth": false
+      },
+      "primitive": "core:cylinder",
+      "rot": [
+        90,
+        0,
+        0
+      ]
+    },
+    {
+      "at": [
+        0.602,
+        0.268,
+        0.809
+      ],
+      "id": "log4_heart",
+      "material": "core:pale_wood",
+      "params": {
+        "height": 0.014,
+        "radius": 0.0276,
+        "sides": 6,
+        "smooth": false
+      },
+      "primitive": "core:cylinder",
+      "rot": [
+        90,
+        0,
+        0
+      ]
+    },
+    {
+      "at": [
+        0.602,
+        0.268,
+        0.215
+      ],
+      "id": "log4_back",
+      "material": "core:pale_wood",
+      "params": {
+        "height": 0.014,
+        "radius": 0.0791,
+        "sides": 8,
+        "smooth": false
+      },
+      "primitive": "core:cylinder",
+      "rot": [
+        90,
+        0,
+        0
+      ]
+    },
+    {
+      "at": [
+        0.155,
+        0,
+        0.3
+      ],
+      "id": "stake0",
+      "material": "core:painted_oak",
+      "params": {
+        "bevel": 0.01,
+        "size": [
+          0.05,
+          0.36,
+          0.06
+        ],
+        "smooth": true,
+        "wobble": 0.005
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        0,
+        6
+      ]
+    },
+    {
+      "at": [
+        0.155,
+        0,
+        0.7
+      ],
+      "id": "stake1",
+      "material": "core:painted_oak",
+      "params": {
+        "bevel": 0.01,
+        "size": [
+          0.05,
+          0.36,
+          0.06
+        ],
+        "smooth": true,
+        "wobble": 0.005
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        0,
+        6
+      ]
+    },
+    {
+      "at": [
+        0.845,
+        0,
+        0.3
+      ],
+      "id": "stake2",
+      "material": "core:painted_oak",
+      "params": {
+        "bevel": 0.01,
+        "size": [
+          0.05,
+          0.36,
+          0.06
+        ],
+        "smooth": true,
+        "wobble": 0.005
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        0,
+        -6
+      ]
+    },
+    {
+      "at": [
+        0.845,
+        0,
+        0.7
+      ],
+      "id": "stake3",
+      "material": "core:painted_oak",
+      "params": {
+        "bevel": 0.01,
+        "size": [
+          0.05,
+          0.36,
+          0.06
+        ],
+        "smooth": true,
+        "wobble": 0.005
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        0,
+        -6
+      ]
+    },
+    {
+      "at": [
+        0.7997,
+        0.179,
+        0.5
+      ],
+      "id": "band0",
+      "material": "core:rope",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.135,
+          0.024,
+          0.032
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        0,
+        93.854
+      ]
+    },
+    {
+      "at": [
+        0.7552,
+        0.2751,
+        0.5
+      ],
+      "id": "band1",
+      "material": "core:rope",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.135,
+          0.024,
+          0.032
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        0,
+        132.829
+      ]
+    },
+    {
+      "at": [
+        0.6461,
+        0.3447,
+        0.5
+      ],
+      "id": "band2",
+      "material": "core:rope",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.135,
+          0.024,
+          0.032
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        0,
+        159.609
+      ]
+    },
+    {
+      "at": [
+        0.5,
+        0.37,
+        0.5
+      ],
+      "id": "band3",
+      "material": "core:rope",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.135,
+          0.024,
+          0.032
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        0,
+        180.0
+      ]
+    },
+    {
+      "at": [
+        0.3539,
+        0.3447,
+        0.5
+      ],
+      "id": "band4",
+      "material": "core:rope",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.135,
+          0.024,
+          0.032
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        0,
+        -159.609
+      ]
+    },
+    {
+      "at": [
+        0.2448,
+        0.2751,
+        0.5
+      ],
+      "id": "band5",
+      "material": "core:rope",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.135,
+          0.024,
+          0.032
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        0,
+        -132.829
+      ]
+    },
+    {
+      "at": [
+        0.2003,
+        0.179,
+        0.5
+      ],
+      "id": "band6",
+      "material": "core:rope",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.135,
+          0.024,
+          0.032
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        0,
+        -93.854
+      ]
+    }
+  ],
+  "version": 1
+}

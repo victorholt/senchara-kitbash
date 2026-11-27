@@ -1,0 +1,29 @@
+{
+  "category": "Floors & Paths",
+  "format": "kit",
+  "id": "core:wood_floor",
+  "outputs": {
+    "base": "assets/kit/wood_floor.glb"
+  },
+  "parts": [
+    {
+      "at": [
+        0.5,
+        0,
+        0.5
+      ],
+      "id": "slab",
+      "material": "core:floor_oak_boards",
+      "params": {
+        "bevel": 0.004,
+        "size": [
+          1,
+          0.03,
+          1
+        ]
+      },
+      "primitive": "core:box"
+    }
+  ],
+  "version": 1
+}

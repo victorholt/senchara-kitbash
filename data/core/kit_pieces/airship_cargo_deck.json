@@ -1,0 +1,188 @@
+{
+  "category": "Vehicles",
+  "format": "kit_piece",
+  "id": "core:airship_cargo_deck",
+  "label": "Airship: Cargo Deck (A05, repeatable)",
+  "params": {
+    "depth": {
+      "default": 1.0,
+      "doc": "hull depth below the deck (m)",
+      "max": 2,
+      "min": 0.3,
+      "type": "number"
+    },
+    "length": {
+      "default": 3.1,
+      "doc": "deck length along +X (m)",
+      "max": 8,
+      "min": 0.5,
+      "type": "number"
+    },
+    "width": {
+      "default": 2.2,
+      "doc": "deck width (m)",
+      "max": 4,
+      "min": 1,
+      "type": "number"
+    }
+  },
+  "parts": [
+    {
+      "at": [
+        "$length*0.5",
+        "-$depth",
+        0
+      ],
+      "id": "hull",
+      "material": "core:cream_panel",
+      "params": {
+        "bevel": 0.05,
+        "size": [
+          "$length",
+          "$depth-0.12",
+          "$width-0.08"
+        ]
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        "$length*0.5",
+        "-$depth",
+        0
+      ],
+      "id": "keel",
+      "material": "core:warm_iron",
+      "params": {
+        "size": [
+          "$length",
+          0.16,
+          "$width"
+        ]
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        "$length*0.5",
+        -0.26,
+        0
+      ],
+      "id": "rubrail",
+      "material": "core:warm_iron",
+      "params": {
+        "size": [
+          "$length",
+          0.1,
+          "$width+0.06"
+        ]
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        0.09,
+        "-$depth",
+        0
+      ],
+      "id": "frame",
+      "material": "core:warm_iron",
+      "params": {
+        "size": [
+          0.2,
+          "$depth",
+          "$width+0.1"
+        ]
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        "$length*0.5",
+        "-$depth",
+        0
+      ],
+      "id": "post_mid",
+      "material": "core:warm_iron",
+      "params": {
+        "size": [
+          0.16,
+          "$depth",
+          "$width+0.08"
+        ]
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        "$length*0.5",
+        -0.12,
+        0
+      ],
+      "id": "deck",
+      "material": "core:painted_oak",
+      "params": {
+        "size": [
+          "$length",
+          0.12,
+          "$width"
+        ]
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        0,
+        0,
+        "$width*0.5-0.05"
+      ],
+      "id": "rail_l",
+      "params": {
+        "length": "$length"
+      },
+      "piece": "core:airship_rail"
+    },
+    {
+      "at": [
+        0,
+        0,
+        "-$width*0.5+0.05"
+      ],
+      "id": "rail_r",
+      "params": {
+        "length": "$length"
+      },
+      "piece": "core:airship_rail"
+    }
+  ],
+  "sockets": [
+    {
+      "at": [
+        0,
+        0,
+        0
+      ],
+      "facing": "-x",
+      "id": "rear"
+    },
+    {
+      "at": [
+        "$length",
+        0,
+        0
+      ],
+      "facing": "+x",
+      "id": "front"
+    },
+    {
+      "at": [
+        "$length*0.5",
+        0,
+        0
+      ],
+      "facing": "+y",
+      "id": "top"
+    }
+  ],
+  "version": 1
+}

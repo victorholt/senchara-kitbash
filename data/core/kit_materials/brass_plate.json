@@ -1,0 +1,12 @@
+{ "format": "kit_material", "version": 1, "id": "core:brass_plate", "texel_density": 256, "roughness": 0.4,
+  "recipe": {
+    "nodes": {
+      "bands":  { "node": "core:planks", "params": { "rows": 4, "segments": 1, "gap": 0.04, "stagger": 0, "variation": 0.2, "seed": 241 } },
+      "bevel":  { "node": "core:edge_wear", "input": "bands", "params": { "width": 8, "amount": 0.65 } },
+      "metal":  { "node": "core:color_ramp", "input": "bevel", "params": { "stops": ["#1e1806", "#4a3c12", "#7a6624", "#a48a36", "#c4aa4e", "#e2cc78"] } },
+      "sheen":  { "node": "core:noise", "params": { "scale": [1, 2], "octaves": 3, "persistence": 0.5, "seed": 243 } },
+      "glint":  { "node": "core:color_ramp", "input": "sheen", "params": { "stops": ["#9a9070", "#d8d0b8", "#ffffff", "#ffffff"] } },
+      "out":    { "node": "core:blend", "inputs": ["metal", "glint"], "params": { "mode": "multiply", "amount": 1 } }
+    },
+    "output": { "albedo": "out" } },
+  "outputs": { "albedo": "assets/kit_materials/brass_plate.png" } }

@@ -1,0 +1,958 @@
+{
+  "category": "Bridges",
+  "format": "kit",
+  "id": "core:wood_bridge",
+  "modular": {
+    "end": "end",
+    "end_length": 2.0,
+    "middle": "middle",
+    "start": "start",
+    "start_length": 2.0,
+    "step": 2.0
+  },
+  "outputs": {
+    "end": "assets/kit/wood_bridge_end.glb",
+    "middle": "assets/kit/wood_bridge_middle.glb",
+    "start": "assets/kit/wood_bridge_start.glb"
+  },
+  "parts": [
+    {
+      "at": [
+        2.0,
+        0.15,
+        0.82
+      ],
+      "id": "beam_l",
+      "material": "core:painted_bark",
+      "params": {
+        "height": 2.0,
+        "radius": 0.15,
+        "sides": 12,
+        "smooth": true
+      },
+      "primitive": "core:cylinder",
+      "rot": [
+        0,
+        0,
+        90
+      ]
+    },
+    {
+      "at": [
+        2.0,
+        0.15,
+        -0.82
+      ],
+      "id": "beam_r",
+      "material": "core:painted_bark",
+      "params": {
+        "height": 2.0,
+        "radius": 0.15,
+        "sides": 12,
+        "smooth": true
+      },
+      "primitive": "core:cylinder",
+      "rot": [
+        0,
+        0,
+        90
+      ]
+    },
+    {
+      "at": [
+        0.1667,
+        0.25,
+        0
+      ],
+      "id": "plank_0",
+      "material": "core:workshop_oak",
+      "params": {
+        "length": 2.0,
+        "thickness": 0.06,
+        "width": 0.315
+      },
+      "piece": "core:plank_slat",
+      "rot": [
+        0,
+        90,
+        0
+      ]
+    },
+    {
+      "at": [
+        0.5,
+        0.25,
+        0
+      ],
+      "id": "plank_1",
+      "material": "core:workshop_oak",
+      "params": {
+        "length": 2.0,
+        "thickness": 0.06,
+        "width": 0.315
+      },
+      "piece": "core:plank_slat",
+      "rot": [
+        0,
+        90,
+        0
+      ]
+    },
+    {
+      "at": [
+        0.8333,
+        0.25,
+        0
+      ],
+      "id": "plank_2",
+      "material": "core:workshop_oak",
+      "params": {
+        "length": 2.0,
+        "thickness": 0.06,
+        "width": 0.315
+      },
+      "piece": "core:plank_slat",
+      "rot": [
+        0,
+        90,
+        0
+      ]
+    },
+    {
+      "at": [
+        1.1667,
+        0.25,
+        0
+      ],
+      "id": "plank_3",
+      "material": "core:workshop_oak",
+      "params": {
+        "length": 2.0,
+        "thickness": 0.06,
+        "width": 0.315
+      },
+      "piece": "core:plank_slat",
+      "rot": [
+        0,
+        90,
+        0
+      ]
+    },
+    {
+      "at": [
+        1.5,
+        0.25,
+        0
+      ],
+      "id": "plank_4",
+      "material": "core:workshop_oak",
+      "params": {
+        "length": 2.0,
+        "thickness": 0.06,
+        "width": 0.315
+      },
+      "piece": "core:plank_slat",
+      "rot": [
+        0,
+        90,
+        0
+      ]
+    },
+    {
+      "at": [
+        1.8333,
+        0.25,
+        0
+      ],
+      "id": "plank_5",
+      "material": "core:workshop_oak",
+      "params": {
+        "length": 2.0,
+        "thickness": 0.06,
+        "width": 0.315
+      },
+      "piece": "core:plank_slat",
+      "rot": [
+        0,
+        90,
+        0
+      ]
+    },
+    {
+      "at": [
+        2.0,
+        1.1,
+        1.06
+      ],
+      "id": "rope_l_top",
+      "material": "core:rope",
+      "params": {
+        "height": 2.0,
+        "radius": 0.05,
+        "sides": 6
+      },
+      "primitive": "core:cylinder",
+      "rot": [
+        0,
+        0,
+        90
+      ]
+    },
+    {
+      "at": [
+        2.0,
+        0.72,
+        1.06
+      ],
+      "id": "rope_l_low",
+      "material": "core:rope",
+      "params": {
+        "height": 2.0,
+        "radius": 0.05,
+        "sides": 6
+      },
+      "primitive": "core:cylinder",
+      "rot": [
+        0,
+        0,
+        90
+      ]
+    },
+    {
+      "at": [
+        2.0,
+        1.1,
+        -1.06
+      ],
+      "id": "rope_r_top",
+      "material": "core:rope",
+      "params": {
+        "height": 2.0,
+        "radius": 0.05,
+        "sides": 6
+      },
+      "primitive": "core:cylinder",
+      "rot": [
+        0,
+        0,
+        90
+      ]
+    },
+    {
+      "at": [
+        2.0,
+        0.72,
+        -1.06
+      ],
+      "id": "rope_r_low",
+      "material": "core:rope",
+      "params": {
+        "height": 2.0,
+        "radius": 0.05,
+        "sides": 6
+      },
+      "primitive": "core:cylinder",
+      "rot": [
+        0,
+        0,
+        90
+      ]
+    },
+    {
+      "at": [
+        1.0,
+        0.6849999999999999,
+        1.06
+      ],
+      "id": "post_l_wrap_0",
+      "material": "core:rope",
+      "params": {
+        "height": 0.07,
+        "radius": 0.1,
+        "sides": 8
+      },
+      "primitive": "core:cylinder"
+    },
+    {
+      "at": [
+        1.0,
+        1.0650000000000002,
+        1.06
+      ],
+      "id": "post_l_wrap_1",
+      "material": "core:rope",
+      "params": {
+        "height": 0.07,
+        "radius": 0.1,
+        "sides": 8
+      },
+      "primitive": "core:cylinder"
+    },
+    {
+      "at": [
+        1.0,
+        0,
+        1.06
+      ],
+      "id": "post_l",
+      "material": "core:oak_painted",
+      "params": {
+        "bevel": 0.02,
+        "size": [
+          0.16,
+          1.3,
+          0.16
+        ]
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        1.0,
+        0.6849999999999999,
+        -1.06
+      ],
+      "id": "post_r_wrap_0",
+      "material": "core:rope",
+      "params": {
+        "height": 0.07,
+        "radius": 0.1,
+        "sides": 8
+      },
+      "primitive": "core:cylinder"
+    },
+    {
+      "at": [
+        1.0,
+        1.0650000000000002,
+        -1.06
+      ],
+      "id": "post_r_wrap_1",
+      "material": "core:rope",
+      "params": {
+        "height": 0.07,
+        "radius": 0.1,
+        "sides": 8
+      },
+      "primitive": "core:cylinder"
+    },
+    {
+      "at": [
+        1.0,
+        0,
+        -1.06
+      ],
+      "id": "post_r",
+      "material": "core:oak_painted",
+      "params": {
+        "bevel": 0.02,
+        "size": [
+          0.16,
+          1.3,
+          0.16
+        ]
+      },
+      "primitive": "core:box"
+    }
+  ],
+  "variants": {
+    "end": {
+      "add": [
+        {
+          "at": [
+            1.83,
+            0,
+            1.02
+          ],
+          "id": "end_post_l",
+          "material": "core:oak_painted",
+          "params": {
+            "bevel": 0.03,
+            "size": [
+              0.28,
+              1.45,
+              0.28
+            ]
+          },
+          "primitive": "core:box"
+        },
+        {
+          "at": [
+            1.83,
+            1.46,
+            1.02
+          ],
+          "id": "end_cap_l",
+          "material": "core:oak_painted",
+          "params": {
+            "height": 0.24,
+            "radius": 0.23,
+            "top_radius": 0.02
+          },
+          "piece": "core:pyramid_cap"
+        },
+        {
+          "at": [
+            1.83,
+            0,
+            -1.02
+          ],
+          "id": "end_post_r",
+          "material": "core:oak_painted",
+          "params": {
+            "bevel": 0.03,
+            "size": [
+              0.28,
+              1.45,
+              0.28
+            ]
+          },
+          "primitive": "core:box"
+        },
+        {
+          "at": [
+            1.83,
+            1.46,
+            -1.02
+          ],
+          "id": "end_cap_r",
+          "material": "core:oak_painted",
+          "params": {
+            "height": 0.24,
+            "radius": 0.23,
+            "top_radius": 0.02
+          },
+          "piece": "core:pyramid_cap"
+        },
+        {
+          "at": [
+            1.85,
+            1.1,
+            1.06
+          ],
+          "id": "rope_l_top",
+          "material": "core:rope",
+          "params": {
+            "height": 1.85,
+            "radius": 0.05,
+            "sides": 6
+          },
+          "primitive": "core:cylinder",
+          "rot": [
+            0,
+            0,
+            90
+          ]
+        },
+        {
+          "at": [
+            1.85,
+            0.72,
+            1.06
+          ],
+          "id": "rope_l_low",
+          "material": "core:rope",
+          "params": {
+            "height": 1.85,
+            "radius": 0.05,
+            "sides": 6
+          },
+          "primitive": "core:cylinder",
+          "rot": [
+            0,
+            0,
+            90
+          ]
+        },
+        {
+          "at": [
+            1.85,
+            1.1,
+            -1.06
+          ],
+          "id": "rope_r_top",
+          "material": "core:rope",
+          "params": {
+            "height": 1.85,
+            "radius": 0.05,
+            "sides": 6
+          },
+          "primitive": "core:cylinder",
+          "rot": [
+            0,
+            0,
+            90
+          ]
+        },
+        {
+          "at": [
+            1.85,
+            0.72,
+            -1.06
+          ],
+          "id": "rope_r_low",
+          "material": "core:rope",
+          "params": {
+            "height": 1.85,
+            "radius": 0.05,
+            "sides": 6
+          },
+          "primitive": "core:cylinder",
+          "rot": [
+            0,
+            0,
+            90
+          ]
+        },
+        {
+          "at": [
+            1.83,
+            0.6849999999999999,
+            1.02
+          ],
+          "id": "end_post_l_wrap_0",
+          "material": "core:rope",
+          "params": {
+            "height": 0.07,
+            "radius": 0.165,
+            "sides": 8
+          },
+          "primitive": "core:cylinder"
+        },
+        {
+          "at": [
+            1.83,
+            1.0650000000000002,
+            1.02
+          ],
+          "id": "end_post_l_wrap_1",
+          "material": "core:rope",
+          "params": {
+            "height": 0.07,
+            "radius": 0.165,
+            "sides": 8
+          },
+          "primitive": "core:cylinder"
+        },
+        {
+          "at": [
+            1.83,
+            1.4,
+            1.02
+          ],
+          "id": "end_collar_l",
+          "material": "core:oak_painted",
+          "params": {
+            "bevel": 0.012,
+            "size": [
+              0.32,
+              0.06,
+              0.32
+            ]
+          },
+          "primitive": "core:box"
+        },
+        {
+          "at": [
+            1.83,
+            0.6849999999999999,
+            -1.02
+          ],
+          "id": "end_post_r_wrap_0",
+          "material": "core:rope",
+          "params": {
+            "height": 0.07,
+            "radius": 0.165,
+            "sides": 8
+          },
+          "primitive": "core:cylinder"
+        },
+        {
+          "at": [
+            1.83,
+            1.0650000000000002,
+            -1.02
+          ],
+          "id": "end_post_r_wrap_1",
+          "material": "core:rope",
+          "params": {
+            "height": 0.07,
+            "radius": 0.165,
+            "sides": 8
+          },
+          "primitive": "core:cylinder"
+        },
+        {
+          "at": [
+            1.83,
+            1.4,
+            -1.02
+          ],
+          "id": "end_collar_r",
+          "material": "core:oak_painted",
+          "params": {
+            "bevel": 0.012,
+            "size": [
+              0.32,
+              0.06,
+              0.32
+            ]
+          },
+          "primitive": "core:box"
+        },
+        {
+          "at": [
+            2.0,
+            0.15,
+            0.82
+          ],
+          "id": "beam_end_l",
+          "material": "core:workshop_oak",
+          "params": {
+            "height": 0.02,
+            "radius": 0.145,
+            "sides": 12
+          },
+          "primitive": "core:cylinder",
+          "rot": [
+            0,
+            0,
+            90
+          ]
+        },
+        {
+          "at": [
+            2.0,
+            0.15,
+            -0.82
+          ],
+          "id": "beam_end_r",
+          "material": "core:workshop_oak",
+          "params": {
+            "height": 0.02,
+            "radius": 0.145,
+            "sides": 12
+          },
+          "primitive": "core:cylinder",
+          "rot": [
+            0,
+            0,
+            90
+          ]
+        }
+      ],
+      "remove": [
+        "rope_l_top",
+        "rope_l_low",
+        "rope_r_top",
+        "rope_r_low"
+      ],
+      "set": {
+        "beam_l.at.1": 1.98,
+        "beam_l.params.height": 1.98,
+        "beam_r.at.1": 1.98,
+        "beam_r.params.height": 1.98
+      }
+    },
+    "middle": {},
+    "start": {
+      "add": [
+        {
+          "at": [
+            0.17,
+            0,
+            1.02
+          ],
+          "id": "end_post_l",
+          "material": "core:oak_painted",
+          "params": {
+            "bevel": 0.03,
+            "size": [
+              0.28,
+              1.45,
+              0.28
+            ]
+          },
+          "primitive": "core:box"
+        },
+        {
+          "at": [
+            0.17,
+            1.46,
+            1.02
+          ],
+          "id": "end_cap_l",
+          "material": "core:oak_painted",
+          "params": {
+            "height": 0.24,
+            "radius": 0.23,
+            "top_radius": 0.02
+          },
+          "piece": "core:pyramid_cap"
+        },
+        {
+          "at": [
+            0.17,
+            0,
+            -1.02
+          ],
+          "id": "end_post_r",
+          "material": "core:oak_painted",
+          "params": {
+            "bevel": 0.03,
+            "size": [
+              0.28,
+              1.45,
+              0.28
+            ]
+          },
+          "primitive": "core:box"
+        },
+        {
+          "at": [
+            0.17,
+            1.46,
+            -1.02
+          ],
+          "id": "end_cap_r",
+          "material": "core:oak_painted",
+          "params": {
+            "height": 0.24,
+            "radius": 0.23,
+            "top_radius": 0.02
+          },
+          "piece": "core:pyramid_cap"
+        },
+        {
+          "at": [
+            2.0,
+            1.1,
+            1.06
+          ],
+          "id": "rope_l_top",
+          "material": "core:rope",
+          "params": {
+            "height": 1.85,
+            "radius": 0.05,
+            "sides": 6
+          },
+          "primitive": "core:cylinder",
+          "rot": [
+            0,
+            0,
+            90
+          ]
+        },
+        {
+          "at": [
+            2.0,
+            0.72,
+            1.06
+          ],
+          "id": "rope_l_low",
+          "material": "core:rope",
+          "params": {
+            "height": 1.85,
+            "radius": 0.05,
+            "sides": 6
+          },
+          "primitive": "core:cylinder",
+          "rot": [
+            0,
+            0,
+            90
+          ]
+        },
+        {
+          "at": [
+            2.0,
+            1.1,
+            -1.06
+          ],
+          "id": "rope_r_top",
+          "material": "core:rope",
+          "params": {
+            "height": 1.85,
+            "radius": 0.05,
+            "sides": 6
+          },
+          "primitive": "core:cylinder",
+          "rot": [
+            0,
+            0,
+            90
+          ]
+        },
+        {
+          "at": [
+            2.0,
+            0.72,
+            -1.06
+          ],
+          "id": "rope_r_low",
+          "material": "core:rope",
+          "params": {
+            "height": 1.85,
+            "radius": 0.05,
+            "sides": 6
+          },
+          "primitive": "core:cylinder",
+          "rot": [
+            0,
+            0,
+            90
+          ]
+        },
+        {
+          "at": [
+            0.17,
+            0.6849999999999999,
+            1.02
+          ],
+          "id": "end_post_l_wrap_0",
+          "material": "core:rope",
+          "params": {
+            "height": 0.07,
+            "radius": 0.165,
+            "sides": 8
+          },
+          "primitive": "core:cylinder"
+        },
+        {
+          "at": [
+            0.17,
+            1.0650000000000002,
+            1.02
+          ],
+          "id": "end_post_l_wrap_1",
+          "material": "core:rope",
+          "params": {
+            "height": 0.07,
+            "radius": 0.165,
+            "sides": 8
+          },
+          "primitive": "core:cylinder"
+        },
+        {
+          "at": [
+            0.17,
+            1.4,
+            1.02
+          ],
+          "id": "end_collar_l",
+          "material": "core:oak_painted",
+          "params": {
+            "bevel": 0.012,
+            "size": [
+              0.32,
+              0.06,
+              0.32
+            ]
+          },
+          "primitive": "core:box"
+        },
+        {
+          "at": [
+            0.17,
+            0.6849999999999999,
+            -1.02
+          ],
+          "id": "end_post_r_wrap_0",
+          "material": "core:rope",
+          "params": {
+            "height": 0.07,
+            "radius": 0.165,
+            "sides": 8
+          },
+          "primitive": "core:cylinder"
+        },
+        {
+          "at": [
+            0.17,
+            1.0650000000000002,
+            -1.02
+          ],
+          "id": "end_post_r_wrap_1",
+          "material": "core:rope",
+          "params": {
+            "height": 0.07,
+            "radius": 0.165,
+            "sides": 8
+          },
+          "primitive": "core:cylinder"
+        },
+        {
+          "at": [
+            0.17,
+            1.4,
+            -1.02
+          ],
+          "id": "end_collar_r",
+          "material": "core:oak_painted",
+          "params": {
+            "bevel": 0.012,
+            "size": [
+              0.32,
+              0.06,
+              0.32
+            ]
+          },
+          "primitive": "core:box"
+        },
+        {
+          "at": [
+            0.02,
+            0.15,
+            0.82
+          ],
+          "id": "beam_end_l",
+          "material": "core:workshop_oak",
+          "params": {
+            "height": 0.02,
+            "radius": 0.145,
+            "sides": 12
+          },
+          "primitive": "core:cylinder",
+          "rot": [
+            0,
+            0,
+            90
+          ]
+        },
+        {
+          "at": [
+            0.02,
+            0.15,
+            -0.82
+          ],
+          "id": "beam_end_r",
+          "material": "core:workshop_oak",
+          "params": {
+            "height": 0.02,
+            "radius": 0.145,
+            "sides": 12
+          },
+          "primitive": "core:cylinder",
+          "rot": [
+            0,
+            0,
+            90
+          ]
+        }
+      ],
+      "remove": [
+        "rope_l_top",
+        "rope_l_low",
+        "rope_r_top",
+        "rope_r_low"
+      ],
+      "set": {
+        "beam_l.at.1": 2.0,
+        "beam_l.params.height": 1.98,
+        "beam_r.at.1": 2.0,
+        "beam_r.params.height": 1.98
+      }
+    }
+  },
+  "version": 1
+}

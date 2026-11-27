@@ -1,0 +1,177 @@
+{
+  "category": "Vehicles",
+  "format": "kit_piece",
+  "id": "core:airship_envelope_tail",
+  "label": "Airship: Envelope Tail Cap (A03)",
+  "params": {
+    "radius": {
+      "default": 1.8,
+      "doc": "envelope radius (m)",
+      "max": 4,
+      "min": 0.5,
+      "type": "number"
+    }
+  },
+  "parts": [
+    {
+      "at": [
+        0,
+        0,
+        0
+      ],
+      "id": "seg_1",
+      "material": "core:envelope_canvas",
+      "params": {
+        "height": 0.8,
+        "radius": "$radius*0.3",
+        "sides": 14,
+        "smooth": true,
+        "top_radius": "$radius*0.56"
+      },
+      "primitive": "core:cylinder",
+      "rot": [
+        0,
+        0,
+        -90
+      ]
+    },
+    {
+      "at": [
+        0.8,
+        0,
+        0
+      ],
+      "id": "seg_2",
+      "material": "core:envelope_canvas",
+      "params": {
+        "height": 0.8,
+        "radius": "$radius*0.56",
+        "sides": 14,
+        "smooth": true,
+        "top_radius": "$radius*0.76"
+      },
+      "primitive": "core:cylinder",
+      "rot": [
+        0,
+        0,
+        -90
+      ]
+    },
+    {
+      "at": [
+        1.6,
+        0,
+        0
+      ],
+      "id": "seg_3",
+      "material": "core:envelope_canvas",
+      "params": {
+        "height": 0.7,
+        "radius": "$radius*0.76",
+        "sides": 14,
+        "smooth": true,
+        "top_radius": "$radius*0.88"
+      },
+      "primitive": "core:cylinder",
+      "rot": [
+        0,
+        0,
+        -90
+      ]
+    },
+    {
+      "at": [
+        2.3,
+        0,
+        0
+      ],
+      "id": "seg_4",
+      "material": "core:envelope_canvas",
+      "params": {
+        "height": 0.7,
+        "radius": "$radius*0.88",
+        "sides": 14,
+        "smooth": true,
+        "top_radius": "$radius*0.95"
+      },
+      "primitive": "core:cylinder",
+      "rot": [
+        0,
+        0,
+        -90
+      ]
+    },
+    {
+      "at": [
+        -0.2,
+        0,
+        0
+      ],
+      "id": "ring",
+      "material": "core:brass_painted",
+      "params": {
+        "height": 0.3,
+        "radius": "$radius*0.42",
+        "sides": 14,
+        "top_radius": "$radius*0.36"
+      },
+      "primitive": "core:cylinder",
+      "rot": [
+        0,
+        0,
+        -90
+      ]
+    },
+    {
+      "at": [
+        -0.32,
+        0,
+        0
+      ],
+      "id": "boss",
+      "material": "core:warm_iron",
+      "params": {
+        "height": 0.14,
+        "radius": "$radius*0.26",
+        "sides": 12,
+        "top_radius": "$radius*0.3"
+      },
+      "primitive": "core:cylinder",
+      "rot": [
+        0,
+        0,
+        -90
+      ]
+    }
+  ],
+  "sockets": [
+    {
+      "at": [
+        3.0,
+        0,
+        0
+      ],
+      "facing": "+x",
+      "id": "front"
+    },
+    {
+      "at": [
+        0.6,
+        0,
+        0
+      ],
+      "facing": "-x",
+      "id": "fins"
+    },
+    {
+      "at": [
+        -0.32,
+        0,
+        0
+      ],
+      "facing": "-x",
+      "id": "tip"
+    }
+  ],
+  "version": 1
+}

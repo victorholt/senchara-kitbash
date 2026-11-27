@@ -1,0 +1,2 @@
+{ "format": "kit_material", "version": 1, "id": "core:iron_worn", "texel_density": 256, "roughness": 0.75,
+  "image": "assets/kit_materials/iron_worn.png" }

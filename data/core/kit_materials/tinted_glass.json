@@ -1,0 +1,8 @@
+{ "format": "kit_material", "version": 1, "id": "core:tinted_glass", "texel_density": 128, "roughness": 0.08, "opacity": 0.8,
+  "recipe": {
+    "nodes": {
+      "sheen": { "node": "core:noise", "params": { "scale": [1, 6], "octaves": 2, "persistence": 0.35, "seed": 84 } },
+      "glass": { "node": "core:color_ramp", "input": "sheen", "params": { "stops": ["#46788e", "#6497ad", "#9cc6d4"] } }
+    },
+    "output": { "albedo": "glass" } },
+  "outputs": { "albedo": "assets/kit_materials/tinted_glass.png" } }

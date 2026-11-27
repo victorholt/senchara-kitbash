@@ -1,0 +1,158 @@
+{
+  "category": "Vehicles",
+  "format": "kit_piece",
+  "id": "core:airship_envelope_bay",
+  "label": "Airship: Envelope Bay (A02, repeatable; band over its rear joint)",
+  "params": {
+    "length": {
+      "default": 3.1,
+      "doc": "bay length along +X (m)",
+      "max": 8,
+      "min": 1,
+      "type": "number"
+    },
+    "radius": {
+      "default": 1.8,
+      "doc": "envelope radius (m)",
+      "max": 4,
+      "min": 0.5,
+      "type": "number"
+    }
+  },
+  "parts": [
+    {
+      "at": [
+        0,
+        0,
+        0
+      ],
+      "id": "hull_a",
+      "material": "core:envelope_canvas",
+      "params": {
+        "height": "$length*0.5",
+        "radius": "$radius*0.95",
+        "sides": 14,
+        "smooth": true,
+        "top_radius": "$radius"
+      },
+      "primitive": "core:cylinder",
+      "rot": [
+        0,
+        0,
+        -90
+      ]
+    },
+    {
+      "at": [
+        "$length*0.5",
+        0,
+        0
+      ],
+      "id": "hull_b",
+      "material": "core:envelope_canvas",
+      "params": {
+        "height": "$length*0.5",
+        "radius": "$radius",
+        "sides": 14,
+        "smooth": true,
+        "top_radius": "$radius*0.95"
+      },
+      "primitive": "core:cylinder",
+      "rot": [
+        0,
+        0,
+        -90
+      ]
+    },
+    {
+      "at": [
+        -0.25,
+        0,
+        0
+      ],
+      "id": "band",
+      "material": "core:warm_iron",
+      "params": {
+        "height": 0.5,
+        "radius": "$radius*0.95+0.16",
+        "sides": 14
+      },
+      "primitive": "core:cylinder",
+      "rot": [
+        0,
+        0,
+        -90
+      ]
+    },
+    {
+      "at": [
+        0.17,
+        0,
+        0
+      ],
+      "id": "band_rivets_b",
+      "material": "core:brass_painted",
+      "params": {
+        "height": 0.06,
+        "radius": "$radius*0.95+0.235",
+        "sides": 12
+      },
+      "primitive": "core:cylinder",
+      "rot": [
+        0,
+        0,
+        -90
+      ]
+    },
+    {
+      "at": [
+        -0.23,
+        0,
+        0
+      ],
+      "id": "band_rivets_a",
+      "material": "core:brass_painted",
+      "params": {
+        "height": 0.06,
+        "radius": "$radius*0.95+0.235",
+        "sides": 12
+      },
+      "primitive": "core:cylinder",
+      "rot": [
+        0,
+        0,
+        -90
+      ]
+    }
+  ],
+  "sockets": [
+    {
+      "at": [
+        0,
+        0,
+        0
+      ],
+      "facing": "-x",
+      "id": "rear"
+    },
+    {
+      "at": [
+        "$length",
+        0,
+        0
+      ],
+      "facing": "+x",
+      "id": "front"
+    },
+    {
+      "at": [
+        "$length*0.5",
+        "-$radius",
+        0
+      ],
+      "facing": "-y",
+      "id": "keel"
+    }
+  ],
+  "version": 1
+}

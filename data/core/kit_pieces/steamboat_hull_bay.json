@@ -1,0 +1,266 @@
+{
+  "category": "Vehicles",
+  "format": "kit_piece",
+  "id": "core:steamboat_hull_bay",
+  "label": "Steamboat: Hull Bay (B02, repeatable)",
+  "params": {
+    "length": {
+      "default": 2.7,
+      "doc": "bay length along +X (m)",
+      "max": 10,
+      "min": 0.5,
+      "type": "number"
+    },
+    "width": {
+      "default": 4.2,
+      "doc": "beam (m)",
+      "max": 8,
+      "min": 1,
+      "type": "number"
+    }
+  },
+  "parts": [
+    {
+      "at": [
+        "$length*0.5",
+        0.45,
+        0
+      ],
+      "id": "upper",
+      "material": "core:cream_panel",
+      "params": {
+        "size": [
+          "$length",
+          1.03,
+          "$width"
+        ]
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        "$length*0.5",
+        -0.3,
+        0
+      ],
+      "id": "belly",
+      "material": "core:warm_iron",
+      "params": {
+        "size": [
+          "$length",
+          0.75,
+          "$width-1.5"
+        ]
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        "$length*0.5",
+        0.45,
+        "$width*0.5-0.375"
+      ],
+      "id": "bilge_l",
+      "material": "core:warm_iron",
+      "params": {
+        "size": [
+          "$length",
+          0.75,
+          0.75
+        ]
+      },
+      "primitive": "core:wedge",
+      "rot": [
+        0,
+        0,
+        180
+      ]
+    },
+    {
+      "at": [
+        "$length*0.5",
+        0.45,
+        "-$width*0.5+0.375"
+      ],
+      "id": "bilge_r",
+      "material": "core:warm_iron",
+      "params": {
+        "size": [
+          "$length",
+          0.75,
+          0.75
+        ]
+      },
+      "primitive": "core:wedge",
+      "rot": [
+        180,
+        0,
+        0
+      ]
+    },
+    {
+      "at": [
+        "$length*0.5",
+        -0.34,
+        0
+      ],
+      "id": "keel",
+      "material": "core:warm_iron",
+      "params": {
+        "size": [
+          "$length",
+          0.08,
+          "$width-1.7"
+        ]
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        "$length*0.5",
+        0.36,
+        "$width*0.5"
+      ],
+      "id": "chine_l",
+      "material": "core:warm_iron",
+      "params": {
+        "size": [
+          "$length",
+          0.18,
+          0.14
+        ]
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        "$length*0.5",
+        0.36,
+        "-$width*0.5"
+      ],
+      "id": "chine_r",
+      "material": "core:warm_iron",
+      "params": {
+        "size": [
+          "$length",
+          0.18,
+          0.14
+        ]
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        "$length*0.5",
+        1.24,
+        0
+      ],
+      "id": "gunwale",
+      "material": "core:warm_iron",
+      "params": {
+        "size": [
+          "$length",
+          0.3,
+          "$width+0.2"
+        ]
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        "$length*0.5",
+        1.48,
+        0
+      ],
+      "id": "deck",
+      "material": "core:oak_plank",
+      "params": {
+        "size": [
+          "$length",
+          0.12,
+          "$width-0.04"
+        ]
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        0.13,
+        -0.16,
+        0
+      ],
+      "id": "strap_1",
+      "material": "core:warm_iron",
+      "params": {
+        "size": [
+          0.26,
+          1.5,
+          "$width+0.16"
+        ]
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        "$length*0.5",
+        -0.16,
+        0
+      ],
+      "id": "strap_2",
+      "material": "core:warm_iron",
+      "params": {
+        "size": [
+          0.26,
+          1.5,
+          "$width+0.16"
+        ]
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        0,
+        1.6,
+        "$width*0.5-0.08"
+      ],
+      "id": "rail_l",
+      "params": {
+        "length": "$length"
+      },
+      "piece": "core:steamboat_rail"
+    },
+    {
+      "at": [
+        0,
+        1.6,
+        "-$width*0.5+0.08"
+      ],
+      "id": "rail_r",
+      "params": {
+        "length": "$length"
+      },
+      "piece": "core:steamboat_rail"
+    }
+  ],
+  "sockets": [
+    {
+      "at": [
+        0,
+        1.6,
+        0
+      ],
+      "facing": "-x",
+      "id": "rear"
+    },
+    {
+      "at": [
+        "$length",
+        1.6,
+        0
+      ],
+      "facing": "+x",
+      "id": "front"
+    }
+  ],
+  "version": 1
+}

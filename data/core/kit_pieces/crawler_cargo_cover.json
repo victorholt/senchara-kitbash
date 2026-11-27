@@ -1,0 +1,198 @@
+{
+  "category": "Vehicles",
+  "format": "kit_piece",
+  "id": "core:crawler_cargo_cover",
+  "label": "Crawler: Canvas Cargo Cover (C07)",
+  "params": {
+    "height": {
+      "default": 1.75,
+      "doc": "cover height above the bed (m)",
+      "max": 3,
+      "min": 0.4,
+      "type": "number"
+    },
+    "length": {
+      "default": 2.2,
+      "doc": "cover length along +X (m)",
+      "max": 6,
+      "min": 0.5,
+      "type": "number"
+    },
+    "width": {
+      "default": 2.1,
+      "doc": "cover width (m)",
+      "max": 4,
+      "min": 0.5,
+      "type": "number"
+    }
+  },
+  "parts": [
+    {
+      "at": [
+        "$length*0.5",
+        0.32,
+        0
+      ],
+      "id": "canvas",
+      "material": "core:canvas",
+      "params": {
+        "bevel": 0.4,
+        "size": [
+          "$length",
+          "$height-0.32",
+          "$width"
+        ],
+        "smooth": true
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        0.12,
+        0,
+        "$width*0.5-0.12"
+      ],
+      "id": "leg_1",
+      "material": "core:warm_iron",
+      "params": {
+        "size": [
+          0.1,
+          0.5,
+          0.1
+        ]
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        0.12,
+        0,
+        "-$width*0.5+0.12"
+      ],
+      "id": "leg_2",
+      "material": "core:warm_iron",
+      "params": {
+        "size": [
+          0.1,
+          0.5,
+          0.1
+        ]
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        "$length-0.12",
+        0,
+        "$width*0.5-0.12"
+      ],
+      "id": "leg_3",
+      "material": "core:warm_iron",
+      "params": {
+        "size": [
+          0.1,
+          0.5,
+          0.1
+        ]
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        "$length-0.12",
+        0,
+        "-$width*0.5+0.12"
+      ],
+      "id": "leg_4",
+      "material": "core:warm_iron",
+      "params": {
+        "size": [
+          0.1,
+          0.5,
+          0.1
+        ]
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        "$length*0.25",
+        0.36,
+        0
+      ],
+      "id": "strap_1",
+      "material": "core:rope",
+      "params": {
+        "size": [
+          0.06,
+          "$height-0.38",
+          "$width+0.02"
+        ]
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        "$length*0.75",
+        0.36,
+        0
+      ],
+      "id": "strap_2",
+      "material": "core:rope",
+      "params": {
+        "size": [
+          0.06,
+          "$height-0.38",
+          "$width+0.02"
+        ]
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        "$length*0.25",
+        0.62,
+        0
+      ],
+      "id": "buckle_1",
+      "material": "core:brass_painted",
+      "params": {
+        "size": [
+          0.14,
+          0.16,
+          "$width+0.06"
+        ]
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        "$length*0.75",
+        0.62,
+        0
+      ],
+      "id": "buckle_2",
+      "material": "core:brass_painted",
+      "params": {
+        "size": [
+          0.14,
+          0.16,
+          "$width+0.06"
+        ]
+      },
+      "primitive": "core:box"
+    }
+  ],
+  "sockets": [
+    {
+      "at": [
+        "$length*0.5",
+        0,
+        0
+      ],
+      "facing": "-y",
+      "id": "base"
+    }
+  ],
+  "version": 1
+}

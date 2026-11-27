@@ -1,0 +1,123 @@
+{
+  "category": "Vehicles",
+  "format": "kit_piece",
+  "id": "core:steamboat_crate",
+  "label": "Steamboat: Cargo Crate (B12)",
+  "params": {
+    "size": {
+      "default": 0.9,
+      "doc": "crate length (m)",
+      "max": 2,
+      "min": 0.2,
+      "type": "number"
+    }
+  },
+  "parts": [
+    {
+      "at": [
+        0,
+        0,
+        0
+      ],
+      "id": "crate",
+      "material": "core:painted_oak",
+      "params": {
+        "size": [
+          "$size",
+          "$size*0.7",
+          "$size*0.62"
+        ]
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        0,
+        0,
+        0
+      ],
+      "id": "rim_lo",
+      "material": "core:warm_iron",
+      "params": {
+        "size": [
+          "$size+0.02",
+          0.07,
+          "$size*0.62+0.02"
+        ]
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        0,
+        "$size*0.7-0.065",
+        0
+      ],
+      "id": "rim_hi",
+      "material": "core:warm_iron",
+      "params": {
+        "size": [
+          "$size+0.02",
+          0.07,
+          "$size*0.62+0.02"
+        ]
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        "-$size*0.5+0.04",
+        0,
+        0
+      ],
+      "id": "corner_1",
+      "material": "core:brass_painted",
+      "params": {
+        "size": [
+          0.1,
+          "$size*0.7+0.01",
+          "$size*0.62+0.04"
+        ]
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        "$size*0.5-0.04",
+        0,
+        0
+      ],
+      "id": "corner_2",
+      "material": "core:brass_painted",
+      "params": {
+        "size": [
+          0.1,
+          "$size*0.7+0.01",
+          "$size*0.62+0.04"
+        ]
+      },
+      "primitive": "core:box"
+    }
+  ],
+  "sockets": [
+    {
+      "at": [
+        0,
+        0,
+        0
+      ],
+      "facing": "-y",
+      "id": "base"
+    },
+    {
+      "at": [
+        0,
+        "$size*0.7",
+        0
+      ],
+      "facing": "+y",
+      "id": "top"
+    }
+  ],
+  "version": 1
+}

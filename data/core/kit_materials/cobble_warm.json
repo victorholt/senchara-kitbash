@@ -1,0 +1,8 @@
+{
+  "format": "kit_material",
+  "id": "core:cobble_warm",
+  "image": "assets/kit_materials/cobble_warm.png",
+  "roughness": 0.9,
+  "texel_density": 512,
+  "version": 1
+}

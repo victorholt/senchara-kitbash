@@ -1,0 +1,267 @@
+{
+  "category": "Vehicles",
+  "format": "kit_piece",
+  "id": "core:steamboat_paddle_wheel",
+  "label": "Steamboat: Paddle Wheel (B05; spins about Z as `node`)",
+  "params": {
+    "node": {
+      "default": "spin",
+      "doc": "mesh node name for the wheel (give each copy its own)",
+      "type": "string"
+    },
+    "radius": {
+      "default": 1.3,
+      "doc": "outer blade radius (m)",
+      "max": 3,
+      "min": 0.3,
+      "type": "number"
+    },
+    "width": {
+      "default": 0.5,
+      "doc": "blade width along the axle (m)",
+      "max": 2,
+      "min": 0.1,
+      "type": "number"
+    }
+  },
+  "parts": [
+    {
+      "at": [
+        0,
+        0,
+        "-$width*0.5-0.1"
+      ],
+      "id": "hub",
+      "material": "core:brass_painted",
+      "node": "$node",
+      "params": {
+        "height": "$width+0.2",
+        "radius": 0.26,
+        "sides": 10
+      },
+      "primitive": "core:cylinder",
+      "rot": [
+        90,
+        0,
+        0
+      ]
+    },
+    {
+      "at": [
+        0,
+        0,
+        "-$width*0.35"
+      ],
+      "id": "disc",
+      "material": "core:warm_iron",
+      "node": "$node",
+      "params": {
+        "height": "$width*0.7",
+        "radius": "$radius*0.62",
+        "sides": 12
+      },
+      "primitive": "core:cylinder",
+      "rot": [
+        90,
+        0,
+        0
+      ]
+    },
+    {
+      "at": [
+        0,
+        0,
+        0
+      ],
+      "id": "blade_0",
+      "material": "core:brass_painted",
+      "node": "$node",
+      "params": {
+        "size": [
+          0.52,
+          "$radius",
+          "$width+0.100"
+        ]
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "at": [
+        0,
+        0,
+        0
+      ],
+      "id": "blade_1",
+      "material": "core:brass_painted",
+      "node": "$node",
+      "params": {
+        "size": [
+          0.52,
+          "$radius",
+          "$width+0.103"
+        ]
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        0,
+        45
+      ]
+    },
+    {
+      "at": [
+        0,
+        0,
+        0
+      ],
+      "id": "blade_2",
+      "material": "core:brass_painted",
+      "node": "$node",
+      "params": {
+        "size": [
+          0.52,
+          "$radius",
+          "$width+0.106"
+        ]
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        0,
+        90
+      ]
+    },
+    {
+      "at": [
+        0,
+        0,
+        0
+      ],
+      "id": "blade_3",
+      "material": "core:brass_painted",
+      "node": "$node",
+      "params": {
+        "size": [
+          0.52,
+          "$radius",
+          "$width+0.109"
+        ]
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        0,
+        135
+      ]
+    },
+    {
+      "at": [
+        0,
+        0,
+        0
+      ],
+      "id": "blade_4",
+      "material": "core:brass_painted",
+      "node": "$node",
+      "params": {
+        "size": [
+          0.52,
+          "$radius",
+          "$width+0.112"
+        ]
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        0,
+        180
+      ]
+    },
+    {
+      "at": [
+        0,
+        0,
+        0
+      ],
+      "id": "blade_5",
+      "material": "core:brass_painted",
+      "node": "$node",
+      "params": {
+        "size": [
+          0.52,
+          "$radius",
+          "$width+0.115"
+        ]
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        0,
+        225
+      ]
+    },
+    {
+      "at": [
+        0,
+        0,
+        0
+      ],
+      "id": "blade_6",
+      "material": "core:brass_painted",
+      "node": "$node",
+      "params": {
+        "size": [
+          0.52,
+          "$radius",
+          "$width+0.118"
+        ]
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        0,
+        270
+      ]
+    },
+    {
+      "at": [
+        0,
+        0,
+        0
+      ],
+      "id": "blade_7",
+      "material": "core:brass_painted",
+      "node": "$node",
+      "params": {
+        "size": [
+          0.52,
+          "$radius",
+          "$width+0.121"
+        ]
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        0,
+        315
+      ]
+    }
+  ],
+  "sockets": [
+    {
+      "at": [
+        0,
+        0,
+        0
+      ],
+      "facing": "+z",
+      "id": "axle"
+    }
+  ],
+  "version": 1
+}

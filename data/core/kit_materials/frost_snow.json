@@ -1,0 +1,40 @@
+{
+  "format": "kit_material",
+  "version": 1,
+  "id": "core:frost_snow",
+  "texel_density": 256,
+  "roughness": 0.9,
+  "recipe": {
+    "nodes": {
+      "facets": {
+        "node": "core:noise",
+        "params": {
+          "scale": [
+            3,
+            6
+          ],
+          "octaves": 2,
+          "persistence": 0.45,
+          "seed": 62
+        }
+      },
+      "c": {
+        "node": "core:color_ramp",
+        "input": "facets",
+        "params": {
+          "stops": [
+            "#b8c8d8",
+            "#dde8f2",
+            "#f4f8fc"
+          ]
+        }
+      }
+    },
+    "output": {
+      "albedo": "c"
+    }
+  },
+  "outputs": {
+    "albedo": "assets/kit_materials/frost_snow.png"
+  }
+}

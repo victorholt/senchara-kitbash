@@ -1,0 +1,8 @@
+{
+  "format": "kit_material",
+  "id": "core:quilt_red",
+  "image": "assets/kit_materials/quilt_red.png",
+  "roughness": 0.95,
+  "texel_density": 400,
+  "version": 1
+}

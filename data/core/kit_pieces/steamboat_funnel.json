@@ -1,0 +1,144 @@
+{
+  "category": "Vehicles",
+  "format": "kit_piece",
+  "id": "core:steamboat_funnel",
+  "label": "Steamboat: Funnel (B08)",
+  "params": {
+    "height": {
+      "default": 1.5,
+      "doc": "stack height (m)",
+      "max": 5,
+      "min": 0.3,
+      "type": "number"
+    },
+    "radius": {
+      "default": 0.34,
+      "doc": "stack radius (m)",
+      "max": 1.5,
+      "min": 0.05,
+      "type": "number"
+    }
+  },
+  "parts": [
+    {
+      "at": [
+        0,
+        0,
+        0
+      ],
+      "id": "collar",
+      "material": "core:brass_painted",
+      "params": {
+        "height": 0.22,
+        "radius": "$radius*1.45",
+        "sides": 12,
+        "top_radius": "$radius*1.25"
+      },
+      "primitive": "core:cylinder"
+    },
+    {
+      "at": [
+        0,
+        0.22,
+        0
+      ],
+      "id": "stack",
+      "material": "core:copper",
+      "params": {
+        "height": "$height",
+        "radius": "$radius",
+        "sides": 12,
+        "smooth": true
+      },
+      "primitive": "core:cylinder"
+    },
+    {
+      "at": [
+        0,
+        "$height*0.55",
+        0
+      ],
+      "id": "band",
+      "material": "core:brass_painted",
+      "params": {
+        "height": 0.14,
+        "radius": "$radius+0.06",
+        "sides": 12
+      },
+      "primitive": "core:cylinder"
+    },
+    {
+      "at": [
+        0,
+        "$height*0.25",
+        0
+      ],
+      "id": "band_low",
+      "material": "core:brass_painted",
+      "params": {
+        "height": 0.12,
+        "radius": "$radius+0.05",
+        "sides": 12
+      },
+      "primitive": "core:cylinder",
+      "rot": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "at": [
+        0,
+        "$height+0.12",
+        0
+      ],
+      "id": "rim",
+      "material": "core:brass_painted",
+      "params": {
+        "height": 0.22,
+        "radius": "$radius*1.1",
+        "sides": 12,
+        "top_radius": "$radius*1.32"
+      },
+      "primitive": "core:cylinder"
+    },
+    {
+      "at": [
+        0,
+        "$height+0.28",
+        0
+      ],
+      "id": "cap",
+      "material": "core:warm_iron",
+      "params": {
+        "height": 0.1,
+        "radius": "$radius*1.1",
+        "sides": 12,
+        "top_radius": "$radius*0.7"
+      },
+      "primitive": "core:cylinder"
+    }
+  ],
+  "sockets": [
+    {
+      "at": [
+        0,
+        0,
+        0
+      ],
+      "facing": "-y",
+      "id": "base"
+    },
+    {
+      "at": [
+        0,
+        "$height+0.38",
+        0
+      ],
+      "facing": "+y",
+      "id": "top"
+    }
+  ],
+  "version": 1
+}

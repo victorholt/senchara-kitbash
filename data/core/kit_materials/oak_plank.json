@@ -1,0 +1,8 @@
+{ "format": "kit_material", "version": 1, "id": "core:oak_plank", "texel_density": 256, "roughness": 0.85,
+  "recipe": {
+    "nodes": {
+      "grain": { "node": "core:noise", "params": { "scale": [2, 24], "octaves": 3, "persistence": 0.55, "seed": 7 } },
+      "wood":  { "node": "core:color_ramp", "input": "grain", "params": { "stops": ["#5a3d24", "#7a5534", "#94693f"] } }
+    },
+    "output": { "albedo": "wood" } },
+  "outputs": { "albedo": "assets/kit_materials/oak_plank.png" } }

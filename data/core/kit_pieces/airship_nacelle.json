@@ -1,0 +1,220 @@
+{
+  "category": "Vehicles",
+  "format": "kit_piece",
+  "id": "core:airship_nacelle",
+  "label": "Airship: Propeller Nacelle (A08; blades + spinner spin about X as `node`)",
+  "params": {
+    "node": {
+      "default": "spin",
+      "doc": "mesh node name for the spinning blades (give each copy its own)",
+      "type": "string"
+    }
+  },
+  "parts": [
+    {
+      "at": [
+        -1.85,
+        0,
+        0
+      ],
+      "id": "tail",
+      "material": "core:warm_iron",
+      "params": {
+        "height": 0.2,
+        "radius": 0.3,
+        "sides": 12,
+        "top_radius": 0.4
+      },
+      "primitive": "core:cylinder",
+      "rot": [
+        0,
+        0,
+        -90
+      ]
+    },
+    {
+      "at": [
+        -1.65,
+        0,
+        0
+      ],
+      "id": "body",
+      "material": "core:cream_panel",
+      "params": {
+        "height": 1.45,
+        "radius": 0.4,
+        "sides": 12,
+        "smooth": true,
+        "top_radius": 0.44
+      },
+      "primitive": "core:cylinder",
+      "rot": [
+        0,
+        0,
+        -90
+      ]
+    },
+    {
+      "at": [
+        -1.1,
+        0,
+        0
+      ],
+      "id": "band",
+      "material": "core:warm_iron",
+      "params": {
+        "height": 0.12,
+        "radius": 0.43,
+        "sides": 12
+      },
+      "primitive": "core:cylinder",
+      "rot": [
+        0,
+        0,
+        -90
+      ]
+    },
+    {
+      "at": [
+        -0.2,
+        0,
+        0
+      ],
+      "id": "cowl",
+      "material": "core:brass_painted",
+      "params": {
+        "height": 0.22,
+        "radius": 0.45,
+        "sides": 12,
+        "top_radius": 0.38
+      },
+      "primitive": "core:cylinder",
+      "rot": [
+        0,
+        0,
+        -90
+      ]
+    },
+    {
+      "at": [
+        -0.95,
+        -0.08,
+        0
+      ],
+      "id": "mount",
+      "material": "core:warm_iron",
+      "params": {
+        "size": [
+          0.6,
+          0.16,
+          0.95
+        ]
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        0.02,
+        0,
+        0
+      ],
+      "id": "spinner",
+      "material": "core:brass_painted",
+      "node": "$node",
+      "params": {
+        "height": 0.32,
+        "radius": 0.24,
+        "sides": 10,
+        "smooth": true,
+        "top_radius": 0.03
+      },
+      "primitive": "core:cylinder",
+      "rot": [
+        0,
+        0,
+        -90
+      ]
+    },
+    {
+      "at": [
+        0.1,
+        0,
+        0
+      ],
+      "id": "blade_1",
+      "material": "core:painted_oak",
+      "node": "$node",
+      "params": {
+        "size": [
+          0.07,
+          1.05,
+          0.36
+        ]
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "at": [
+        0.1,
+        0,
+        0
+      ],
+      "id": "blade_2",
+      "material": "core:painted_oak",
+      "node": "$node",
+      "params": {
+        "size": [
+          0.07,
+          1.05,
+          0.36
+        ]
+      },
+      "primitive": "core:box",
+      "rot": [
+        120,
+        0,
+        0
+      ]
+    },
+    {
+      "at": [
+        0.1,
+        0,
+        0
+      ],
+      "id": "blade_3",
+      "material": "core:painted_oak",
+      "node": "$node",
+      "params": {
+        "size": [
+          0.07,
+          1.05,
+          0.36
+        ]
+      },
+      "primitive": "core:box",
+      "rot": [
+        240,
+        0,
+        0
+      ]
+    }
+  ],
+  "sockets": [
+    {
+      "at": [
+        0.1,
+        0,
+        0
+      ],
+      "facing": "+x",
+      "id": "hub"
+    }
+  ],
+  "version": 1
+}

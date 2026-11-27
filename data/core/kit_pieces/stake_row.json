@@ -1,0 +1,133 @@
+{
+  "category": "Camp",
+  "format": "kit_piece",
+  "id": "core:stake_row",
+  "label": "Stake row (half cell)",
+  "params": {
+    "height": {
+      "default": 1.9,
+      "min": 0.3,
+      "type": "number"
+    },
+    "radius": {
+      "default": 0.085,
+      "min": 0.01,
+      "type": "number"
+    }
+  },
+  "parts": [
+    {
+      "at": [
+        0.115,
+        0,
+        0.01
+      ],
+      "id": "stake_a",
+      "params": {
+        "height": "$height*0.94",
+        "radius": "$radius"
+      },
+      "piece": "core:sharpened_stake",
+      "rot": [
+        2,
+        0,
+        -2
+      ]
+    },
+    {
+      "at": [
+        0.285,
+        0,
+        -0.008
+      ],
+      "id": "stake_b",
+      "params": {
+        "height": "$height*1.06",
+        "radius": "$radius"
+      },
+      "piece": "core:sharpened_stake",
+      "rot": [
+        -2,
+        0,
+        2
+      ]
+    },
+    {
+      "at": [
+        0.45,
+        0,
+        0.006
+      ],
+      "id": "stake_c",
+      "params": {
+        "height": "$height*0.97",
+        "radius": "$radius"
+      },
+      "piece": "core:sharpened_stake",
+      "rot": [
+        1,
+        0,
+        -1
+      ]
+    },
+    {
+      "at": [
+        0.25,
+        0.42,
+        0
+      ],
+      "id": "band_low",
+      "material": "core:rope",
+      "params": {
+        "size": [
+          0.5,
+          0.11,
+          "$radius*2+0.06"
+        ],
+        "smooth": true,
+        "wobble": 0.01
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        0.25,
+        "$height*0.7",
+        0
+      ],
+      "id": "band_high",
+      "material": "core:rope",
+      "params": {
+        "size": [
+          0.5,
+          0.11,
+          "$radius*2+0.06"
+        ],
+        "smooth": true,
+        "wobble": 0.01
+      },
+      "primitive": "core:box"
+    }
+  ],
+  "sockets": [
+    {
+      "at": [
+        0,
+        0,
+        0
+      ],
+      "facing": "-x",
+      "id": "joint"
+    },
+    {
+      "at": [
+        0.5,
+        0,
+        0
+      ],
+      "facing": "+x",
+      "id": "edge"
+    }
+  ],
+  "version": 1
+}

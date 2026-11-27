@@ -1,0 +1,8 @@
+{
+  "format": "kit_material",
+  "id": "core:iron_rust_painted",
+  "image": "assets/kit_materials/iron_rust_painted.png",
+  "roughness": 0.7,
+  "texel_density": 400,
+  "version": 1
+}

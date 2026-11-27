@@ -1,0 +1,219 @@
+{
+  "category": "Walls",
+  "format": "kit_piece",
+  "id": "core:wall_door",
+  "label": "Wall door",
+  "params": {
+    "door_height": {
+      "default": 2.8,
+      "max": 3.0,
+      "min": 1.5,
+      "type": "number"
+    },
+    "door_leaf": {
+      "default": "core:oak_plank",
+      "type": "string"
+    },
+    "footing": {
+      "default": "core:quarry_stone",
+      "doc": "the stone footing course and post plinths",
+      "type": "string"
+    },
+    "footing_height": {
+      "default": 0.26,
+      "doc": "height of the stone footing course under the sill",
+      "max": 0.8,
+      "min": 0.02,
+      "type": "number"
+    },
+    "frame": {
+      "default": "core:oak_beam",
+      "type": "string"
+    },
+    "hardware": {
+      "default": "core:dark_iron",
+      "type": "string"
+    },
+    "height": {
+      "default": 3.4,
+      "min": 2.2,
+      "type": "number"
+    },
+    "jamb": {
+      "default": 0.14,
+      "doc": "the leaf is 0.7 wide, so the opening needs jambs <= 0.14",
+      "max": 0.14,
+      "min": 0.04,
+      "type": "number"
+    },
+    "leaf_thickness": {
+      "default": 0.07,
+      "max": 0.12,
+      "min": 0.02,
+      "type": "number"
+    },
+    "panel": {
+      "default": "core:oak_plank",
+      "type": "string"
+    },
+    "panel_thickness": {
+      "default": 0.16,
+      "min": 0.01,
+      "type": "number"
+    },
+    "rail": {
+      "default": 0.2,
+      "min": 0.02,
+      "type": "number"
+    },
+    "thickness": {
+      "default": 0.22,
+      "min": 0.02,
+      "type": "number"
+    }
+  },
+  "parts": [
+    {
+      "at": [
+        "$jamb/2+0.01",
+        0,
+        0
+      ],
+      "id": "foot_a",
+      "material": "$footing",
+      "params": {
+        "size": [
+          "$jamb+0.02",
+          "$footing_height",
+          "$thickness+0.06"
+        ],
+        "smooth": true,
+        "wobble": 0.01
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        "1-$jamb/2-0.01",
+        0,
+        0
+      ],
+      "id": "foot_b",
+      "material": "$footing",
+      "params": {
+        "size": [
+          "$jamb+0.02",
+          "$footing_height",
+          "$thickness+0.06"
+        ],
+        "smooth": true,
+        "wobble": 0.01
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        "$jamb/2",
+        "$footing_height",
+        0
+      ],
+      "id": "jamb_a",
+      "material": "$frame",
+      "params": {
+        "size": [
+          "$jamb",
+          "$height-$footing_height",
+          "$thickness"
+        ]
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        "1-$jamb/2",
+        "$footing_height",
+        0
+      ],
+      "id": "jamb_b",
+      "material": "$frame",
+      "params": {
+        "size": [
+          "$jamb",
+          "$height-$footing_height",
+          "$thickness"
+        ]
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        0.5,
+        "$door_height",
+        0
+      ],
+      "id": "lintel",
+      "material": "$frame",
+      "params": {
+        "bevel": 0.025,
+        "size": [
+          0.92,
+          0.17,
+          "$thickness+0.04"
+        ]
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        0.5,
+        "$door_height+0.17",
+        0
+      ],
+      "id": "header",
+      "material": "$panel",
+      "params": {
+        "size": [
+          "1-$jamb*2",
+          "$height-$rail-$door_height-0.17",
+          "$panel_thickness"
+        ]
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        0.5,
+        "$height-$rail",
+        0
+      ],
+      "id": "top_rail",
+      "material": "$frame",
+      "params": {
+        "size": [
+          1,
+          "$rail",
+          "$thickness+0.04"
+        ],
+        "smooth": true
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        0.15,
+        0,
+        0
+      ],
+      "id": "leaf",
+      "node": "door_leaf",
+      "params": {
+        "door_height": "$door_height",
+        "door_leaf": "$door_leaf",
+        "hardware": "$hardware",
+        "leaf_thickness": "$leaf_thickness"
+      },
+      "piece": "core:door_leaf"
+    }
+  ],
+  "version": 1
+}

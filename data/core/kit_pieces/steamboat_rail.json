@@ -1,0 +1,164 @@
+{
+  "category": "Vehicles",
+  "format": "kit_piece",
+  "id": "core:steamboat_rail",
+  "label": "Steamboat: Rail Segment (B11)",
+  "params": {
+    "height": {
+      "default": 0.7,
+      "doc": "rail height (m)",
+      "max": 2,
+      "min": 0.2,
+      "type": "number"
+    },
+    "length": {
+      "default": 2,
+      "doc": "rail length along +X (m)",
+      "max": 10,
+      "min": 0.2,
+      "type": "number"
+    }
+  },
+  "parts": [
+    {
+      "at": [
+        "$length*0.5",
+        "$height-0.07",
+        0
+      ],
+      "id": "top",
+      "material": "core:warm_iron",
+      "params": {
+        "size": [
+          "$length",
+          0.07,
+          0.07
+        ]
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        "$length*0.5",
+        "$height*0.45",
+        0
+      ],
+      "id": "mid",
+      "material": "core:warm_iron",
+      "params": {
+        "size": [
+          "$length",
+          0.05,
+          0.05
+        ]
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        0.04,
+        0,
+        0
+      ],
+      "id": "post_1",
+      "material": "core:warm_iron",
+      "params": {
+        "size": [
+          0.07,
+          "$height",
+          0.07
+        ]
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        "$length*0.5",
+        0,
+        0
+      ],
+      "id": "post_2",
+      "material": "core:warm_iron",
+      "params": {
+        "size": [
+          0.07,
+          "$height",
+          0.07
+        ]
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        "$length-0.04",
+        0,
+        0
+      ],
+      "id": "post_3",
+      "material": "core:warm_iron",
+      "params": {
+        "size": [
+          0.07,
+          "$height",
+          0.07
+        ]
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        0.055,
+        "$height-0.09",
+        0
+      ],
+      "id": "cap_1",
+      "material": "core:brass_painted",
+      "params": {
+        "size": [
+          0.11,
+          0.11,
+          0.11
+        ]
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        "$length-0.055",
+        "$height-0.09",
+        0
+      ],
+      "id": "cap_3",
+      "material": "core:brass_painted",
+      "params": {
+        "size": [
+          0.11,
+          0.11,
+          0.11
+        ]
+      },
+      "primitive": "core:box"
+    }
+  ],
+  "sockets": [
+    {
+      "at": [
+        0,
+        0,
+        0
+      ],
+      "facing": "-x",
+      "id": "start"
+    },
+    {
+      "at": [
+        "$length",
+        0,
+        0
+      ],
+      "facing": "+x",
+      "id": "end"
+    }
+  ],
+  "version": 1
+}

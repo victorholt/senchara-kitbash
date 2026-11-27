@@ -1,0 +1,105 @@
+{
+  "category": "Vehicles",
+  "format": "kit_piece",
+  "id": "core:crawler_wheel",
+  "label": "Crawler: Wheel (C05; spins about Z as `node`)",
+  "params": {
+    "node": {
+      "default": "spin",
+      "doc": "mesh node name for the wheel (give each copy its own)",
+      "type": "string"
+    },
+    "radius": {
+      "default": 0.72,
+      "doc": "tyre radius (m)",
+      "max": 2,
+      "min": 0.2,
+      "type": "number"
+    },
+    "width": {
+      "default": 0.58,
+      "doc": "tyre width (m)",
+      "max": 1.5,
+      "min": 0.1,
+      "type": "number"
+    }
+  },
+  "parts": [
+    {
+      "at": [
+        0,
+        0,
+        "-$width*0.5"
+      ],
+      "id": "tyre",
+      "material": "core:rubber",
+      "node": "$node",
+      "params": {
+        "height": "$width",
+        "radius": "$radius",
+        "sides": 14,
+        "smooth": true
+      },
+      "primitive": "core:cylinder",
+      "rot": [
+        90,
+        0,
+        0
+      ]
+    },
+    {
+      "at": [
+        0,
+        0,
+        "-$width*0.5-0.05"
+      ],
+      "id": "hub",
+      "material": "core:brass_painted",
+      "node": "$node",
+      "params": {
+        "height": "$width+0.1",
+        "radius": "$radius*0.46",
+        "sides": 10
+      },
+      "primitive": "core:cylinder",
+      "rot": [
+        90,
+        0,
+        0
+      ]
+    },
+    {
+      "at": [
+        0,
+        0,
+        "-$width*0.5-0.08"
+      ],
+      "id": "cap",
+      "material": "core:brass_painted",
+      "node": "$node",
+      "params": {
+        "height": "$width+0.16",
+        "radius": "$radius*0.2",
+        "sides": 8
+      },
+      "primitive": "core:cylinder",
+      "rot": [
+        90,
+        0,
+        0
+      ]
+    }
+  ],
+  "sockets": [
+    {
+      "at": [
+        0,
+        0,
+        0
+      ],
+      "facing": "+z",
+      "id": "axle"
+    }
+  ],
+  "version": 1
+}

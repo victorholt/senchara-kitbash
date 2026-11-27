@@ -1,0 +1,507 @@
+{
+  "category": "Lighting",
+  "format": "kit",
+  "id": "core:table_lamp",
+  "outputs": {
+    "base": "assets/kit/table_lamp.glb"
+  },
+  "parts": [
+    {
+      "at": [
+        0.5,
+        0.012,
+        0.5
+      ],
+      "id": "base",
+      "material": "core:brass_painted",
+      "params": {
+        "bevel": 0.008,
+        "size": [
+          0.27,
+          0.035,
+          0.27
+        ],
+        "smooth": true
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        0.5,
+        0.047,
+        0.5
+      ],
+      "id": "base_step",
+      "material": "core:brass_painted",
+      "params": {
+        "bevel": 0.006,
+        "size": [
+          0.22,
+          0.03,
+          0.22
+        ],
+        "smooth": true
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        0.385,
+        0,
+        0.385
+      ],
+      "id": "foot_0",
+      "material": "core:brass_painted",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.06,
+          0.015,
+          0.06
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        0.615,
+        0,
+        0.385
+      ],
+      "id": "foot_1",
+      "material": "core:brass_painted",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.06,
+          0.015,
+          0.06
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        0.385,
+        0,
+        0.615
+      ],
+      "id": "foot_2",
+      "material": "core:brass_painted",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.06,
+          0.015,
+          0.06
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        0.615,
+        0,
+        0.615
+      ],
+      "id": "foot_3",
+      "material": "core:brass_painted",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.06,
+          0.015,
+          0.06
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        0.5,
+        0.077,
+        0.5
+      ],
+      "id": "glass",
+      "material": "core:lantern_glass",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.15,
+          0.18,
+          0.15
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        0.415,
+        0.077,
+        0.415
+      ],
+      "id": "post_1",
+      "material": "core:iron_rust_painted",
+      "params": {
+        "bevel": 0.006,
+        "size": [
+          0.038,
+          0.185,
+          0.038
+        ],
+        "smooth": true
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        0.585,
+        0.077,
+        0.415
+      ],
+      "id": "post_2",
+      "material": "core:iron_rust_painted",
+      "params": {
+        "bevel": 0.006,
+        "size": [
+          0.038,
+          0.185,
+          0.038
+        ],
+        "smooth": true
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        0.415,
+        0.077,
+        0.585
+      ],
+      "id": "post_3",
+      "material": "core:iron_rust_painted",
+      "params": {
+        "bevel": 0.006,
+        "size": [
+          0.038,
+          0.185,
+          0.038
+        ],
+        "smooth": true
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        0.585,
+        0.077,
+        0.585
+      ],
+      "id": "post_4",
+      "material": "core:iron_rust_painted",
+      "params": {
+        "bevel": 0.006,
+        "size": [
+          0.038,
+          0.185,
+          0.038
+        ],
+        "smooth": true
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        0.5,
+        0.077,
+        0.5
+      ],
+      "id": "frame_0",
+      "material": "core:iron_rust_painted",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.2,
+          0.025,
+          0.2
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        0.5,
+        0.245,
+        0.5
+      ],
+      "id": "frame_1",
+      "material": "core:iron_rust_painted",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.2,
+          0.025,
+          0.2
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        0.415,
+        0.2,
+        0.603
+      ],
+      "id": "rv0",
+      "material": "core:brass_painted",
+      "params": {
+        "height": 0.008,
+        "radius": 0.01,
+        "sides": 5,
+        "smooth": false
+      },
+      "primitive": "core:cylinder",
+      "rot": [
+        90,
+        0,
+        0
+      ]
+    },
+    {
+      "at": [
+        0.585,
+        0.2,
+        0.603
+      ],
+      "id": "rv1",
+      "material": "core:brass_painted",
+      "params": {
+        "height": 0.008,
+        "radius": 0.01,
+        "sides": 5,
+        "smooth": false
+      },
+      "primitive": "core:cylinder",
+      "rot": [
+        90,
+        0,
+        0
+      ]
+    },
+    {
+      "at": [
+        0.5,
+        0.27,
+        0.5
+      ],
+      "id": "roof",
+      "material": "core:iron_rust_painted",
+      "params": {
+        "bevel": 0.006,
+        "size": [
+          0.24,
+          0.03,
+          0.24
+        ],
+        "smooth": true
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        0.5,
+        0.262,
+        0.5
+      ],
+      "id": "roof_trim",
+      "material": "core:brass_painted",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.25,
+          0.012,
+          0.25
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        0.5,
+        0.3,
+        0.5
+      ],
+      "id": "cap",
+      "material": "core:iron_rust_painted",
+      "params": {
+        "height": 0.08,
+        "radius": 0.14,
+        "sides": 4,
+        "smooth": false,
+        "top_radius": 0.03
+      },
+      "primitive": "core:cylinder",
+      "rot": [
+        0,
+        45,
+        0
+      ]
+    },
+    {
+      "at": [
+        0.5,
+        0.375,
+        0.5
+      ],
+      "id": "finial_neck",
+      "material": "core:brass_painted",
+      "params": {
+        "height": 0.025,
+        "radius": 0.03,
+        "sides": 6,
+        "smooth": true
+      },
+      "primitive": "core:cylinder"
+    },
+    {
+      "at": [
+        0.5,
+        0.395,
+        0.5
+      ],
+      "id": "finial",
+      "material": "core:brass_painted",
+      "params": {
+        "profile": [
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0294,
+            0.017
+          ],
+          [
+            0.0294,
+            0.051
+          ],
+          [
+            0.0,
+            0.068
+          ]
+        ],
+        "sides": 6,
+        "smooth": true
+      },
+      "primitive": "core:lathe"
+    },
+    {
+      "at": [
+        0.43,
+        0.38,
+        0.5
+      ],
+      "id": "handle_l",
+      "material": "core:iron_rust_painted",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.022,
+          0.14,
+          0.022
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        0.4475,
+        0.395,
+        0.5
+      ],
+      "id": "handle_ring_l",
+      "material": "core:brass_painted",
+      "params": {
+        "height": 0.03,
+        "radius": 0.022,
+        "sides": 6,
+        "smooth": true
+      },
+      "primitive": "core:cylinder",
+      "rot": [
+        0,
+        0,
+        -90
+      ]
+    },
+    {
+      "at": [
+        0.57,
+        0.38,
+        0.5
+      ],
+      "id": "handle_r",
+      "material": "core:iron_rust_painted",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.022,
+          0.14,
+          0.022
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        0.5525,
+        0.395,
+        0.5
+      ],
+      "id": "handle_ring_r",
+      "material": "core:brass_painted",
+      "params": {
+        "height": 0.03,
+        "radius": 0.022,
+        "sides": 6,
+        "smooth": true
+      },
+      "primitive": "core:cylinder",
+      "rot": [
+        0,
+        0,
+        -90
+      ]
+    },
+    {
+      "at": [
+        0.5,
+        0.51,
+        0.5
+      ],
+      "id": "handle",
+      "material": "core:iron_rust_painted",
+      "params": {
+        "bevel": 0.006,
+        "size": [
+          0.162,
+          0.024,
+          0.024
+        ],
+        "smooth": true
+      },
+      "primitive": "core:box"
+    }
+  ],
+  "version": 1
+}

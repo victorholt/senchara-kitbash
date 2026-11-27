@@ -1,0 +1,110 @@
+{
+  "category": "Stone",
+  "format": "kit_piece",
+  "id": "core:stone_pillar",
+  "label": "Stone pillar",
+  "params": {
+    "band_bevel": {
+      "default": 0.015,
+      "min": 0.0,
+      "type": "number"
+    },
+    "band_size": {
+      "default": [
+        0.54,
+        0.07,
+        0.52
+      ],
+      "type": "vec3"
+    },
+    "band_y": {
+      "default": 0.95,
+      "min": 0.0,
+      "type": "number"
+    },
+    "cap_height": {
+      "default": 0.16,
+      "min": 0.005,
+      "type": "number"
+    },
+    "cap_radius": {
+      "default": 0.36,
+      "min": 0.005,
+      "type": "number"
+    },
+    "cap_y": {
+      "default": 1.02,
+      "min": 0.0,
+      "type": "number"
+    },
+    "size": {
+      "default": [
+        0.5,
+        0.95,
+        0.48
+      ],
+      "type": "vec3"
+    }
+  },
+  "parts": [
+    {
+      "id": "pillar",
+      "material": "core:sandstone_dressed",
+      "params": {
+        "bevel": 0.03,
+        "size": "$size"
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        0,
+        "$band_y",
+        0
+      ],
+      "id": "band",
+      "material": "core:dark_iron",
+      "params": {
+        "bevel": "$band_bevel",
+        "size": "$band_size"
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        0,
+        "$cap_y",
+        0
+      ],
+      "id": "cap",
+      "material": "core:brass",
+      "params": {
+        "height": "$cap_height",
+        "radius": "$cap_radius",
+        "top_radius": 0.04
+      },
+      "piece": "core:pyramid_cap"
+    }
+  ],
+  "sockets": [
+    {
+      "at": [
+        0,
+        0,
+        0
+      ],
+      "facing": "-y",
+      "id": "base"
+    },
+    {
+      "at": [
+        0,
+        "$cap_y+$cap_height",
+        0
+      ],
+      "facing": "+y",
+      "id": "top"
+    }
+  ],
+  "version": 1
+}

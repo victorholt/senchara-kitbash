@@ -1,0 +1,2048 @@
+{
+  "category": "Furniture",
+  "format": "kit",
+  "id": "core:bookshelf",
+  "outputs": {
+    "base": "assets/kit/bookshelf.glb"
+  },
+  "parts": [
+    {
+      "at": [
+        0.5,
+        0,
+        0.3
+      ],
+      "id": "plinth",
+      "material": "core:oak_dark_painted",
+      "params": {
+        "bevel": 0.012,
+        "size": [
+          0.98,
+          0.09,
+          0.46
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        0.5,
+        0.09,
+        0.115
+      ],
+      "id": "back",
+      "material": "core:oak_dark_painted",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.9,
+          1.8,
+          0.03
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        0.06,
+        0.0,
+        0.3
+      ],
+      "id": "side_1",
+      "material": "core:oak_dark_painted",
+      "params": {
+        "bevel": 0.01,
+        "size": [
+          0.07,
+          1.92,
+          0.44
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        0.05,
+        0.01,
+        0.51
+      ],
+      "id": "trim_0_0",
+      "material": "core:brass_painted",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.085,
+          0.07,
+          0.03
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        0.05,
+        1.85,
+        0.51
+      ],
+      "id": "trim_0_1",
+      "material": "core:brass_painted",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.085,
+          0.07,
+          0.03
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        0.94,
+        0.0,
+        0.3
+      ],
+      "id": "side_2",
+      "material": "core:oak_dark_painted",
+      "params": {
+        "bevel": 0.01,
+        "size": [
+          0.07,
+          1.92,
+          0.44
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        0.95,
+        0.01,
+        0.51
+      ],
+      "id": "trim_1_0",
+      "material": "core:brass_painted",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.085,
+          0.07,
+          0.03
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        0.95,
+        1.85,
+        0.51
+      ],
+      "id": "trim_1_1",
+      "material": "core:brass_painted",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.085,
+          0.07,
+          0.03
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        0.5,
+        1.92,
+        0.3
+      ],
+      "id": "top",
+      "material": "core:oak_dark_painted",
+      "params": {
+        "bevel": 0.015,
+        "size": [
+          0.98,
+          0.06,
+          0.48
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        0.5,
+        1.98,
+        0.3
+      ],
+      "id": "cornice",
+      "material": "core:oak_dark_painted",
+      "params": {
+        "bevel": 0.015,
+        "size": [
+          1.0,
+          0.05,
+          0.5
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        0.5,
+        0.435,
+        0.33
+      ],
+      "id": "shelf_1",
+      "material": "core:oak_dark_painted",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.86,
+          0.035,
+          0.4
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        0.5,
+        0.815,
+        0.33
+      ],
+      "id": "shelf_2",
+      "material": "core:oak_dark_painted",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.86,
+          0.035,
+          0.4
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        0.5,
+        1.195,
+        0.33
+      ],
+      "id": "shelf_3",
+      "material": "core:oak_dark_painted",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.86,
+          0.035,
+          0.4
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        0.5,
+        1.545,
+        0.33
+      ],
+      "id": "shelf_4",
+      "material": "core:oak_dark_painted",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.86,
+          0.035,
+          0.4
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box"
+    },
+    {
+      "at": [
+        0.1375,
+        0.09,
+        0.36
+      ],
+      "id": "book_0_0",
+      "material": "core:wool_red",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.049,
+          0.3,
+          0.27
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "at": [
+        0.1375,
+        0.306,
+        0.497
+      ],
+      "id": "gilt_0_0",
+      "material": "core:brass_painted",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.045,
+          0.018,
+          0.004
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "at": [
+        0.1985,
+        0.09,
+        0.36
+      ],
+      "id": "book_0_1",
+      "material": "core:leather",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.061,
+          0.325,
+          0.27
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "at": [
+        0.2715,
+        0.09,
+        0.348
+      ],
+      "id": "book_0_2",
+      "material": "core:gunmetal",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.073,
+          0.3,
+          0.27
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "at": [
+        0.2715,
+        0.306,
+        0.485
+      ],
+      "id": "gilt_0_2",
+      "material": "core:brass_painted",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.069,
+          0.018,
+          0.004
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "at": [
+        0.3565,
+        0.09,
+        0.36
+      ],
+      "id": "book_0_3",
+      "material": "core:leather",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.085,
+          0.25,
+          0.27
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "at": [
+        0.4295,
+        0.09,
+        0.36
+      ],
+      "id": "book_0_4",
+      "material": "core:leather",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.049,
+          0.25,
+          0.27
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "at": [
+        0.4295,
+        0.27,
+        0.497
+      ],
+      "id": "gilt_0_4",
+      "material": "core:brass_painted",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.045,
+          0.018,
+          0.004
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "at": [
+        0.4905,
+        0.09,
+        0.348
+      ],
+      "id": "book_0_5",
+      "material": "core:leather",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.061,
+          0.325,
+          0.27
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        0,
+        10
+      ]
+    },
+    {
+      "at": [
+        0.5635,
+        0.09,
+        0.36
+      ],
+      "id": "book_0_6",
+      "material": "core:canvas",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.073,
+          0.325,
+          0.27
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        0,
+        10
+      ]
+    },
+    {
+      "at": [
+        0.5635,
+        0.324,
+        0.497
+      ],
+      "id": "gilt_0_6",
+      "material": "core:brass_painted",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.069,
+          0.018,
+          0.004
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        0,
+        10
+      ]
+    },
+    {
+      "at": [
+        0.6485,
+        0.09,
+        0.36
+      ],
+      "id": "book_0_7",
+      "material": "core:leather",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.085,
+          0.325,
+          0.27
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        0,
+        10
+      ]
+    },
+    {
+      "at": [
+        0.7215,
+        0.09,
+        0.36
+      ],
+      "id": "book_0_8",
+      "material": "core:canvas",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.049,
+          0.275,
+          0.27
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "at": [
+        0.7215,
+        0.288,
+        0.497
+      ],
+      "id": "gilt_0_8",
+      "material": "core:brass_painted",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.045,
+          0.018,
+          0.004
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "at": [
+        0.7825,
+        0.09,
+        0.36
+      ],
+      "id": "book_0_9",
+      "material": "core:leather",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.061,
+          0.3,
+          0.27
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "at": [
+        0.1555,
+        0.47,
+        0.336
+      ],
+      "id": "book_1_0",
+      "material": "core:canvas",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.085,
+          0.325,
+          0.27
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "at": [
+        0.1555,
+        0.704,
+        0.473
+      ],
+      "id": "gilt_1_0",
+      "material": "core:brass_painted",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.081,
+          0.018,
+          0.004
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "at": [
+        0.3785,
+        0.47,
+        0.348
+      ],
+      "id": "book_1_1",
+      "material": "core:canvas",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.049,
+          0.325,
+          0.27
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "at": [
+        0.4395,
+        0.47,
+        0.336
+      ],
+      "id": "book_1_2",
+      "material": "core:canvas",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.061,
+          0.3,
+          0.27
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "at": [
+        0.4395,
+        0.686,
+        0.473
+      ],
+      "id": "gilt_1_2",
+      "material": "core:brass_painted",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.057,
+          0.018,
+          0.004
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "at": [
+        0.5125,
+        0.47,
+        0.336
+      ],
+      "id": "book_1_3",
+      "material": "core:canvas",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.073,
+          0.3,
+          0.27
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "at": [
+        0.5975,
+        0.47,
+        0.348
+      ],
+      "id": "book_1_4",
+      "material": "core:wool_red",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.085,
+          0.3,
+          0.27
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        0,
+        10
+      ]
+    },
+    {
+      "at": [
+        0.5975,
+        0.686,
+        0.485
+      ],
+      "id": "gilt_1_4",
+      "material": "core:brass_painted",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.081,
+          0.018,
+          0.004
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        0,
+        10
+      ]
+    },
+    {
+      "at": [
+        0.6705,
+        0.47,
+        0.36
+      ],
+      "id": "book_1_5",
+      "material": "core:leather",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.049,
+          0.25,
+          0.27
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        0,
+        10
+      ]
+    },
+    {
+      "at": [
+        0.7315,
+        0.47,
+        0.36
+      ],
+      "id": "book_1_6",
+      "material": "core:gunmetal",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.061,
+          0.275,
+          0.27
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "at": [
+        0.7315,
+        0.668,
+        0.497
+      ],
+      "id": "gilt_1_6",
+      "material": "core:brass_painted",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.057,
+          0.018,
+          0.004
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "at": [
+        0.8045,
+        0.47,
+        0.348
+      ],
+      "id": "book_1_7",
+      "material": "core:wool_red",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.073,
+          0.25,
+          0.27
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "at": [
+        0.2,
+        0.47,
+        0.38
+      ],
+      "id": "crystal_base",
+      "material": "core:brass_painted",
+      "params": {
+        "height": 0.03,
+        "radius": 0.05,
+        "sides": 6,
+        "smooth": true
+      },
+      "primitive": "core:cylinder"
+    },
+    {
+      "at": [
+        0.2,
+        0.5,
+        0.38
+      ],
+      "id": "crystal",
+      "material": "core:crystal",
+      "params": {
+        "profile": [
+          [
+            0.0,
+            0
+          ],
+          [
+            0.04,
+            0.05
+          ],
+          [
+            0.04,
+            0.14
+          ],
+          [
+            0.0,
+            0.2
+          ]
+        ],
+        "sides": 6,
+        "smooth": false
+      },
+      "primitive": "core:lathe"
+    },
+    {
+      "at": [
+        0.1375,
+        0.85,
+        0.336
+      ],
+      "id": "book_2_0",
+      "material": "core:wool_red",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.049,
+          0.3,
+          0.27
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "at": [
+        0.1375,
+        1.066,
+        0.473
+      ],
+      "id": "gilt_2_0",
+      "material": "core:brass_painted",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.045,
+          0.018,
+          0.004
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "at": [
+        0.1985,
+        0.85,
+        0.348
+      ],
+      "id": "book_2_1",
+      "material": "core:wool_red",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.061,
+          0.275,
+          0.27
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "at": [
+        0.2715,
+        0.85,
+        0.336
+      ],
+      "id": "book_2_2",
+      "material": "core:gunmetal",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.073,
+          0.275,
+          0.27
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        0,
+        10
+      ]
+    },
+    {
+      "at": [
+        0.2715,
+        1.048,
+        0.473
+      ],
+      "id": "gilt_2_2",
+      "material": "core:brass_painted",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.069,
+          0.018,
+          0.004
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        0,
+        10
+      ]
+    },
+    {
+      "at": [
+        0.3565,
+        0.85,
+        0.336
+      ],
+      "id": "book_2_3",
+      "material": "core:leather",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.085,
+          0.275,
+          0.27
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "at": [
+        0.4295,
+        0.85,
+        0.336
+      ],
+      "id": "book_2_4",
+      "material": "core:wool_red",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.049,
+          0.325,
+          0.27
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "at": [
+        0.4295,
+        1.084,
+        0.473
+      ],
+      "id": "gilt_2_4",
+      "material": "core:brass_painted",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.045,
+          0.018,
+          0.004
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "at": [
+        0.4905,
+        0.85,
+        0.336
+      ],
+      "id": "book_2_5",
+      "material": "core:leather",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.061,
+          0.25,
+          0.27
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "at": [
+        0.5635,
+        0.85,
+        0.336
+      ],
+      "id": "book_2_6",
+      "material": "core:wool_red",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.073,
+          0.325,
+          0.27
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "at": [
+        0.5635,
+        1.084,
+        0.473
+      ],
+      "id": "gilt_2_6",
+      "material": "core:brass_painted",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.069,
+          0.018,
+          0.004
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "at": [
+        0.6485,
+        0.85,
+        0.348
+      ],
+      "id": "book_2_7",
+      "material": "core:leather",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.085,
+          0.275,
+          0.27
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "at": [
+        0.7215,
+        0.85,
+        0.348
+      ],
+      "id": "book_2_8",
+      "material": "core:wool_red",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.049,
+          0.275,
+          0.27
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "at": [
+        0.7215,
+        1.048,
+        0.485
+      ],
+      "id": "gilt_2_8",
+      "material": "core:brass_painted",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.045,
+          0.018,
+          0.004
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "at": [
+        0.78,
+        0.85,
+        0.38
+      ],
+      "id": "candle_dish",
+      "material": "core:brass_painted",
+      "params": {
+        "height": 0.018,
+        "radius": 0.055,
+        "sides": 8,
+        "smooth": true
+      },
+      "primitive": "core:cylinder"
+    },
+    {
+      "at": [
+        0.78,
+        0.868,
+        0.38
+      ],
+      "id": "candle",
+      "material": "core:canvas",
+      "params": {
+        "height": 0.09,
+        "radius": 0.022,
+        "sides": 6,
+        "smooth": true
+      },
+      "primitive": "core:cylinder"
+    },
+    {
+      "at": [
+        0.78,
+        0.958,
+        0.38
+      ],
+      "id": "candle_flame",
+      "material": "core:lantern_glass",
+      "params": {
+        "height": 0.04,
+        "radius": 0.014,
+        "sides": 4,
+        "smooth": false,
+        "top_radius": 0.0
+      },
+      "primitive": "core:cylinder"
+    },
+    {
+      "at": [
+        0.1435,
+        1.23,
+        0.36
+      ],
+      "id": "book_3_0",
+      "material": "core:canvas",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.061,
+          0.25,
+          0.27
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "at": [
+        0.1435,
+        1.41,
+        0.497
+      ],
+      "id": "gilt_3_0",
+      "material": "core:brass_painted",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.057,
+          0.018,
+          0.004
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "at": [
+        0.2165,
+        1.23,
+        0.336
+      ],
+      "id": "book_3_1",
+      "material": "core:wool_red",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.073,
+          0.25,
+          0.27
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        0,
+        10
+      ]
+    },
+    {
+      "at": [
+        0.4515,
+        1.23,
+        0.336
+      ],
+      "id": "book_3_2",
+      "material": "core:wool_red",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.085,
+          0.25,
+          0.27
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "at": [
+        0.4515,
+        1.41,
+        0.473
+      ],
+      "id": "gilt_3_2",
+      "material": "core:brass_painted",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.081,
+          0.018,
+          0.004
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "at": [
+        0.5245,
+        1.23,
+        0.348
+      ],
+      "id": "book_3_3",
+      "material": "core:leather",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.049,
+          0.3,
+          0.27
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "at": [
+        0.5855,
+        1.23,
+        0.36
+      ],
+      "id": "book_3_4",
+      "material": "core:canvas",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.061,
+          0.325,
+          0.27
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "at": [
+        0.5855,
+        1.464,
+        0.497
+      ],
+      "id": "gilt_3_4",
+      "material": "core:brass_painted",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.057,
+          0.018,
+          0.004
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "at": [
+        0.6585,
+        1.23,
+        0.36
+      ],
+      "id": "book_3_5",
+      "material": "core:wool_red",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.073,
+          0.3,
+          0.27
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "at": [
+        0.7435,
+        1.23,
+        0.336
+      ],
+      "id": "book_3_6",
+      "material": "core:gunmetal",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.085,
+          0.25,
+          0.27
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "at": [
+        0.7435,
+        1.41,
+        0.473
+      ],
+      "id": "gilt_3_6",
+      "material": "core:brass_painted",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.081,
+          0.018,
+          0.004
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "at": [
+        0.8165,
+        1.23,
+        0.336
+      ],
+      "id": "book_3_7",
+      "material": "core:canvas",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.049,
+          0.25,
+          0.27
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "at": [
+        0.23,
+        1.27,
+        0.39
+      ],
+      "id": "scroll",
+      "material": "core:canvas",
+      "params": {
+        "height": 0.16,
+        "radius": 0.04,
+        "sides": 8,
+        "smooth": true
+      },
+      "primitive": "core:cylinder",
+      "rot": [
+        0,
+        0,
+        -90
+      ]
+    },
+    {
+      "at": [
+        0.3,
+        1.27,
+        0.39
+      ],
+      "id": "scroll_tie",
+      "material": "core:wool_red",
+      "params": {
+        "height": 0.02,
+        "radius": 0.043,
+        "sides": 8,
+        "smooth": true
+      },
+      "primitive": "core:cylinder",
+      "rot": [
+        0,
+        0,
+        -90
+      ]
+    },
+    {
+      "at": [
+        0.1495,
+        1.58,
+        0.348
+      ],
+      "id": "book_4_0",
+      "material": "core:gunmetal",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.073,
+          0.325,
+          0.27
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "at": [
+        0.1495,
+        1.814,
+        0.485
+      ],
+      "id": "gilt_4_0",
+      "material": "core:brass_painted",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.069,
+          0.018,
+          0.004
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "at": [
+        0.2345,
+        1.58,
+        0.336
+      ],
+      "id": "book_4_1",
+      "material": "core:canvas",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.085,
+          0.325,
+          0.27
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "at": [
+        0.3075,
+        1.58,
+        0.36
+      ],
+      "id": "book_4_2",
+      "material": "core:canvas",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.049,
+          0.275,
+          0.27
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "at": [
+        0.3075,
+        1.778,
+        0.497
+      ],
+      "id": "gilt_4_2",
+      "material": "core:brass_painted",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.045,
+          0.018,
+          0.004
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "at": [
+        0.3685,
+        1.58,
+        0.36
+      ],
+      "id": "book_4_3",
+      "material": "core:wool_red",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.061,
+          0.3,
+          0.27
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "at": [
+        0.4415,
+        1.58,
+        0.36
+      ],
+      "id": "book_4_4",
+      "material": "core:gunmetal",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.073,
+          0.275,
+          0.27
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "at": [
+        0.4415,
+        1.778,
+        0.497
+      ],
+      "id": "gilt_4_4",
+      "material": "core:brass_painted",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.069,
+          0.018,
+          0.004
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "at": [
+        0.5265,
+        1.58,
+        0.36
+      ],
+      "id": "book_4_5",
+      "material": "core:canvas",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.085,
+          0.325,
+          0.27
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "at": [
+        0.5995,
+        1.58,
+        0.336
+      ],
+      "id": "book_4_6",
+      "material": "core:wool_red",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.049,
+          0.325,
+          0.27
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "at": [
+        0.5995,
+        1.814,
+        0.473
+      ],
+      "id": "gilt_4_6",
+      "material": "core:brass_painted",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.045,
+          0.018,
+          0.004
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "at": [
+        0.6605,
+        1.58,
+        0.336
+      ],
+      "id": "book_4_7",
+      "material": "core:wool_red",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.061,
+          0.3,
+          0.27
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "at": [
+        0.7335,
+        1.58,
+        0.36
+      ],
+      "id": "book_4_8",
+      "material": "core:canvas",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.073,
+          0.3,
+          0.27
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "at": [
+        0.7335,
+        1.796,
+        0.497
+      ],
+      "id": "gilt_4_8",
+      "material": "core:brass_painted",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.069,
+          0.018,
+          0.004
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "at": [
+        0.8185,
+        1.58,
+        0.348
+      ],
+      "id": "book_4_9",
+      "material": "core:canvas",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.085,
+          0.3,
+          0.27
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        0,
+        0
+      ]
+    }
+  ],
+  "version": 1
+}

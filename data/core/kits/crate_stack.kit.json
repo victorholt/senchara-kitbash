@@ -1,0 +1,1841 @@
+{
+  "category": "Props",
+  "format": "kit",
+  "id": "core:crate_stack",
+  "outputs": {
+    "base": "assets/kit/crate_stack.glb"
+  },
+  "parts": [
+    {
+      "at": [
+        0.28,
+        0,
+        0.56
+      ],
+      "id": "left",
+      "material": "core:painted_oak",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.45,
+          0.46,
+          0.47
+        ],
+        "smooth": true
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        4,
+        0
+      ]
+    },
+    {
+      "at": [
+        0.0594,
+        0,
+        0.3589
+      ],
+      "id": "left_post0",
+      "material": "core:oak_beam",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.048,
+          0.46,
+          0.048
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        4,
+        0
+      ]
+    },
+    {
+      "at": [
+        0.0594,
+        0.385,
+        0.3589
+      ],
+      "id": "left_brk0",
+      "material": "core:iron_worn",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.064,
+          0.08,
+          0.064
+        ],
+        "smooth": true
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        4,
+        0
+      ]
+    },
+    {
+      "at": [
+        0.4704,
+        0,
+        0.3302
+      ],
+      "id": "left_post1",
+      "material": "core:oak_beam",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.048,
+          0.46,
+          0.048
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        4,
+        0
+      ]
+    },
+    {
+      "at": [
+        0.4704,
+        0.385,
+        0.3302
+      ],
+      "id": "left_brk1",
+      "material": "core:iron_worn",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.064,
+          0.08,
+          0.064
+        ],
+        "smooth": true
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        4,
+        0
+      ]
+    },
+    {
+      "at": [
+        0.0896,
+        0,
+        0.7898
+      ],
+      "id": "left_post2",
+      "material": "core:oak_beam",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.048,
+          0.46,
+          0.048
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        4,
+        0
+      ]
+    },
+    {
+      "at": [
+        0.0896,
+        0.385,
+        0.7898
+      ],
+      "id": "left_brk2",
+      "material": "core:iron_worn",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.064,
+          0.08,
+          0.064
+        ],
+        "smooth": true
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        4,
+        0
+      ]
+    },
+    {
+      "at": [
+        0.0896,
+        0,
+        0.7898
+      ],
+      "id": "left_foot2",
+      "material": "core:iron_worn",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.064,
+          0.07,
+          0.064
+        ],
+        "smooth": true
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        4,
+        0
+      ]
+    },
+    {
+      "at": [
+        0.5006,
+        0,
+        0.7611
+      ],
+      "id": "left_post3",
+      "material": "core:oak_beam",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.048,
+          0.46,
+          0.048
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        4,
+        0
+      ]
+    },
+    {
+      "at": [
+        0.5006,
+        0.385,
+        0.7611
+      ],
+      "id": "left_brk3",
+      "material": "core:iron_worn",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.064,
+          0.08,
+          0.064
+        ],
+        "smooth": true
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        4,
+        0
+      ]
+    },
+    {
+      "at": [
+        0.5006,
+        0,
+        0.7611
+      ],
+      "id": "left_foot3",
+      "material": "core:iron_worn",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.064,
+          0.07,
+          0.064
+        ],
+        "smooth": true
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        4,
+        0
+      ]
+    },
+    {
+      "at": [
+        0.2951,
+        0,
+        0.7755
+      ],
+      "id": "left_rail0_0",
+      "material": "core:oak_beam",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.46,
+          0.048,
+          0.048
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        4,
+        0
+      ]
+    },
+    {
+      "at": [
+        0.2649,
+        0,
+        0.3445
+      ],
+      "id": "left_rail0_1",
+      "material": "core:oak_beam",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.46,
+          0.048,
+          0.048
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        4,
+        0
+      ]
+    },
+    {
+      "at": [
+        0.4855,
+        0,
+        0.5456
+      ],
+      "id": "left_rail0_2",
+      "material": "core:oak_beam",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.048,
+          0.048,
+          0.48
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        4,
+        0
+      ]
+    },
+    {
+      "at": [
+        0.0745,
+        0,
+        0.5744
+      ],
+      "id": "left_rail0_3",
+      "material": "core:oak_beam",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.048,
+          0.048,
+          0.48
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        4,
+        0
+      ]
+    },
+    {
+      "at": [
+        0.2951,
+        0.412,
+        0.7755
+      ],
+      "id": "left_rail41_0",
+      "material": "core:oak_beam",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.46,
+          0.048,
+          0.048
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        4,
+        0
+      ]
+    },
+    {
+      "at": [
+        0.2649,
+        0.412,
+        0.3445
+      ],
+      "id": "left_rail41_1",
+      "material": "core:oak_beam",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.46,
+          0.048,
+          0.048
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        4,
+        0
+      ]
+    },
+    {
+      "at": [
+        0.4855,
+        0.412,
+        0.5456
+      ],
+      "id": "left_rail41_2",
+      "material": "core:oak_beam",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.048,
+          0.048,
+          0.48
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        4,
+        0
+      ]
+    },
+    {
+      "at": [
+        0.0745,
+        0.412,
+        0.5744
+      ],
+      "id": "left_rail41_3",
+      "material": "core:oak_beam",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.048,
+          0.048,
+          0.48
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        4,
+        0
+      ]
+    },
+    {
+      "at": [
+        0.1225,
+        0.0551,
+        0.8156
+      ],
+      "id": "left_brace_f",
+      "material": "core:oak_beam",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.048,
+          0.4948,
+          0.0384
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        4,
+        -45.0
+      ]
+    },
+    {
+      "at": [
+        0.5012,
+        0.0551,
+        0.3692
+      ],
+      "id": "left_brace_e",
+      "material": "core:oak_beam",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.0384,
+          0.4948,
+          0.048
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        45.0,
+        4,
+        0
+      ]
+    },
+    {
+      "at": [
+        0.357,
+        0.2208,
+        0.8012
+      ],
+      "id": "left_cog",
+      "material": "core:linen",
+      "params": {
+        "height": 0.004,
+        "radius": 0.065,
+        "sides": 8,
+        "smooth": false
+      },
+      "primitive": "core:cylinder",
+      "rot": [
+        90,
+        4,
+        0
+      ]
+    },
+    {
+      "at": [
+        0.3572,
+        0.2208,
+        0.8042
+      ],
+      "id": "left_cog_hole",
+      "material": "core:painted_oak",
+      "params": {
+        "height": 0.004,
+        "radius": 0.03,
+        "sides": 6,
+        "smooth": false
+      },
+      "primitive": "core:cylinder",
+      "rot": [
+        90,
+        4,
+        0
+      ]
+    },
+    {
+      "at": [
+        0.73,
+        0,
+        0.5
+      ],
+      "id": "right",
+      "material": "core:painted_oak",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.45,
+          0.46,
+          0.47
+        ],
+        "smooth": true
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        -3,
+        0
+      ]
+    },
+    {
+      "at": [
+        0.5356,
+        0,
+        0.2735
+      ],
+      "id": "right_post0",
+      "material": "core:oak_beam",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.048,
+          0.46,
+          0.048
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        -3,
+        0
+      ]
+    },
+    {
+      "at": [
+        0.5356,
+        0.385,
+        0.2735
+      ],
+      "id": "right_brk0",
+      "material": "core:iron_worn",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.064,
+          0.08,
+          0.064
+        ],
+        "smooth": true
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        -3,
+        0
+      ]
+    },
+    {
+      "at": [
+        0.947,
+        0,
+        0.2951
+      ],
+      "id": "right_post1",
+      "material": "core:oak_beam",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.048,
+          0.46,
+          0.048
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        -3,
+        0
+      ]
+    },
+    {
+      "at": [
+        0.947,
+        0.385,
+        0.2951
+      ],
+      "id": "right_brk1",
+      "material": "core:iron_worn",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.064,
+          0.08,
+          0.064
+        ],
+        "smooth": true
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        -3,
+        0
+      ]
+    },
+    {
+      "at": [
+        0.513,
+        0,
+        0.7049
+      ],
+      "id": "right_post2",
+      "material": "core:oak_beam",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.048,
+          0.46,
+          0.048
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        -3,
+        0
+      ]
+    },
+    {
+      "at": [
+        0.513,
+        0.385,
+        0.7049
+      ],
+      "id": "right_brk2",
+      "material": "core:iron_worn",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.064,
+          0.08,
+          0.064
+        ],
+        "smooth": true
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        -3,
+        0
+      ]
+    },
+    {
+      "at": [
+        0.513,
+        0,
+        0.7049
+      ],
+      "id": "right_foot2",
+      "material": "core:iron_worn",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.064,
+          0.07,
+          0.064
+        ],
+        "smooth": true
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        -3,
+        0
+      ]
+    },
+    {
+      "at": [
+        0.9244,
+        0,
+        0.7265
+      ],
+      "id": "right_post3",
+      "material": "core:oak_beam",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.048,
+          0.46,
+          0.048
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        -3,
+        0
+      ]
+    },
+    {
+      "at": [
+        0.9244,
+        0.385,
+        0.7265
+      ],
+      "id": "right_brk3",
+      "material": "core:iron_worn",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.064,
+          0.08,
+          0.064
+        ],
+        "smooth": true
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        -3,
+        0
+      ]
+    },
+    {
+      "at": [
+        0.9244,
+        0,
+        0.7265
+      ],
+      "id": "right_foot3",
+      "material": "core:iron_worn",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.064,
+          0.07,
+          0.064
+        ],
+        "smooth": true
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        -3,
+        0
+      ]
+    },
+    {
+      "at": [
+        0.7187,
+        0,
+        0.7157
+      ],
+      "id": "right_rail0_0",
+      "material": "core:oak_beam",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.46,
+          0.048,
+          0.048
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        -3,
+        0
+      ]
+    },
+    {
+      "at": [
+        0.7413,
+        0,
+        0.2843
+      ],
+      "id": "right_rail0_1",
+      "material": "core:oak_beam",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.46,
+          0.048,
+          0.048
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        -3,
+        0
+      ]
+    },
+    {
+      "at": [
+        0.9357,
+        0,
+        0.5108
+      ],
+      "id": "right_rail0_2",
+      "material": "core:oak_beam",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.048,
+          0.048,
+          0.48
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        -3,
+        0
+      ]
+    },
+    {
+      "at": [
+        0.5243,
+        0,
+        0.4892
+      ],
+      "id": "right_rail0_3",
+      "material": "core:oak_beam",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.048,
+          0.048,
+          0.48
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        -3,
+        0
+      ]
+    },
+    {
+      "at": [
+        0.7187,
+        0.412,
+        0.7157
+      ],
+      "id": "right_rail41_0",
+      "material": "core:oak_beam",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.46,
+          0.048,
+          0.048
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        -3,
+        0
+      ]
+    },
+    {
+      "at": [
+        0.7413,
+        0.412,
+        0.2843
+      ],
+      "id": "right_rail41_1",
+      "material": "core:oak_beam",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.46,
+          0.048,
+          0.048
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        -3,
+        0
+      ]
+    },
+    {
+      "at": [
+        0.9357,
+        0.412,
+        0.5108
+      ],
+      "id": "right_rail41_2",
+      "material": "core:oak_beam",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.048,
+          0.048,
+          0.48
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        -3,
+        0
+      ]
+    },
+    {
+      "at": [
+        0.5243,
+        0.412,
+        0.4892
+      ],
+      "id": "right_rail41_3",
+      "material": "core:oak_beam",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.048,
+          0.048,
+          0.48
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        -3,
+        0
+      ]
+    },
+    {
+      "at": [
+        0.5425,
+        0.0551,
+        0.7345
+      ],
+      "id": "right_brace_f",
+      "material": "core:oak_beam",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.048,
+          0.4948,
+          0.0384
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        -3,
+        -45.0
+      ]
+    },
+    {
+      "at": [
+        0.9728,
+        0.0551,
+        0.3376
+      ],
+      "id": "right_brace_e",
+      "material": "core:oak_beam",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.0384,
+          0.4948,
+          0.048
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        45.0,
+        -3,
+        0
+      ]
+    },
+    {
+      "at": [
+        0.777,
+        0.2208,
+        0.7488
+      ],
+      "id": "right_cog",
+      "material": "core:linen",
+      "params": {
+        "height": 0.004,
+        "radius": 0.065,
+        "sides": 8,
+        "smooth": false
+      },
+      "primitive": "core:cylinder",
+      "rot": [
+        90,
+        -3,
+        0
+      ]
+    },
+    {
+      "at": [
+        0.7769,
+        0.2208,
+        0.7518
+      ],
+      "id": "right_cog_hole",
+      "material": "core:painted_oak",
+      "params": {
+        "height": 0.004,
+        "radius": 0.03,
+        "sides": 6,
+        "smooth": false
+      },
+      "primitive": "core:cylinder",
+      "rot": [
+        90,
+        -3,
+        0
+      ]
+    },
+    {
+      "at": [
+        0.982,
+        0.3012,
+        0.552
+      ],
+      "id": "right_handle0",
+      "material": "core:rope",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.022,
+          0.022,
+          0.0469
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        120.0,
+        0,
+        0
+      ]
+    },
+    {
+      "at": [
+        0.982,
+        0.2748,
+        0.5205
+      ],
+      "id": "right_handle1",
+      "material": "core:rope",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.022,
+          0.022,
+          0.0469
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        160.0,
+        0,
+        0
+      ]
+    },
+    {
+      "at": [
+        0.982,
+        0.2748,
+        0.4795
+      ],
+      "id": "right_handle2",
+      "material": "core:rope",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.022,
+          0.022,
+          0.0469
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        200.0,
+        0,
+        0
+      ]
+    },
+    {
+      "at": [
+        0.982,
+        0.3012,
+        0.448
+      ],
+      "id": "right_handle3",
+      "material": "core:rope",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.022,
+          0.022,
+          0.0469
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        240.0,
+        0,
+        0
+      ]
+    },
+    {
+      "at": [
+        0.47,
+        0.46,
+        0.42
+      ],
+      "id": "top",
+      "material": "core:painted_oak",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.41,
+          0.42,
+          0.41
+        ],
+        "smooth": true
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        12,
+        0
+      ]
+    },
+    {
+      "at": [
+        0.2494,
+        0.46,
+        0.2767
+      ],
+      "id": "top_post0",
+      "material": "core:oak_beam",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.048,
+          0.42,
+          0.048
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        12,
+        0
+      ]
+    },
+    {
+      "at": [
+        0.2494,
+        0.805,
+        0.2767
+      ],
+      "id": "top_brk0",
+      "material": "core:iron_worn",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.064,
+          0.08,
+          0.064
+        ],
+        "smooth": true
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        12,
+        0
+      ]
+    },
+    {
+      "at": [
+        0.6133,
+        0.46,
+        0.1994
+      ],
+      "id": "top_post1",
+      "material": "core:oak_beam",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.048,
+          0.42,
+          0.048
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        12,
+        0
+      ]
+    },
+    {
+      "at": [
+        0.6133,
+        0.805,
+        0.1994
+      ],
+      "id": "top_brk1",
+      "material": "core:iron_worn",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.064,
+          0.08,
+          0.064
+        ],
+        "smooth": true
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        12,
+        0
+      ]
+    },
+    {
+      "at": [
+        0.3267,
+        0.46,
+        0.6406
+      ],
+      "id": "top_post2",
+      "material": "core:oak_beam",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.048,
+          0.42,
+          0.048
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        12,
+        0
+      ]
+    },
+    {
+      "at": [
+        0.3267,
+        0.805,
+        0.6406
+      ],
+      "id": "top_brk2",
+      "material": "core:iron_worn",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.064,
+          0.08,
+          0.064
+        ],
+        "smooth": true
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        12,
+        0
+      ]
+    },
+    {
+      "at": [
+        0.3267,
+        0.46,
+        0.6406
+      ],
+      "id": "top_foot2",
+      "material": "core:iron_worn",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.064,
+          0.07,
+          0.064
+        ],
+        "smooth": true
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        12,
+        0
+      ]
+    },
+    {
+      "at": [
+        0.6906,
+        0.46,
+        0.5633
+      ],
+      "id": "top_post3",
+      "material": "core:oak_beam",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.048,
+          0.42,
+          0.048
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        12,
+        0
+      ]
+    },
+    {
+      "at": [
+        0.6906,
+        0.805,
+        0.5633
+      ],
+      "id": "top_brk3",
+      "material": "core:iron_worn",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.064,
+          0.08,
+          0.064
+        ],
+        "smooth": true
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        12,
+        0
+      ]
+    },
+    {
+      "at": [
+        0.6906,
+        0.46,
+        0.5633
+      ],
+      "id": "top_foot3",
+      "material": "core:iron_worn",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.064,
+          0.07,
+          0.064
+        ],
+        "smooth": true
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        12,
+        0
+      ]
+    },
+    {
+      "at": [
+        0.5087,
+        0.46,
+        0.6019
+      ],
+      "id": "top_rail46_0",
+      "material": "core:oak_beam",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.42,
+          0.048,
+          0.048
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        12,
+        0
+      ]
+    },
+    {
+      "at": [
+        0.4313,
+        0.46,
+        0.2381
+      ],
+      "id": "top_rail46_1",
+      "material": "core:oak_beam",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.42,
+          0.048,
+          0.048
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        12,
+        0
+      ]
+    },
+    {
+      "at": [
+        0.6519,
+        0.46,
+        0.3813
+      ],
+      "id": "top_rail46_2",
+      "material": "core:oak_beam",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.048,
+          0.048,
+          0.42
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        12,
+        0
+      ]
+    },
+    {
+      "at": [
+        0.2881,
+        0.46,
+        0.4587
+      ],
+      "id": "top_rail46_3",
+      "material": "core:oak_beam",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.048,
+          0.048,
+          0.42
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        12,
+        0
+      ]
+    },
+    {
+      "at": [
+        0.5087,
+        0.832,
+        0.6019
+      ],
+      "id": "top_rail83_0",
+      "material": "core:oak_beam",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.42,
+          0.048,
+          0.048
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        12,
+        0
+      ]
+    },
+    {
+      "at": [
+        0.4313,
+        0.832,
+        0.2381
+      ],
+      "id": "top_rail83_1",
+      "material": "core:oak_beam",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.42,
+          0.048,
+          0.048
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        12,
+        0
+      ]
+    },
+    {
+      "at": [
+        0.6519,
+        0.832,
+        0.3813
+      ],
+      "id": "top_rail83_2",
+      "material": "core:oak_beam",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.048,
+          0.048,
+          0.42
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        12,
+        0
+      ]
+    },
+    {
+      "at": [
+        0.2881,
+        0.832,
+        0.4587
+      ],
+      "id": "top_rail83_3",
+      "material": "core:oak_beam",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.048,
+          0.048,
+          0.42
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        12,
+        0
+      ]
+    },
+    {
+      "at": [
+        0.3629,
+        0.5151,
+        0.6615
+      ],
+      "id": "top_brace_f",
+      "material": "core:oak_beam",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.048,
+          0.4382,
+          0.0384
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        0,
+        12,
+        -45.0
+      ]
+    },
+    {
+      "at": [
+        0.6471,
+        0.5151,
+        0.224
+      ],
+      "id": "top_brace_e",
+      "material": "core:oak_beam",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.0384,
+          0.4382,
+          0.048
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        45.0,
+        12,
+        0
+      ]
+    },
+    {
+      "at": [
+        0.5736,
+        0.6616,
+        0.6188
+      ],
+      "id": "top_cog",
+      "material": "core:linen",
+      "params": {
+        "height": 0.004,
+        "radius": 0.065,
+        "sides": 8,
+        "smooth": false
+      },
+      "primitive": "core:cylinder",
+      "rot": [
+        90,
+        12,
+        0
+      ]
+    },
+    {
+      "at": [
+        0.5742,
+        0.6616,
+        0.6217
+      ],
+      "id": "top_cog_hole",
+      "material": "core:painted_oak",
+      "params": {
+        "height": 0.004,
+        "radius": 0.03,
+        "sides": 6,
+        "smooth": false
+      },
+      "primitive": "core:cylinder",
+      "rot": [
+        90,
+        12,
+        0
+      ]
+    },
+    {
+      "at": [
+        0.702,
+        0.7324,
+        0.472
+      ],
+      "id": "top_handle0",
+      "material": "core:rope",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.022,
+          0.022,
+          0.0469
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        120.0,
+        0,
+        0
+      ]
+    },
+    {
+      "at": [
+        0.702,
+        0.706,
+        0.4405
+      ],
+      "id": "top_handle1",
+      "material": "core:rope",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.022,
+          0.022,
+          0.0469
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        160.0,
+        0,
+        0
+      ]
+    },
+    {
+      "at": [
+        0.702,
+        0.706,
+        0.3995
+      ],
+      "id": "top_handle2",
+      "material": "core:rope",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.022,
+          0.022,
+          0.0469
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        200.0,
+        0,
+        0
+      ]
+    },
+    {
+      "at": [
+        0.702,
+        0.7324,
+        0.368
+      ],
+      "id": "top_handle3",
+      "material": "core:rope",
+      "params": {
+        "bevel": 0.0,
+        "size": [
+          0.022,
+          0.022,
+          0.0469
+        ],
+        "smooth": false
+      },
+      "primitive": "core:box",
+      "rot": [
+        240.0,
+        0,
+        0
+      ]
+    }
+  ],
+  "version": 1
+}

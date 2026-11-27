@@ -1,0 +1,522 @@
+{
+  "category": "Vehicles",
+  "format": "kit",
+  "id": "core:trader_airship",
+  "modular": {
+    "end": "end",
+    "end_length": 6.0,
+    "middle": "middle",
+    "start": "start",
+    "start_length": 3.0,
+    "step": 3.1
+  },
+  "outputs": {
+    "base": "assets/kit/trader_airship.glb",
+    "end": "assets/kit/trader_airship_end.glb",
+    "middle": "assets/kit/trader_airship_middle.glb",
+    "start": "assets/kit/trader_airship_start.glb"
+  },
+  "parts": [
+    {
+      "at": [
+        0,
+        4.1,
+        0
+      ],
+      "id": "tail",
+      "params": {
+        "radius": 1.8
+      },
+      "piece": "core:airship_envelope_tail"
+    },
+    {
+      "at": [
+        0.6,
+        4.1,
+        0
+      ],
+      "id": "fin_0",
+      "piece": "core:airship_tail_fin",
+      "rot": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "at": [
+        0.6,
+        4.1,
+        0
+      ],
+      "id": "fin_1",
+      "piece": "core:airship_tail_fin",
+      "rot": [
+        90,
+        0,
+        0
+      ]
+    },
+    {
+      "at": [
+        0.6,
+        4.1,
+        0
+      ],
+      "id": "fin_2",
+      "piece": "core:airship_tail_fin",
+      "rot": [
+        180,
+        0,
+        0
+      ]
+    },
+    {
+      "at": [
+        0.6,
+        4.1,
+        0
+      ],
+      "id": "fin_3",
+      "piece": "core:airship_tail_fin",
+      "rot": [
+        270,
+        0,
+        0
+      ]
+    },
+    {
+      "at": [
+        1.4,
+        1.0,
+        0
+      ],
+      "id": "engine",
+      "piece": "core:airship_engine_stern"
+    },
+    {
+      "at": [
+        2.85,
+        1.35,
+        1.7
+      ],
+      "id": "nacelle_l",
+      "params": {
+        "node": "propeller_l"
+      },
+      "piece": "core:airship_nacelle"
+    },
+    {
+      "at": [
+        2.85,
+        1.35,
+        -1.7
+      ],
+      "id": "nacelle_r",
+      "params": {
+        "node": "propeller_r"
+      },
+      "piece": "core:airship_nacelle"
+    },
+    {
+      "at": [
+        3.0,
+        4.1,
+        0
+      ],
+      "id": "bay_1_envelope",
+      "params": {
+        "length": 3.1,
+        "radius": 1.8
+      },
+      "piece": "core:airship_envelope_bay"
+    },
+    {
+      "at": [
+        3.0,
+        1.0,
+        0
+      ],
+      "id": "bay_1_deck",
+      "params": {
+        "length": 3.1
+      },
+      "piece": "core:airship_cargo_deck"
+    },
+    {
+      "at": [
+        3.32,
+        1.0,
+        0.9
+      ],
+      "id": "bay_1_strut_l",
+      "params": {
+        "height": 1.779
+      },
+      "piece": "core:airship_strut",
+      "rot": [
+        0,
+        0,
+        14
+      ]
+    },
+    {
+      "at": [
+        3.32,
+        1.0,
+        -0.9
+      ],
+      "id": "bay_1_strut_r",
+      "params": {
+        "height": 1.779
+      },
+      "piece": "core:airship_strut",
+      "rot": [
+        0,
+        0,
+        14
+      ]
+    },
+    {
+      "at": [
+        5.0,
+        1.0,
+        -0.2
+      ],
+      "id": "bay_1_pod",
+      "piece": "core:airship_steam_pod"
+    },
+    {
+      "at": [
+        3.85,
+        1.0,
+        0.35
+      ],
+      "id": "bay_1_crate_a",
+      "piece": "core:airship_crate"
+    },
+    {
+      "at": [
+        6.1,
+        4.1,
+        0
+      ],
+      "id": "bay_2_envelope",
+      "params": {
+        "length": 3.1,
+        "radius": 1.8
+      },
+      "piece": "core:airship_envelope_bay"
+    },
+    {
+      "at": [
+        6.1,
+        1.0,
+        0
+      ],
+      "id": "bay_2_deck",
+      "params": {
+        "length": 3.1
+      },
+      "piece": "core:airship_cargo_deck"
+    },
+    {
+      "at": [
+        6.42,
+        1.0,
+        0.9
+      ],
+      "id": "bay_2_strut_l",
+      "params": {
+        "height": 1.779
+      },
+      "piece": "core:airship_strut",
+      "rot": [
+        0,
+        0,
+        14
+      ]
+    },
+    {
+      "at": [
+        6.42,
+        1.0,
+        -0.9
+      ],
+      "id": "bay_2_strut_r",
+      "params": {
+        "height": 1.779
+      },
+      "piece": "core:airship_strut",
+      "rot": [
+        0,
+        0,
+        14
+      ]
+    },
+    {
+      "at": [
+        8.1,
+        1.0,
+        -0.2
+      ],
+      "id": "bay_2_pod",
+      "piece": "core:airship_steam_pod"
+    },
+    {
+      "at": [
+        6.95,
+        1.0,
+        0.35
+      ],
+      "id": "bay_2_crate_a",
+      "piece": "core:airship_crate"
+    },
+    {
+      "at": [
+        9.2,
+        4.1,
+        0
+      ],
+      "id": "nose",
+      "params": {
+        "collar": 3.1,
+        "radius": 1.8
+      },
+      "piece": "core:airship_envelope_nose"
+    },
+    {
+      "at": [
+        9.2,
+        1.0,
+        0
+      ],
+      "id": "deck",
+      "params": {
+        "length": 1.6
+      },
+      "piece": "core:airship_cargo_deck"
+    },
+    {
+      "at": [
+        10.8,
+        1.0,
+        0
+      ],
+      "id": "cockpit",
+      "piece": "core:airship_cockpit_prow"
+    },
+    {
+      "at": [
+        9.52,
+        1.0,
+        0.9
+      ],
+      "id": "strut_l",
+      "params": {
+        "height": 1.779
+      },
+      "piece": "core:airship_strut",
+      "rot": [
+        0,
+        0,
+        14
+      ]
+    },
+    {
+      "at": [
+        9.52,
+        1.0,
+        -0.9
+      ],
+      "id": "strut_r",
+      "params": {
+        "height": 1.779
+      },
+      "piece": "core:airship_strut",
+      "rot": [
+        0,
+        0,
+        14
+      ]
+    },
+    {
+      "at": [
+        12.42,
+        2.02,
+        0.85
+      ],
+      "id": "strut_fl",
+      "params": {
+        "height": 0.697
+      },
+      "piece": "core:airship_strut",
+      "rot": [
+        0,
+        0,
+        14
+      ]
+    },
+    {
+      "at": [
+        12.42,
+        2.02,
+        -0.85
+      ],
+      "id": "strut_fr",
+      "params": {
+        "height": 0.697
+      },
+      "piece": "core:airship_strut",
+      "rot": [
+        0,
+        0,
+        14
+      ]
+    }
+  ],
+  "variants": {
+    "end": {
+      "remove": [
+        "tail",
+        "fin_0",
+        "fin_1",
+        "fin_2",
+        "fin_3",
+        "engine",
+        "nacelle_l",
+        "nacelle_r",
+        "bay_1_envelope",
+        "bay_1_deck",
+        "bay_1_strut_l",
+        "bay_1_strut_r",
+        "bay_1_pod",
+        "bay_1_crate_a",
+        "bay_2_envelope",
+        "bay_2_deck",
+        "bay_2_strut_l",
+        "bay_2_strut_r",
+        "bay_2_pod",
+        "bay_2_crate_a"
+      ],
+      "set": {
+        "cockpit.at": [
+          1.6,
+          1.0,
+          0
+        ],
+        "deck.at": [
+          0,
+          1.0,
+          0
+        ],
+        "nose.at": [
+          0,
+          4.1,
+          0
+        ],
+        "strut_fl.at": [
+          3.22,
+          2.02,
+          0.85
+        ],
+        "strut_fr.at": [
+          3.22,
+          2.02,
+          -0.85
+        ],
+        "strut_l.at": [
+          0.32,
+          1.0,
+          0.9
+        ],
+        "strut_r.at": [
+          0.32,
+          1.0,
+          -0.9
+        ]
+      }
+    },
+    "middle": {
+      "remove": [
+        "tail",
+        "fin_0",
+        "fin_1",
+        "fin_2",
+        "fin_3",
+        "engine",
+        "nacelle_l",
+        "nacelle_r",
+        "bay_2_envelope",
+        "bay_2_deck",
+        "bay_2_strut_l",
+        "bay_2_strut_r",
+        "bay_2_pod",
+        "bay_2_crate_a",
+        "nose",
+        "deck",
+        "cockpit",
+        "strut_l",
+        "strut_r",
+        "strut_fl",
+        "strut_fr"
+      ],
+      "set": {
+        "bay_1_crate_a.at": [
+          0.85,
+          1.0,
+          0.35
+        ],
+        "bay_1_deck.at": [
+          0,
+          1.0,
+          0
+        ],
+        "bay_1_envelope.at": [
+          0,
+          4.1,
+          0
+        ],
+        "bay_1_pod.at": [
+          2.0,
+          1.0,
+          -0.2
+        ],
+        "bay_1_strut_l.at": [
+          0.32,
+          1.0,
+          0.9
+        ],
+        "bay_1_strut_r.at": [
+          0.32,
+          1.0,
+          -0.9
+        ]
+      }
+    },
+    "start": {
+      "remove": [
+        "bay_1_envelope",
+        "bay_1_deck",
+        "bay_1_strut_l",
+        "bay_1_strut_r",
+        "bay_1_pod",
+        "bay_1_crate_a",
+        "bay_2_envelope",
+        "bay_2_deck",
+        "bay_2_strut_l",
+        "bay_2_strut_r",
+        "bay_2_pod",
+        "bay_2_crate_a",
+        "nose",
+        "deck",
+        "cockpit",
+        "strut_l",
+        "strut_r",
+        "strut_fl",
+        "strut_fr"
+      ]
+    }
+  },
+  "version": 1
+}
