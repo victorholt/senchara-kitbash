@@ -266,7 +266,8 @@ bool KitLibrary::load(const PackedStringArray &data_dirs) {
         Ref<Image> img;
         String loaded;
         if (!rel.empty()) {
-            const String path = gstr((root / std::filesystem::u8path(rel)).u8string());
+            const auto u8 = (root / std::filesystem::u8path(rel)).u8string();   // char8_t under C++20 (the app)
+            const String path = gstr(std::string(u8.begin(), u8.end()));
             std::error_code ec;
             if (std::filesystem::exists(std::filesystem::u8path(path.utf8().get_data()), ec)) {
                 img.instantiate();

@@ -1,5 +1,7 @@
 #!/usr/bin/env bash
 # build.sh [--test] -- configure + build into build/; --test then runs every tests/*_tests.cpp executable.
+# build.sh app [--test] -- the kit app (app/, KITBASH_APP=ON) into build-app/, the .dylib into app/bin/; --test renders
+# a wall and a plan windowed and checks each PNG and log (docs/app.md).
 # build.sh godot [--test] [--render] -- the GDExtension (KITBASH_GODOT=ON) into build-godot/, the .dylib into
 # godot/tests/check/bin/; --test runs the check project headless, --render also windowed (the shaders compile only
 # under a real renderer). Env: GODOT (the editor binary), KITBASH_HUMAN_KIT (Tapestry's mods/core/kit, a data dir
@@ -10,6 +12,73 @@ set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 BUILD="$ROOT/build"
 JOBS="$(getconf _NPROCESSORS_ONLN 2>/dev/null || echo 4)"
+
+if [[ "${1:-}" == "app" ]]; then
+    shift
+    ABUILD="$ROOT/build-app"
+    [[ -f "$ROOT/third_party/loomui/CMakeLists.txt" ]] || git -C "$ROOT" submodule update --init third_party/loomui
+    cmake -S "$ROOT" -B "$ABUILD" -DCMAKE_BUILD_TYPE=Release -DKITBASH_APP=ON >/dev/null
+    cmake --build "$ABUILD" --target kitbash_app -j "$JOBS"
+    [[ "${1:-}" == "--test" ]] || exit 0
+    G="${GODOT:-$HOME/Applications/Godot.app/Contents/MacOS/Godot}"
+    [[ -x "$G" ]] || { echo "FAILED: no Godot at $G (set GODOT)"; exit 1; }
+    P="$ROOT/app"
+    OUT="$ABUILD/shots"
+    rm -rf "$OUT"; mkdir -p "$OUT"
+    cp "$P/project.godot" "$ABUILD/project.godot.keep"   # Godot rewrites it when it runs
+    "$G" --headless --path "$P" --import >"$ABUILD/import.log" 2>&1 || true   # writes .godot/extension_list.cfg
+    bad=0
+    # Windowed: the kit shaders compile only under a real renderer. Godot exits 0 even when the extension fails to
+    # load, so a shot passes only on the app's own `kit_app: shot` line, a PNG that is not one flat colour, and no
+    # ERROR line in the log.
+    shot() {
+        local name="$1"; shift
+        local png="$OUT/$name.png" log="$OUT/$name.log"
+        "$G" --path "$P" -- --data="$ROOT/data/core" --cache="$ABUILD/kit_cache" --shot="$png" "$@" >"$log" 2>&1 || true
+        local why=""
+        grep -q "^kit_app: shot $png [0-9]*x[0-9]*$" "$log" || why="no 'kit_app: shot' line"
+        [[ -z "$why" && ! -s "$png" ]] && why="no PNG"
+        [[ -z "$why" ]] && grep -qE '^(ERROR|SCRIPT ERROR)|kit_app: ERROR|^KitBuilder:' "$log" && why="ERROR lines in the log"
+        if [[ -z "$why" ]]; then
+            colours="$(python3 - "$png" <<'PY'
+import struct, sys, zlib
+data = open(sys.argv[1], "rb").read()
+w, h, depth, ctype = struct.unpack(">IIBB", data[16:26])
+idat, i = b"", 8
+while i < len(data):
+    n, kind = struct.unpack(">I4s", data[i:i + 8]); i += 8
+    if kind == b"IDAT": idat += data[i:i + n]
+    i += n + 4
+raw, bpp = zlib.decompress(idat), {2: 3, 6: 4}[ctype]
+stride, rows, prev = w * bpp, [], bytearray(w * bpp)
+for y in range(h):   # undo the PNG row filters
+    f, line, cur = raw[y * (stride + 1)], raw[y * (stride + 1) + 1:(y + 1) * (stride + 1)], bytearray(stride)
+    for x in range(stride):
+        a = cur[x - bpp] if x >= bpp else 0
+        b, c = prev[x], prev[x - bpp] if x >= bpp else 0
+        p = a + b - c; pa, pb, pc = abs(p - a), abs(p - b), abs(p - c)
+        pred = [0, a, b, (a + b) // 2, a if pa <= pb and pa <= pc else (b if pb <= pc else c)][f]
+        cur[x] = (line[x] + pred) & 255
+    rows.append(cur); prev = cur
+seen = {bytes(rows[y * h // 9][x * w // 9 * bpp:x * w // 9 * bpp + 3]) for y in range(1, 9) for x in range(1, 9)}
+print(len(seen))
+PY
+)"
+            [[ "${colours:-0}" -ge 4 ]] || why="the PNG is nearly flat (${colours:-?} colours in 64 samples)"
+        fi
+        if [[ -n "$why" ]]; then
+            grep -v 'does not exist; using its tint' "$log" | tail -30 || true
+            echo "FAILED kit_app $name: $why"
+            bad=1
+        else
+            echo "kit_app $name: OK ($(grep '^kit_app: shot' "$log" | sed 's/.* //'), $colours colours in 64 samples)"
+        fi
+    }
+    shot wall --kit=core:wood_wall
+    shot plan --plan=core:hamlet_crossroads --style=core:plain_timber
+    cp "$ABUILD/project.godot.keep" "$P/project.godot"
+    exit $bad
+fi
 
 if [[ "${1:-}" == "godot" ]]; then
     shift

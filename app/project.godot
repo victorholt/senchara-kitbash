@@ -1,0 +1,13 @@
+; The kit app (docs/app.md). Godot rewrites this file when it runs; bin/build.sh restores the committed copy.
+config_version=5
+
+[application]
+
+config/name="kitbash kit app"
+run/main_scene="res://main.tscn"
+config/features=PackedStringArray("4.5")
+
+[display]
+
+window/size/viewport_width=1280
+window/size/viewport_height=720

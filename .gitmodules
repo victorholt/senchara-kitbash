@@ -1,0 +1,4 @@
+[submodule "third_party/loomui"]
+	path = third_party/loomui
+	url = git@github.com:victorholt/loomui.git
+	branch = main

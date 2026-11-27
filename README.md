@@ -17,6 +17,8 @@ the glue it took from the game's runtime is replaced by a small host API (`core/
   plans (`plans/`, see `docs/plans.md`).
 - `cli/` -- the `kitbash` command line tool.
 - `godot/` -- the Godot runtime, a GDExtension (`docs/runtime.md`; `./bin/build.sh godot --test`).
+- `app/` -- the kit app: preview kits and plans, render sheets against concept art (`docs/app.md`;
+  `./bin/build.sh app --test`). Uses LoomUI (`third_party/loomui`, a submodule).
 - `tests/` -- one executable per `tests/<area>_tests.cpp`; `tests/data/` holds fixture data dirs.
 - `docs/format.md` -- the kit format; `docs/LESSONS.md` -- the ledger.
 

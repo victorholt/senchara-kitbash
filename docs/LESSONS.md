@@ -99,3 +99,14 @@ Inventory by grep over the 16 copied Lua files (no `require`: senchara's boot `d
 - `data/core` has no PNGs and only one material has a `tint`, so core models draw white until recipe rendering lands;
   its `image` materials (the `*_painted` set and others) print a missing-file line each at load.
 - TODO: senchara's lamp `pulse`, the real-light cap; the pool shader is not asserted by the check (only built).
+
+## The kit app (2026-11-27, docs/app.md)
+
+- One GDExtension (app + runtime sources + `loom_godot`), not two: the app calls the runtime as C++. LoomUI forces
+  C++20 on the target, which broke two C++17-isms: `path::u8string()` is `std::u8string` (copy it through iterators)
+  and `concept` is a keyword.
+- Godot has already chdir'd into the project (`--path`) when the node runs: relative CLI paths resolve against `$PWD`.
+- A plan may name a template kit (`core:hamlet_crossroads` places `core:palisade`), which builds nothing and
+  `KitBuilder.build` returns `{}` with no error: the app shows the template's first instance.
+- LoomUI detaches a host control (the night slider) and never frees it: the app frees it on exit, or Godot reports
+  leaked RIDs as an `ERROR` line.
