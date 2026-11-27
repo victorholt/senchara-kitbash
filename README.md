@@ -28,3 +28,5 @@ the glue it took from the game's runtime is replaced by a small host API (`core/
 ./bin/build.sh          # configure + build into build/
 ./bin/build.sh --test   # ... then run every test; each must print RESULT: OK with at least one case judged
 ```
+
+**Run the kit app:** `./bin/app.sh` (add `--tapestry` to load Tapestry's human kits). See [docs/app.md](docs/app.md).

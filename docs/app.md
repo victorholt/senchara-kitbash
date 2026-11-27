@@ -1,5 +1,9 @@
 # The kit app (`app/`)
 
+**Quick start:** `./bin/app.sh` builds (incrementally) and opens the app on `data/core`; `./bin/app.sh --tapestry`
+also loads Tapestry's kit dir (`../tapestry/mods/core/kit`); `--data=<dir>` adds any data dir (relative paths are
+fine here); every other flag passes through (`--kit=`, `--style=`, `--plan=`, `--night=`, `--shot=`, …).
+
 A standalone Godot project for looking at kits and plans while you edit their JSON. No GDScript: `app/main.tscn` holds
 one C++ node, `KitApp` (`app/src/`), in ONE GDExtension (`kitbash_app`) that also carries the runtime classes
 (`godot/src/kit_library.cpp`, `kit_builder.cpp`) and LoomUI's Godot adapter (`loom_godot`, from the submodule
