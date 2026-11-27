@@ -3,8 +3,11 @@
 **Quick start:** `./bin/app.sh` builds (incrementally) and opens the app on `data/core`; `./bin/app.sh --tapestry`
 also loads Tapestry's kit dir (`../tapestry/mods/core/kit`); `--data=<dir>` adds any data dir (relative paths are
 fine here); every other flag passes through (`--kit=`, `--style=`, `--plan=`, `--night=`, `--shot=`, …).
+`./bin/app.sh --mcp` serves the app to an agent over MCP ("MCP" below).
 
-A standalone Godot project for looking at kits and plans while you edit their JSON. No GDScript: `app/main.tscn` holds
+A standalone Godot project for looking at, editing and saving kits, and looking at plans. Its layout and its MCP tools
+are ported from senchara's Duskwind kitbash editor (senchara `docs/modding/kitbash-editor.md`,
+`docs/modding/editor-agents.md`). No GDScript: `app/main.tscn` holds
 one C++ node, `KitApp` (`app/src/`), in ONE GDExtension (`kitbash_app`) that also carries the runtime classes
 (`godot/src/kit_library.cpp`, `kit_builder.cpp`) and LoomUI's Godot adapter (`loom_godot`, from the submodule
 `third_party/loomui`, branch `main`).
@@ -30,18 +33,99 @@ manual run if git shows it changed). Godot exits 0 even when the extension fails
 
 ## The window
 
-- **Left panel** (LoomUI, `app/ui/app.css`): the data dirs, **Rebuild** (re-reads every data dir, forgets the built
-  kits and shows the current kit or plan again: edit JSON, press Rebuild), the style packs (`default` = the first pack
-  for a kit with abstract parts), a **day/night** slider (`KitLibrary.set_night`, the sun and sky follow), a filterable
-  list of kits, then the town plans and room plans.
-- **Preview**: drag (left or right button) to orbit, wheel to zoom. A 1 m grid (every 10th line brighter), a sun
-  with shadows, a procedural sky. A kit is built with `KitBuilder` into the cache dir and shown through
-  `KitLibrary.instantiate`; its `straight` output, else `base`, else the first. A **template** (a kit that builds
-  nothing, e.g. `core:palisade`) shows its first instance (`core:palisade_stakes`).
+The Duskwind kitbash screen's arrangement, in LoomUI (`app/src/kit_app_ui.cpp`, `app/ui/app.css`): one document tree
+over the whole window, the middle a `pointer-events: none` hole the 3D view shows through.
+
+| Duskwind (senchara) | here | |
+|---|---|---|
+| toolbar (Select / Move / Rotate modes, grid `0.05 0.1 0.25 0.5`, Mirror, Duplicate, Delete, Turntable, Frame / views) | **toolbar**: Save, Undo, Redo, Rebuild, Mirror, Duplicate, Delete, the grid step chips, Frame, Front / Side / Top, Turntable, the day/night slider | ported; the Select / Move / Rotate modes are dropped (no drag tools, below) |
+| document tabs (one per open kit, a dirty dot) | **Documents** at the top of the outline: the shown kit and every kit with unsaved edits (`*`) | adapted: a list, not tabs |
+| Outline (mods -> kits -> the selected kit's parts with their kind) | **outline**: data dirs, style packs, the kit filter and list with the open kit's **part tree** under it (`id  kind`), town plans, room plans | ported; grouped by data dir order, not by mod |
+| Inspector: Kit group (id, mod, file, parts, triangles, outputs, materials), Part group (`at`, `rot`, `material`, one row per schema param), Template group (an instance's template params) | **inspector**: the same three groups; a number / string / colour param is a field, a bool a toggle, an enum chips, a vec2 / vec3 one field per component, a list read-only | ported; no material list in the Kit group, `material` is a text field (the op checks it) |
+| Asset dock (Kits / Pieces / Materials / Primitives / Generators / Effects tabs, 3D thumbnails, arm a tile and click to place, drag a material onto a part) | **Add part** at the foot of the inspector: one chip per primitive, generator and piece; a press adds it at the origin with the selection's material and Duskwind's starter params, selected | adapted: no thumbnail renderer and no click-to-place (move it with the keys or the fields after); Materials and Effects tabs left out |
+| Viewport (`KitViewport` + `KitOverlay`): orbit camera, picking, selected part's box in amber, socket markers, drag move / rotate, socket snap by clicking markers | **viewport**: orbit (left or right drag), wheel zoom, a left CLICK (< 4 px of travel) picks the part whose box the camera ray enters first (`KitBash.part_bounds`), the selection's box drawn amber on top | ported: picking and the box; left out: socket markers, drag move / rotate, click-to-snap (snapping is the `snap_to_socket` op, reachable through `kb_edit`) |
+| status bar (refusals, `saved + built N outputs`, `saves into <mod>`) | **status bar**: the last message (a refusal shows its positioned error), the grid step, the selection, `unsaved`, `MCP` | ported |
+| Particles panel, modular run preview, Save into another mod, live reload of game watchers | -- | left out: the library ignores `particles` (docs/LESSONS.md), a run needs the game's `modular` previewer, the app writes only the file a kit came from |
+
+Keys (Duskwind's, on the selection; each press is one undo step; while a text field has focus it gets the keys):
+arrows = move one grid step along -X / +X / -Z / +Z, PageUp / PageDown = +Y / -Y, `Q` / `E` = rotate +90 / -90 about Y
+(`Shift` 15), `M` = mirror across X, `Ctrl/Cmd+D` = duplicate, `Delete` / `Backspace` = remove, `Ctrl/Cmd+Z` = undo,
+`Ctrl/Cmd+Shift+Z` / `Ctrl+Y` = redo, `Ctrl/Cmd+S` = save, `Esc` = deselect, `F` = frame the selection (else the
+kit), `1` / `3` / `7` = front / side / top, `T` = turntable (14 deg/s).
+
+- **Preview**: a 1 m grid (every 10th line brighter), a sun with shadows, a procedural sky. A kit is built with
+  `KitBuilder` into the cache dir and shown through `KitLibrary.instantiate`; its `straight` output, else `base`, else
+  the first. A **template** (a kit that builds nothing, e.g. `core:palisade`) shows its first instance
+  (`core:palisade_stakes`). The camera aims at the middle of the hole the panels leave.
 - **A plan**: its bounds (white), walls / pieces as their kits at `x, z, rotation`, streets as flat ribbons, plots as
   outlines tinted by size (small green, medium yellow, large orange) with a label `id / size w x d / baseline` and a
   1 m tick out of the front, anchors as small balls by kind (seat blue, stand white, counter orange, bed violet) with
   a facing tick and an `id (kind)` label.
+
+## Editing
+
+Every edit is one of the library's own **KitEdit ops** (`lua/kit_edit.lua`, `kit_edit_instance.lua`: the ops
+senchara's editor and its `kit.edit` command run), hosted by `KitEditHost` (`app/src/kit_edit_host.cpp`, a second Lua
+state over the same catalog; core is untouched): `add_part`, `move`, `set_transform`, `rotate`, `mirror`,
+`duplicate`, `remove`, `set_material`, `set_param`, `set_instance_param`, `snap_to_socket`. A batch is ONE undo step;
+it is refused whole (nothing changes, the status bar shows `ops[i] <op>: <path>: <message>`) when an op refuses or
+the result fails `KitBash.validate`. An inspector field commits on Enter or blur; its text parses as JSON (else it is
+a string), empty = back to the default, and a whole number typed over a float stays a float (`2.0`).
+
+- **Documents** (`KitDoc`): a kit's file is read on first show and kept for the session, so switching kits keeps its
+  edits; Rebuild keeps unsaved documents and re-reads the rest.
+- **Live preview**: an unsaved document is written to an overlay data dir (`<cache>/edit/<n>/<its data dir's
+  name>/kits/<its file>`) added after the data dirs, the builder re-opens over them and the kit rebuilds (one catalog
+  load per edit), so the viewport shows the edit while the file on disk is untouched.
+- **Save** (`Save`, `Ctrl/Cmd+S`, `kb_save`): refused while the document fails `KitBash.validate` (nothing written).
+  Otherwise the kit's **canonical JSON** -- keys sorted, 2-space indent, one value per line, a final newline,
+  integers and floats kept apart (`nlohmann::json::dump(2)`; all 97 `data/core` kits are byte-identical to it) --
+  over its own file, then a full re-read. Only the saved kit is re-serialised: every other file stays as it is. A
+  hand-formatted file (Tapestry's kits are 1-space, unsorted) is rewritten canonical on its first save; the inspector
+  says so beforehand. Saving an unchanged canonical document writes the same bytes.
+- Not ported: Duskwind's Save also builds the kit's GLBs into its mod and rebuilds a template's instances; here the
+  build lands in the cache (`kit_build` writes one on demand), and a saved template's instances rebuild when shown.
+
+## MCP
+
+`./bin/app.sh --mcp [--data=... --kit=...]` runs the app (windowed: a shot needs a renderer) as an MCP server over
+**stdio**, senchara's transport (`EditorMcpServer`, `bin/editor-mcp.sh` there): newline-delimited JSON-RPC 2.0 on
+stdin, read on a thread (`app/src/kit_mcp.cpp`) and answered from `_process`; each reply is one stdout line prefixed
+`MCP| `, and `bin/app.sh` passes only those lines through (unprefixed) while the rest of Godot's output goes to a log
+whose path it prints on stderr. Closing stdin quits the app. No network port. Both protocol eras, as senchara's:
+`initialize` (2025-11-25, 2025-06-18, 2025-03-26, 2024-11-05) and `server/discover` / a `_meta` protocol version
+(2026-07-28; another gets -32022); `ping`, `tools/list`, `tools/call`; no batches. Relative paths are taken against the
+directory the app was started from. Every answer is `{ok, errors: [{path, message}], ...}` (`isError` = not ok).
+
+Register it with Claude Code:
+
+```sh
+claude mcp add kitbash-app -- /abs/path/to/senchara-kitbash/bin/app.sh --mcp --data=/abs/path/to/mods/core/kit
+```
+
+| tool | params | does |
+|---|---|---|
+| `kit_validate` | `file` | senchara's: a kit file checked by `KitBash.validate`, every problem positioned |
+| `kit_describe` | `file?` | senchara's: the palette -- primitives / generators with param schemas, pieces, materials, `edit_ops`; with a file, the kit too |
+| `kit_edit` | `file`, `ops`, `out?` | senchara's: KitEdit ops by name (`{"op": "move", "id": "seat", "delta": [0, 0.1, 0]}`), written canonical to `out` or the file, only when ok; `added` = a new part's id |
+| `kit_build` | `file`, `style?` | senchara's, adapted: a kit file of a loaded data dir built into the cache (`built` = `{variant: GLB path}`), not into its mod |
+| `kb_list` | -- | `kits`, `styles`, `town_plans`, `room_plans` |
+| `kb_open` | `kit?`, `plan?`, `style?` | show (and open for editing) a kit, or a plan; switch the style pack first |
+| `kb_select` | `part` | select a part (`""` = the kit) |
+| `kb_edit` | `ops` | the ops on the open kit, one undo step; the viewport shows the result; `dirty`, `selected`, `added` |
+| `kb_undo` / `kb_redo` | -- | |
+| `kb_save` | -- | Save (above): `file`, `changed`, `reformatted` |
+| `kb_rebuild` | -- | Rebuild |
+| `kb_view` | `yaw?`, `pitch?`, `distance?`, `preset?` | Duskwind's `kb_view`: degrees, yaw 0 = in front on +Z, pitch above the horizon; `front` / `side` / `top` |
+| `kb_frame` | -- | Duskwind's `kb_frame` |
+| `kb_shot` | `out`, `panel?` | a PNG of the window (panels hidden unless `panel`), answered after the frame is drawn: `path`, `width`, `height` |
+| `kb_state` | `doc?` | kit or plan, style, file, selection, `dirty`, part ids, triangles; `doc` adds the document |
+
+The `kb_*` names are the Duskwind editor's events (`kb_select`, `kb_view`, `kb_frame`, `kb_save`, `kb_undo`, ...):
+senchara drives its live editor through those Lua events, and its MCP server only runs file commands. Senchara
+commands left out (game-specific): `map.*`, `character.*`, `rig.*`, `painted.*`, `creature.*`, `humanoid.*`,
+`audio.*`, `perk_*`, `element.*`, mod packing, and the particle ops (`add_particle`, `move_particle`, `set_particle`,
+`remove_particle`: the library does not host `Particles`).
 
 ## Arguments (after `--`)
 
@@ -52,7 +136,8 @@ manual run if git shows it changed). Godot exits 0 even when the extension fails
 | `--yaw=<deg> --pitch=<deg> --dist=<m>` | the camera (default 45, -30, fitted to the model) |
 | `--night=<0..1>` | the night |
 | `--cache=<dir>` | where built GLBs go (default `user://kit_cache`) |
-| `--shot=<png>` | render one frame (after 12 frames, so textures upload and shaders compile), print `kit_app: shot <png> <w>x<h>`, quit 0. The panel is hidden unless `--panel` |
+| `--shot=<png>` | render one frame (after 12 frames, so textures upload and shaders compile), print `kit_app: shot <png> <w>x<h>`, quit 0. The panels are hidden unless `--panel` |
+| `--mcp` | serve MCP on stdin / stdout (use `bin/app.sh --mcp`, which filters stdout) |
 | `--sheet=<png> --kit=<id> --concept=<image>` | a side-by-side PNG: the concept image (scaled to the window height) on the left, the model at a three-quarter view (yaw 45, pitch -35 unless given) cropped square on the right |
 
 A shot whose data, kit or plan kit fails prints `kit_app: ERROR ...` and quits 1 without a PNG. Shots need a window
@@ -77,3 +162,16 @@ Two windowed shots, `core:wood_wall` and `core:hamlet_crossroads` in `core:plain
 Each fails unless its log has the `kit_app: shot <png>` line, the PNG exists, 64 sampled pixels hold at least 4
 colours (not one flat fill), and the log has no `ERROR` / `kit_app: ERROR` / `KitBuilder:` line. Proved failing with
 `GODOT=/usr/bin/true` (no shot line) and with a plan whose kit built nothing (an ERROR line).
+
+## The MCP smoke (`bin/app.sh --mcp-check`)
+
+`app/tests/mcp_smoke.py`, a real stdio client: it starts `bin/app.sh --mcp` over a scratch data dir holding copies of
+`core:bench` and `core:anvil` (so `data/core` is never written), then `initialize`, `tools/list` (all 16 tools),
+`kb_list`, `kb_open`, `kb_select`, `kb_edit` (a move: dirty), a refused `kb_edit` (`no part nope`, `isError`),
+`kb_shot` (a PNG, kept as `build-app/shots/mcp.png`), `kb_undo` (clean), `kb_save` of the clean document (the file is
+byte-identical), `kb_edit` + `kb_save` (the part moved 0.1 m, the anvil copy untouched, canonical text),
+`kit_validate`, an unknown parameter refused, `kit_describe`, `kit_edit` into `out` (the source untouched),
+`set_instance_param` on `core:wood_wall` (in memory, never saved), `kb_state`, `kb_open` of a plan; then it closes
+stdin and needs exit 0 and a log with no `ERROR`, `kit_app: ERROR` or `leaked` line. It prints
+`RESULT: OK (N passed, 0 failed)`. Not wired into `bin/build.sh app --test` (that file is outside the app's scope):
+run both.

@@ -1,4 +1,5 @@
 // kit_app.cpp -- the scene, the preview (a kit or a plan), the orbit camera, the night and the scripted shots.
+// Editing is kit_app_edit.cpp, the panels kit_app_ui.cpp, the MCP tools kit_app_mcp.cpp.
 #include "kit_app.hpp"
 
 #include "loom_godot/loom_widget_surface.hpp"
@@ -27,6 +28,7 @@
 #include <algorithm>
 #include <cmath>
 #include <filesystem>
+#include <fstream>
 
 namespace kitbash_app {
 
@@ -97,7 +99,8 @@ void KitApp::parse_args() {
         else if (key == "--plan") arg_plan_ = val;
         else if (key == "--style") style_ = val;
         else if (key == "--cache") cache_dir_ = val;
-        else if (key == "--panel") panel_ = true;   // keep the side panel in a shot
+        else if (key == "--panel") panel_ = true;   // keep the panels in a shot
+        else if (key == "--mcp") mcp_on_ = true;    // serve MCP on stdin / stdout (kit_mcp.hpp)
         else if (key == "--yaw") { yaw_ = val.to_float(); has_yaw_ = true; }
         else if (key == "--pitch") { pitch_ = val.to_float(); has_pitch_ = true; }
         else if (key == "--dist") { dist_ = val.to_float(); has_dist_ = true; }
@@ -129,6 +132,7 @@ void KitApp::_ready() {
     make_scene();
     if (!reload()) failed_ = true, UtilityFunctions::printerr("kit_app: ERROR loading the data dirs: ", status_);
     set_night(night_);
+    if (mcp_on_) start_mcp();
     if (panel_ || (shot_.is_empty() && sheet_.is_empty())) make_ui();
     if (!arg_plan_.is_empty()) show_plan(arg_plan_);
     else if (!arg_kit_.is_empty()) show_kit(arg_kit_);
@@ -204,26 +208,39 @@ void KitApp::make_scene() {
 
     content_ = memnew(Node3D);
     add_child(content_);
+    selection_mesh_.instantiate();   // the selected part's box, drawn on top (kit_app_edit.cpp draw_selection)
+    selection_mi_ = memnew(MeshInstance3D);
+    selection_mi_->set_mesh(selection_mesh_);
+    selection_mi_->set_cast_shadows_setting(GeometryInstance3D::SHADOW_CASTING_SETTING_OFF);
+    add_child(selection_mi_);
 }
 
 bool KitApp::reload() {
     lib_.instantiate();
-    builder_.instantiate();
     built_.clear();
+    built_variant_.clear();
     PackedStringArray dirs;
     for (const std::string &d : dirs_) dirs.append(gstr(d));
     kits_ = PackedStringArray();
     styles_ = PackedStringArray();
     plans_ = kitbash::Plans();
-    if (!builder_->open(dirs)) { status(builder_->last_error()); return false; }
+    edit_.reset();
+    auto cat = kitbash::Catalog::load(dirs_);
+    if (!cat) { status(gstr(cat.error())); return false; }
+    catalog_ = std::move(cat.value());
+    for (auto it = docs_.begin(); it != docs_.end();)   // unsaved documents survive a re-read; clean ones re-open
+        it = it->second.dirty() ? std::next(it) : docs_.erase(it);
+    if (!open_builder()) return false;
     if (!lib_->load(dirs)) { status("the kit library did not load (see the log)"); return false; }
     kits_ = builder_->kit_ids();
     styles_ = builder_->style_ids();
-    auto cat = kitbash::Catalog::load(dirs_);
-    if (!cat) { status(gstr(cat.error())); return false; }
-    plans_ = kitbash::load_plans(cat.value());
+    auto host = KitEditHost::open(catalog_);
+    if (!host) { status("the edit host did not open: " + gstr(host.error())); return false; }
+    edit_ = std::move(host.value());
+    palette_ = edit_->describe();
+    plans_ = kitbash::load_plans(catalog_);
     instance_of_.clear();
-    for (const auto &[id, e] : cat->kits)   // id order: the first instance wins
+    for (const auto &[id, e] : catalog_.kits)   // id order: the first instance wins
         if (e.def.contains("template") && e.def["template"].is_string()) {
             const String t = gstr(e.def["template"].get<std::string>());
             if (!instance_of_.count(t)) instance_of_[t] = gstr(id);
@@ -234,12 +251,39 @@ bool KitApp::reload() {
     return true;
 }
 
+// The data dirs, then one overlay dir per unsaved document: `<cache>/edit/<n>/<its mod dir>/kits/<its file>`, so the
+// preview builds the edit (a later dir overrides by id) and the file on disk is untouched until Save.
+bool KitApp::open_builder() {
+    PackedStringArray dirs;
+    for (const std::string &d : dirs_) dirs.append(gstr(d));
+    const std::filesystem::path root = std::filesystem::u8path(cstr(cache_dir_)) / "edit";
+    std::error_code ec;
+    std::filesystem::remove_all(root, ec);
+    int n = 0;
+    for (const auto &[id, d] : docs_) {
+        if (!d.dirty()) continue;
+        const std::filesystem::path src = std::filesystem::u8path(d.file);
+        const std::filesystem::path dir = root / std::to_string(n++) / src.parent_path().parent_path().filename();
+        std::filesystem::create_directories(dir / "kits", ec);
+        std::ofstream f(dir / "kits" / src.filename(), std::ios::binary | std::ios::trunc);
+        f << canonical(d.doc);
+        if (!f) { status("cannot write the preview overlay under " + cache_dir_); return false; }
+        const auto u8 = dir.u8string();
+        dirs.append(gstr(std::string(u8.begin(), u8.end())));
+    }
+    builder_.instantiate();
+    built_.clear();
+    built_variant_.clear();
+    if (!builder_->open(dirs)) { status(builder_->last_error()); return false; }
+    return true;
+}
+
 void KitApp::status(const String &s) {
     status_ = s;
     UtilityFunctions::print("kit_app: ", s);
 }
 
-Node3D *KitApp::kit_model(const String &id, String &why) {
+Node3D *KitApp::kit_model(const String &id, String &why, String *variant) {
     String style;
     if (builder_->needs_style(id)) style = !style_.is_empty() ? style_ : (styles_.is_empty() ? String() : styles_[0]);
     const std::string key = cstr(id) + "|" + cstr(style);
@@ -247,7 +291,7 @@ Node3D *KitApp::kit_model(const String &id, String &why) {
     if (it == built_.end()) {
         const Dictionary out = builder_->build(id, style, cache_dir_);
         if (out.is_empty() && builder_->last_error().is_empty() && instance_of_.count(id))
-            return kit_model(instance_of_[id], why);   // a template: show its first instance
+            return kit_model(instance_of_[id], why, variant);   // a template: show its first instance
         if (out.is_empty()) {
             why = builder_->last_error().is_empty() ? String("it has no outputs") : builder_->last_error();
             return nullptr;
@@ -257,38 +301,76 @@ Node3D *KitApp::kit_model(const String &id, String &why) {
         for (const char *pref : {"straight", "base"})
             if (out.has(pref)) pick = pref;
         it = built_.emplace(key, String(out[pick])).first;
+        built_variant_[key] = pick;
     }
+    if (variant) *variant = built_variant_[key];
     Node3D *n = lib_->instantiate(it->second);
     if (!n) why = "cannot load " + it->second;
     return n;
 }
 
-void KitApp::show_kit(const String &id) {
+namespace {
+int count_triangles(Node *n) {
+    int t = 0;
+    if (auto *mi = Object::cast_to<MeshInstance3D>(n)) {
+        Ref<Mesh> m = mi->get_mesh();
+        for (int s = 0; m.is_valid() && s < m->get_surface_count(); ++s) {
+            const Array a = m->surface_get_arrays(s);
+            const PackedInt32Array idx = a[Mesh::ARRAY_INDEX];
+            const PackedVector3Array v = a[Mesh::ARRAY_VERTEX];
+            t += (idx.is_empty() ? v.size() : idx.size()) / 3;
+        }
+    }
+    for (int i = 0; i < n->get_child_count(); ++i) t += count_triangles(n->get_child(i));
+    return t;
+}
+} // namespace
+
+void KitApp::show_kit(String id, bool reframe) {
     for (int i = content_->get_child_count() - 1; i >= 0; --i) content_->get_child(i)->queue_free();
+    if (id != kit_) bounds_ = json::object();
     kit_ = id;
     plan_ = String();
-    String why;
-    Node3D *n = kit_model(id, why);
+    triangles_ = 0;
+    String why, variant;
+    Node3D *n = kit_model(id, why, &variant);
     if (!n) {
         UtilityFunctions::printerr("kit_app: ERROR kit ", id, ": ", why);
         status("kit " + id + " failed: " + why);
         failed_ = true;
+        draw_selection();
         refresh_ui();
         return;
     }
     content_->add_child(n);
-    AABB box;
-    bool any = false;
-    grow(n, box, any);
-    frame(any ? box : AABB(Vector3(-0.5, 0, -0.5), Vector3(1, 1, 1)));
+    triangles_ = count_triangles(n);
+    if (KitDoc *d = doc()) {   // the part boxes for picking and the selection, for the output on screen
+        const bool has_variant = d->doc.contains("outputs") && d->doc["outputs"].contains(cstr(variant)) && variant != "base";
+        bounds_ = edit_->part_bounds(d->doc, has_variant ? cstr(variant) : std::string());
+    }
+    if (reframe) {
+        AABB box;
+        bool any = false;
+        grow(n, box, any);
+        frame(any ? box : AABB(Vector3(-0.5, 0, -0.5), Vector3(1, 1, 1)));
+    }
     status("kit " + id + (style_.is_empty() ? String() : " style " + style_));
+    draw_selection();
     refresh_ui();
 }
 
-void KitApp::show_plan(const String &id) {
+void KitApp::show_current(bool reframe) {
+    if (!plan_.is_empty()) show_plan(plan_);
+    else if (!kit_.is_empty()) show_kit(kit_, reframe);
+    else refresh_ui();
+}
+
+void KitApp::show_plan(String id) {
     for (int i = content_->get_child_count() - 1; i >= 0; --i) content_->get_child(i)->queue_free();
     plan_ = id;
     kit_ = String();
+    bounds_ = json::object();
+    draw_selection();
     const std::string want = cstr(id);
     const kitbash::TownPlan *town = nullptr;
     const kitbash::RoomPlan *room = nullptr;
@@ -415,10 +497,13 @@ void KitApp::place_camera() {
     camera_->set_position(target_ + off * dist_);
     camera_->look_at(target_, Vector3(0, 1, 0));
     camera_->set_far(std::max(500.0, dist_ * 4));
-    // with the panel, shift the view so the target sits in the middle of what the panel leaves visible
+    // with the panels, shift the view so the target sits in the middle of the viewport hole they leave
     const Vector2 vs = get_viewport()->get_visible_rect().size;
-    const double half_w = dist_ * std::tan(camera_->get_fov() * Math_PI / 360.0) * vs.x / std::max(1.0f, vs.y);
-    camera_->set_h_offset(ui_ ? -PANEL_W / std::max(1.0f, vs.x) * half_w : 0.0);
+    const double half_h = dist_ * std::tan(camera_->get_fov() * Math_PI / 360.0);
+    const double half_w = half_h * vs.x / std::max(1.0f, vs.y);
+    const bool panels = ui_ && ui_->is_visible();
+    camera_->set_h_offset(panels ? -(LEFT_W - RIGHT_W) / std::max(1.0f, vs.x) * half_w : 0.0);
+    camera_->set_v_offset(panels ? (TOP_H - BOTTOM_H) / std::max(1.0f, vs.y) * half_h : 0.0);
 }
 
 void KitApp::set_night(double n) {
@@ -433,34 +518,71 @@ void KitApp::set_night(double n) {
 void KitApp::on_night(double value) { set_night(value); }
 
 void KitApp::_unhandled_input(const Ref<InputEvent> &event) {
+    if (key(event)) return;
     if (auto *mb = Object::cast_to<InputEventMouseButton>(event.ptr())) {
-        if (ui_ && mb->get_position().x < PANEL_W) return;
-        if (mb->get_button_index() == MOUSE_BUTTON_LEFT || mb->get_button_index() == MOUSE_BUTTON_RIGHT)
+        const Vector2 at = mb->get_position(), vs = get_viewport()->get_visible_rect().size;
+        const bool inside = !ui_ || !ui_->is_visible() ||
+            (at.x > LEFT_W && at.x < vs.x - RIGHT_W && at.y > TOP_H && at.y < vs.y - BOTTOM_H);
+        if (!inside && mb->is_pressed()) return;
+        const MouseButton b = mb->get_button_index();
+        if (b == MOUSE_BUTTON_LEFT || b == MOUSE_BUTTON_RIGHT) {
+            if (mb->is_pressed()) press_at_ = at, drag_px_ = 0;
+            else if (dragging_ && b == MOUSE_BUTTON_LEFT && drag_px_ < 4) pick(at);   // a click, not a drag
             dragging_ = mb->is_pressed();
-        else if (mb->is_pressed() && mb->get_button_index() == MOUSE_BUTTON_WHEEL_UP) { dist_ *= 0.9; place_camera(); }
-        else if (mb->is_pressed() && mb->get_button_index() == MOUSE_BUTTON_WHEEL_DOWN) { dist_ /= 0.9; place_camera(); }
+        } else if (mb->is_pressed() && b == MOUSE_BUTTON_WHEEL_UP) { dist_ *= 0.9; place_camera(); }
+        else if (mb->is_pressed() && b == MOUSE_BUTTON_WHEEL_DOWN) { dist_ /= 0.9; place_camera(); }
     } else if (auto *mm = Object::cast_to<InputEventMouseMotion>(event.ptr())) {
         if (!dragging_) return;
+        drag_px_ += mm->get_relative().length();
+        if (drag_px_ < 4) return;
         yaw_ -= mm->get_relative().x * 0.4;
         pitch_ -= mm->get_relative().y * 0.4;
         place_camera();
     }
 }
 
-void KitApp::_process(double) {
+void KitApp::_process(double delta) {
     if (ui_) {
         const Vector2 s = get_viewport()->get_visible_rect().size;
         if (s != last_size_) {
             last_size_ = s;
             ui_->set_position(Vector2(0, 0));
-            ui_->set_size(Vector2(PANEL_W, s.y));
+            ui_->set_size(s);
             place_camera();
         }
+    }
+    if (turntable_ && !dragging_) {
+        yaw_ += 14.0 * delta;   // Duskwind's turntable speed
+        place_camera();
+    }
+    if (mcp_on_ && mcp_.poll()) {   // stdin ended: the client is gone
+        mcp_on_ = false;
+        get_tree()->quit(0);
+        return;
     }
     if (shot_frames_ > 0 && --shot_frames_ == 0) take_shot();
 }
 
 void KitApp::take_shot() {
+    if (!shot_id_.is_null()) {   // an MCP kb_shot: answer, put the panels back, keep running
+        Ref<Image> img = get_viewport()->get_texture()->get_image();
+        json answer;
+        if (img.is_null() || img->is_empty()) answer = {{"ok", false}, {"errors", json::array({{{"path", ""}, {"message", "the viewport gave no image"}}})}};
+        else {
+            img->convert(Image::FORMAT_RGBA8);
+            DirAccess::make_dir_recursive_absolute(shot_out_.get_base_dir());
+            if (img->save_png(shot_out_) != OK)
+                answer = {{"ok", false}, {"errors", json::array({{{"path", "out"}, {"message", "cannot write " + cstr(shot_out_)}}})}};
+            else answer = {{"ok", true}, {"errors", json::array()}, {"path", cstr(shot_out_)},
+                           {"width", img->get_width()}, {"height", img->get_height()}};
+        }
+        if (shot_hid_ui_ && ui_) ui_->set_visible(true), place_camera();
+        UtilityFunctions::print("kit_app: mcp shot ", shot_out_);
+        const json id = shot_id_;
+        shot_id_ = json();
+        mcp_.reply_tool(id, answer);
+        return;
+    }
     Ref<Image> img = get_viewport()->get_texture()->get_image();
     if (img.is_null() || img->is_empty()) {
         UtilityFunctions::printerr("kit_app: ERROR the viewport gave no image (run windowed, not --headless)");
