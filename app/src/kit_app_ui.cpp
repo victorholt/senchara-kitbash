@@ -204,6 +204,8 @@ void KitApp::refresh_ui() {
     }
     list.push_back(txt("head", "Town plans"));
     for (const auto &t : plans_.towns) list.push_back(button(gstr(t.id) == plan_ ? "item on" : "item", gstr(t.id), "plan", gstr(t.id)));
+    list.push_back(txt("head", "Town layouts"));
+    for (const auto &l : plans_.layouts) list.push_back(button(gstr(l.id) == plan_ ? "item on" : "item", gstr(l.id), "plan", gstr(l.id)));
     list.push_back(txt("head", "Room plans"));
     for (const auto &r : plans_.rooms) list.push_back(button(gstr(r.id) == plan_ ? "item on" : "item", gstr(r.id), "plan", gstr(r.id)));
     ol.push_back(div("list", list));

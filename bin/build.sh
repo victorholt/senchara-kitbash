@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # build.sh [--test] -- configure + build into build/; --test then runs every tests/*_tests.cpp executable.
 # build.sh app [--test] -- the kit app (app/, KITBASH_APP=ON) into build-app/, the .dylib into app/bin/; --test renders
-# a wall and a plan windowed and checks each PNG and log (docs/app.md).
+# a wall, a plan and a grown town layout windowed and checks each PNG and log (docs/app.md).
 # build.sh godot [--test] [--render] -- the GDExtension (KITBASH_GODOT=ON) into build-godot/, the .dylib into
 # godot/tests/check/bin/; --test runs the check project headless, --render also windowed (the shaders compile only
 # under a real renderer). Env: GODOT (the editor binary), KITBASH_HUMAN_KIT (Tapestry's mods/core/kit, a data dir
@@ -76,6 +76,7 @@ PY
     }
     shot wall --kit=core:wood_wall
     shot plan --plan=core:hamlet_crossroads --style=core:plain_timber
+    shot layout --layout=core:town_grown --seed=3 --site='{"roads":[180,90,290],"river":{"points":[[165,0],[176,66],[163,132],[181,220]],"width":12}}'
     # the MCP server, driven through its real stdio transport (judged by its RESULT line, not its exit code)
     mcp_out="$("$ROOT/bin/app.sh" --mcp-check 2>&1 || true)"
     if grep -q 'RESULT: OK' <<<"$mcp_out"; then echo "kit_app mcp: $(grep 'RESULT:' <<<"$mcp_out" | tail -1)"

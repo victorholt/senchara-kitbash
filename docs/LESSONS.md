@@ -110,3 +110,22 @@ Inventory by grep over the 16 copied Lua files (no `require`: senchara's boot `d
   `KitBuilder.build` returns `{}` with no error: the app shows the template's first instance.
 - LoomUI detaches a host control (the night slider) and never frees it: the app frees it on exit, or Godot reports
   leaked RIDs as an `ERROR` line.
+
+## Town layouts (2026-11-27, docs/plans.md)
+
+- A generator that must give the same town on every platform cannot call libm's `sin`/`cos`/`atan2` (their last bit
+  differs between libms) and cannot let the compiler fuse `a * b + c`: proved here, an arm64 build with
+  `-ffp-contract=fast` grows a different seed-42 town, while x86_64 (Rosetta) and arm64 builds with
+  `-ffp-contract=off` give the same bytes. `core/town_layout.cpp` has its own trig and the flag (CMakeLists); the test
+  pins the town's hash. Not yet run on Linux or Windows.
+- A town that grows in place needs each street piece's level tied to what it grows from: splitting streets by the ring
+  each segment sits in left level-2 stubs floating off level-3 radials, and plots fronting streets that opened later
+  than they did. Street levels are computed once (`Gen::levels`), never decrease along a street, and a plot opens no
+  earlier than the street segment it fronts; the test checks the frontage against open streets.
+- Where water presses two ring walls onto the same line, the outer one is dropped there (the inner one serves) --
+  otherwise two walls ran side by side along a coast.
+- Large baselines (an 18 x 14 inn) often find no room within their own ring between ring streets: they fall back to a
+  later ring, then to a road outside the walls, and `GrownTown::missing` says when even that fails.
+- Tapestry's game compiles only `core/catalog.cpp` and `core/plans.cpp` (game/CMakeLists.txt there): the layout
+  parser lives in plans.cpp so `load_plans` links without `town_layout.cpp` (proved by linking a `load_plans` caller
+  against those two files alone). Growing a town needs `town_layout.cpp` added there, with `-ffp-contract=off`.

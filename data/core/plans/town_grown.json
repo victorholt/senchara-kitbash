@@ -1,0 +1,27 @@
+{
+  "format": "town_layout",
+  "version": 1,
+  "id": "core:town_grown",
+  "styles": [],
+  "size": [220, 220],
+  "square": { "x": 110, "z": 114, "radius": 11 },
+  "back": 0,
+  "gates": [180, 80, 285],
+  "rings": [
+    { "opens_at": 1, "radius": 40, "irregularity": 0.12, "wall": true, "free_plots": [8, 14] },
+    { "opens_at": 2, "radius": 62, "irregularity": 0.16, "free_plots": [16, 26] },
+    { "opens_at": 3, "radius": 82, "irregularity": 0.12, "wall": true, "free_plots": [35, 140] }
+  ],
+  "spill": 24,
+  "walls": { "segment": "core:wood_wall", "length": 1, "tower": "core:guard_post", "tower_every": 30, "thickness": 2 },
+  "streets": { "kit": "core:stone_paving", "bridge": "core:stone_bridge", "main_width": 6, "lane_width": 3.5, "density": 1 },
+  "plots": { "small": [6, 7], "medium": [9, 10], "large": [14, 12], "mix": [0.7, 0.25, 0.05], "gap": 1, "setback": 0.5 },
+  "baselines": [
+    { "id": "keep", "baseline": "keep", "size": "large", "w": 22, "d": 16, "near": "back", "opens_at": 3 },
+    { "id": "square_board", "baseline": "notice_board", "size": "small", "w": 4, "d": 4, "near": "square", "opens_at": 1 },
+    { "id": "tavern", "baseline": "tavern", "size": "medium", "near": "square", "opens_at": 1 },
+    { "id": "smithy", "baseline": "smithy", "size": "medium", "near": "gate", "opens_at": 1 },
+    { "id": "chapel", "baseline": "chapel", "size": "medium", "near": "square", "opens_at": 2 },
+    { "id": "inn", "baseline": "inn", "size": "large", "w": 16, "d": 12, "near": "gate", "opens_at": 2 }
+  ]
+}

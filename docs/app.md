@@ -61,6 +61,46 @@ kit), `1` / `3` / `7` = front / side / top, `T` = turntable (14 deg/s).
   outlines tinted by size (small green, medium yellow, large orange) with a label `id / size w x d / baseline` and a
   1 m tick out of the front, anchors as small balls by kind (seat blue, stand white, counter orange, bed violet) with
   a facing tick and an `id (kind)` label.
+- **A town layout** (docs/plans.md): grown with `--seed` (default 1) on `--site` (none = an open plain) and shown to
+  `--level` (default 3: what has opened by that town level): water (blue), the square, streets as ribbons, bridges
+  (grey), the walls as their kits, plots as filled outlines turned to their street (tinted by size, harbour plots
+  violet) with a 1.5 m tick out of the front, baselines labelled. The status bar counts plots, streets and bridges; a
+  baseline with no room prints `kit_app: layout <id>: no room for baseline <id>`. Layouts are listed under **Town
+  layouts** in the outline, and `kb_open {"plan": <layout id>}` shows one.
+
+### Town layout shots
+
+Tapestry's town wall, tower and gate kits (`data/examples/tapestry_town`), seen from the front (`--yaw=0
+--pitch=-55 --dist=300`):
+
+```sh
+T=../tapestry/mods/core/kit
+RIVER='{"roads":[180,90,290],"river":{"points":[[165,0],[176,66],[163,132],[181,220]],"width":12}}'
+$GODOT --path app -- --data=data/core --data=$T --data=data/examples/tapestry_town --layout=tapestry:town_human \
+  --seed=5 --site="$RIVER" --level=1 --yaw=0 --pitch=-55 --dist=300 --shot=out/town_river_l1.png
+```
+
+| level 1 | level 2 | level 3 |
+|---|---|---|
+| ![](shots/town_river_l1.png) | ![](shots/town_river_l2.png) | ![](shots/town_river_l3.png) |
+
+The same town on a river, growing: a lopsided walled core, straight wall runs between corner towers, the square and
+the keep at its back, the arriving roads wandering in through the gates, the east road bridging the river; at level 2
+houses spill out along wall fragments and lanes round the core's wall; at level 3 the outer wall takes in a deep
+district on one side and a thin strip behind the keep, pressed flat against the river and the plan's edge, and houses
+line the roads past its gates and over the bridge.
+
+| a coast (seed 3: roads 180, 290, 10; sea to the east) | an open plain (seed 2, the layout's gates) |
+|---|---|
+| ![](shots/town_coast.png) | ![](shots/town_plain.png) |
+
+On the coast both walls keep off the shore, a quay street runs along it and harbour plots (violet) line its water side.
+Against the target (`tapestry/docs/art/style/target_city_grown.jpg`): the walls, the off-centre core and the
+wandering streets read like it; the plots are sparser (block interiors stay empty: no gardens or yards are generated),
+the lanes are more numerous and stubbier than its few branching streets, and the front wall often runs along the
+plan's edge. Honest limits of the look: plots are flat tiles (the game puts the buildings), streets are uniform ribbons with no
+paving at junctions, the 1 m grid stays at the origin, and on a coast a road that comes in beside the keep can run
+close along the wall.
 
 ## Editing
 
@@ -109,8 +149,8 @@ claude mcp add kitbash-app -- /abs/path/to/senchara-kitbash/bin/app.sh --mcp --d
 | `kit_describe` | `file?` | senchara's: the palette -- primitives / generators with param schemas, pieces, materials, `edit_ops`; with a file, the kit too |
 | `kit_edit` | `file`, `ops`, `out?` | senchara's: KitEdit ops by name (`{"op": "move", "id": "seat", "delta": [0, 0.1, 0]}`), written canonical to `out` or the file, only when ok; `added` = a new part's id |
 | `kit_build` | `file`, `style?` | senchara's, adapted: a kit file of a loaded data dir built into the cache (`built` = `{variant: GLB path}`), not into its mod |
-| `kb_list` | -- | `kits`, `styles`, `town_plans`, `room_plans` |
-| `kb_open` | `kit?`, `plan?`, `style?` | show (and open for editing) a kit, or a plan; switch the style pack first |
+| `kb_list` | -- | `kits`, `styles`, `town_plans`, `town_layouts`, `room_plans` |
+| `kb_open` | `kit?`, `plan?`, `style?` | show (and open for editing) a kit, or a plan or town layout; switch the style pack first |
 | `kb_select` | `part` | select a part (`""` = the kit) |
 | `kb_edit` | `ops` | the ops on the open kit, one undo step; the viewport shows the result; `dirty`, `selected`, `added` |
 | `kb_undo` / `kb_redo` | -- | |
@@ -133,6 +173,7 @@ commands left out (game-specific): `map.*`, `character.*`, `rig.*`, `painted.*`,
 |---|---|
 | `--data=<dir>` | a data dir, repeatable, later overrides by id; relative to the shell's directory. Default: `data/core` |
 | `--kit=<id>`, `--plan=<id>`, `--style=<id>` | what to show first (default `core:wood_wall`) |
+| `--layout=<id> [--seed=N] [--site=<json or file>] [--level=1..3]` | grow and show a town layout (`--plan=` takes a layout id too); `--site` is inline JSON (starting `{`) or a file |
 | `--yaw=<deg> --pitch=<deg> --dist=<m>` | the camera (default 45, -30, fitted to the model) |
 | `--night=<0..1>` | the night |
 | `--cache=<dir>` | where built GLBs go (default `user://kit_cache`) |
@@ -158,7 +199,8 @@ against the concept, edit, run again. For an interactive loop, run the app and p
 
 ## The check (`bin/build.sh app --test`)
 
-Two windowed shots, `core:wood_wall` and `core:hamlet_crossroads` in `core:plain_timber`, into `build-app/shots/`.
+Three windowed shots, `core:wood_wall`, `core:hamlet_crossroads` in `core:plain_timber`, and `core:town_grown` grown
+on a river site (seed 3), into `build-app/shots/`.
 Each fails unless its log has the `kit_app: shot <png>` line, the PNG exists, 64 sampled pixels hold at least 4
 colours (not one flat fill), and the log has no `ERROR` / `kit_app: ERROR` / `KitBuilder:` line. Proved failing with
 `GODOT=/usr/bin/true` (no shot line) and with a plan whose kit built nothing (an ERROR line).

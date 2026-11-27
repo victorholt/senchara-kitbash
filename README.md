@@ -14,7 +14,7 @@ the glue it took from the game's runtime is replaced by a small host API (`core/
 - `core/` -- the library (`kitbash_core`): Lua host, catalog, mesh build, GLB writer, style packs, plans.
 - `lua/` -- the builder (from senchara, unchanged where possible).
 - `data/core/` -- kits, pieces, kit materials, style packs (`styles/`, see `docs/style-packs.md`) and town/room
-  plans (`plans/`, see `docs/plans.md`).
+  plans and town layouts (`plans/`, see `docs/plans.md`; a layout is grown into a town by `core/town_layout.hpp`).
 - `cli/` -- the `kitbash` command line tool.
 - `godot/` -- the Godot runtime, a GDExtension (`docs/runtime.md`; `./bin/build.sh godot --test`).
 - `app/` -- the kit app: preview kits and plans, edit and save kits (the Duskwind kitbash editor's layout), an MCP

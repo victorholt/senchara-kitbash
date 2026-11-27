@@ -70,7 +70,7 @@ void KitApp::start_mcp() {
          {{"file", str("the kit JSON file (inside a --data dir)")}, {"style", str("the style pack (default: the shown one)")}}, {"file"}},
         {"kb_list", "Every loaded kit, style pack, town plan and room plan.", json::object(), {}},
         {"kb_open", "Show a kit (and open it for editing) or a plan; optionally switch the style pack first.",
-         {{"kit", str("a kit id")}, {"plan", str("a town or room plan id")}, {"style", str("a style pack id; \"\" = default")}}, {}},
+         {{"kit", str("a kit id")}, {"plan", str("a town or room plan id, or a town layout id (grown with the app's --seed / --site / --level)")}, {"style", str("a style pack id; \"\" = default")}}, {}},
         {"kb_select", "Select a part of the open kit (\"\" = the kit).", {{"part", str("a part id")}}, {"part"}},
         {"kb_edit", "Apply KitEdit ops to the open kit as one undo step; the viewport shows the unsaved result.", {{"ops", OPS_DOC}}, {"ops"}},
         {"kb_undo", "Undo the last edit of the open kit.", json::object(), {}},
@@ -148,6 +148,8 @@ json KitApp::mcp_call(const std::string &name, const json &a, const json &id) {
         for (const String &k : kits_) r["kits"].push_back(cstr(k));
         for (const String &s : styles_) r["styles"].push_back(cstr(s));
         for (const auto &t : plans_.towns) r["town_plans"].push_back(t.id);
+        r["town_layouts"] = json::array();
+        for (const auto &l : plans_.layouts) r["town_layouts"].push_back(l.id);
         for (const auto &t : plans_.rooms) r["room_plans"].push_back(t.id);
         return r;
     }

@@ -11,7 +11,7 @@
 #include "kit_library.hpp"
 #include "kit_mcp.hpp"
 
-#include "core/plans.hpp"
+#include "core/town_layout.hpp"
 
 #include <godot_cpp/classes/camera3d.hpp>
 #include <godot_cpp/classes/directional_light3d.hpp>
@@ -57,7 +57,8 @@ private:
     bool reload();                     // re-read the data dirs: catalog, builder, library, plans, the edit host
     bool open_builder();               // the builder over the data dirs + every unsaved document (an overlay)
     void show_kit(String id, bool reframe = true);   // by value: called with kit_ itself (a String self-assignment empties it)
-    void show_plan(String id);
+    void show_plan(String id);         // a town or room plan, or a town layout (grown with seed_, site_, level_)
+    void show_layout(const kitbash::TownLayout &layout);
     void show_current(bool reframe);   // the kit or plan on screen again (after a rebuild or an edit)
     Node3D *kit_model(const String &id, String &why, String *variant = nullptr);
     void frame(const AABB &box, double fit = 1.7);   // aim at the box; distance = longest side x fit
@@ -91,6 +92,9 @@ private:
     // arguments
     std::vector<std::string> dirs_;
     String cache_dir_, shot_, sheet_, concept_, arg_kit_, arg_plan_;
+    std::string site_;                 // --site: a site's JSON (inline, or read from the file named)
+    uint64_t seed_ = 1;                // --seed
+    int level_ = 3;                    // --level: a layout shows what has opened by this town level
     bool panel_ = false, has_yaw_ = false, has_pitch_ = false, has_dist_ = false, mcp_on_ = false;
 
     // runtime
