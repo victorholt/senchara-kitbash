@@ -29,6 +29,7 @@
 #include <cmath>
 #include <filesystem>
 #include <fstream>
+#include <sstream>
 
 namespace kitbash_app {
 
@@ -96,7 +97,10 @@ void KitApp::parse_args() {
         else if (key == "--sheet") sheet_ = val;
         else if (key == "--concept") concept_ = val;
         else if (key == "--kit") arg_kit_ = val;
-        else if (key == "--plan") arg_plan_ = val;
+        else if (key == "--plan" || key == "--layout") arg_plan_ = val;
+        else if (key == "--seed") seed_ = (uint64_t)val.to_int();
+        else if (key == "--level") level_ = std::clamp((int)val.to_int(), 1, 3);
+        else if (key == "--site") site_ = cstr(val);
         else if (key == "--style") style_ = val;
         else if (key == "--cache") cache_dir_ = val;
         else if (key == "--panel") panel_ = true;   // keep the panels in a shot
@@ -124,6 +128,13 @@ void KitApp::parse_args() {
     if (data.empty()) data.push_back(cstr(ProjectSettings::get_singleton()->globalize_path("res://../data/core")));
     for (const std::string &d : data) dirs_.push_back(resolve(d));
     for (String *s : {&shot_, &sheet_, &concept_, &cache_dir_}) *s = gstr(resolve(cstr(*s)));
+    if (!site_.empty() && site_[0] != '{') {   // a file
+        std::ifstream f(std::filesystem::u8path(resolve(site_)), std::ios::binary);
+        std::stringstream text;
+        text << f.rdbuf();
+        if (!f) UtilityFunctions::printerr("kit_app: ERROR cannot read the site file ", gstr(site_));
+        site_ = f ? text.str() : std::string("!");
+    }
     if (cache_dir_.is_empty()) cache_dir_ = ProjectSettings::get_singleton()->globalize_path("user://kit_cache");
 }
 
@@ -376,6 +387,11 @@ void KitApp::show_plan(String id) {
     const kitbash::RoomPlan *room = nullptr;
     for (const auto &t : plans_.towns) if (t.id == want) town = &t;
     for (const auto &r : plans_.rooms) if (r.id == want) room = &r;
+    for (const auto &l : plans_.layouts)
+        if (l.id == want) {
+            show_layout(l);
+            return;
+        }
     if (!town && !room) {
         UtilityFunctions::printerr("kit_app: ERROR no plan ", id);
         status("no plan " + id);
@@ -480,6 +496,127 @@ void KitApp::show_plan(String id) {
     lines->surface_end();
     frame(AABB(Vector3(0, 0, 0), Vector3(w, std::max(w, d) * 0.1, d)), 1.15);
     status(vformat("plan %s (%sx%s m)%s", id, w, d, failed ? vformat(", %d kits failed", failed) : String()));
+    refresh_ui();
+}
+
+// A town layout grown on the site with the seed: water, the square, streets, bridges, the walls as their kits, plots
+// as filled rotated outlines (tinted by size, harbour plots violet) with a tick out of the front; baselines labelled.
+// Only what has opened by --level is shown.
+void KitApp::show_layout(const kitbash::TownLayout &lay) {
+    const String id = gstr(lay.id);
+    kitbash::Site site;
+    if (!site_.empty()) {
+        const json j = json::parse(site_, nullptr, false);
+        auto r = j.is_discarded() ? kitbash::Result<kitbash::Site>::fail("site: not JSON") : kitbash::parse_site(j);
+        if (!r) {
+            UtilityFunctions::printerr("kit_app: ERROR ", gstr(r.error()));
+            status(gstr(r.error()));
+            failed_ = true;
+            refresh_ui();
+            return;
+        }
+        site = r.value();
+    }
+    const kitbash::GrownTown t = kitbash::grow_town(lay, site, seed_);
+    Ref<ImmediateMesh> m;
+    m.instantiate();
+    auto *mi = memnew(MeshInstance3D);
+    mi->set_mesh(m);
+    mi->set_cast_shadows_setting(GeometryInstance3D::SHADOW_CASTING_SETTING_OFF);
+    content_->add_child(mi);
+    auto tri = [&](Color c, Vector3 a, Vector3 b, Vector3 cc) {
+        for (const Vector3 &v : {a, b, cc}) { m->surface_set_color(c); m->surface_add_vertex(v); }
+    };
+    auto quad = [&](Color c, Vector3 a, Vector3 b, Vector3 cc, Vector3 d) { tri(c, a, b, cc); tri(c, a, cc, d); };
+    auto ribbon = [&](const std::vector<kitbash::Point> &pts, double width, double y, Color c) {
+        for (size_t i = 0; i + 1 < pts.size(); ++i) {
+            const Vector3 a(pts[i][0], y, pts[i][1]), b(pts[i + 1][0], y, pts[i + 1][1]);
+            const Vector3 dir = (b - a).normalized() * (width * 0.5);   // overlap the joints
+            const Vector3 side = Vector3(-dir.z, 0, dir.x);
+            quad(c, a - dir - side, b + dir - side, b + dir + side, a - dir + side);
+        }
+    };
+    m->surface_begin(Mesh::PRIMITIVE_TRIANGLES, flat_material(false));
+    const Color water(0.25, 0.45, 0.75);
+    if (!site.river.empty()) ribbon(site.river, site.river_width, 0.004, water);
+    if (!site.coast.empty()) {
+        const double b = site.coast_water * Math_PI / 180.0;
+        const Vector3 sea(std::sin(b) * 400, 0, -std::cos(b) * 400);
+        for (size_t i = 0; i + 1 < site.coast.size(); ++i) {
+            const Vector3 a(site.coast[i][0], 0.004, site.coast[i][1]), c(site.coast[i + 1][0], 0.004, site.coast[i + 1][1]);
+            quad(water, a, c, c + sea, a + sea);
+        }
+    }
+    const Vector3 sq(t.square_x, 0.006, t.square_z);
+    for (int i = 0; i < 48; ++i) {
+        const double a0 = Math_TAU * i / 48, a1 = Math_TAU * (i + 1) / 48;
+        tri(Color(0.72, 0.64, 0.5), sq, sq + Vector3(std::cos(a0), 0, std::sin(a0)) * t.square_r,
+            sq + Vector3(std::cos(a1), 0, std::sin(a1)) * t.square_r);
+    }
+    for (const auto &s : t.streets)
+        if (s.opens_at <= level_) ribbon(s.points, s.width, 0.01, Color(0.55, 0.42, 0.28));
+    for (const auto &b : t.bridges)
+        if (b.opens_at <= level_) ribbon({b.a, b.b}, b.width, 0.02, Color(0.62, 0.62, 0.6));
+    for (const auto &p : t.plots) {
+        if (p.opens_at > level_) continue;
+        const auto c = p.corners();
+        const Color col = p.baseline == "harbour" ? Color(0.75, 0.35, 0.8) : size_color(p.size);
+        quad(col.darkened(0.55), Vector3(c[0][0], 0.015, c[0][1]), Vector3(c[1][0], 0.015, c[1][1]),
+             Vector3(c[2][0], 0.015, c[2][1]), Vector3(c[3][0], 0.015, c[3][1]));
+    }
+    m->surface_end();
+    m->surface_begin(Mesh::PRIMITIVE_LINES, flat_material(true));
+    const double y = 0.03;
+    const Color edge(1, 1, 1, 0.9);
+    line(m.ptr(), edge, Vector3(0, y, 0), Vector3(t.w, y, 0));
+    line(m.ptr(), edge, Vector3(t.w, y, 0), Vector3(t.w, y, t.d));
+    line(m.ptr(), edge, Vector3(t.w, y, t.d), Vector3(0, y, t.d));
+    line(m.ptr(), edge, Vector3(0, y, t.d), Vector3(0, y, 0));
+    for (const auto &p : t.plots) {
+        if (p.opens_at > level_) continue;
+        const auto c = p.corners();
+        const Color col = p.baseline == "harbour" ? Color(0.75, 0.35, 0.8) : size_color(p.size);
+        for (int i = 0; i < 4; ++i)
+            line(m.ptr(), col, Vector3(c[i][0], y, c[i][1]), Vector3(c[(i + 1) % 4][0], y, c[(i + 1) % 4][1]));
+        const Vector3 front((c[0][0] + c[1][0]) * 0.5, y, (c[0][1] + c[1][1]) * 0.5);
+        const double r = p.facing * Math_PI / 180.0;
+        line(m.ptr(), col, front, front + Vector3(std::sin(r), 0, -std::cos(r)) * 1.5);
+        if (!p.baseline.empty() && p.baseline != "harbour") {
+            auto *l = memnew(Label3D);
+            l->set_text(gstr(p.id));
+            l->set_position(Vector3(p.x, 2, p.z));
+            l->set_billboard_mode(BaseMaterial3D::BILLBOARD_ENABLED);
+            l->set_outline_size(10);
+            l->set_font_size(64);
+            l->set_pixel_size(0.003 * std::max(t.w, t.d) / 12.0);
+            l->set_draw_flag(Label3D::FLAG_DISABLE_DEPTH_TEST, true);
+            l->set_render_priority(100);   // after the (transparent) plot mesh, wherever the camera is
+            content_->add_child(l);
+        }
+    }
+    m->surface_end();
+    int failed = 0;
+    for (const auto &w : t.walls) {
+        if (w.opens_at > level_) continue;
+        String why;
+        Node3D *n = kit_model(gstr(w.kit), why);
+        if (!n) {
+            if (!failed) UtilityFunctions::printerr("kit_app: ERROR layout ", id, " kit ", gstr(w.kit), ": ", why);
+            ++failed;
+            failed_ = true;
+            continue;
+        }
+        n->set_position(Vector3(w.x, 0, w.z));
+        n->set_rotation_degrees(Vector3(0, w.rotation, 0));
+        content_->add_child(n);
+    }
+    for (const std::string &b : t.missing) UtilityFunctions::print("kit_app: layout ", id, ": no room for baseline ", gstr(b));
+    frame(AABB(Vector3(0, 0, 0), Vector3(t.w, std::max(t.w, t.d) * 0.1, t.d)), 1.0);
+    int plots = 0;
+    for (const auto &p : t.plots) plots += p.opens_at <= level_;
+    status(vformat("layout %s seed %d level %d: %d plots, %d streets, %d bridges%s", id, (int64_t)seed_, level_, plots,
+                   (int64_t)t.streets.size(), (int64_t)t.bridges.size(),
+                   failed ? vformat(", %d wall kits failed", failed) : String()));
     refresh_ui();
 }
 

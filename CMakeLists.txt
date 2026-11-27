@@ -48,6 +48,11 @@ add_library(kitbash_core STATIC ${KITBASH_CORE_SOURCES} ${KITBASH_LUA_CPP})
 target_include_directories(kitbash_core PUBLIC ${CMAKE_SOURCE_DIR})
 target_link_libraries(kitbash_core PUBLIC lua_static nlohmann_json::nlohmann_json)
 set_target_properties(kitbash_core PROPERTIES CXX_VISIBILITY_PRESET hidden VISIBILITY_INLINES_HIDDEN ON)
+# grow_town gives the same bits on every platform: no fused multiply-add contraction there (MSVC's /fp:precise does
+# not contract). A game compiling core/*.cpp in its own target must pass the same flag (docs/plans.md).
+if(NOT MSVC)
+    set_source_files_properties(${CMAKE_SOURCE_DIR}/core/town_layout.cpp PROPERTIES COMPILE_OPTIONS "-ffp-contract=off")
+endif()
 
 if(EXISTS ${CMAKE_SOURCE_DIR}/cli/kitbash_cli.cpp)
     add_executable(kitbash ${CMAKE_SOURCE_DIR}/cli/kitbash_cli.cpp)

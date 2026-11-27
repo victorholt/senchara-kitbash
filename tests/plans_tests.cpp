@@ -79,6 +79,17 @@ int main() {
     town_error(c, "/plots/1/size", "huge", "plan t:town: plots[1] (b).size: unknown size huge (small, medium or large)");
     town_error(c, "/plots/1/facing", 45, "plan t:town: plots[1].facing: must be 0, 90, 180 or 270");
     town_error(c, "/plots/1/id", "a", "plan t:town: plots[1].id: duplicate id a (also plots[0])");
+    town_error(c, "/plots/1/opens_at", 4, "plan t:town: plots[1].opens_at: must be 1, 2 or 3");
+    town_error(c, "/walls/0/opens_at", 0, "plan t:town: walls[0].opens_at: must be 1, 2 or 3");
+    {
+        json def = TOWN;
+        def["plots"][1]["opens_at"] = 3;
+        def["streets"][0]["opens_at"] = 2;
+        auto r = parse_town_plan(def, c);
+        CHECK(r && r.value().plots[0].opens_at == 1 && r.value().plots[1].opens_at == 3 && r.value().streets[0].opens_at == 2 &&
+                  r.value().walls[0].opens_at == 1,
+              "opens_at is read (default 1)");
+    }
     room_error(c, "/building", "", "plan t:room: building: must be a non-empty string");
     room_error(c, "/pieces/0/kit", "core:no_such", "plan t:room: pieces[0].kit: unknown kit core:no_such");
     room_error(c, "/pieces/0/z", -1, "plan t:room: pieces[0]: (1, -1) is outside the plan's [0, 4] x [0, 4]");

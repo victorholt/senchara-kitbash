@@ -36,6 +36,13 @@ struct Reader {
         out = f.get<int>();
         return true;
     }
+    bool opens(const json &o, const std::string &path, int &out) {
+        if (!o.contains("opens_at")) return true;   // default 1
+        const json &v = o["opens_at"];
+        if (!v.is_number_integer() || v < 1 || v > 3) return fail(path + ".opens_at", "must be 1, 2 or 3");
+        out = v.get<int>();
+        return true;
+    }
     bool kit(const std::string &k, const std::string &path) {
         return catalog.kits.count(k) || fail(path + ".kit", "unknown kit " + k);
     }
@@ -84,6 +91,7 @@ struct Reader {
             PlacedKit k;
             if (!str(e, "kit", p, k.kit) || !kit(k.kit, p) || !num(e, "x", p, k.x) || !num(e, "z", p, k.z)) return false;
             if (e.contains("rotation") && !num(e, "rotation", p, k.rotation)) return false;
+            if (!opens(e, p, k.opens_at)) return false;
             if (!inside(k.x, k.z, p)) return false;
             out.push_back(k);
         }
@@ -127,7 +135,7 @@ Result<TownPlan> parse_town(const json &def, const Catalog &catalog) {
             if (!e.is_object()) { r.fail(p, "must be an object"); return R::fail(r.err); }
             Street s;
             if (!r.str(e, "kit", p, s.kit, false) || (!s.kit.empty() && !r.kit(s.kit, p)) ||
-                !r.num(e, "width", p, s.width))
+                !r.num(e, "width", p, s.width) || !r.opens(e, p, s.opens_at))
                 return R::fail(r.err);
             if (s.width <= 0) { r.fail(p + ".width", "must be positive"); return R::fail(r.err); }
             if (!e.contains("points") || !e["points"].is_array() || e["points"].size() < 2) {
@@ -157,7 +165,7 @@ Result<TownPlan> parse_town(const json &def, const Catalog &catalog) {
             Plot pl;
             if (!r.str(e, "id", p, pl.id) || !r.num(e, "x", p, pl.x) || !r.num(e, "z", p, pl.z) ||
                 !r.num(e, "w", p, pl.w) || !r.num(e, "d", p, pl.d) || !r.facing(e, p, pl.facing) ||
-                !r.str(e, "size", p, pl.size) || !r.str(e, "baseline", p, pl.baseline, false))
+                !r.str(e, "size", p, pl.size) || !r.str(e, "baseline", p, pl.baseline, false) || !r.opens(e, p, pl.opens_at))
                 return R::fail(r.err);
             const std::string label = p + " (" + pl.id + ")";
             if (!one_of(pl.size, {"small", "medium", "large"})) {
@@ -259,8 +267,12 @@ Plans load_plans(const Catalog &catalog) {
             auto r = parse_room_plan(e.def, catalog);
             if (r) out.rooms.push_back(std::move(r.value()));
             else out.errors.push_back(r.error());
+        } else if (f == "town_layout") {
+            auto l = parse_town_layout(e.def, catalog);
+            if (l) out.layouts.push_back(std::move(l.value()));
+            else out.errors.push_back(l.error());
         } else {
-            out.errors.push_back("plan " + id + ": format: must be town_plan or room_plan (" + e.file + ")");
+            out.errors.push_back("plan " + id + ": format: must be town_plan, room_plan or town_layout (" + e.file + ")");
         }
     }
     return out;
