@@ -205,7 +205,7 @@ int main() {
     // the cross-platform guard: this town's bytes, hashed. A deliberate change to the generator re-pins it; a drift on
     // another platform (libm, FP contraction, iteration order) fails it.
     const std::string pinned = town_json(grow_town(*L, Site{}, 42)).dump();
-    CHECK(plan_hash(pinned) == 1633903559066799872ull, "seed 42's town hashes to its pin: " + std::to_string(plan_hash(pinned)));
+    CHECK(plan_hash(pinned) == 6260489977503034601ull, "seed 42's town hashes to its pin: " + std::to_string(plan_hash(pinned)));
 
     // validation
     const json base = cat.value().plans.at("core:town_grown").def;

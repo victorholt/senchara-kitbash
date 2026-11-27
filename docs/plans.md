@@ -109,8 +109,8 @@ A **bearing** is degrees in the `facing` sense: 0 = -z, 90 = +x, 180 = +z, 270 =
 - `square`: the market square's centre and radius (the generator may move it off the water, below).
 - `back`: the bearing of the town's back, where the keep goes (a site's `rise` overrides it).
 - `gates`: bearings of the gates when the site brings no roads.
-- `rings`: the town's growth, inner to outer, `opens_at` and `radius` (metres from the square) both growing. Each ring's
-  edge wanders by `irregularity` (0..0.5 of the radius); `wall: true` walls it; `free_plots: [min, max]` is how many
+- `rings`: the town's growth, inner to outer, `opens_at` and `radius` (roughly, metres from the square) both growing.
+  Each ring is a rough polygon whose corners are pushed in or out by up to 1.6 x `irregularity` of the radius; `wall: true` walls it; `free_plots: [min, max]` is how many
   plots without a baseline open at that level.
 - `spill`: how far past the last ring houses go on along the roads.
 - `walls`: `segment` (required when a ring is walled), optional `tower` and `gate` kits (no gate kit = an opening),
@@ -146,7 +146,7 @@ The concrete data a game places, every element with `opens_at`:
   along the wall (`rotation` degrees about +Y, as in a town plan); towers centred on a joint (at the start, at turns
   over 22 degrees, beside each gate, every `tower_every` metres).
 - `streets` (`Street`): polylines with a width and kit; main streets (the arriving roads, opens_at = the first ring)
-  first, then ring streets, radials, lanes, quays. A street is split where its level changes.
+  first, then the wall fragments, radials, lanes, quays. A street is split where its level changes.
 - `bridges`: `a -> b` where a main street crosses the river, with the bridge kit and width.
 - `plots` (`GrownPlot`): centre `x, z`, `w` along the street, `d` back from it, `facing` in degrees (any angle; the
   front looks at the street), `size`, `baseline`, `opens_at`; `corners()` gives the rectangle. Baselines first (in
@@ -157,21 +157,30 @@ The concrete data a game places, every element with `opens_at`:
 ### How it grows
 
 1. The square moves straight away from water until the core ring's width of land lies between them.
-2. Rings: the radius wanders (four sine harmonics, random phases); each ring stays 8 m outside the last. The wall's
-   radius is pressed in to stay inside the plan and off the water (on a coast it leaves room for a quay street).
-3. The keep (the first `back` baseline) fronts the square at the back.
+2. Rings: a lopsided polygon round the square, 5-7 corners for the core and 7-9 past it at irregular angles, so a wall
+   runs straight between towers and turns at the corners. Each corner is pushed or pulled (`irregularity`); every ring
+   is shifted toward the front (the core by a quarter of its radius, outer rings a little further), so the square and
+   the keep sit at the back of the core and the core at the back of the town; past the core one to three districts
+   (bearings away from the back, toward dry land in the plan) bulge the outer rings out as lobes, so the outer ring is
+   a whole district deep on one side and a thin strip on another. The core wall clears the keep; each ring stays 12 m
+   outside the last. The wall's radius is pressed in to stay inside the plan and off the water (it then follows the
+   bank or the plan's edge; on a coast it leaves room for a quay street).
+3. The keep (the first `back` baseline) fronts the square at the back, near the core's back wall.
 4. Main streets: from the square toward the plan's edge on each gate's bearing, 4 m steps that turn toward the target
    while a slow random wobble bends them; they steer round the keep and the sea, and cross a river square to its banks
    (a bridge). A gate behind the keep leaves the square beside it.
-5. Ring streets inside each wall (a plot row between them and the wall) and outside the core's wall; radials from the
-   one outside the core out to the next wall; forks off the main streets and radials. A lane wobbles until it meets a
-   street (and joins it), a wall, water, the square, the keep or the edge.
+5. Street fragments along each wall, never a full ring: arcs of 45-100 degrees inside each wall (a plot row between
+   them and the wall) and longer ones outside the core's wall; radials from the one outside the core out to the next
+   wall; forks at irregular angles off the main streets, radials and fragments, then forks off those forks. A lane
+   wobbles until it meets a street (and joins it), a wall, water, the square, the keep or the edge, or ends where it
+   is (a dead end).
 6. On a coast, a quay street along the shore; the plots on its water side are `harbour` plots.
 7. Street levels: a ring street opens with its ring; any other piece with the ring it runs in, never before the piece
    it grows from.
 8. Baselines, each at the best free spot along any street by its `near` (with a little seeded jitter): first within its
    level, else a later ring's (it then opens with that ring), else along a road outside; failing all, `missing`.
-9. Free plots: every street is walked on both sides, a size drawn from the mix, a rectangle set back from the street
+9. Free plots: every street is walked on both sides, a size drawn from the mix (frontage x0.85-1.15, depth x0.8-1.35,
+   so blocks are of uneven depth; where it does not fit a small plot, then a shallow small one), a rectangle set back from the street
    and turned to face it, kept when it overlaps no plot (with `gap`), street, wall, water or the square and stays in
    the plan (outside the last ring only along main streets and quays, within `spill`). A plot never opens before its
    street.

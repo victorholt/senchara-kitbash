@@ -1,5 +1,5 @@
 // town_layout.hpp -- grow a town from a layout (its intent, core/plans.hpp `TownLayout`), a site (what the world says
-// about the place: arriving roads, a river or a coast, a rise) and a seed: walls along noisy rings, curving streets
+// about the place: arriving roads, a river or a coast, a rise) and a seed: lopsided polygon walls, wandering streets
 // from the gates to the square, plots packed along the streets and facing them at any angle (docs/plans.md).
 // Deterministic for (layout, site, seed) on every platform: a fixed PRNG, own sin/cos/atan2 from + - * / and sqrt
 // (libm's differ in the last bit between platforms), no FP contraction (CMakeLists), no unordered containers.
@@ -38,7 +38,7 @@ struct GrownTown {
     double square_x = 0, square_z = 0, square_r = 0;   // the square may move off the water (site)
     std::vector<PlacedKit> walls;    // segments / gates: origin at the piece's start, local +x along the wall
                                      // (rotation about +Y, degrees); towers centred on a joint
-    std::vector<Street> streets;     // main streets first (each arriving road), then rings, radials, lanes, quays
+    std::vector<Street> streets;     // main streets first (each arriving road), then wall fragments, radials, lanes, quays
     std::vector<Bridge> bridges;
     std::vector<GrownPlot> plots;    // baselines first, then the free and harbour plots by opens_at
     std::vector<std::string> missing;   // ids of the layout's baselines that found no room (left out)

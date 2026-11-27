@@ -71,30 +71,34 @@ kit), `1` / `3` / `7` = front / side / top, `T` = turntable (14 deg/s).
 ### Town layout shots
 
 Tapestry's town wall, tower and gate kits (`data/examples/tapestry_town`), seen from the front (`--yaw=0
---pitch=-55`):
+--pitch=-55 --dist=300`):
 
 ```sh
 T=../tapestry/mods/core/kit
 RIVER='{"roads":[180,90,290],"river":{"points":[[165,0],[176,66],[163,132],[181,220]],"width":12}}'
 $GODOT --path app -- --data=data/core --data=$T --data=data/examples/tapestry_town --layout=tapestry:town_human \
-  --seed=5 --site="$RIVER" --level=1 --yaw=0 --pitch=-55 --shot=out/town_river_l1.png
+  --seed=5 --site="$RIVER" --level=1 --yaw=0 --pitch=-55 --dist=300 --shot=out/town_river_l1.png
 ```
 
 | level 1 | level 2 | level 3 |
 |---|---|---|
 | ![](shots/town_river_l1.png) | ![](shots/town_river_l2.png) | ![](shots/town_river_l3.png) |
 
-The same town on a river, growing: the walled core round the square with the keep at the back, the arriving roads
-curving in through the gates, the east road bridging the river; at level 2 houses spill out along the street round the
-core's wall; at level 3 the outer wall rings the districts and houses line the roads past its gates and over the
-bridge.
+The same town on a river, growing: a lopsided walled core, straight wall runs between corner towers, the square and
+the keep at its back, the arriving roads wandering in through the gates, the east road bridging the river; at level 2
+houses spill out along wall fragments and lanes round the core's wall; at level 3 the outer wall takes in a deep
+district on one side and a thin strip behind the keep, pressed flat against the river and the plan's edge, and houses
+line the roads past its gates and over the bridge.
 
 | a coast (seed 3: roads 180, 290, 10; sea to the east) | an open plain (seed 2, the layout's gates) |
 |---|---|
 | ![](shots/town_coast.png) | ![](shots/town_plain.png) |
 
 On the coast both walls keep off the shore, a quay street runs along it and harbour plots (violet) line its water side.
-Honest limits of the look: plots are flat tiles (the game puts the buildings), streets are uniform ribbons with no
+Against the target (`tapestry/docs/art/style/target_city_grown.jpg`): the walls, the off-centre core and the
+wandering streets read like it; the plots are sparser (block interiors stay empty: no gardens or yards are generated),
+the lanes are more numerous and stubbier than its few branching streets, and the front wall often runs along the
+plan's edge. Honest limits of the look: plots are flat tiles (the game puts the buildings), streets are uniform ribbons with no
 paving at junctions, the 1 m grid stays at the origin, and on a coast a road that comes in beside the keep can run
 close along the wall.
 

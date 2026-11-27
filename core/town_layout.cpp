@@ -300,21 +300,65 @@ struct Gen {
         c = {std::clamp(c.x, m, L.w - m), std::clamp(c.z, m, L.d - m)};
     }
 
-    // rings: a radius that wanders (four sine harmonics with random phases), and the wall's radius, pressed in so it
-    // stays inside the plan and off the water (on a coast it leaves room for the quay street)
+    // rings: a rough, lopsided polygon round the square -- few corners at irregular angles, each side pushed or pulled
+    // (irregularity), the whole stretched deep toward the front and shallow at the back (so the square and the keep
+    // sit at the back of the core), and past the core one to three districts bulging out as lobes; then the wall's
+    // radius, pressed in so it stays inside the plan and off the water (on a coast it leaves room for the quay street)
     void grow_rings() {
         const double wall_margin_coast = off_quay + L.lane_width / 2 + L.wall_thickness / 2 + 2;
         const double wall_margin_river = L.wall_thickness / 2 + 3;
+        double keep_reach = 0;   // the core wall must clear the keep at the back
+        for (const LayoutBaseline &b : L.baselines) {
+            if (b.near != "back") continue;
+            const auto dd = dims(b.size);
+            const double w = b.w > 0 ? b.w : dd[0], d = b.d > 0 ? b.d : dd[1], f = L.square_r + L.setback + d;
+            keep_reach = std::sqrt(f * f + w * w / 4) + L.wall_thickness / 2 + 2;
+            break;
+        }
+        std::vector<double> lobes;   // the districts' bearings: anywhere but the back, and toward dry land in the plan
+        const int n_lobes = 1 + (int)(rng.u() * 3);
+        for (int k = 0; k < n_lobes; ++k) {
+            double a = 0;
+            for (int t = 0; t < 8; ++t) {
+                a = back + PI + rng.r(-0.8 * PI, 0.8 * PI);
+                const V p = c + unit(a) * L.rings.back().radius;
+                if (in_bounds(p, 0) && water.clear(p) > 10) break;
+            }
+            lobes.push_back(a);
+        }
         for (const LayoutRing &def : L.rings) {
             Ring g;
             g.def = def;
-            double amp[6], ph[6], total = 0;
-            for (int k = 2; k <= 5; ++k) amp[k] = rng.r(0.5, 1.0) / k, ph[k] = rng.r(0, 2 * PI), total += amp[k];
+            const bool core = rings.empty();
+            const int nv = (core ? 5 : 7) + (int)(rng.u() * 3);
+            // corners out by 1/cos(pi/nv), so the sides between them pass about `radius` out (the ring keeps its area)
+            // and the whole ring shifted toward the front, the outer ones further: the square and the keep sit at the back
+            // of the core, the core at the back of the town
+            const double r0 = L.rings.front().radius, shift = 0.24 * r0 + 0.12 * (def.radius - r0);
+            const double a0 = rng.r(0, 2 * PI), corner = 1 / dcos(PI / nv);
+            std::vector<V> poly;
+            for (int k = 0; k < nv; ++k) {
+                const double a = a0 + 2 * PI * (k + rng.r(-0.3, 0.3)) / nv;
+                double m = 1 + 1.6 * def.irregularity * rng.r(-1, 1);
+                if (!core) {
+                    m -= 0.02;
+                    for (size_t li = 0; li < lobes.size(); ++li) {
+                        const double cs = std::max(0.0, dcos(a - lobes[li]));
+                        m += (0.22 + 0.06 * (double)li) * cs * cs * cs;
+                    }
+                }
+                poly.push_back(unit(a) * (def.radius * m * corner - shift * dcos(a - back)));
+            }
             for (int i = 0; i < N; ++i) {
-                double n = 0;
-                for (int k = 2; k <= 5; ++k) n += amp[k] * dsin(k * sample_ang(i) + ph[k]);
-                g.raw[i] = def.radius * (1 + def.irregularity * n / total);
-                if (!rings.empty()) g.raw[i] = std::max(g.raw[i], rings.back().raw[i] + 8);
+                const V u = unit(sample_ang(i));
+                double r = def.radius;
+                for (int k = 0; k < nv; ++k) {   // the side the ray crosses (the polygon is star-shaped round c)
+                    const V P = poly[k], Q = poly[(k + 1) % nv];
+                    if (cross(P, u) >= 0 && cross(u, Q) > 0) { r = cross(P, Q - P) / cross(u, Q - P); break; }
+                }
+                if (core && std::fabs(wrap(sample_ang(i) - back)) < rad(70)) r = std::max(r, keep_reach);
+                if (!core) r = std::max(r, rings.back().raw[i] + 12);
+                g.raw[i] = r;
             }
             for (int i = 0; i < N; ++i) {
                 const V u = unit(sample_ang(i));
@@ -471,7 +515,7 @@ struct Gen {
         }
     }
 
-    // a street round a walled ring at `off` inside (or outside, off < 0) its wall; broken where it cannot run
+    // street fragments along a walled ring at `off` inside (or outside, off < 0) its wall; broken where it cannot run
     void ring_street(const Ring &g, double off, const Ring *next, const Ring *inner) {
         const int level = off > 0 || !next ? g.def.opens_at : next->def.opens_at;
         std::vector<char> ok(N);
@@ -483,6 +527,13 @@ struct Gen {
                     !near_keep(at[i], L.lane_width / 2 + 1) && (!next || r < next->raw[i] - 4) &&
                     (off > 0 || g.wall[i] >= g.raw[i] - 0.01) &&   // outside a wall pressed in by water: no room
                     (!inner || r > inner->wall[i] + off_out);      // nor where water presses two walls together
+        }
+        // only fragments run along a wall, never a full ring: arcs of 45..100 degrees with gaps of 15..45 between
+        // them (outside the core's wall, where the next level's houses grow, longer arcs and shorter gaps)
+        for (int i = (int)(rng.u() * N), left = N; left > 0;) {
+            const int on = (int)(off > 0 ? rng.r(18, 40) : rng.r(24, 48)), gap = (int)(off > 0 ? rng.r(6, 18) : rng.r(5, 12));
+            i += on, left -= on;
+            for (int k = 0; k < gap && left > 0; ++k, --left) ok[(i++) % N] = 0;
         }
         int start = 0;
         while (start < N && ok[start]) ++start;
@@ -634,9 +685,9 @@ struct Gen {
                     const double u = rng.u() * total;
                     std::string size = u < L.mix[0] ? "small" : u < L.mix[0] + L.mix[1] ? "medium" : "large";
                     bool placed = false;
-                    for (int attempt = 0; attempt < 2 && !placed; ++attempt) {
+                    for (int attempt = 0; attempt < 3 && !placed; ++attempt) {   // the drawn size, small, a shallow small
                         const auto dd = dims(size);
-                        const double w = dd[0] * rng.r(0.9, 1.1), d = dd[1] * rng.r(0.9, 1.1);
+                        const double w = dd[0] * rng.r(0.85, 1.15), d = dd[1] * (attempt == 2 ? 0.7 : rng.r(0.8, 1.35));   // blocks of uneven depth
                         if (s + w > l.length()) break;
                         Lot lot;
                         make(l, s + w / 2, side, w, d, lot);
@@ -797,20 +848,21 @@ struct Gen {
                 lane(start, a, far, outside_core, RADIAL);
             }
         }
-        // forks off the main streets and radials
-        const size_t forks_from = lines.size();
-        for (size_t i = 1; i < forks_from; ++i) {
-            if (lines[i].kind != MAIN && lines[i].kind != RADIAL) continue;
+        // forks off the main streets, radials and wall fragments at irregular angles, then forks off those forks;
+        // a fork that meets nothing within its length is a dead end
+        for (size_t from = 1, to = lines.size(), gen = 0; gen < 2; ++gen, from = to, to = lines.size())
+        for (size_t i = from; i < to; ++i) {
+            if (lines[i].kind == QUAY || lines[i].kind == SQUARE) continue;
             const double l = lines[i].length();
-            for (double s = 14; s < l - 8; s += rng.r(16, 26) / std::max(0.1, L.density)) {
-                if (rng.u() > 0.55) continue;
+            for (double s = 14; s < l - 8; s += rng.r(12, 22) / std::max(0.1, L.density)) {
+                if (rng.u() > (gen == 0 ? 0.75 : 0.35)) continue;
                 V t;
                 const V p = lines[i].at(s, t);
                 bool outside = false;
                 band(p, &outside);
                 if (outside) continue;
                 const int side = rng.u() < 0.5 ? 1 : -1;
-                lane(p + perp(t) * (side * lines[i].width / 2), ang(t) + side * rng.r(1.0, 1.5), rng.r(10, 28), i, LANE);
+                lane(p + perp(t) * (side * lines[i].width / 2), ang(t) + side * rng.r(0.7, 1.9), rng.r(12, 36), i, LANE);
             }
         }
         quay();
