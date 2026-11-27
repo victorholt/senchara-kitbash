@@ -45,10 +45,11 @@ constexpr int FLOAT = 5126, UINT32 = 5125, ARRAY_BUFFER = 34962, ELEMENT_ARRAY_B
 
 Result<std::vector<uint8_t>> write_glb(const MeshData &mesh, const Catalog *catalog) {
     using R = Result<std::vector<uint8_t>>;
-    if (mesh.surfaces.empty()) return R::fail("kit " + mesh.kit_id + " output " + mesh.variant + ": no surfaces");
-
     std::map<std::string, std::vector<const Surface *>> by_node;   // "" (the main mesh) sorts first
-    for (const auto &s : mesh.surfaces) by_node[s.node].push_back(&s);
+    for (const auto &s : mesh.surfaces) {
+        if (!s.indices.empty()) by_node[s.node].push_back(&s);   // glTF forbids an empty accessor (count 0)
+    }
+    if (by_node.empty()) return R::fail("kit " + mesh.kit_id + " output " + mesh.variant + ": no surfaces");
 
     Bin bin;
     json materials = json::array(), meshes = json::array(), nodes = json::array();
@@ -113,7 +114,12 @@ Result<std::vector<uint8_t>> write_glb(const MeshData &mesh, const Catalog *cata
                 {"accessors", bin.accessors},
                 {"bufferViews", bin.views},
                 {"buffers", json::array({{{"byteLength", bin.bytes.size()}}})}};
-    std::string text = doc.dump();
+    std::string text;
+    try {
+        text = doc.dump();
+    } catch (const json::exception &e) {   // a name that is not valid UTF-8
+        return R::fail("kit " + mesh.kit_id + " output " + mesh.variant + ": " + e.what());
+    }
     while (text.size() % 4) text.push_back(' ');
 
     std::vector<uint8_t> out;

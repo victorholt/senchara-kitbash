@@ -33,7 +33,18 @@ Result<nlohmann::json> decode_json(const std::string &text) {
     return Result<nlohmann::json>::ok(std::move(j));
 }
 
+// UTF-8 on every platform (path::string() throws on Windows for a name outside the code page)
+static std::string utf8(const fs::path &p) { return p.u8string(); }
+
 Result<Catalog> Catalog::load(const std::vector<std::string> &data_dirs) {
+    try {
+        return load_or_throw(data_dirs);
+    } catch (const std::exception &e) {   // filesystem_error, a bad conversion: the API never throws
+        return Result<Catalog>::fail(std::string("loading the catalog: ") + e.what());
+    }
+}
+
+Result<Catalog> Catalog::load_or_throw(const std::vector<std::string> &data_dirs) {
     Catalog c;
     const std::pair<const char *, std::map<std::string, CatalogEntry> *> kinds[] = {
         {"kits", &c.kits}, {"kit_pieces", &c.pieces}, {"kit_materials", &c.materials}};
@@ -42,30 +53,32 @@ Result<Catalog> Catalog::load(const std::vector<std::string> &data_dirs) {
         if (!fs::is_directory(dir, ec)) return Result<Catalog>::fail("no data dir " + dir);
         fs::path norm = fs::path(dir).lexically_normal();
         if (norm.filename().empty()) norm = norm.parent_path();   // "data/core/"
-        const std::string mod = norm.filename().string();
+        const std::string mod = utf8(norm.filename());
         for (const auto &[sub, store] : kinds) {
             const fs::path kdir = fs::path(dir) / sub;
             if (!fs::is_directory(kdir, ec)) continue;
             std::vector<fs::path> files;
-            for (const auto &e : fs::directory_iterator(kdir, ec)) {
-                if (e.is_regular_file() && e.path().extension() == ".json") files.push_back(e.path());
+            for (fs::directory_iterator it(kdir, ec), end; !ec && it != end; it.increment(ec)) {
+                std::error_code fec;
+                if (it->is_regular_file(fec) && it->path().extension() == ".json") files.push_back(it->path());
             }
+            if (ec) c.warnings.push_back(utf8(kdir) + ": " + ec.message() + ", listing stopped");
             std::sort(files.begin(), files.end());
             for (const auto &f : files) {
                 std::ifstream in(f, std::ios::binary);
                 std::stringstream ss;
                 ss << in.rdbuf();
                 auto j = decode_json(ss.str());
-                if (!j) { c.warnings.push_back(f.string() + ": " + j.error() + ", skipped"); continue; }
+                if (!j) { c.warnings.push_back(utf8(f) + ": " + j.error() + ", skipped"); continue; }
                 auto &def = j.value();
                 if (!def.is_object() || !def.contains("id") || !def["id"].is_string()) {
-                    c.warnings.push_back(f.string() + ": no string id, skipped");
+                    c.warnings.push_back(utf8(f) + ": no string id, skipped");
                     continue;
                 }
                 const std::string id = def["id"];
                 def["_source_mod"] = mod;   // always the dir it came from, like senchara's
-                if (store->count(id)) c.warnings.push_back(f.string() + ": overrides " + id + " from " + (*store)[id].file);
-                (*store)[id] = CatalogEntry{id, f.string(), std::move(def)};
+                if (store->count(id)) c.warnings.push_back(utf8(f) + ": overrides " + id + " from " + (*store)[id].file);
+                (*store)[id] = CatalogEntry{id, utf8(f), std::move(def)};
             }
         }
     }

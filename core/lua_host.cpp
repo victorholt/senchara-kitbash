@@ -6,11 +6,9 @@ extern "C" {
 #include <lualib.h>
 }
 
-#ifndef KITBASH_LUA_DIR
-#define KITBASH_LUA_DIR "lua"
-#endif
-
 namespace kitbash {
+bool embedded_lua(const char *name, const char **data, size_t *size);   // generated from lua/*.lua (CMakeLists.txt)
+
 namespace {
 // Std (senchara lib/std.lua, the one function the builder uses) and the Content registry's shape.
 const char *PRELUDE = R"LUA(
@@ -47,6 +45,33 @@ int json_decode(lua_State *L) {
     return 1;
 }
 
+// kit_load(name) -> the results of running builder file `name` (no ".lua"): the embedded copy, or with a lua_dir
+// (upvalue 1, "" = none) `<lua_dir>/<name>.lua` from disk, so a modder iterates without rebuilding.
+int kit_load(lua_State *L) {
+    const char *name = luaL_checkstring(L, 1);
+    const char *dir = lua_tostring(L, lua_upvalueindex(1));
+    int rc;
+    if (dir && *dir) {
+        const std::string file = std::string(dir) + "/" + name + ".lua";
+        rc = luaL_loadfile(L, file.c_str());
+    } else {
+        const char *data = nullptr;
+        size_t size = 0;
+        if (!embedded_lua(name, &data, &size)) return luaL_error(L, "kit_load: no builder file %s", name);
+        const std::string chunk = std::string("@lua/") + name + ".lua";
+        rc = luaL_loadbuffer(L, data, size, chunk.c_str());
+    }
+    if (rc != LUA_OK) return lua_error(L);
+    const int base = lua_gettop(L) - 1;   // below the chunk
+    lua_call(L, 0, LUA_MULTRET);
+    return lua_gettop(L) - base;
+}
+
+std::string top_string(lua_State *L, const char *fallback) {
+    const char *s = lua_tostring(L, -1);
+    return s ? s : fallback;
+}
+
 Result<bool> run(lua_State *L, int nargs, int nresults) {
     const int base = lua_gettop(L) - nargs;   // the function's slot
     lua_pushcfunction(L, traceback);
@@ -54,7 +79,7 @@ Result<bool> run(lua_State *L, int nargs, int nresults) {
     const int rc = lua_pcall(L, nargs, nresults, base);
     lua_remove(L, base);
     if (rc != LUA_OK) {
-        std::string why = lua_tostring(L, -1) ? lua_tostring(L, -1) : "a Lua error";
+        std::string why = top_string(L, "a Lua error");
         lua_pop(L, 1);
         return Result<bool>::fail(why);
     }
@@ -119,13 +144,14 @@ Result<std::unique_ptr<LuaHost>> LuaHost::open(const std::string &lua_dir) {
     lua_pushcfunction(L, json_decode);
     lua_setfield(L, -2, "decode");
     lua_setglobal(L, "ContentJson");
-    if (luaL_loadstring(L, PRELUDE) != LUA_OK) return R::fail(lua_tostring(L, -1));
+    lua_pushlstring(L, lua_dir.data(), lua_dir.size());
+    lua_pushcclosure(L, kit_load, 1);
+    lua_setglobal(L, "kit_load");
+    if (luaL_loadstring(L, PRELUDE) != LUA_OK) return R::fail(top_string(L, "host prelude does not compile"));
     if (auto r = run(L, 0, 0); !r) return R::fail("host prelude: " + r.error());
 
-    const std::string dir = lua_dir.empty() ? KITBASH_LUA_DIR : lua_dir;
-    const std::string file = dir + "/kit_host.lua";
-    if (luaL_loadfile(L, file.c_str()) != LUA_OK) return R::fail(lua_tostring(L, -1));
-    lua_pushstring(L, dir.c_str());
+    lua_getglobal(L, "kit_load");
+    lua_pushstring(L, "kit_host");
     if (auto r = run(L, 1, 1); !r) return R::fail("loading the builder: " + r.error());
     lua_setglobal(L, "KitHost");
     return R::ok(std::move(h));

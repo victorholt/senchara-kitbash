@@ -123,5 +123,31 @@ int main() {
 
     MeshData empty;
     CHECK(!write_glb(empty), "an output with no surfaces is an error, not an empty GLB");
+
+    // a surface with no triangles is skipped (glTF forbids an accessor of count 0)
+    MeshData mixed = *door;
+    mixed.surfaces.push_back(Surface{"core:empty", "", {}, {}, {}, {}});
+    auto mb = write_glb(mixed, &b->catalog());
+    CHECK(mb, "an output with one empty surface still writes: " + mb.error());
+    if (mb) {
+        bool found = false;
+        for (const auto &m : read_glb(mb.value()).doc["materials"]) found |= m["name"] == "core:empty";
+        CHECK(!found, "the empty surface writes no primitive and no material");
+    }
+    MeshData only_empty;
+    only_empty.surfaces.push_back(Surface{"core:empty", "", {}, {}, {}, {}});
+    CHECK(!write_glb(only_empty), "an output whose surfaces are all empty is an error");
+
+    // a material name that is not UTF-8 is an error returned, never an exception thrown
+    MeshData bad;
+    bad.kit_id = "test:bad";
+    bad.surfaces.push_back(Surface{"bad\xff\xfename", "", {0, 0, 0, 1, 0, 0, 0, 1, 0}, {0, 0, 1, 0, 0, 1, 0, 0, 1},
+                                   {0, 0, 1, 0, 0, 1}, {0, 1, 2}});
+    bool threw = false;
+    Result<std::vector<uint8_t>> rb = Result<std::vector<uint8_t>>::fail("not run");
+    try { rb = write_glb(bad); } catch (...) { threw = true; }
+    CHECK(!threw, "write_glb does not throw on an invalid UTF-8 material name");
+    CHECK(!threw && !rb && rb.error().find("test:bad") != std::string::npos,
+          "it returns an error naming the kit: " + rb.error());
     return kbtest::finish();
 }

@@ -12,8 +12,18 @@ extern "C" {
 
 namespace kitbash {
 namespace {
+// Every read of the builder's result is raw (lua_rawget / lua_rawlen): no metamethod runs, so a malformed result can
+// not raise a Lua error outside a pcall (which would abort the process); a wrong type reads as empty.
+void raw_field(lua_State *L, int idx, const char *k) {
+    idx = lua_absindex(L, idx);
+    lua_pushstring(L, k);
+    lua_rawget(L, idx);
+}
+
+lua_Integer raw_len(lua_State *L, int idx) { return lua_istable(L, idx) ? lua_Integer(lua_rawlen(L, idx)) : 0; }
+
 std::string str_field(lua_State *L, int idx, const char *k) {
-    lua_getfield(L, idx, k);
+    raw_field(L, idx, k);
     std::string s = lua_type(L, -1) == LUA_TSTRING ? lua_tostring(L, -1) : "";
     lua_pop(L, 1);
     return s;
@@ -21,22 +31,22 @@ std::string str_field(lua_State *L, int idx, const char *k) {
 
 std::vector<float> floats(lua_State *L, int idx, const char *k) {
     std::vector<float> out;
-    lua_getfield(L, idx, k);
-    if (lua_istable(L, -1)) {
-        const lua_Integer n = luaL_len(L, -1);
-        out.reserve(size_t(n));
-        for (lua_Integer i = 1; i <= n; ++i) {
-            lua_rawgeti(L, -1, i);
-            out.push_back(float(lua_tonumber(L, -1)));
-            lua_pop(L, 1);
-        }
+    raw_field(L, idx, k);
+    const lua_Integer n = raw_len(L, -1);
+    out.reserve(size_t(n));
+    for (lua_Integer i = 1; i <= n; ++i) {
+        lua_rawgeti(L, -1, i);
+        out.push_back(float(lua_tonumber(L, -1)));
+        lua_pop(L, 1);
     }
     lua_pop(L, 1);
     return out;
 }
 
 // The Lua builder emits a triangle soup; weld exact duplicates (position, normal, uv) into indexed vertices.
-void weld(Surface &s, const std::vector<float> &P, const std::vector<float> &N, const std::vector<float> &U) {
+// false when the normals or uvs do not match the positions one per vertex.
+bool weld(Surface &s, const std::vector<float> &P, const std::vector<float> &N, const std::vector<float> &U) {
+    if (P.size() % 3 || N.size() != P.size() || U.size() / 2 != P.size() / 3 || U.size() % 2) return false;
     std::map<std::array<float, 8>, uint32_t> seen;
     const size_t n = P.size() / 3;
     for (size_t i = 0; i < n; ++i) {
@@ -50,13 +60,14 @@ void weld(Surface &s, const std::vector<float> &P, const std::vector<float> &N, 
         }
         s.indices.push_back(it->second);
     }
+    return true;
 }
 
 // errors = { { path, message } } at the top of the stack -> "kit <id>: path: message; ..."
 std::string errors_of(lua_State *L, int idx, const std::string &id) {
     std::string out = "kit " + id + ":";
-    lua_getfield(L, idx, "errors");
-    const lua_Integer n = lua_istable(L, -1) ? luaL_len(L, -1) : 0;
+    raw_field(L, idx, "errors");
+    const lua_Integer n = raw_len(L, -1);
     for (lua_Integer i = 1; i <= n; ++i) {
         lua_rawgeti(L, -1, i);
         const std::string path = str_field(L, -1, "path"), msg = str_field(L, -1, "message");
@@ -68,10 +79,10 @@ std::string errors_of(lua_State *L, int idx, const std::string &id) {
 }
 } // namespace
 
-Result<Builder> Builder::open(const std::vector<std::string> &data_dirs) {
+Result<Builder> Builder::open(const std::vector<std::string> &data_dirs, const std::string &lua_dir) {
     auto cat = Catalog::load(data_dirs);
     if (!cat) return Result<Builder>::fail(cat.error());
-    auto host = LuaHost::open();
+    auto host = LuaHost::open(lua_dir);
     if (!host) return Result<Builder>::fail(host.error());
     if (auto r = host.value()->load(cat.value()); !r) return Result<Builder>::fail("resolving content: " + r.error());
     Builder b;
@@ -85,7 +96,7 @@ Result<std::vector<MeshData>> Builder::build(const std::string &kit_id) {
     lua_State *L = host_->state();
     if (auto r = call(L, "KitHost", "build", kit_id); !r) return R::fail("kit " + kit_id + ": " + r.error());
     const int res = lua_gettop(L);
-    lua_getfield(L, res, "ok");
+    raw_field(L, res, "ok");
     const bool ok = lua_toboolean(L, -1);
     lua_pop(L, 1);
     if (!ok) {
@@ -94,8 +105,9 @@ Result<std::vector<MeshData>> Builder::build(const std::string &kit_id) {
         return R::fail(why);
     }
     std::vector<MeshData> out;
-    lua_getfield(L, res, "outputs");
-    const lua_Integer n = luaL_len(L, -1);
+    std::string bad;   // the first malformed surface
+    raw_field(L, res, "outputs");
+    const lua_Integer n = raw_len(L, -1);
     for (lua_Integer i = 1; i <= n; ++i) {
         lua_rawgeti(L, -1, i);
         const int o = lua_gettop(L);
@@ -103,31 +115,35 @@ Result<std::vector<MeshData>> Builder::build(const std::string &kit_id) {
         m.kit_id = kit_id;
         m.variant = str_field(L, o, "variant");
         m.output_path = str_field(L, o, "path");
-        lua_getfield(L, o, "triangles");
+        raw_field(L, o, "triangles");
         m.triangles = int(lua_tointeger(L, -1));
         lua_pop(L, 1);
-        lua_getfield(L, o, "surfaces");
-        const lua_Integer ns = luaL_len(L, -1);
+        raw_field(L, o, "surfaces");
+        const lua_Integer ns = raw_len(L, -1);
         for (lua_Integer k = 1; k <= ns; ++k) {
             lua_rawgeti(L, -1, k);
             Surface s;
             s.material = str_field(L, -1, "material");
             s.node = str_field(L, -1, "node");
-            weld(s, floats(L, -1, "positions"), floats(L, -1, "normals"), floats(L, -1, "uvs"));
+            if (!weld(s, floats(L, -1, "positions"), floats(L, -1, "normals"), floats(L, -1, "uvs")) && bad.empty())
+                bad = "kit " + kit_id + " output " + m.variant + " material " + s.material +
+                      ": normals and uvs do not match the positions one per vertex";
             m.surfaces.push_back(std::move(s));
             lua_pop(L, 1);
         }
         lua_pop(L, 1);
-        lua_getfield(L, o, "nodes");   // { name = { pivot = { x, y, z } } } | nil
+        raw_field(L, o, "nodes");   // { name = { pivot = { x, y, z } } } | nil
         if (lua_istable(L, -1)) {
             lua_pushnil(L);
             while (lua_next(L, -2)) {
+                if (lua_type(L, -2) != LUA_TSTRING) { lua_pop(L, 1); continue; }   // lua_tostring would break next
                 MeshNode nd;
                 nd.name = lua_tostring(L, -2);
-                lua_getfield(L, -1, "pivot");
+                raw_field(L, -1, "pivot");
                 const char *axes[3] = {"x", "y", "z"};
                 for (int a = 0; a < 3; ++a) {
-                    lua_getfield(L, -1, axes[a]);
+                    if (lua_istable(L, -1)) raw_field(L, -1, axes[a]);
+                    else lua_pushnil(L);
                     nd.pivot[a] = float(lua_tonumber(L, -1));
                     lua_pop(L, 1);
                 }
@@ -141,11 +157,13 @@ Result<std::vector<MeshData>> Builder::build(const std::string &kit_id) {
         lua_pop(L, 1);
     }
     lua_settop(L, res - 1);
+    if (!bad.empty()) return R::fail(bad);
     return R::ok(std::move(out));
 }
 
-Result<MeshData> build_kit(const std::vector<std::string> &data_dirs, const std::string &kit_id) {
-    auto b = Builder::open(data_dirs);
+Result<MeshData> build_kit(const std::vector<std::string> &data_dirs, const std::string &kit_id,
+                           const std::string &lua_dir) {
+    auto b = Builder::open(data_dirs, lua_dir);
     if (!b) return Result<MeshData>::fail(b.error());
     auto outs = b->build(kit_id);
     if (!outs) return Result<MeshData>::fail(outs.error());

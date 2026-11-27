@@ -4,6 +4,7 @@
 //   log(msg)                 -- appended to LuaHost::log() (senchara: the engine's print/log).
 //   ContentJson.decode(text) -> table | nil, why   -- nlohmann/json with senchara's null rules (catalog.hpp);
 //                               integral numbers decode as Lua integers, like senchara's lib/json.lua.
+//   kit_load(name)           -- runs builder file `name` (no ".lua") and returns its results (senchara: dofile).
 //   Std.sorted_keys(t)       -- keys sorted by tostring (copied from senchara's lib/std.lua).
 //   Content.kit_materials / Content.kit_pieces / Content.kits
 //                            -- { _set, all(), get(id), _resolved_set() }: the catalog's defs, already resolved
@@ -24,8 +25,9 @@ namespace kitbash {
 
 class LuaHost {
 public:
-    /// A state with the host globals and the builder (`<lua_dir>/kit_host.lua`) loaded. Empty `lua_dir`: the
-    /// library's own `lua/`.
+    /// A state with the host globals and the builder loaded. Empty `lua_dir` (shipping): the Lua embedded in the
+    /// library at build time. A `lua_dir` (development): every builder file is read from `<lua_dir>/<name>.lua` on
+    /// disk instead, so an edit takes effect without rebuilding the library.
     static Result<std::unique_ptr<LuaHost>> open(const std::string &lua_dir = "");
     ~LuaHost();
     LuaHost(const LuaHost &) = delete;

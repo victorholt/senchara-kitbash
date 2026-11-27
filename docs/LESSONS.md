@@ -60,3 +60,26 @@ Inventory by grep over the 16 copied Lua files (no `require`: senchara's boot `d
   merchant_crawler, river_steamboat, ley_reactor, glow_*, arcade_cabinet, realm_beacon...): pruning them by theme is
   an owner call, not a build failure.
 - The two kits with `particles` (KitParticles not loaded) build; their particles are ignored.
+
+### Review of chunk 1
+
+- The builder's Lua is embedded: `cmake/embed_lua.cmake` turns `lua/*.lua` into byte arrays
+  (`build/generated/kitbash_lua.cpp`; not raw string literals, MSVC caps one near 16 KB and `kitbash.lua` is 23 KB).
+  `kit_host.lua` loads its files through the host's `kit_load(name)` instead of `dofile`. `LuaHost::open(lua_dir)` /
+  `Builder::open(dirs, lua_dir)` / `build_kit(dirs, id, lua_dir)` with a `lua_dir` read every file from disk instead:
+  the development path, so a modder iterates without rebuilding. The library holds no build-machine path.
+- Two Lua builds in one process: `lua_static` and `kitbash_core` compile with hidden visibility (`C/CXX_VISIBILITY_PRESET
+  hidden`, `VISIBILITY_INLINES_HIDDEN`), chosen over prefixing every Lua symbol because both games load the library
+  inside a shared object (a GDExtension, a plugin): there our Lua never reaches the dynamic symbol table, so the game's
+  Lua and ours cannot interpose. Limit: it does nothing for a *static* link of our `lua_static` and the game's Lua into
+  the same executable or .so -- that is a duplicate-symbol link error (or one archive silently winning). A game that
+  links that way needs the prefix rename (a `#define lua_x kb_lua_x` header force-included into lua_static and core).
+  It also hides kitbash's own API, which is right for the static library; a shared kitbash build would need an export
+  macro.
+- No exception crosses the public API: `write_glb` catches `doc.dump()`'s throw on a non-UTF-8 name; `Catalog::load`
+  uses `error_code` overloads, `u8string()` for paths, and a catch-all that returns `Result::fail`.
+- The builder's result is read with raw access (`lua_rawget`/`lua_rawlen`), not `luaL_len`/`lua_getfield` under a
+  pcall: raw reads run no metamethod so they cannot raise (only out-of-memory can), and a wrong type reads as empty. A
+  pcall'd C reader would longjmp over C++ destructors (Lua is compiled as C).
+- `write_glb` skips a surface with no triangles (glTF forbids a count-0 accessor); a surface whose normals/uvs do not
+  match its positions fails the build with the kit, output and material named.

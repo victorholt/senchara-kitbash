@@ -1,7 +1,7 @@
 -- kit_host.lua -- the library's Lua half: what senchara's boot (load_art.lua) and Content did for the builder.
 -- core/lua_host.cpp defines the host globals first (log, ContentJson.decode, Std, Content -- docs/LESSONS.md), then
--- runs this file with the builder's directory as its argument. Never throws from H.build: errors come back positioned.
-local dir = ...
+-- runs this file through kit_load. kit_load(name) runs builder file `name` (the library's embedded copy, or the
+-- lua_dir override's file on disk) and returns its results. Never throws from H.build: errors come back positioned.
 local H = {}
 
 -- senchara's load order (load_art.lua): math and schema first, KitMaterials before KitBash, KitPieces after it.
@@ -9,13 +9,13 @@ local H = {}
 for _, e in ipairs({ { 'KitMath', 'kit_math' }, { 'KitSchema', 'kit_schema' }, { 'KitMesh', 'kit_mesh' },
         { 'KitMaterials', 'kit_materials' }, { 'KitBash', 'kitbash' }, { 'KitPieces', 'kit_pieces' },
         { 'KitTemplates', 'kit_templates' } }) do
-    _G[e[1]] = dofile(dir .. '/' .. e[2] .. '.lua')
+    _G[e[1]] = kit_load(e[2])
 end
 KitBash.register_part_kind('piece', KitPieces.part_kind)
-dofile(dir .. '/kit_material_nodes.lua')(KitMaterials)
-dofile(dir .. '/kit_primitives.lua')(KitBash)
-dofile(dir .. '/kit_generators.lua')(KitBash)
-dofile(dir .. '/kit_generators_stone.lua')(KitBash)
+kit_load('kit_material_nodes')(KitMaterials)
+kit_load('kit_primitives')(KitBash)
+kit_load('kit_generators')(KitBash)
+kit_load('kit_generators_stone')(KitBash)
 
 -- Content.resolve's part for the kit kinds: materials, then pieces (each drops an invalid def with a log line). Kits
 -- are not dropped here: H.build validates the one asked for, so its own errors are what the caller sees.

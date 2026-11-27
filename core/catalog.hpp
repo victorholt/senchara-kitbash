@@ -26,6 +26,9 @@ struct Catalog {
 
     /// Fails only when a data dir does not exist.
     static Result<Catalog> load(const std::vector<std::string> &data_dirs);
+
+private:
+    static Result<Catalog> load_or_throw(const std::vector<std::string> &data_dirs);
 };
 
 /// Text -> JSON with the null rules above, or the reason it is refused.
