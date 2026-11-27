@@ -41,3 +41,22 @@ Inventory by grep over the 16 copied Lua files (no `require`: senchara's boot `d
 - The basic wall is `core:wood_wall` (an instance of the template `core:wall`, which has no outputs). Its `straight`
   piece spans x 0..1, z 0.35..0.65, y -0.013..3.58: the footing's `wobble` pokes 1.3 cm below the ground, so a y
   check needs 2 cm, not 1.
+
+### GLB writer, catalog, CLI (Task 3)
+
+- `core/glb_writer.cpp` writes glTF directly (senchara went through Godot's `GLTFDocument`). Same shape: nodes
+  `kit_root` > `kit` + one node per named part at its pivot (vertices moved by -pivot), one primitive per kit material,
+  `extras.kit_material` on each material (and, new here, on each primitive), no images/textures/samplers.
+- Winding: the Lua builder emits counter-clockwise triangles. senchara reversed them for Godot (clockwise front faces)
+  and Godot's glTF exporter reversed them back, so the file was CCW. Writing glTF directly, keep the Lua order.
+- One glTF material per kit material per file; Godot wrote one per mesh surface, so a material used by the main mesh
+  and a node appeared twice. Only the material list differs.
+- `baseColorFactor` is the kit material's `tint` (sRGB -> linear), not senchara's mean albedo colour: there is no PNG
+  decoder here, and the PNGs are not copied (`data/core` holds no `assets/`). A plain glTF viewer shows white-ish
+  models until that lands.
+- First full run over `data/core`: `built 97, failed 0, 366 GLBs written` (~7 s). Every one of the 366 matches the GLB
+  senchara has committed for it on triangle count, kit-material set and node names. No kit needed senchara-only
+  content, so none was removed (the brief expected some). Senchara-flavoured kits remain (settlement_*, trader_airship,
+  merchant_crawler, river_steamboat, ley_reactor, glow_*, arcade_cabinet, realm_beacon...): pruning them by theme is
+  an owner call, not a build failure.
+- The two kits with `particles` (KitParticles not loaded) build; their particles are ignored.

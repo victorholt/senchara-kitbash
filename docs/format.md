@@ -630,6 +630,13 @@ limit 8). `KitMaterials.unregister_node(id)` removes one, `KitMaterials.flatten(
 
 ## Building
 
+**In this library:** `kitbash build <data_dir>... --out <dir> [--check] [--allow-failures]` builds every kit's
+outputs from the data dirs (later dirs override earlier by id) into `<dir>/<outputs path>`, prints each failure as
+`FAILED kit <id>: <path>: <message>` and `built N, failed M`, and exits 1 when M > 0 (unless `--allow-failures`), 2 on
+bad usage. `--check` builds and encodes everything and writes nothing. Kit materials are not rendered (no recipe
+renderer yet). The rest of this section is senchara's tool, kept for the format notes it carries.
+
+
 ```sh
 ./bin/kit-build.sh game/data/mods/<mod>/data/kit_materials/<name>.json   # renders outputs.albedo (and roughness)
 ./bin/kit-build.sh game/data/mods/<mod>/data/kits/<name>.kit.json        # builds one GLB per outputs entry
