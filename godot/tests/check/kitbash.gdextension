@@ -1,0 +1,15 @@
+[configuration]
+entry_symbol = "kitbash_library_init"
+compatibility_minimum = "4.5"
+
+[libraries]
+macos.debug = "res://bin/libkitbash.macos.template_debug.universal.dylib"
+macos.release = "res://bin/libkitbash.macos.template_release.universal.dylib"
+macos.debug.arm64 = "res://bin/libkitbash.macos.template_debug.arm64.dylib"
+macos.release.arm64 = "res://bin/libkitbash.macos.template_release.arm64.dylib"
+macos.debug.x86_64 = "res://bin/libkitbash.macos.template_debug.x86_64.dylib"
+macos.release.x86_64 = "res://bin/libkitbash.macos.template_release.x86_64.dylib"
+linux.debug.x86_64 = "res://bin/libkitbash.linux.template_debug.x86_64.so"
+linux.release.x86_64 = "res://bin/libkitbash.linux.template_release.x86_64.so"
+windows.debug.x86_64 = "res://bin/libkitbash.windows.template_debug.x86_64.dll"
+windows.release.x86_64 = "res://bin/libkitbash.windows.template_release.x86_64.dll"

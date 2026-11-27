@@ -1,0 +1,9 @@
+; The kitbash runtime's headless check (bin/build.sh godot --test). Godot rewrites this file when it runs; build.sh
+; restores the committed copy.
+config_version=5
+
+[application]
+
+config/name="kitbash runtime check"
+run/main_scene="res://main.tscn"
+config/features=PackedStringArray("4.5")

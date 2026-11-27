@@ -16,6 +16,7 @@ the glue it took from the game's runtime is replaced by a small host API (`core/
 - `data/core/` -- kits, pieces, kit materials, style packs (`styles/`, see `docs/style-packs.md`) and town/room
   plans (`plans/`, see `docs/plans.md`).
 - `cli/` -- the `kitbash` command line tool.
+- `godot/` -- the Godot runtime, a GDExtension (`docs/runtime.md`; `./bin/build.sh godot --test`).
 - `tests/` -- one executable per `tests/<area>_tests.cpp`; `tests/data/` holds fixture data dirs.
 - `docs/format.md` -- the kit format; `docs/LESSONS.md` -- the ledger.
 

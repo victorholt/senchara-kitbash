@@ -83,3 +83,19 @@ Inventory by grep over the 16 copied Lua files (no `require`: senchara's boot `d
   pcall'd C reader would longjmp over C++ destructors (Lua is compiled as C).
 - `write_glb` skips a surface with no triangles (glTF forbids a count-0 accessor); a surface whose normals/uvs do not
   match its positions fails the build with the kit, output and material named.
+
+## The Godot runtime (2026-11-27, docs/runtime.md)
+
+- Godot exits 0 even when an extension fails to load: `bin/build.sh godot --test` reads the check's own
+  `kit_runtime_check: RESULT: OK (N passed, 0 failed)` line, and fails without it (proved with `GODOT=/usr/bin/true`).
+- A fresh project loads no extension until `.godot/extension_list.cfg` exists: build.sh runs `--import` first.
+  Godot rewrites `project.godot` when it runs; build.sh copies the committed one back.
+- The headless (dummy) renderer compiles no shader: a broken shader passes headless. `--render` runs the check
+  windowed too, where it asserts each shader lists its uniforms (proved: a typo in kit_surface fails it).
+- `RenderingServer.global_shader_parameter_get_list()` is editor-only (an error at run time, and it returns nothing):
+  `kitbash_night` is added once per process unless `ProjectSettings` has `shader_globals/kitbash_night`.
+- Roughness is a per-layer float uniform, not senchara's second texture array of flat fills: half the memory. A
+  material's `roughness_image` is not read yet (TODO, with recipe rendering).
+- `data/core` has no PNGs and only one material has a `tint`, so core models draw white until recipe rendering lands;
+  its `image` materials (the `*_painted` set and others) print a missing-file line each at load.
+- TODO: senchara's lamp `pulse`, the real-light cap; the pool shader is not asserted by the check (only built).

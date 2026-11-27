@@ -1,0 +1,88 @@
+// kit_library.hpp -- the Godot runtime of the kitbash library (docs/runtime.md). Ported from senchara's KitSurface,
+// VisualLoader and StructureLight (an engine module there; a GDExtension here, with its shaders embedded as code so a
+// game ships no .gdshader files).
+//
+// KitLibrary (RefCounted): load(data_dirs) packs EVERY kit material of the catalog into ONE Texture2DArray (one 512x512
+// RGBA8 layer each: its PNG, tinted, or a swatch of its `tint`) and makes the ONE ShaderMaterial every kit model draws
+// with (plus its glass twin for materials with `opacity` < 1). instantiate(glb) loads a kit GLB once (cached by path),
+// merges the surfaces tagged `extras.kit_material` into one surface whose UV2.x is the layer, and returns a copy.
+// Main thread only.
+#pragma once
+#include <godot_cpp/classes/mesh_instance3d.hpp>
+#include <godot_cpp/classes/node3d.hpp>
+#include <godot_cpp/classes/omni_light3d.hpp>
+#include <godot_cpp/classes/ref_counted.hpp>
+#include <godot_cpp/classes/shader_material.hpp>
+#include <godot_cpp/classes/texture2d_array.hpp>
+#include <godot_cpp/templates/hash_map.hpp>
+#include <godot_cpp/variant/dictionary.hpp>
+#include <godot_cpp/variant/packed_string_array.hpp>
+
+namespace kitbash_godot {
+using namespace godot;
+
+/// A lamp's OmniLight3D (senchara's StructureLightFlicker): energy x the night (when night_only) x a flicker wobble.
+class KitLight : public OmniLight3D {
+    GDCLASS(KitLight, OmniLight3D)
+public:
+    void setup(double energy, double flicker, bool night_only, Vector3 seed_pos);
+    void _process(double delta) override;
+    static double wobble(double t, double phase);   // -1..1, three incommensurate sines (no RNG)
+
+protected:
+    static void _bind_methods();
+
+private:
+    void update_energy();
+    double base_energy_ = 0, flicker_ = 0, phase_ = 0;
+    bool night_only_ = false;
+};
+
+class KitLibrary : public RefCounted {
+    GDCLASS(KitLibrary, RefCounted)
+public:
+    static constexpr int LAYER = 512;
+    static constexpr int MAX_LAYERS = 128;   // the shaders' per-layer uniform arrays
+
+    ~KitLibrary() override;
+    bool load(const PackedStringArray &data_dirs);
+    int64_t material_count() const { return ids_.size(); }
+    int64_t layer_of(const String &id) const;
+    PackedStringArray material_ids() const { return ids_; }
+    /// { layer, image (the PNG actually loaded, "" = a tint swatch), tint, roughness, emission, opacity, soft }.
+    Dictionary material_info(const String &id) const;
+    Ref<Texture2DArray> albedo_array() const { return albedo_; }
+    Ref<ShaderMaterial> shared_material() const { return material_; }
+    Ref<ShaderMaterial> glass_material() const { return glass_; }
+    /// A fresh copy of the kit model at `glb_path` (absolute, or res://); null (and a printerr) when it cannot load.
+    Node3D *instantiate(const String &glb_path);
+    void clear_cache();
+    /// Per instance: draw layer `to` where the model has layer `from`, two pairs at most: ["from", "to", ...] kit
+    /// material ids. Empty clears it; a pair with an unknown id is skipped.
+    void set_swap(Node *node, const PackedStringArray &pairs) const;
+    Vector4 swap_vector(const PackedStringArray &pairs) const;
+    /// A lamp on a kit model (senchara's StructureLight row, docs/runtime.md): an empty dictionary removes it.
+    void apply_light(Node3D *node, const Dictionary &light);
+    /// The night (0 day .. 1 night): the `kitbash_night` global shader parameter and every night_only KitLight.
+    static void set_night(double night);
+    static double get_night();
+
+protected:
+    static void _bind_methods();
+
+private:
+    void convert(Node *node, const String &path);
+    void set_kit_param(Node *node, const StringName &name, const Variant &value) const;
+    bool uses_kit(MeshInstance3D *mi) const;
+
+    PackedStringArray ids_;                 // layer order
+    HashMap<String, int64_t> layers_;
+    HashMap<String, Dictionary> info_;
+    PackedFloat32Array opacity_;            // per layer
+    Ref<Texture2DArray> albedo_;
+    Ref<ShaderMaterial> material_, glass_, pool_;
+    HashMap<String, Node3D *> templates_;   // path -> the converted model, never in the tree
+    HashMap<String, bool> warned_;
+};
+
+} // namespace kitbash_godot

@@ -6,6 +6,7 @@ set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_POSITION_INDEPENDENT_CODE ON)   # the library links into Godot GDExtensions later
 
 include(FetchContent)
+option(KITBASH_GODOT "Build the Godot GDExtension runtime (godot/, target kitbash_godot)" OFF)
 
 # Lua 5.4, built from the lua.org sources as a static library (the tarball has no CMake of its own).
 FetchContent_Declare(lua
@@ -61,3 +62,7 @@ foreach(src ${KITBASH_TESTS})
     target_compile_definitions(${name} PRIVATE KITBASH_DATA_DIR="${CMAKE_SOURCE_DIR}/data"
                                                KITBASH_LUA_SRC="${CMAKE_SOURCE_DIR}/lua")
 endforeach()
+
+if(KITBASH_GODOT)
+    add_subdirectory(${CMAKE_SOURCE_DIR}/godot)
+endif()

@@ -1,0 +1,569 @@
+#include "kit_library.hpp"
+
+#include "core/catalog.hpp"
+
+#include <godot_cpp/classes/array_mesh.hpp>
+#include <godot_cpp/classes/gltf_document.hpp>
+#include <godot_cpp/classes/gltf_state.hpp>
+#include <godot_cpp/classes/image.hpp>
+#include <godot_cpp/classes/plane_mesh.hpp>
+#include <godot_cpp/classes/project_settings.hpp>
+#include <godot_cpp/classes/rendering_server.hpp>
+#include <godot_cpp/classes/shader.hpp>
+#include <godot_cpp/classes/time.hpp>
+#include <godot_cpp/core/class_db.hpp>
+#include <godot_cpp/variant/typed_array.hpp>
+#include <godot_cpp/variant/utility_functions.hpp>
+
+#include <algorithm>
+#include <filesystem>
+#include <vector>
+
+namespace kitbash_godot {
+
+namespace {
+const char *LIGHT = "KitLight";
+const char *POOL = "KitLightPool";
+const char *NIGHT = "kitbash_night";
+double g_night = 0.0;
+
+// senchara's kit_surface.gdshader (+ kit_swap.gdshaderinc), minus its game-only includes (construction clip, see-
+// through dither). Roughness is one value per layer (senchara: a second texture array of flat fills).
+const char *SURFACE_SHADER = R"(shader_type spatial;
+// KitLibrary's one material for every kit model. UV2.x is the vertex's layer in albedo_array.
+uniform sampler2DArray albedo_array : source_color, filter_linear_mipmap, repeat_enable;
+uniform float layer_emission[128];    // a kit material's `emission` (0 = no glow)
+uniform float layer_roughness[128];
+instance uniform float kit_glow = 1.0;        // per model: a lamp's emission
+instance uniform float kit_glow_day = -1.0;   // >= 0: a night_only lamp's glow by day; kitbash_night mixes to kit_glow
+instance uniform vec4 kit_swap = vec4(-1.0);  // (from0, to0, from1, to1): a layer remap per model; -1 matches none
+global uniform float kitbash_night;
+#define KIT_SWAP_LAYER(l) ((l) == kit_swap.x ? kit_swap.y : ((l) == kit_swap.z ? kit_swap.w : (l)))
+void fragment() {
+	float layer = KIT_SWAP_LAYER(floor(UV2.x + 0.5));
+	int li = clamp(int(layer), 0, 127);
+	ALBEDO = texture(albedo_array, vec3(UV, layer)).rgb;
+	ROUGHNESS = layer_roughness[li];
+	float glow = kit_glow_day < 0.0 ? kit_glow : mix(kit_glow_day, kit_glow, kitbash_night);
+	EMISSION = ALBEDO * layer_emission[li] * glow;
+}
+)";
+
+// senchara's kit_surface_glass.gdshader: faces whose material has `opacity` < 1; `soft` makes a light shaft or mist.
+const char *GLASS_SHADER = R"(shader_type spatial;
+render_mode blend_premul_alpha, depth_draw_never, cull_disabled;
+uniform sampler2DArray albedo_array : source_color, filter_linear_mipmap, repeat_enable;
+uniform float layer_emission[128];
+uniform float layer_roughness[128];
+uniform float layer_opacity[128];
+uniform float layer_soft[128];
+instance uniform float kit_glow = 1.0;
+instance uniform float kit_glow_day = -1.0;
+instance uniform vec4 kit_swap = vec4(-1.0);
+global uniform float kitbash_night;
+#define KIT_SWAP_LAYER(l) ((l) == kit_swap.x ? kit_swap.y : ((l) == kit_swap.z ? kit_swap.w : (l)))
+varying float v_model_y;
+varying float v_model_ny;
+void vertex() {
+	v_model_y = VERTEX.y;
+	v_model_ny = NORMAL.y;
+}
+void fragment() {
+	float layer = KIT_SWAP_LAYER(floor(UV2.x + 0.5));
+	int li = clamp(int(layer), 0, 127);
+	ALBEDO = texture(albedo_array, vec3(UV, layer)).rgb;
+	ROUGHNESS = layer_roughness[li];
+	EMISSION = ALBEDO * layer_emission[li] * (kit_glow_day < 0.0 ? kit_glow : mix(kit_glow_day, kit_glow, kitbash_night));
+	float a = layer_opacity[li];
+	float soft = layer_soft[li];
+	if (soft > 0.0) {
+		if (abs(v_model_ny) > 0.85) discard;
+		float facing = abs(dot(NORMAL, VIEW));
+		float edge = facing * facing * facing;
+		float rise = smoothstep(0.0, 0.9, v_model_y) * (1.0 - smoothstep(1.2, 5.6, v_model_y));
+		float drift = 0.78 + 0.22 * sin(v_model_y * 2.7 - TIME * 0.7 + UV.x * 6.2831853);
+		EMISSION *= mix(1.0, edge * rise * drift * a * 3.0, soft);
+		ALBEDO *= 1.0 - soft;
+		SPECULAR = 0.5 * (1.0 - soft);
+		a *= 1.0 - soft;
+	}
+	ALBEDO *= a;
+	EMISSION *= soft > 0.0 ? 1.0 : a;
+	ALPHA = a;
+}
+)";
+
+// senchara's structure_light_pool.gdshader: a lamp's soft additive disc on the ground.
+const char *POOL_SHADER = R"(shader_type spatial;
+render_mode unshaded, blend_add, depth_draw_never, cull_disabled, shadows_disabled, fog_disabled;
+instance uniform vec4 pool_color : source_color = vec4(1.0, 0.8, 0.5, 1.0);
+instance uniform float pool_strength = 0.35;
+instance uniform float pool_night = 0.0;   // 1: a night_only lamp, scaled by kitbash_night
+global uniform float kitbash_night;
+void fragment() {
+	float d = length(UV - 0.5) * 2.0;
+	float falloff = 1.0 - smoothstep(0.0, 1.0, d);
+	ALBEDO = pool_color.rgb;
+	ALPHA = falloff * falloff * pool_strength * mix(1.0, kitbash_night, pool_night);
+}
+)";
+
+// Added once per process unless the project declares it (Project Settings > Shader Globals). Not via
+// global_shader_parameter_get_list: that is editor-only (an error at run time, and it lists nothing).
+void ensure_night_global() {
+    static bool added = false;
+    if (added) return;
+    added = true;
+    if (!ProjectSettings::get_singleton()->has_setting(String("shader_globals/") + NIGHT))
+        RenderingServer::get_singleton()->global_shader_parameter_add(NIGHT, RenderingServer::GLOBAL_VAR_TYPE_FLOAT, g_night);
+}
+
+Ref<ShaderMaterial> make_material(const char *code) {
+    Ref<Shader> s;
+    s.instantiate();
+    s->set_code(code);
+    Ref<ShaderMaterial> m;
+    m.instantiate();
+    m->set_shader(s);
+    return m;
+}
+
+// Typed reads of a catalog def: a wrong type reads as the default (nlohmann's value() would throw).
+std::string str(const nlohmann::json &d, const char *key) {
+    auto it = d.find(key);
+    return it != d.end() && it->is_string() ? it->get<std::string>() : std::string();
+}
+float num(const nlohmann::json &d, const char *key, float def) {
+    auto it = d.find(key);
+    return it != d.end() && it->is_number() ? it->get<float>() : def;
+}
+String gstr(const std::string &s) { return String::utf8(s.c_str()); }
+
+String dict_id(const Ref<Material> &m) {
+    if (m.is_null()) return String();
+    const Variant extras = m->get_meta("extras", Dictionary());
+    return extras.get_type() == Variant::DICTIONARY ? String(Dictionary(extras).get("kit_material", "")) : String();
+}
+
+struct Bucket {
+    PackedVector3Array v, n;
+    PackedVector2Array u, u2;
+    PackedInt32Array i;
+};
+
+// senchara's KitSurface append(): a surface's arrays into the bucket, every vertex's UV2 = (layer, 0).
+void append(Bucket &b, const Array &arrays, float layer) {
+    const int base = b.v.size();
+    const PackedVector3Array verts = arrays[Mesh::ARRAY_VERTEX];
+    const int count = verts.size();
+    b.v.append_array(verts);
+    const Variant nv = arrays[Mesh::ARRAY_NORMAL];
+    if (nv.get_type() == Variant::PACKED_VECTOR3_ARRAY && PackedVector3Array(nv).size() == count) b.n.append_array(nv);
+    else b.n.resize(b.n.size() + count);
+    const Variant uv = arrays[Mesh::ARRAY_TEX_UV];
+    if (uv.get_type() == Variant::PACKED_VECTOR2_ARRAY && PackedVector2Array(uv).size() == count) b.u.append_array(uv);
+    else b.u.resize(b.u.size() + count);
+    const int at2 = b.u2.size();
+    b.u2.resize(at2 + count);
+    for (int k = 0; k < count; k++) b.u2.set(at2 + k, Vector2(layer, 0.0f));
+    const Variant idx_v = arrays[Mesh::ARRAY_INDEX];
+    const PackedInt32Array idx = idx_v.get_type() == Variant::PACKED_INT32_ARRAY ? PackedInt32Array(idx_v) : PackedInt32Array();
+    const int ati = b.i.size();
+    const int n = idx.is_empty() ? count : idx.size();
+    b.i.resize(ati + n);
+    int32_t *out = b.i.ptrw();
+    for (int k = 0; k < n; k++) out[ati + k] = base + (idx.is_empty() ? k : idx[k]);
+}
+
+void meshes(Node *n, std::vector<MeshInstance3D *> &out) {
+    if (auto *mi = Object::cast_to<MeshInstance3D>(n); mi != nullptr && mi->get_mesh().is_valid()) out.push_back(mi);
+    for (int i = 0; i < n->get_child_count(); i++) meshes(n->get_child(i), out);
+}
+
+Transform3D relative(Node *n, Node *root) {
+    Transform3D t;
+    for (Node *p = n; p != nullptr && p != root; p = p->get_parent())
+        if (auto *s = Object::cast_to<Node3D>(p)) t = s->get_transform() * t;
+    return t;
+}
+
+Color colour_of(const Variant &v) {
+    if (v.get_type() == Variant::COLOR) return v;
+    if (v.get_type() == Variant::STRING && Color::html_is_valid(v)) return Color::html(v);
+    if (v.get_type() == Variant::ARRAY && Array(v).size() >= 3) {
+        const Array c = v;
+        return Color(double(c[0]), double(c[1]), double(c[2]));
+    }
+    return Color(1, 1, 1);
+}
+} // namespace
+
+// ---- KitLight --------------------------------------------------------------------------------------------------
+
+void KitLight::setup(double energy, double flicker, bool night_only, Vector3 seed_pos) {
+    base_energy_ = energy;
+    flicker_ = CLAMP(flicker, 0.0, 1.0);
+    night_only_ = night_only;
+    phase_ = Math::fposmod(double(seed_pos.x) * 12.9898 + double(seed_pos.z) * 78.233, Math_TAU);
+    update_energy();
+    set_process(flicker_ > 0.0 || night_only_);
+}
+
+double KitLight::wobble(double t, double phase) {
+    return 0.5 * Math::sin(t * 7.3 + phase) + 0.3 * Math::sin(t * 13.1 + phase * 1.7) + 0.2 * Math::sin(t * 23.9 + phase * 2.3);
+}
+
+void KitLight::update_energy() {
+    const double t = double(Time::get_singleton()->get_ticks_msec()) / 1000.0;
+    const double e = base_energy_ * (night_only_ ? g_night : 1.0) * (1.0 + 0.5 * flicker_ * wobble(t, phase_));
+    set_param(PARAM_ENERGY, e);
+    set_visible(e > 0.0);
+}
+
+void KitLight::_process(double) { update_energy(); }
+
+void KitLight::_bind_methods() {
+    ClassDB::bind_static_method("KitLight", D_METHOD("wobble", "t", "phase"), &KitLight::wobble);
+}
+
+// ---- KitLibrary ------------------------------------------------------------------------------------------------
+
+KitLibrary::~KitLibrary() { clear_cache(); }
+
+void KitLibrary::clear_cache() {
+    for (const KeyValue<String, Node3D *> &e : templates_) memdelete(e.value);
+    templates_.clear();
+}
+
+bool KitLibrary::load(const PackedStringArray &data_dirs) {
+    clear_cache();
+    ids_.clear();
+    layers_.clear();
+    info_.clear();
+    warned_.clear();
+    opacity_.clear();
+    std::vector<std::string> dirs;
+    for (const String &d : data_dirs) dirs.push_back(d.utf8().get_data());
+    auto cat = kitbash::Catalog::load(dirs);
+    if (!cat) {
+        UtilityFunctions::printerr("KitLibrary.load: ", gstr(cat.error()));
+        return false;
+    }
+    for (const auto &w : cat->warnings) UtilityFunctions::push_warning("KitLibrary.load: ", gstr(w));
+
+    TypedArray<Image> images;
+    PackedFloat32Array glow, rough, soft;
+    for (const auto &[id_s, entry] : cat->materials) {   // std::map: layers in id order, the same on every run
+        const nlohmann::json &d = entry.def;
+        const String id = gstr(id_s);
+        // An `image` (or a rendered recipe's `outputs.albedo`) is relative to the dir that holds kit_materials/.
+        const std::filesystem::path root = std::filesystem::u8path(entry.file).parent_path().parent_path();
+        std::string rel = str(d, "image");
+        const bool required = !rel.empty();
+        if (rel.empty() && d.contains("outputs") && d["outputs"].is_object()) rel = str(d["outputs"], "albedo");
+        const std::string tint_s = str(d, "tint");
+        const Color tint = Color::html_is_valid(gstr(tint_s)) ? Color::html(gstr(tint_s)) : Color(1, 1, 1);
+        Ref<Image> img;
+        String loaded;
+        if (!rel.empty()) {
+            const String path = gstr((root / std::filesystem::u8path(rel)).u8string());
+            std::error_code ec;
+            if (std::filesystem::exists(std::filesystem::u8path(path.utf8().get_data()), ec)) {
+                img.instantiate();
+                if (img->load(path) != OK) {
+                    UtilityFunctions::printerr("KitLibrary.load: ", id, ": ", path, " is not a readable image; using its tint");
+                    img.unref();
+                } else {
+                    loaded = path;
+                }
+            } else if (required) {
+                UtilityFunctions::printerr("KitLibrary.load: ", id, ": ", path, " does not exist; using its tint");
+            }
+        }
+        if (img.is_valid()) {
+            if (img->get_format() != Image::FORMAT_RGBA8) img->convert(Image::FORMAT_RGBA8);
+            if (img->get_width() != LAYER || img->get_height() != LAYER) {
+                UtilityFunctions::push_warning(vformat("KitLibrary.load: %s: %s is %dx%d; resized to %d", id, loaded,
+                                                       img->get_width(), img->get_height(), LAYER));
+                img->resize(LAYER, LAYER, Image::INTERPOLATE_LANCZOS);
+            }
+            if (tint != Color(1, 1, 1)) {   // senchara's tint_image: the tint bakes into the layer
+                PackedByteArray px = img->get_data();
+                const float t[4] = {tint.r, tint.g, tint.b, tint.a};
+                uint8_t *p = px.ptrw();
+                for (int64_t k = 0; k < int64_t(LAYER) * LAYER * 4; k++)
+                    p[k] = uint8_t(CLAMP(float(p[k]) * t[k & 3], 0.0f, 255.0f));
+                img->set_data(LAYER, LAYER, false, Image::FORMAT_RGBA8, px);
+            }
+        } else {
+            img = Image::create_empty(LAYER, LAYER, false, Image::FORMAT_RGBA8);
+            img->fill(tint);
+        }
+        img->generate_mipmaps();
+        const int64_t layer = images.size();
+        images.append(img);
+        const float op = CLAMP(num(d, "opacity", 1.0f), 0.05f, 1.0f);
+        const float em = CLAMP(num(d, "emission", 0.0f), 0.0f, 16.0f);
+        const float ro = CLAMP(num(d, "roughness", 0.85f), 0.0f, 1.0f);
+        const float so = op < 1.0f ? CLAMP(num(d, "soft", 0.0f), 0.0f, 1.0f) : 0.0f;
+        glow.append(em);
+        rough.append(ro);
+        soft.append(so);
+        opacity_.append(op);
+        ids_.append(id);
+        layers_.insert(id, layer);
+        Dictionary info;
+        info["layer"] = layer;
+        info["image"] = loaded;
+        info["tint"] = tint;
+        info["roughness"] = ro;
+        info["emission"] = em;
+        info["opacity"] = op;
+        info["soft"] = so;
+        info_.insert(id, info);
+    }
+    if (images.is_empty()) {
+        UtilityFunctions::printerr("KitLibrary.load: no kit materials under ", data_dirs);
+        return false;
+    }
+    if (images.size() > MAX_LAYERS)
+        UtilityFunctions::push_warning(vformat("KitLibrary.load: %d kit materials; layers past %d draw without their "
+                                               "emission, roughness and opacity", images.size(), MAX_LAYERS));
+    albedo_.instantiate();
+    albedo_->create_from_images(images);
+    PackedFloat32Array alpha = opacity_;
+    for (PackedFloat32Array *a : {&glow, &rough, &soft, &alpha}) a->resize(MAX_LAYERS);
+    ensure_night_global();   // before the shaders compile: they read it
+    material_ = make_material(SURFACE_SHADER);
+    glass_ = make_material(GLASS_SHADER);
+    for (const Ref<ShaderMaterial> &m : {material_, glass_}) {
+        m->set_shader_parameter("albedo_array", albedo_);
+        m->set_shader_parameter("layer_emission", glow);
+        m->set_shader_parameter("layer_roughness", rough);
+    }
+    glass_->set_shader_parameter("layer_opacity", alpha);
+    glass_->set_shader_parameter("layer_soft", soft);
+    pool_ = make_material(POOL_SHADER);
+    return true;
+}
+
+int64_t KitLibrary::layer_of(const String &id) const {
+    const auto *e = layers_.getptr(id);
+    return e != nullptr ? *e : -1;
+}
+
+Dictionary KitLibrary::material_info(const String &id) const {
+    const auto *e = info_.getptr(id);
+    return e != nullptr ? *e : Dictionary();
+}
+
+Node3D *KitLibrary::instantiate(const String &glb_path) {
+    if (material_.is_null()) {
+        UtilityFunctions::printerr("KitLibrary.instantiate: ", glb_path, ": load() the library first");
+        return nullptr;
+    }
+    Node3D **cached = templates_.getptr(glb_path);
+    if (cached == nullptr) {
+        Ref<GLTFDocument> doc;
+        doc.instantiate();
+        Ref<GLTFState> state;
+        state.instantiate();
+        const Error err = doc->append_from_file(glb_path, state);
+        if (err != OK) {
+            UtilityFunctions::printerr("KitLibrary.instantiate: ", glb_path, ": not a readable glTF (error ", int(err), ")");
+            return nullptr;
+        }
+        Node *scene = doc->generate_scene(state);
+        Node3D *root = Object::cast_to<Node3D>(scene);
+        if (root == nullptr) {
+            UtilityFunctions::printerr("KitLibrary.instantiate: ", glb_path, ": the glTF has no 3D scene");
+            if (scene != nullptr) memdelete(scene);
+            return nullptr;
+        }
+        convert(root, glb_path);
+        templates_.insert(glb_path, root);
+        cached = templates_.getptr(glb_path);
+    }
+    return Object::cast_to<Node3D>((*cached)->duplicate());
+}
+
+// senchara's KitSurface::_convert_mesh: the tagged surfaces merge into ONE surface on the shared material (and one on
+// the glass twin when any is translucent), after any kept untagged surfaces. Named parts are their own MeshInstance3D
+// (the GLB's per-node meshes), so each is converted on its own and stays a separate child.
+void KitLibrary::convert(Node *node, const String &path) {
+    for (int c = 0; c < node->get_child_count(); c++) convert(node->get_child(c), path);
+    MeshInstance3D *mi = Object::cast_to<MeshInstance3D>(node);
+    if (mi == nullptr || mi->get_mesh().is_null()) return;
+    const Ref<Mesh> src = mi->get_mesh();
+    Ref<ArrayMesh> out;
+    out.instantiate();
+    Bucket solid, glass;
+    bool tagged = false;
+    for (int i = 0; i < src->get_surface_count(); i++) {
+        const Ref<Material> mat = src->surface_get_material(i);
+        const String id = dict_id(mat);
+        const Array arrays = src->surface_get_arrays(i);
+        const int64_t layer = layer_of(id);
+        if (layer < 0) {
+            if (!id.is_empty() && !warned_.has(id)) {
+                warned_.insert(id, true);
+                UtilityFunctions::printerr("KitLibrary.instantiate: ", path, ": unknown kit material ", id,
+                                           "; keeping its own material");
+            }
+            out->add_surface_from_arrays(Mesh::PRIMITIVE_TRIANGLES, arrays);
+            out->surface_set_material(out->get_surface_count() - 1, mat);
+            continue;
+        }
+        tagged = true;
+        append(opacity_[layer] < 1.0f ? glass : solid, arrays, float(layer));
+    }
+    if (!tagged) return;   // not a kit mesh: left as loaded
+    for (int g = 0; g < 2; g++) {
+        const Bucket &b = g == 1 ? glass : solid;
+        if (b.i.is_empty()) continue;
+        Array merged;
+        merged.resize(Mesh::ARRAY_MAX);
+        merged[Mesh::ARRAY_VERTEX] = b.v;
+        merged[Mesh::ARRAY_NORMAL] = b.n;
+        merged[Mesh::ARRAY_TEX_UV] = b.u;
+        merged[Mesh::ARRAY_TEX_UV2] = b.u2;
+        merged[Mesh::ARRAY_INDEX] = b.i;
+        out->add_surface_from_arrays(Mesh::PRIMITIVE_TRIANGLES, merged);
+        out->surface_set_material(out->get_surface_count() - 1, g == 1 ? glass_ : material_);
+    }
+    mi->set_mesh(out);
+}
+
+bool KitLibrary::uses_kit(MeshInstance3D *mi) const {
+    const Ref<Mesh> mesh = mi->get_mesh();
+    if (mesh.is_null() || material_.is_null()) return false;
+    for (int i = 0; i < mesh->get_surface_count(); i++) {
+        const Ref<Material> m = mesh->surface_get_material(i);
+        if (m == material_ || m == glass_) return true;
+    }
+    return false;
+}
+
+void KitLibrary::set_kit_param(Node *node, const StringName &name, const Variant &value) const {
+    std::vector<MeshInstance3D *> found;
+    meshes(node, found);
+    for (MeshInstance3D *mi : found)
+        if (uses_kit(mi)) mi->set_instance_shader_parameter(name, value);
+}
+
+Vector4 KitLibrary::swap_vector(const PackedStringArray &pairs) const {
+    Vector4 v(-1, -1, -1, -1);
+    int slot = 0;
+    for (int64_t i = 0; i + 1 < pairs.size() && slot < 2; i += 2) {
+        const int64_t a = layer_of(pairs[i]), b = layer_of(pairs[i + 1]);
+        if (a < 0 || b < 0) continue;
+        v[slot * 2] = real_t(a);
+        v[slot * 2 + 1] = real_t(b);
+        slot++;
+    }
+    return v;
+}
+
+void KitLibrary::set_swap(Node *node, const PackedStringArray &pairs) const {
+    if (node != nullptr) set_kit_param(node, "kit_swap", swap_vector(pairs));
+}
+
+void KitLibrary::set_night(double night) {
+    g_night = CLAMP(night, 0.0, 1.0);
+    ensure_night_global();
+    RenderingServer::get_singleton()->global_shader_parameter_set(NIGHT, g_night);
+}
+
+double KitLibrary::get_night() { return g_night; }
+
+// senchara's StructureLight::apply, for one kit model. Fields (all optional): color (Color, "#rrggbb" or [r,g,b]),
+// energy (0 = glow only, no OmniLight), range 4, height 1, at [x,y,z] (model-local, replaces centre+height), flicker
+// 0..1, night_only, emission 1 (the glow multiplier, at night when night_only), day_emission (night_only's glow by
+// day, default = emission), glow 0 (the ground pool's strength), glow_radius 1.6. The night is GPU-side for the glow
+// and the pool (kitbash_night) and per frame for a night_only KitLight's energy.
+void KitLibrary::apply_light(Node3D *node, const Dictionary &light) {
+    if (node == nullptr) return;
+    for (const char *name : {LIGHT, POOL}) {
+        if (Node *old = node->get_node_or_null(NodePath(name))) {
+            node->remove_child(old);
+            old->queue_free();
+        }
+    }
+    if (light.is_empty()) {
+        set_kit_param(node, "kit_glow", 1.0);
+        set_kit_param(node, "kit_glow_day", -1.0);
+        return;
+    }
+    const bool night_only = bool(light.get("night_only", false));
+    const double emission = double(light.get("emission", 1.0));
+    set_kit_param(node, "kit_glow", emission);
+    set_kit_param(node, "kit_glow_day", night_only ? double(light.get("day_emission", emission)) : -1.0);
+
+    std::vector<MeshInstance3D *> found;
+    meshes(node, found);
+    AABB box;
+    for (size_t i = 0; i < found.size(); i++) {
+        const AABB local = relative(found[i], node).xform(found[i]->get_aabb());
+        box = i == 0 ? local : box.merge(local);
+    }
+    Vector3 spot(box.get_center().x, double(light.get("height", 1.0)), box.get_center().z);
+    const Variant at_v = light.get("at", Variant());
+    if (at_v.get_type() == Variant::ARRAY && Array(at_v).size() == 3) {
+        const Array at = at_v;
+        spot = Vector3(double(at[0]), double(at[1]), double(at[2]));
+    } else if (at_v.get_type() == Variant::VECTOR3) {
+        spot = at_v;
+    }
+    const Color colour = colour_of(light.get("color", Variant()));
+    const double energy = double(light.get("energy", 0.0));
+    if (energy > 0.0) {
+        KitLight *omni = memnew(KitLight);
+        omni->set_name(LIGHT);
+        omni->set_shadow(false);
+        omni->set_color(colour);
+        omni->set_param(Light3D::PARAM_RANGE, double(light.get("range", 4.0)));
+        omni->set_position(spot);
+        node->add_child(omni);
+        const Vector3 seed = node->is_inside_tree() ? node->get_global_position() : node->get_position();
+        omni->setup(energy, double(light.get("flicker", 0.0)), night_only, seed);
+    }
+    const double glow = double(light.get("glow", 0.0));
+    if (glow > 0.0 && pool_.is_valid()) {
+        MeshInstance3D *pool = memnew(MeshInstance3D);
+        pool->set_name(POOL);
+        Ref<PlaneMesh> quad;
+        quad.instantiate();
+        const double radius = double(light.get("glow_radius", 1.6));
+        quad->set_size(Vector2(radius, radius) * 2.0);
+        pool->set_mesh(quad);
+        pool->set_material_override(pool_);
+        pool->set_cast_shadows_setting(GeometryInstance3D::SHADOW_CASTING_SETTING_OFF);
+        pool->set_position(Vector3(spot.x, 0.03, spot.z));
+        pool->set_instance_shader_parameter("pool_color", colour);
+        pool->set_instance_shader_parameter("pool_strength", glow);
+        pool->set_instance_shader_parameter("pool_night", night_only ? 1.0 : 0.0);
+        node->add_child(pool);
+    }
+}
+
+void KitLibrary::_bind_methods() {
+    BIND_CONSTANT(LAYER);
+    BIND_CONSTANT(MAX_LAYERS);
+    ClassDB::bind_method(D_METHOD("load", "data_dirs"), &KitLibrary::load);
+    ClassDB::bind_method(D_METHOD("material_count"), &KitLibrary::material_count);
+    ClassDB::bind_method(D_METHOD("layer_of", "id"), &KitLibrary::layer_of);
+    ClassDB::bind_method(D_METHOD("material_ids"), &KitLibrary::material_ids);
+    ClassDB::bind_method(D_METHOD("material_info", "id"), &KitLibrary::material_info);
+    ClassDB::bind_method(D_METHOD("albedo_array"), &KitLibrary::albedo_array);
+    ClassDB::bind_method(D_METHOD("shared_material"), &KitLibrary::shared_material);
+    ClassDB::bind_method(D_METHOD("glass_material"), &KitLibrary::glass_material);
+    ClassDB::bind_method(D_METHOD("instantiate", "glb_path"), &KitLibrary::instantiate);
+    ClassDB::bind_method(D_METHOD("clear_cache"), &KitLibrary::clear_cache);
+    ClassDB::bind_method(D_METHOD("set_swap", "node", "pairs"), &KitLibrary::set_swap);
+    ClassDB::bind_method(D_METHOD("swap_vector", "pairs"), &KitLibrary::swap_vector);
+    ClassDB::bind_method(D_METHOD("apply_light", "node", "light"), &KitLibrary::apply_light);
+    ClassDB::bind_static_method("KitLibrary", D_METHOD("set_night", "night"), &KitLibrary::set_night);
+    ClassDB::bind_static_method("KitLibrary", D_METHOD("get_night"), &KitLibrary::get_night);
+}
+
+} // namespace kitbash_godot
