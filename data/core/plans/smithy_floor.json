@@ -1,0 +1,6 @@
+{
+  "format": "room_plan", "version": 1, "id": "core:smithy_floor", "building": "smithy",
+  "size": [8, 6],
+  "pieces": [ { "kit": "core:forge", "x": 2, "z": 1 }, { "kit": "core:anvil", "x": 4, "z": 3 } ],
+  "anchors": [ { "id": "smith", "x": 4, "z": 4, "kind": "stand", "facing": 0 } ]
+}

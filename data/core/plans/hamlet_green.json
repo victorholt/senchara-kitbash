@@ -1,0 +1,11 @@
+{
+  "format": "town_plan", "version": 1, "id": "core:hamlet_green", "level": 1, "styles": ["core:plain_timber"],
+  "size": [36, 36],
+  "streets": [ { "points": [[0, 18], [36, 18]], "width": 3 } ],
+  "plots": [
+    { "id": "hall", "x": 12, "z": 2, "w": 12, "d": 12, "facing": 180, "size": "large", "baseline": "tavern" },
+    { "id": "cottage_a", "x": 2, "z": 22, "w": 6, "d": 6, "facing": 0, "size": "small" },
+    { "id": "cottage_b", "x": 10, "z": 22, "w": 6, "d": 6, "facing": 0, "size": "small" },
+    { "id": "store", "x": 22, "z": 22, "w": 10, "d": 8, "facing": 0, "size": "medium" }
+  ]
+}

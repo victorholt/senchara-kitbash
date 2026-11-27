@@ -1,0 +1,6 @@
+{
+  "format": "room_plan", "version": 1, "id": "core:tavern_back_room", "building": "tavern",
+  "size": [6, 5],
+  "pieces": [ { "kit": "core:bed", "x": 1, "z": 1 }, { "kit": "core:stool", "x": 4, "z": 3 } ],
+  "anchors": [ { "id": "bed", "x": 1, "z": 1.5, "kind": "bed" }, { "id": "stool", "x": 4, "z": 3, "kind": "seat", "facing": 90 } ]
+}

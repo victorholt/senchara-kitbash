@@ -1,0 +1,14 @@
+{
+  "format": "town_plan", "version": 1, "id": "core:hamlet_crossroads", "level": 1, "styles": [],
+  "size": [40, 40],
+  "walls": [ { "kit": "core:palisade", "x": 0, "z": 0, "rotation": 0 }, { "kit": "core:palisade", "x": 40, "z": 0, "rotation": 90 } ],
+  "streets": [ { "kit": "core:dirt_road_edge", "points": [[0, 20], [40, 20]], "width": 4 },
+               { "points": [[20, 0], [20, 40]], "width": 3 } ],
+  "plots": [
+    { "id": "inn", "x": 4, "z": 4, "w": 12, "d": 12, "facing": 180, "size": "large", "baseline": "tavern" },
+    { "id": "smithy", "x": 24, "z": 4, "w": 10, "d": 10, "facing": 180, "size": "medium", "baseline": "smithy" },
+    { "id": "cottage_a", "x": 4, "z": 24, "w": 6, "d": 6, "facing": 0, "size": "small" },
+    { "id": "cottage_b", "x": 24, "z": 24, "w": 6, "d": 6, "facing": 0, "size": "small" },
+    { "id": "cottage_c", "x": 32, "z": 24, "w": 6, "d": 6, "facing": 0, "size": "small" }
+  ]
+}

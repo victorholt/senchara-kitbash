@@ -47,7 +47,7 @@ Result<Catalog> Catalog::load(const std::vector<std::string> &data_dirs) {
 Result<Catalog> Catalog::load_or_throw(const std::vector<std::string> &data_dirs) {
     Catalog c;
     const std::pair<const char *, std::map<std::string, CatalogEntry> *> kinds[] = {
-        {"kits", &c.kits}, {"kit_pieces", &c.pieces}, {"kit_materials", &c.materials}, {"styles", &c.styles}};
+        {"kits", &c.kits}, {"kit_pieces", &c.pieces}, {"kit_materials", &c.materials}, {"styles", &c.styles}, {"plans", &c.plans}};
     for (const auto &dir : data_dirs) {
         std::error_code ec;
         if (!fs::is_directory(dir, ec)) return Result<Catalog>::fail("no data dir " + dir);

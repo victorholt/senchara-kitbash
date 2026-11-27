@@ -1,0 +1,15 @@
+{
+  "format": "room_plan", "version": 1, "id": "core:tavern_common_room", "building": "tavern", "styles": [],
+  "size": [10, 8],
+  "pieces": [ { "kit": "core:counter", "x": 2, "z": 1, "rotation": 0 }, { "kit": "core:dining_table", "x": 6, "z": 5 },
+              { "kit": "core:bench", "x": 6, "z": 4, "rotation": 0 }, { "kit": "core:bench", "x": 6, "z": 6, "rotation": 180 },
+              { "kit": "core:barrel", "x": 0.5, "z": 0.5 } ],
+  "anchors": [
+    { "id": "keeper", "x": 2, "z": 0.5, "kind": "counter", "facing": 180 },
+    { "id": "seat_1", "x": 5.5, "z": 4, "kind": "seat", "facing": 180 },
+    { "id": "seat_2", "x": 6.5, "z": 4, "kind": "seat", "facing": 180 },
+    { "id": "seat_3", "x": 5.5, "z": 6, "kind": "seat", "facing": 0 },
+    { "id": "seat_4", "x": 6.5, "z": 6, "kind": "seat", "facing": 0 },
+    { "id": "by_door", "x": 9, "z": 7, "kind": "stand", "facing": 270 }
+  ]
+}

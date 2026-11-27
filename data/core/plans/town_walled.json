@@ -1,0 +1,13 @@
+{
+  "format": "town_plan", "version": 1, "id": "core:town_walled", "level": 2, "styles": ["core:plain_stone"],
+  "size": [60, 60],
+  "walls": [ { "kit": "core:palisade", "x": 0, "z": 0 }, { "kit": "core:palisade", "x": 60, "z": 0, "rotation": 90 },
+             { "kit": "core:palisade", "x": 60, "z": 60, "rotation": 180 }, { "kit": "core:palisade", "x": 0, "z": 60, "rotation": 270 } ],
+  "streets": [ { "kit": "core:stone_paving", "points": [[30, 0], [30, 60]], "width": 5 } ],
+  "plots": [
+    { "id": "keep", "x": 4, "z": 4, "w": 20, "d": 20, "facing": 90, "size": "large" },
+    { "id": "market", "x": 36, "z": 4, "w": 16, "d": 16, "facing": 270, "size": "large", "baseline": "market" },
+    { "id": "inn", "x": 36, "z": 30, "w": 12, "d": 12, "facing": 270, "size": "medium", "baseline": "tavern" },
+    { "id": "house_a", "x": 4, "z": 30, "w": 8, "d": 8, "facing": 90, "size": "small" }
+  ]
+}
