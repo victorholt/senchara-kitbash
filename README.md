@@ -1,1 +1,26 @@
 # senchara-kitbash
+
+One engine-free C++17 kitbash library shared by two games, **Duskwind** and **Tapestry**.
+
+A kit is JSON data: primitives, generators and reusable pieces with params and sockets, kit templates and their
+instances, and named `outputs`. The builder (Lua 5.4, embedded) turns a kit into per-material triangle surfaces, and
+the library writes each output as a GLB with no embedded images.
+
+Extracted from senchara/Duskwind by the same author: the Lua builder and the core kit data are copied from that game;
+the glue it took from the game's runtime is replaced by a small host API (`core/lua_host.hpp`, see `docs/LESSONS.md`).
+
+## Layout
+
+- `core/` -- the library (`kitbash_core`): Lua host, catalog, mesh build, GLB writer.
+- `lua/` -- the builder (from senchara, unchanged where possible).
+- `data/core/` -- kits, pieces and kit materials.
+- `cli/` -- the `kitbash` command line tool.
+- `tests/` -- one executable per `tests/<area>_tests.cpp`.
+- `docs/format.md` -- the kit format; `docs/LESSONS.md` -- the ledger.
+
+## Build
+
+```sh
+./bin/build.sh          # configure + build into build/
+./bin/build.sh --test   # ... then run every test; each must print RESULT: OK with at least one case judged
+```
