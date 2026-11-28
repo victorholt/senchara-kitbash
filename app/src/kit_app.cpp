@@ -13,10 +13,8 @@
 #include <godot_cpp/classes/mesh_instance3d.hpp>
 #include <godot_cpp/classes/os.hpp>
 #include <godot_cpp/classes/plane_mesh.hpp>
-#include <godot_cpp/classes/procedural_sky_material.hpp>
 #include <godot_cpp/classes/project_settings.hpp>
 #include <godot_cpp/classes/scene_tree.hpp>
-#include <godot_cpp/classes/sky.hpp>
 #include <godot_cpp/classes/sphere_mesh.hpp>
 #include <godot_cpp/classes/standard_material3d.hpp>
 #include <godot_cpp/classes/viewport.hpp>
@@ -83,6 +81,33 @@ Color kind_color(const std::string &kind) {
 }
 } // namespace
 
+Ref<Environment> stage_environment() {
+    Ref<Environment> env;
+    env.instantiate();
+    env->set_background(Environment::BG_COLOR);
+    env->set_bg_color(Color(0.11, 0.12, 0.14));
+    env->set_ambient_source(Environment::AMBIENT_SOURCE_COLOR);
+    env->set_ambient_light_color(Color(0.55, 0.58, 0.65));
+    env->set_ambient_light_energy(0.45);
+    env->set_tonemapper(Environment::TONE_MAPPER_FILMIC);
+    return env;
+}
+
+DirectionalLight3D *stage_lights(Node *parent) {
+    auto *key = memnew(DirectionalLight3D);
+    key->set_color(Color(1.0, 0.88, 0.72));
+    key->set_param(Light3D::PARAM_ENERGY, 1.4);
+    key->set_shadow(true);
+    key->set_rotation_degrees(Vector3(-50, -35, 0));
+    parent->add_child(key);
+    auto *fill = memnew(DirectionalLight3D);
+    fill->set_color(Color(0.7, 0.8, 1.0));
+    fill->set_param(Light3D::PARAM_ENERGY, 0.45);
+    fill->set_rotation_degrees(Vector3(-25, 145, 0));
+    parent->add_child(fill);
+    return key;
+}
+
 void KitApp::_bind_methods() {
     ClassDB::bind_method(D_METHOD("on_command", "cmd"), &KitApp::on_command);
     ClassDB::bind_method(D_METHOD("on_night", "value"), &KitApp::on_night);
@@ -104,7 +129,8 @@ void KitApp::parse_args() {
         else if (key == "--style") style_ = val;
         else if (key == "--cache") cache_dir_ = val;
         else if (key == "--panel") panel_ = true;   // keep the panels in a shot
-        else if (key == "--mcp") mcp_on_ = true;    // serve MCP on stdin / stdout (kit_mcp.hpp)
+        else if (key == "--mcp") mcp_on_ = true;
+        else if (key == "--check-drag") check_frames_ = 8;   // after the first frames: the camera and bounds are set    // serve MCP on stdin / stdout (kit_mcp.hpp)
         else if (key == "--yaw") { yaw_ = val.to_float(); has_yaw_ = true; }
         else if (key == "--pitch") { pitch_ = val.to_float(); has_pitch_ = true; }
         else if (key == "--dist") { dist_ = val.to_float(); has_dist_ = true; }
@@ -144,7 +170,7 @@ void KitApp::_ready() {
     if (!reload()) failed_ = true, UtilityFunctions::printerr("kit_app: ERROR loading the data dirs: ", status_);
     set_night(night_);
     if (mcp_on_) start_mcp();
-    if (panel_ || (shot_.is_empty() && sheet_.is_empty())) make_ui();
+    if (panel_ || (shot_.is_empty() && sheet_.is_empty())) make_ui(), make_thumbs();
     if (!arg_plan_.is_empty()) show_plan(arg_plan_);
     else if (!arg_kit_.is_empty()) show_kit(arg_kit_);
     else if (!kits_.is_empty()) show_kit(kits_.has("core:wood_wall") ? String("core:wood_wall") : kits_[0]);
@@ -164,58 +190,54 @@ void KitApp::_ready() {
     refresh_ui();
 }
 
+// Duskwind's kitbash stage (senchara KitStage: environment, lights, grid): a dark backdrop, a warm key light with
+// shadows and a cool fill, a dark floor with a line every 0.5 m.
 void KitApp::make_scene() {
-    env_.instantiate();
-    Ref<ProceduralSkyMaterial> sky_mat;
-    sky_mat.instantiate();
-    Ref<Sky> sky;
-    sky.instantiate();
-    sky->set_material(sky_mat);
-    env_->set_background(Environment::BG_SKY);
-    env_->set_sky(sky);
-    env_->set_ambient_source(Environment::AMBIENT_SOURCE_SKY);
-    env_->set_tonemapper(Environment::TONE_MAPPER_FILMIC);
+    env_ = stage_environment();
     auto *we = memnew(WorldEnvironment);
     we->set_environment(env_);
     add_child(we);
 
-    sun_ = memnew(DirectionalLight3D);
-    sun_->set_rotation_degrees(Vector3(-50, 35, 0));
-    sun_->set_shadow(true);
-    add_child(sun_);
+    sun_ = stage_lights(this);
 
     camera_ = memnew(Camera3D);
-    camera_->set_fov(50);
+    camera_->set_fov(40);
     add_child(camera_);
     camera_->make_current();
 
-    // the ground, and a grid of 1 m cells (every 10th line brighter)
+    // the floor (KitStage::grid: 32 m square, a line every 0.5 m), stretched under a plan
     Ref<PlaneMesh> plane;
     plane.instantiate();
-    plane->set_size(Vector2(4000, 4000));
+    plane->set_size(Vector2(32, 32));
     Ref<StandardMaterial3D> ground;
     ground.instantiate();
-    ground->set_albedo(Color(0.36, 0.38, 0.33));
+    ground->set_albedo(Color(0.2, 0.21, 0.23));
     ground->set_roughness(1);
     plane->set_material(ground);
+    floor_ = memnew(Node3D);
+    add_child(floor_);
     auto *g = memnew(MeshInstance3D);
     g->set_mesh(plane);
     g->set_position(Vector3(0, -0.005, 0));
-    add_child(g);
+    floor_->add_child(g);
     Ref<ImmediateMesh> grid;
     grid.instantiate();
-    grid->surface_begin(Mesh::PRIMITIVE_LINES, flat_material(true));
-    const int n = 80;
-    for (int i = -n; i <= n; ++i) {
-        const Color c = i % 10 == 0 ? Color(1, 1, 1, 0.5) : Color(1, 1, 1, 0.12);
-        line(grid.ptr(), c, Vector3(i, 0.002, -n), Vector3(i, 0.002, n));
-        line(grid.ptr(), c, Vector3(-n, 0.002, i), Vector3(n, 0.002, i));
+    Ref<StandardMaterial3D> lm;   // an albedo (sRGB), as KitStage: a vertex colour would be read as linear (too bright)
+    lm.instantiate();
+    lm->set_shading_mode(BaseMaterial3D::SHADING_MODE_UNSHADED);
+    lm->set_albedo(Color(0.32, 0.34, 0.38));
+    grid->surface_begin(Mesh::PRIMITIVE_LINES, lm);
+    const double n = 16;
+    const Color c(1, 1, 1);
+    for (int i = -32; i <= 32; ++i) {
+        line(grid.ptr(), c, Vector3(i * 0.5, 0.002, -n), Vector3(i * 0.5, 0.002, n));
+        line(grid.ptr(), c, Vector3(-n, 0.002, i * 0.5), Vector3(n, 0.002, i * 0.5));
     }
     grid->surface_end();
     auto *gi = memnew(MeshInstance3D);
     gi->set_mesh(grid);
     gi->set_cast_shadows_setting(GeometryInstance3D::SHADOW_CASTING_SETTING_OFF);
-    add_child(gi);
+    floor_->add_child(gi);
 
     content_ = memnew(Node3D);
     add_child(content_);
@@ -259,6 +281,7 @@ bool KitApp::reload() {
     for (const std::string &e : plans_.errors) UtilityFunctions::print("kit_app: plan refused: ", gstr(e));
     status(vformat("loaded %d kits, %d styles, %d town plans, %d room plans", kits_.size(), styles_.size(),
                    (int64_t)plans_.towns.size(), (int64_t)plans_.rooms.size()));
+    want_thumbs();
     return true;
 }
 
@@ -354,6 +377,7 @@ void KitApp::show_kit(String id, bool reframe) {
         return;
     }
     content_->add_child(n);
+    open_tab(id);
     triangles_ = count_triangles(n);
     if (KitDoc *d = doc()) {   // the part boxes for picking and the selection, for the output on screen
         const bool has_variant = d->doc.contains("outputs") && d->doc["outputs"].contains(cstr(variant)) && variant != "base";
@@ -382,6 +406,7 @@ void KitApp::show_plan(String id) {
     kit_ = String();
     bounds_ = json::object();
     draw_selection();
+    open_tab(id);
     const std::string want = cstr(id);
     const kitbash::TownPlan *town = nullptr;
     const kitbash::RoomPlan *room = nullptr;
@@ -622,7 +647,13 @@ void KitApp::show_layout(const kitbash::TownLayout &lay) {
 
 void KitApp::frame(const AABB &box, double fit) {
     target_ = box.get_center();
-    if (!has_dist_) dist_ = std::max(2.0, (double)box.get_longest_axis_size() * fit);
+    // a plan: the longest side x fit (tuned for a 50 degree view: kept as it was under the 40 degree one)
+    if (!has_dist_ && fit > 0) dist_ = std::max(2.0, box.get_longest_axis_size() * fit * std::tan(25 * Math_PI / 180) / std::tan(20 * Math_PI / 180));
+    else if (!has_dist_) dist_ = std::max(box.size.length() * 0.5, 0.25) / std::sin(20 * Math_PI / 180) * 1.15;
+    // the floor: KitStage's 32 m under a kit, stretched to cover a plan
+    const double s = fit > 0 ? std::max(1.0, box.get_longest_axis_size() / 32.0 * 1.6) : 1.0;
+    floor_->set_scale(Vector3(s, 1, s));
+    floor_->set_position(fit > 0 ? Vector3(box.get_center().x, 0, box.get_center().z) : Vector3());
     place_camera();
 }
 
@@ -634,11 +665,14 @@ void KitApp::place_camera() {
     camera_->set_position(target_ + off * dist_);
     camera_->look_at(target_, Vector3(0, 1, 0));
     camera_->set_far(std::max(500.0, dist_ * 4));
-    // with the panels, shift the view so the target sits in the middle of the viewport hole they leave
+    // KitViewport's 40 degree camera over the viewport hole: with the panels, the window's view is widened so the
+    // hole spans 40 degrees, and shifted so the target sits in the middle of the hole
     const Vector2 vs = get_viewport()->get_visible_rect().size;
+    const bool panels = ui_ && ui_->is_visible();
+    const double hole_h = std::max(1.0, (double)vs.y - (panels ? TOP_H + BOTTOM_H : 0.0f));
+    camera_->set_fov(2 * std::atan(std::tan(20 * Math_PI / 180) * vs.y / hole_h) * 180 / Math_PI);
     const double half_h = dist_ * std::tan(camera_->get_fov() * Math_PI / 360.0);
     const double half_w = half_h * vs.x / std::max(1.0f, vs.y);
-    const bool panels = ui_ && ui_->is_visible();
     camera_->set_h_offset(panels ? -(LEFT_W - RIGHT_W) / std::max(1.0f, vs.x) * half_w : 0.0);
     camera_->set_v_offset(panels ? (TOP_H - BOTTOM_H) / std::max(1.0f, vs.y) * half_h : 0.0);
 }
@@ -646,10 +680,10 @@ void KitApp::place_camera() {
 void KitApp::set_night(double n) {
     night_ = std::clamp(n, 0.0, 1.0);
     kitbash_godot::KitLibrary::set_night(night_);
-    sun_->set_param(Light3D::PARAM_ENERGY, 1.0 - 0.9 * night_);
-    sun_->set_color(Color(1, 0.95, 0.85).lerp(Color(0.55, 0.65, 1.0), night_));
+    sun_->set_param(Light3D::PARAM_ENERGY, 1.4 * (1.0 - 0.9 * night_));
+    sun_->set_color(Color(1.0, 0.88, 0.72).lerp(Color(0.55, 0.65, 1.0), night_));
     env_->set_bg_energy_multiplier(1.0 - 0.85 * night_);
-    env_->set_ambient_light_energy(1.0 - 0.8 * night_);
+    env_->set_ambient_light_energy(0.45 * (1.0 - 0.8 * night_));
 }
 
 void KitApp::on_night(double value) { set_night(value); }
@@ -663,15 +697,32 @@ void KitApp::_unhandled_input(const Ref<InputEvent> &event) {
         if (!inside && mb->is_pressed()) return;
         const MouseButton b = mb->get_button_index();
         if (b == MOUSE_BUTTON_LEFT || b == MOUSE_BUTTON_RIGHT) {
-            if (mb->is_pressed()) press_at_ = at, drag_px_ = 0;
-            else if (dragging_ && b == MOUSE_BUTTON_LEFT && drag_px_ < 4) pick(at);   // a click, not a drag
+            if (mb->is_pressed()) {
+                press_at_ = at, drag_px_ = 0;
+                // Duskwind's KitViewport: a press on a part drags it with Move / Rotate, or with any tool when it is
+                // already the selection; anywhere else the drag orbits
+                KitDoc *d = plan_.is_empty() && armed_id_.is_empty() && b == MOUSE_BUTTON_LEFT ? doc() : nullptr;
+                Vector3 hit;
+                const std::string part = d ? hit_part(at, &hit) : std::string();
+                part_drag_ = !part.empty() && (tool_ != "select" || part == d->selected);
+                if (part_drag_) {
+                    drag_part_ = part, drag_anchor_ = hit, drag_base_ = d->doc, drag_key_.clear(), drag_sent_ = false;
+                    if (part != d->selected) select(part);
+                }
+            } else if (dragging_ && drag_px_ < 4) {   // a click, not a drag
+                if (b == MOUSE_BUTTON_RIGHT && !armed_id_.is_empty()) armed_id_ = String(), status("disarmed"), refresh_ui();
+                else if (b == MOUSE_BUTTON_LEFT && !armed_id_.is_empty()) place_armed(at);
+                else if (b == MOUSE_BUTTON_LEFT && !part_drag_) pick(at);
+            }
             dragging_ = mb->is_pressed();
+            if (!dragging_) part_drag_ = false;
         } else if (mb->is_pressed() && b == MOUSE_BUTTON_WHEEL_UP) { dist_ *= 0.9; place_camera(); }
         else if (mb->is_pressed() && b == MOUSE_BUTTON_WHEEL_DOWN) { dist_ /= 0.9; place_camera(); }
     } else if (auto *mm = Object::cast_to<InputEventMouseMotion>(event.ptr())) {
         if (!dragging_) return;
         drag_px_ += mm->get_relative().length();
         if (drag_px_ < 4) return;
+        if (part_drag_) { drag_to(mm->get_position()); return; }
         yaw_ -= mm->get_relative().x * 0.4;
         pitch_ -= mm->get_relative().y * 0.4;
         place_camera();
@@ -697,7 +748,15 @@ void KitApp::_process(double delta) {
         get_tree()->quit(0);
         return;
     }
-    if (shot_frames_ > 0 && --shot_frames_ == 0) take_shot();
+    if (check_frames_ > 0 && --check_frames_ == 0) {
+        const bool ok = check_drag();
+        UtilityFunctions::print(ok ? "kit_app: drag check OK" : "kit_app: ERROR drag check failed");
+        get_tree()->quit(ok ? 0 : 1);
+        return;
+    }
+    if (thumb_vp_) pump_thumbs();
+    const bool thumbs_busy = thumb_vp_ && (!thumb_queue_.empty() || !thumb_cur_.is_empty());
+    if (shot_frames_ > 0 && !(thumbs_busy && shot_id_.is_null()) && --shot_frames_ == 0) take_shot();
 }
 
 void KitApp::take_shot() {

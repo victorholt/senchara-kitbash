@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 # build.sh [--test] -- configure + build into build/; --test then runs every tests/*_tests.cpp executable.
 # build.sh app [--test] -- the kit app (app/, KITBASH_APP=ON) into build-app/, the .dylib into app/bin/; --test renders
-# a wall, a plan and a grown town layout windowed and checks each PNG and log (docs/app.md).
+# a wall, a plan, a grown town layout and the full window (--panel) and checks each PNG and log, runs the drag check
+# and the MCP smoke (docs/app.md).
 # build.sh godot [--test] [--render] -- the GDExtension (KITBASH_GODOT=ON) into build-godot/, the .dylib into
 # godot/tests/check/bin/; --test runs the check project headless, --render also windowed (the shaders compile only
 # under a real renderer). Env: GODOT (the editor binary), KITBASH_HUMAN_KIT (Tapestry's mods/core/kit, a data dir
@@ -34,7 +35,8 @@ if [[ "${1:-}" == "app" ]]; then
     shot() {
         local name="$1"; shift
         local png="$OUT/$name.png" log="$OUT/$name.log"
-        "$G" --path "$P" -- --data="$ROOT/data/core" --cache="$ABUILD/kit_cache" --shot="$png" "$@" >"$log" 2>&1 || true
+        # shellcheck disable=SC2086  # GARGS: Godot's own flags (a window size), split on purpose
+        "$G" ${GARGS:-} --path "$P" -- --data="$ROOT/data/core" --cache="$ABUILD/kit_cache" --shot="$png" "$@" >"$log" 2>&1 || true
         local why=""
         grep -q "^kit_app: shot $png [0-9]*x[0-9]*$" "$log" || why="no 'kit_app: shot' line"
         [[ -z "$why" && ! -s "$png" ]] && why="no PNG"
@@ -77,6 +79,13 @@ PY
     shot wall --kit=core:wood_wall
     shot plan --plan=core:hamlet_crossroads --style=core:plain_timber
     shot layout --layout=core:town_grown --seed=3 --site='{"roads":[180,90,290],"river":{"points":[[165,0],[176,66],[163,132],[181,220]],"width":12}}'
+    # the full window (docs/app.md "The window"): every panel, the dock's thumbnails rendered first, at the reference size
+    GARGS="--resolution 1906x1068" shot panel --kit=core:bandit_banner --panel
+    # the Move and Rotate drags, sent as mouse events (judged by the app's own line)
+    "$G" --resolution 1906x1068 --path "$P" -- --data="$ROOT/data/core" --cache="$ABUILD/kit_cache" --kit=core:bandit_banner --check-drag \
+        >"$OUT/drag.log" 2>&1 || true
+    if grep -q '^kit_app: drag check OK$' "$OUT/drag.log"; then echo "kit_app drag: OK ($(grep 'drag check: moved' "$OUT/drag.log" | sed 's/^kit_app: drag check: //'))"
+    else echo "FAILED kit_app drag"; grep 'drag check\|ERROR' "$OUT/drag.log" | tail -5; bad=1; fi
     # the MCP server, driven through its real stdio transport (judged by its RESULT line, not its exit code)
     mcp_out="$("$ROOT/bin/app.sh" --mcp-check 2>&1 || true)"
     if grep -q 'RESULT: OK' <<<"$mcp_out"; then echo "kit_app mcp: $(grep 'RESULT:' <<<"$mcp_out" | tail -1)"
