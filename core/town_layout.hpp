@@ -32,16 +32,25 @@ struct GrownPlot {
     std::array<Point, 4> corners() const;   // front-left, front-right, back-right, back-left
 };
 
+/// A walled ring the generator could not close (it would leave the plan, or come within 8 m of the ring inside):
+/// left out whole, never a fragment, and said so here.
+struct DroppedRing { int opens_at = 1; std::string reason; };
+
 struct GrownTown {
     std::string id;
     double w = 0, d = 0;
     double square_x = 0, square_z = 0, square_r = 0;   // the square may move off the water (site)
     std::vector<PlacedKit> walls;    // segments / gates: origin at the piece's start, local +x along the wall
                                      // (rotation about +Y, degrees); towers centred on a joint
+    std::vector<PlacedKit> yard;     // the keep's yard wall (a `yard` baseline), like `walls`, opening with the keep:
+                                     // a closed rectangle round the keep's plot 8 m inside the core wall, or, where it
+                                     // would come closer, its sides run on back to the core wall and share that run
+    bool yard_merged = false;        // the second form
     std::vector<Street> streets;     // main streets first (each arriving road), then wall fragments, radials, lanes, quays
     std::vector<Bridge> bridges;
     std::vector<GrownPlot> plots;    // baselines first, then the free and harbour plots by opens_at
     std::vector<std::string> missing;   // ids of the layout's baselines that found no room (left out)
+    std::vector<DroppedRing> dropped_rings;   // walled rings left out whole
 };
 
 /// A site JSON -> a Site: `{ "roads": [180, 75], "river": { "points": [[x, z], ...], "width": 10 },

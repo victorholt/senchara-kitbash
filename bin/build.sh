@@ -6,7 +6,8 @@
 # build.sh godot [--test] [--render] -- the GDExtension (KITBASH_GODOT=ON) into build-godot/, the .dylib into
 # godot/tests/check/bin/; --test runs the check project headless, --render also windowed (the shaders compile only
 # under a real renderer). Env: GODOT (the editor binary), KITBASH_HUMAN_KIT (Tapestry's mods/core/kit, a data dir
-# with real PNGs; default: the sibling checkout ../tapestry).
+# with real PNGs; default: the sibling checkout ../tapestry), KITBASH_GLBS (a dir of built kit GLBs for the async
+# model check; default: ../tapestry/game/project/assets/kit/human, skipped when absent).
 # A test passes only when it prints `RESULT: OK (N passed, 0 failed)` with N > 0: the count is read, not just the exit
 # code, so a test that judged nothing fails.
 set -euo pipefail
@@ -122,6 +123,9 @@ if [[ "${1:-}" == "godot" ]]; then
     [[ "${1:-}" == "--test" ]] || exit 0
     G="${GODOT:-$HOME/Applications/Godot.app/Contents/MacOS/Godot}"
     HUMAN="${KITBASH_HUMAN_KIT:-$ROOT/../tapestry/mods/core/kit}"
+    # the async model check loads 50 built kits from here when it has them (else copies of the kits it builds)
+    GLBS="${KITBASH_GLBS:-$ROOT/../tapestry/game/project/assets/kit/human}"
+    glbs=(); [[ -d "$GLBS" ]] && glbs=(--glbs "$GLBS")
     [[ -x "$G" ]] || { echo "FAILED: no Godot at $G (set GODOT)"; exit 1; }
     [[ -d "$HUMAN/kit_materials" ]] || { echo "FAILED: no kit_materials under $HUMAN (set KITBASH_HUMAN_KIT)"; exit 1; }
     P="$ROOT/godot/tests/check"
@@ -131,7 +135,7 @@ if [[ "${1:-}" == "godot" ]]; then
     # Godot exits 0 even when the extension fails to load: only the check's own RESULT line counts.
     "$G" --headless --path "$P" --import >"$GBUILD/import.log" 2>&1 || true   # writes .godot/extension_list.cfg
     for mode in "${modes[@]}"; do
-        out="$("$G" $mode --path "$P" -- --data "$ROOT/data/core" --data "$HUMAN" --out "$GBUILD/check_out" 2>&1)" || true
+        out="$("$G" $mode --path "$P" -- --data "$ROOT/data/core" --data "$HUMAN" --out "$GBUILD/check_out" "${glbs[@]}" 2>&1)" || true
         line="$(printf '%s\n' "$out" | grep -E '^kit_runtime_check: RESULT: ' | tail -1 || true)"
         n="$(printf '%s' "$line" | sed -nE 's/^kit_runtime_check: RESULT: OK \(([0-9]+) passed, 0 failed\)$/\1/p')"
         if [[ -z "$n" || "$n" -eq 0 ]]; then

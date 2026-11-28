@@ -192,7 +192,9 @@ double sample(const Radii &r, double a) {
 }
 double sample_ang(int k) { return 2 * PI * k / N; }
 
-struct Ring { LayoutRing def; Radii raw{}, wall{}; std::vector<V> curve; };   // curve: the wall, closed
+// curve: the wall, closed; chord: its joints, a wall's length apart (the last chord may be shorter), closed
+struct Ring { LayoutRing def; Radii raw{}, wall{}; std::vector<V> curve, chord; };
+constexpr double CLEAR = 8;   // the least distance between two walls (rings, the keep's yard): the owner's rule
 
 enum Kind { SQUARE, MAIN, RING, RADIAL, LANE, QUAY };
 struct Line {
@@ -244,8 +246,12 @@ struct Gen {
     std::vector<Lot> lots;
     std::vector<double> gate_angs;
     std::vector<std::string> missing;
+    std::vector<DroppedRing> dropped;
     int keep = -1;     // the lot index of the keep (the first `back` baseline), or -1
-    Quad keep_q{};
+    Quad keep_q{};     // the keep's plot, or its yard when it has one: what streets keep off
+    std::vector<V> yard_line;   // the keep's yard wall: closed, or core wall -> front corners -> core wall (merged)
+    bool yard_merged = false;
+    int yard_opens = 1;
     double off_in = 0, off_out = 0, off_quay = 0;
 
     Gen(const TownLayout &l, const Site &s, uint64_t seed) : L(l), S(s), rng{plan_hash(l.id + "#" + std::to_string(seed))} {}
@@ -269,7 +275,7 @@ struct Gen {
     }
     bool crosses_wall(V a, V b) const {
         for (const Ring &g : rings) if (g.def.wall && line_crosses(g.curve, a, b)) return true;
-        return false;
+        return line_crosses(yard_line, a, b);
     }
     std::array<double, 2> dims(const std::string &size) const {
         const auto &d = size == "small" ? L.small : size == "medium" ? L.medium : L.large;
@@ -360,17 +366,64 @@ struct Gen {
                 if (!core) r = std::max(r, rings.back().raw[i] + 12);
                 g.raw[i] = r;
             }
+            // the plan's edge presses a wall in, leaving room for each walled ring outside it (which may not leave the plan)
+            int walls_out = 0;
+            for (size_t k = rings.size() + 1; k < L.rings.size(); ++k) walls_out += L.rings[k].wall;
+            const double edge = L.wall_thickness + 1 + (def.wall ? walls_out * (CLEAR + 2.5) : 0);
             for (int i = 0; i < N; ++i) {
                 const V u = unit(sample_ang(i));
                 double r = L.square_r + 4;
                 while (r < g.raw[i]) {
                     const V p = c + u * (r + 0.5);
-                    if (!in_bounds(p, L.wall_thickness + 1)) break;
+                    if (!in_bounds(p, edge)) break;
                     if (water.coast.size() >= 2 && (water.coast_wet(p) || line_dist(water.coast, p) < wall_margin_coast)) break;
                     if (water.river.size() >= 2 && line_dist(water.river, p) - water.rw / 2 < wall_margin_river) break;
                     r += 0.5;
                 }
                 g.wall[i] = std::min(r, g.raw[i]);
+            }
+            // a wall never comes within CLEAR of the walled ring inside it: where water or the plan's edge pressed the two
+            // together it is pushed back out (into the water it then ends on; never out of the plan -- a ring that cannot
+            // clear is dropped later)
+            const Ring *in = nullptr;
+            for (const Ring &o : rings) if (o.def.wall) in = &o;
+            if (def.wall && in) {
+                const double need = CLEAR + 1.5;   // + room for the chords cutting the curve
+                // out to radius r on ray i, but never over the water to its far side (it stops in the water) nor out of
+                // the plan; true when it moved
+                auto push = [&](int i, double r) {
+                    const V u = unit(sample_ang(i));
+                    if (!in_bounds(c + u * r, L.wall_thickness + 1)) return false;
+                    double to = r;
+                    if (water.clear(c + u * r) >= 0)
+                        for (double x = g.wall[i]; x < r; x += 0.5)
+                            if (water.clear(c + u * x) < 0) { to = x; break; }
+                    if (to <= g.wall[i] + 1e-9) return false;
+                    g.wall[i] = to;
+                    return true;
+                };
+                for (int i = 0; i < N; ++i)   // outside it on every ray, then clear of it every way
+                    if (g.wall[i] < in->wall[i] + need) push(i, in->wall[i] + need);
+                for (int it = 0; it < 100; ++it) {
+                    bool moved = false;
+                    for (int i = 0; i < N; ++i) {
+                        const double d = line_dist(in->curve, c + unit(sample_ang(i)) * g.wall[i]);
+                        if (d < need && push(i, g.wall[i] + need - d + 0.25)) moved = true;
+                    }
+                    if (!moved) break;
+                }
+                // pushed out onto the shore's quay strip: on into the sea, so the wall ends on the shore and the quay stays
+                if (water.coast.size() >= 2)
+                    for (int i = 0; i < N; ++i) {
+                        const V u = unit(sample_ang(i));
+                        if (water.coast_wet(c + u * g.wall[i]) ||
+                            line_dist(water.coast, c + u * g.wall[i]) >= wall_margin_coast)
+                            continue;
+                        double r = g.wall[i];
+                        while (r < g.wall[i] + 60 && in_bounds(c + u * r, L.wall_thickness + 1) && !water.coast_wet(c + u * (r - 2))) r += 0.5;
+                        if (water.coast_wet(c + u * (r - 2))) g.wall[i] = r;
+                    }
+                for (int i = 0; i < N; ++i) g.raw[i] = std::max(g.raw[i], g.wall[i]);
             }
             for (int i = 0; i <= N; ++i) g.curve.push_back(c + unit(sample_ang(i % N)) * g.wall[i % N]);
             rings.push_back(std::move(g));
@@ -408,9 +461,46 @@ struct Gen {
             lot.order = lots.size();
             keep = (int)lots.size();
             keep_q = lot.q;
+            if (b.yard) make_yard(lot);
             lots.push_back(lot);
             return;
         }
+    }
+
+    // the keep's yard: its plot's rectangle when that stands CLEAR inside the core wall; else its sides run on back
+    // from the front corners to the core wall, and the yard shares that run of it
+    void make_yard(const Lot &lot) {
+        const Quad &q = lot.q;   // front-left, front-right, back-right, back-left (the front looks at the square)
+        yard_opens = lot.g.opens_at;
+        const Ring *core = nullptr;
+        for (const Ring &g : rings) if (g.def.wall) { core = &g; break; }
+        bool clear = true;
+        for (int i = 0; core && i < 4 && clear; ++i) {
+            const V v = q[i] - c;
+            clear = len(v) < sample(core->wall, ang(v));
+            for (size_t j = 0; clear && j + 1 < core->chord.size(); ++j)
+                clear = seg_seg(q[i], q[(i + 1) % 4], core->chord[j], core->chord[j + 1]) >= CLEAR;
+        }
+        auto hit = [&](V a, V d, V &at) {   // where the ray a + t d (t > 0) first meets the core wall's chords
+            double best = INF;
+            for (size_t j = 0; j + 1 < core->chord.size(); ++j) {
+                const V p = core->chord[j], e = core->chord[j + 1] - p;
+                const double den = cross(d, e);
+                if (std::fabs(den) < 1e-12) continue;
+                const double t = cross(p - a, e) / den, u = cross(p - a, d) / den;
+                if (t > 0 && u >= 0 && u <= 1) best = std::min(best, t);
+            }
+            at = a + d * best;
+            return best < INF;
+        };
+        V hl, hr;
+        if (clear || !hit(q[0], norm(q[3] - q[0]), hl) || !hit(q[1], norm(q[2] - q[1]), hr)) {
+            yard_line = {q[0], q[1], q[2], q[3], q[0]};
+            return;
+        }
+        yard_line = {hl, q[0], q[1], hr};
+        yard_merged = true;
+        keep_q = {q[0], q[1], hr, hl};
     }
 
     // a main street: from the square toward the plan's edge on a gate's bearing, turning toward it a little each step
@@ -631,6 +721,7 @@ struct Gen {
         }
         for (const Ring &g : rings)
             if (g.def.wall && quad_line(lot.q, g.curve) < L.wall_thickness / 2 + 0.5) return false;
+        if (quad_line(lot.q, yard_line) < L.wall_thickness / 2 + 0.5) return false;
         if (water.quad_clear(lot.q) < 1) return false;
         return true;
     }
@@ -736,17 +827,19 @@ struct Gen {
         for (Lot &l : lots) if (l.g.baseline == "harbour") l.g.opens_at = l.native;
     }
 
-    // walls: chords of the wall's length walked round the curve; a chord a main street crosses is a gate (or a gap
-    // when the layout has no gate kit); towers at the start, at turns, beside gates and every `tower_every` metres
-    void walls(GrownTown &out) const {
+    // a walled ring's joints: chords of the wall's length walked round the curve, closed on its start (the last chord
+    // may be short); then the owner's rule -- a ring is one closed loop, broken only by gates and the water (a chord
+    // whose middle is wet is left out, so both ends of that break are on the water), at least CLEAR from the walled
+    // ring inside it. A ring that cannot keep it (it would leave the plan, or meet the ring inside) is dropped whole,
+    // and said so: never a fragment ending in open ground
+    void ring_walls() {
         const double Lw = L.wall_length;
-        const Ring *inner = nullptr;
-        for (const Ring &g : rings) {
+        std::vector<const Ring *> kept;
+        for (Ring &g : rings) {
             if (!g.def.wall) continue;
-            const Ring *in = inner;
-            inner = &g;
             const std::vector<V> &W = g.curve;   // closed: W.back() == W.front()
-            std::vector<V> chord{W[0]};
+            std::vector<V> &chord = g.chord;
+            chord = {W[0]};
             size_t i = 0;
             V a = W[0];
             while (i + 1 < W.size()) {
@@ -758,18 +851,55 @@ struct Gen {
                 a = P + D * std::clamp(t, 0.0, 1.0);
                 chord.push_back(a);
             }
-            if (len(W[0] - chord.back()) > Lw * 0.4) chord.push_back(W[0]);
+            if (len(W[0] - chord.back()) > 1e-6) chord.push_back(W[0]);
+            std::string why;
+            auto wet = [&](const std::vector<V> &ch, size_t k) { return water.clear((ch[k] + ch[k + 1]) * 0.5) < 0; };
+            for (size_t k = 0; k + 1 < chord.size() && why.empty(); ++k) {
+                if (wet(chord, k)) continue;   // left out (walls)
+                if (!in_bounds(chord[k], 0) || !in_bounds(chord[k + 1], 0)) why = "it would leave the plan";
+                else
+                    for (const Ring *inner : kept)
+                        for (size_t j = 0; j + 1 < inner->chord.size() && why.empty(); ++j)
+                            if (!wet(inner->chord, j) && seg_seg(chord[k], chord[k + 1], inner->chord[j], inner->chord[j + 1]) < CLEAR)
+                                why = "it would come within " + std::to_string((int)CLEAR) + " m of ring " +
+                                      std::to_string(inner->def.opens_at) + "'s wall";
+            }
+            if (!why.empty()) {
+                dropped.push_back({g.def.opens_at, why});
+                g.def.wall = false;
+                chord.clear();
+                continue;
+            }
+            kept.push_back(&g);
+        }
+    }
+
+    // walls: a piece on each chord (the short last one laid back to end on the ring's start); a chord a main street
+    // crosses is a gate (or a gap when the layout has no gate kit); towers at the start, at turns, beside gates and
+    // every `tower_every` metres
+    void walls(GrownTown &out) const {
+        const double Lw = L.wall_length;
+        for (const Ring &g : rings) {
+            if (!g.def.wall) continue;
+            const std::vector<V> &chord = g.chord;
             double since = INF, prev_dir = 0;
             bool prev_gate = false;
             for (size_t k = 0; k + 1 < chord.size(); ++k) {
-                const V p = chord[k], q = chord[k + 1], mid = (p + q) * 0.5;
-                // none in the water, and none where water pressed this wall against the one inside it (that one serves)
-                if (water.clear(mid) < 0 || !in_bounds(mid, 0) ||
-                    (in && line_dist(in->curve, mid) < L.wall_thickness + 12)) {
+                V p = chord[k];
+                const V q = chord[k + 1], mid = (p + q) * 0.5;
+                if (water.clear(mid) < 0) {   // none in the water
                     since = INF;
                     prev_gate = false;
                     continue;
                 }
+                if (len(q - p) < Lw - 1e-9)   // the short closing chord: its piece starts a wall's length back on the chords
+                    for (size_t j = k; j-- > 0;) {
+                        if (len(chord[j] - q) < Lw) continue;
+                        const V P = chord[j + 1], D = chord[j] - P, PQ = P - q;   // the circle round q meets P -> chord[j]
+                        const double qa = dot(D, D), qb = 2 * dot(PQ, D), qc = dot(PQ, PQ) - Lw * Lw;
+                        p = P + D * std::clamp((-qb + std::sqrt(std::max(0.0, qb * qb - 4 * qa * qc))) / (2 * qa), 0.0, 1.0);
+                        break;
+                    }
                 bool gate = false;
                 for (const Line &s : lines)
                     if (s.kind == MAIN && line_crosses(s.p, p, q)) gate = true;
@@ -789,6 +919,31 @@ struct Gen {
         }
     }
 
+    // the yard: pieces a wall's length apart along each side (the last laid back to end on the corner), towers at the
+    // corners, the front's middle piece a gate (or an opening) onto the square
+    void yard_walls(GrownTown &out) const {
+        if (yard_line.size() < 2) return;
+        const double Lw = L.wall_length;
+        const size_t f = yard_merged ? 1 : 0;   // the front: yard_line[f] -> [f + 1]
+        const V front = (yard_line[f] + yard_line[f + 1]) * 0.5;
+        size_t gate = SIZE_MAX;
+        double gate_d = INF;
+        for (size_t e = 0; e + 1 < yard_line.size(); ++e) {
+            const V a = yard_line[e], b = yard_line[e + 1], dir = norm(b - a);
+            const double l = len(b - a), rot = deg360(datan2(-dir.z, dir.x));
+            if (!L.tower_kit.empty()) out.yard.push_back({L.tower_kit, a.x, a.z, rot, yard_opens});
+            for (int k = 0; k * Lw < l - 1e-6; ++k) {
+                const V p = a + dir * std::max(0.0, std::min(k * Lw, l - Lw));
+                if (e == f && len(p + dir * (Lw / 2) - front) < gate_d) gate_d = len(p + dir * (Lw / 2) - front), gate = out.yard.size();
+                out.yard.push_back({L.wall_kit, p.x, p.z, rot, yard_opens});
+            }
+        }
+        if (yard_merged && !L.tower_kit.empty()) out.yard.push_back({L.tower_kit, yard_line.back().x, yard_line.back().z, 0, yard_opens});
+        if (gate == SIZE_MAX) return;
+        if (L.gate_kit.empty()) out.yard.erase(out.yard.begin() + (long)gate);
+        else out.yard[gate].kit = L.gate_kit;
+    }
+
     GrownTown run() {
         site_water();
         off_in = L.wall_thickness / 2 + L.setback + L.medium[1] + L.lane_width / 2 + 1.5;
@@ -802,6 +957,7 @@ struct Gen {
         rings.clear();
         back = bearing_ang(S.has_rise ? S.rise : L.back);
         grow_rings();
+        ring_walls();
         {   // the square's edge: plots front onto it
             std::vector<V> sq;
             for (int i = 0; i <= 48; ++i) sq.push_back(c + unit(2 * PI * i / 48) * L.square_r);
@@ -879,6 +1035,8 @@ struct Gen {
         out.square_z = c.z;
         out.square_r = L.square_r;
         walls(out);
+        yard_walls(out);
+        out.yard_merged = yard_merged;
         for (const Line &l : lines) {   // split where a street's level changes: each piece opens with its level
             if (l.kind == SQUARE) continue;
             Street cur{L.street_kit, {{l.p[0].x, l.p[0].z}}, l.width, l.lv[0]};
@@ -895,6 +1053,7 @@ struct Gen {
         }
         out.bridges = bridges;
         out.missing = missing;
+        out.dropped_rings = dropped;
         // baselines in layout order, then the rest by level and distance from the square
         std::vector<const Lot *> base, rest;
         for (const Lot &l : lots) {
@@ -982,6 +1141,11 @@ json town_json(const GrownTown &t) {
               {"walls", json::array()}, {"streets", json::array()}, {"bridges", json::array()}, {"plots", json::array()}};
     for (const PlacedKit &w : t.walls)
         j["walls"].push_back({{"kit", w.kit}, {"x", mm(w.x)}, {"z", mm(w.z)}, {"rotation", mm(w.rotation)}, {"opens_at", w.opens_at}});
+    if (!t.yard.empty()) {
+        j["yard"] = {{"merged", t.yard_merged}, {"walls", json::array()}};
+        for (const PlacedKit &w : t.yard)
+            j["yard"]["walls"].push_back({{"kit", w.kit}, {"x", mm(w.x)}, {"z", mm(w.z)}, {"rotation", mm(w.rotation)}, {"opens_at", w.opens_at}});
+    }
     for (const Street &s : t.streets) {
         json pts = json::array();
         for (const Point &p : s.points) pts.push_back(pt(p));
@@ -1001,6 +1165,7 @@ json town_json(const GrownTown &t) {
         j["plots"].push_back(e);
     }
     if (!t.missing.empty()) j["missing"] = t.missing;
+    for (const DroppedRing &r : t.dropped_rings) j["dropped_rings"].push_back({{"opens_at", r.opens_at}, {"reason", r.reason}});
     return j;
 }
 

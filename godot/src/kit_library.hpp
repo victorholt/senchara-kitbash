@@ -6,7 +6,7 @@
 // RGBA8 layer each: its PNG, tinted, or a swatch of its `tint`) and makes the ONE ShaderMaterial every kit model draws
 // with (plus its glass twin for materials with `opacity` < 1). instantiate(glb) loads a kit GLB once (cached by path),
 // merges the surfaces tagged `extras.kit_material` into one surface whose UV2.x is the layer, and returns a copy.
-// Main thread only, except prepare() (below).
+// Main thread only, except prepare() and prepare_model() (below), which run on any thread.
 #pragma once
 #include <godot_cpp/classes/image.hpp>
 #include <godot_cpp/classes/mesh_instance3d.hpp>
@@ -22,6 +22,8 @@
 #include <godot_cpp/variant/typed_array.hpp>
 
 #include <memory>
+#include <mutex>
+#include <vector>
 
 namespace kitbash_godot {
 using namespace godot;
@@ -78,8 +80,41 @@ public:
     Ref<ShaderMaterial> shared_material() const { return material_; }
     Ref<ShaderMaterial> glass_material() const { return glass_; }
     /// A fresh copy of the kit model at `glb_path` (absolute, or res://); null (and a printerr) when it cannot load.
+    /// Cached: decoded once per path. A path request()ed is finished from its prepared arrays (waiting for its worker
+    /// if it is still reading); any other is decoded here with GLTFDocument.
     Node3D *instantiate(const String &glb_path);
-    void clear_cache();
+    void clear_cache();   // also waits for the requests still reading
+
+    /// A kit model read and converted off the main thread: prepare_model (any thread, once load() is done; not while
+    /// load() runs) reads the GLB itself -- the subset core/glb_writer writes -- and merges its surfaces into arrays;
+    /// finish_model (main thread) makes the meshes and nodes, caches the model and returns a copy. A file outside that
+    /// subset (rotated nodes, textures, untagged or unknown materials, ...) comes back `fallback`: finish_model then
+    /// decodes it the instantiate() way, on the main thread.
+    struct PreparedModel {
+        struct Surface {
+            PackedVector3Array v, n;
+            PackedVector2Array u, u2;
+            PackedColorArray c;
+            PackedInt32Array i;
+            bool glass = false;
+        };
+        struct Node {
+            String name;
+            Vector3 at;
+            int parent = -1;   // index into nodes; -1 = under the root
+            bool mesh = false;
+            std::vector<Surface> surfaces;   // solid, then glass
+        };
+        String path, root, error;   // root: the scene root's name (the file's, as GLTFDocument names it)
+        bool fallback = false;
+        std::vector<Node> nodes;    // parents before children
+    };
+    std::shared_ptr<PreparedModel> prepare_model(const String &glb_path) const;
+    Node3D *finish_model(const std::shared_ptr<PreparedModel> &prepared);
+    /// GDScript's async API: request() runs prepare_model on a WorkerThreadPool thread (a cached or pending path is a
+    /// no-op); is_ready() says the next instantiate() of that path costs only finish_model (or a copy).
+    void request(const String &glb_path);
+    bool is_ready(const String &glb_path);
     /// Per instance: draw layer `to` where the model has layer `from`, two pairs at most: ["from", "to", ...] kit
     /// material ids. Empty clears it; a pair with an unknown id is skipped.
     void set_swap(Node *node, const PackedStringArray &pairs) const;
@@ -95,6 +130,9 @@ protected:
 
 private:
     void convert(Node *node, const String &path);
+    Node3D *decode(const String &glb_path);   // the GLTFDocument path: decode, convert, cache; -> the template
+    Node3D *cached(const String &glb_path);
+    static void request_task(void *job);
     void set_kit_param(Node *node, const StringName &name, const Variant &value) const;
     bool uses_kit(MeshInstance3D *mi) const;
 
@@ -107,6 +145,9 @@ private:
     Ref<ShaderMaterial> material_, glass_, pool_;
     HashMap<String, Node3D *> templates_;   // path -> the converted model, never in the tree
     HashMap<String, bool> warned_;
+    struct Pending { int64_t task = -1; std::shared_ptr<PreparedModel> result; };
+    HashMap<String, Pending> pending_;      // request()ed paths not yet finished
+    std::mutex mutex_;                      // templates_ and pending_ (workers write pending_ results)
 };
 
 } // namespace kitbash_godot

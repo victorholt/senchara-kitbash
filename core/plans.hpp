@@ -58,6 +58,7 @@ struct LayoutBaseline {
     std::string id, baseline, size, near;   // near: square, gate, back or "" (anywhere, nearest the square first)
     double w = 0, d = 0;                    // frontage and depth; 0 = the layout's size for `size`
     int opens_at = 1;
+    bool yard = false;                      // the keep's walled yard (town_layout.hpp GrownTown::yard); `back` only
 };
 struct TownLayout {
     std::string id;

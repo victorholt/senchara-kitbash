@@ -16,10 +16,15 @@
 #include <godot_cpp/classes/os.hpp>
 #include <godot_cpp/classes/scene_tree.hpp>
 #include <godot_cpp/classes/shader.hpp>
+#include <godot_cpp/classes/time.hpp>
 #include <godot_cpp/core/class_db.hpp>
 #include <godot_cpp/variant/utility_functions.hpp>
 
+#include <algorithm>
 #include <cmath>
+#include <cstring>
+#include <memory>
+#include <thread>
 #include <vector>
 
 namespace kitbash_godot {
@@ -37,6 +42,45 @@ void meshes(Node *n, std::vector<MeshInstance3D *> &out) {
     if (auto *mi = Object::cast_to<MeshInstance3D>(n); mi != nullptr && mi->get_mesh().is_valid()) out.push_back(mi);
     for (int i = 0; i < n->get_child_count(); i++) meshes(n->get_child(i), out);
 }
+
+// The largest differences between two models' meshes, and the first structural one ("" = the same tree, names,
+// transforms, surface count, materials, indices and layers; the attributes are compared by size of difference: the
+// GLTFDocument path quantises positions, normals and UVs on import, our reader does not).
+struct Diff { String structure; double v = 0, n = 0, u = 0, c = 0; };
+void diff(Node *a, Node *b, Diff &d) {
+    if (!d.structure.is_empty()) return;
+    if (a->get_class() != b->get_class() || a->get_name() != b->get_name() || a->get_child_count() != b->get_child_count()) {
+        d.structure = "node " + String(a->get_name()) + " vs " + String(b->get_name());
+        return;
+    }
+    auto *na = Object::cast_to<Node3D>(a), *nb = Object::cast_to<Node3D>(b);
+    if (na && nb && !na->get_transform().is_equal_approx(nb->get_transform())) d.structure = String(a->get_name()) + ": transform";
+    auto *ma = Object::cast_to<MeshInstance3D>(a), *mb = Object::cast_to<MeshInstance3D>(b);
+    if (ma && mb) {
+        const Ref<Mesh> x = ma->get_mesh(), y = mb->get_mesh();
+        if (x->get_surface_count() != y->get_surface_count()) d.structure = String(a->get_name()) + ": surface count";
+        for (int s = 0; d.structure.is_empty() && s < x->get_surface_count(); s++) {
+            if (x->surface_get_material(s) != y->surface_get_material(s)) { d.structure = String(a->get_name()) + ": material"; break; }
+            const Array p = x->surface_get_arrays(s), q = y->surface_get_arrays(s);
+            const PackedVector3Array pv = p[Mesh::ARRAY_VERTEX], qv = q[Mesh::ARRAY_VERTEX], pn = p[Mesh::ARRAY_NORMAL], qn = q[Mesh::ARRAY_NORMAL];
+            const PackedVector2Array pu = p[Mesh::ARRAY_TEX_UV], qu = q[Mesh::ARRAY_TEX_UV], p2 = p[Mesh::ARRAY_TEX_UV2], q2 = q[Mesh::ARRAY_TEX_UV2];
+            const PackedColorArray pc = p[Mesh::ARRAY_COLOR], qc = q[Mesh::ARRAY_COLOR];
+            const PackedInt32Array pi = p[Mesh::ARRAY_INDEX], qi = q[Mesh::ARRAY_INDEX];
+            if (pv.size() != qv.size() || pn.size() != qn.size() || pu.size() != qu.size() || pc.size() != qc.size() || p2 != q2 || pi != qi) {
+                d.structure = String(a->get_name()) + vformat(": arrays (%d vs %d vertices, layers %s, indices %s)", pv.size(), qv.size(),
+                                                              p2 == q2 ? "same" : "differ", pi == qi ? "same" : "differ");
+                break;
+            }
+            for (int64_t k = 0; k < pv.size(); k++) d.v = std::max(d.v, double((pv[k] - qv[k]).length()));
+            for (int64_t k = 0; k < pn.size(); k++) d.n = std::max(d.n, double((pn[k] - qn[k]).length()));
+            for (int64_t k = 0; k < pu.size(); k++) d.u = std::max(d.u, double((pu[k] - qu[k]).length()));
+            for (int64_t k = 0; k < pc.size(); k++)
+                d.c = std::max(d.c, double(std::max({std::fabs(pc[k].r - qc[k].r), std::fabs(pc[k].a - qc[k].a)})));
+        }
+    }
+    for (int i = 0; d.structure.is_empty() && i < a->get_child_count(); i++) diff(a->get_child(i), b->get_child(i), d);
+}
+double ms_since(uint64_t t0) { return double(Time::get_singleton()->get_ticks_usec() - t0) / 1000.0; }
 } // namespace
 
 // User args (after `--`): `--data <dir>` (repeatable, in override order), `--out <dir>` (where the built GLBs go).
@@ -48,6 +92,7 @@ void KitRuntimeCheck::_ready() {
     for (int i = 0; i + 1 < args.size(); i++) {
         if (args[i] == "--data") dirs.append(args[++i]);
         else if (args[i] == "--out") out_dir = args[++i];
+        else if (args[i] == "--glbs") glbs_ = args[++i];
     }
     run(dirs, out_dir);
     if (!out_dir.is_empty()) many_layers(out_dir);
@@ -253,8 +298,144 @@ void KitRuntimeCheck::run(const PackedStringArray &dirs, const String &out_dir) 
             KitLibrary::set_night(0.0);
         }
         memdelete(model);
+        built_.append(path);
     }
     check(lib->instantiate(out_dir + String("/no_such.glb")) == nullptr, "a missing GLB instantiates null, without a crash");
+    async_models(lib, out_dir);
+}
+
+// The async model API against the sync one: 50 models (Tapestry's built kits under --glbs, else the kits built above
+// copied under 50 names), prepared on WorkerThreadPool threads (request) and on 8 plain threads (prepare_model), give
+// the same meshes as instantiate()'s GLTFDocument path; and each one's main-thread cost before and after.
+void KitRuntimeCheck::async_models(const Ref<KitLibrary> &lib, const String &out_dir) {
+    PackedStringArray paths;
+    if (!glbs_.is_empty()) {
+        PackedStringArray files = DirAccess::get_files_at(glbs_);
+        files.sort();
+        for (const String &f : files) if (f.ends_with(".glb") && paths.size() < 50) paths.append(glbs_.path_join(f));
+    }
+    if (paths.size() < 50 && !built_.is_empty()) {
+        paths.clear();
+        DirAccess::make_dir_recursive_absolute(out_dir.path_join("fifty"));
+        for (int i = 0; i < 50; i++) {
+            const String to = out_dir.path_join("fifty").path_join(vformat("m%02d.glb", i));
+            DirAccess::copy_absolute(built_[i % built_.size()], to);
+            paths.append(to);
+        }
+    }
+    check(paths.size() == 50, vformat("50 models to load (got %d)", paths.size()));
+    if (paths.size() != 50) return;
+    std::vector<Node3D *> sync(50, nullptr);
+    std::vector<double> before, after;
+    lib->clear_cache();
+    for (int i = 0; i < 50; i++) {
+        const uint64_t t0 = Time::get_singleton()->get_ticks_usec();
+        sync[size_t(i)] = lib->instantiate(paths[i]);
+        before.push_back(ms_since(t0));
+    }
+    auto compare = [&](const char *how, std::vector<Node3D *> &got) {
+        Diff worst;
+        int bad = 0;
+        String first;
+        for (int i = 0; i < 50; i++) {
+            if (sync[size_t(i)] == nullptr || got[size_t(i)] == nullptr) { bad++; continue; }
+            Diff d;
+            diff(sync[size_t(i)], got[size_t(i)], d);
+            if (!d.structure.is_empty()) { if (first.is_empty()) first = paths[i].get_file() + ": " + d.structure; bad++; }
+            worst.v = std::max(worst.v, d.v), worst.n = std::max(worst.n, d.n), worst.u = std::max(worst.u, d.u), worst.c = std::max(worst.c, d.c);
+            memdelete(got[size_t(i)]);
+            got[size_t(i)] = nullptr;
+        }
+        UtilityFunctions::print(vformat("kit_runtime_check: %s vs sync: %d of 50 differ in structure; largest attribute differences:"
+                                        " position %.6f, normal %.6f, uv %.6f, colour %.6f", how, bad, worst.v, worst.n, worst.u, worst.c));
+        check(bad == 0, String(how) + ": the same nodes, transforms, surfaces, materials, indices and layers as the sync path" +
+                            (first.is_empty() ? String() : ": " + first));
+        // the sync path's import quantises positions to 16 bits over the mesh's box and normals octahedrally (a few mm
+        // on a 20 m kit, a few thousandths of a unit normal); colours (the bake) arrive as written
+        check(worst.v < 2e-3 && worst.n < 2e-2 && worst.u < 2e-3 && worst.c < 1e-6,
+              String(how) + ": the attributes match the sync path's to within its import quantisation");
+    };
+    // request(): WorkerThreadPool threads read; instantiate() on the main thread finishes
+    lib->clear_cache();
+    for (const String &p : paths) lib->request(p);
+    const uint64_t wait0 = Time::get_singleton()->get_ticks_usec();
+    bool ready = false;
+    while (!ready && ms_since(wait0) < 60000) {
+        ready = true;
+        for (const String &p : paths) ready = ready && lib->is_ready(p);
+        if (!ready) OS::get_singleton()->delay_usec(500);
+    }
+    check(ready, "every requested model is ready within a minute");
+    std::vector<Node3D *> got(50, nullptr);
+    for (int i = 0; i < 50; i++) {
+        const uint64_t t0 = Time::get_singleton()->get_ticks_usec();
+        got[size_t(i)] = lib->instantiate(paths[i]);
+        after.push_back(ms_since(t0));
+    }
+    compare("request()", got);
+    // prepare_model() from 8 plain threads at once, finish_model() here
+    lib->clear_cache();
+    std::vector<std::shared_ptr<KitLibrary::PreparedModel>> prep(50);
+    std::vector<std::thread> workers;
+    for (int w = 0; w < 8; w++)
+        workers.emplace_back([&, w] { for (int i = w; i < 50; i += 8) prep[size_t(i)] = lib->prepare_model(paths[i]); });
+    for (std::thread &t : workers) t.join();
+    int fallback = 0;
+    for (int i = 0; i < 50; i++) {
+        fallback += prep[size_t(i)] && prep[size_t(i)]->fallback;
+        got[size_t(i)] = lib->finish_model(prep[size_t(i)]);
+    }
+    check(fallback == 0, vformat("our reader covers every built kit (%d of 50 fell back to GLTFDocument)", fallback));
+    compare("prepare_model() x 8 threads", got);
+    for (Node3D *n : sync) if (n != nullptr) memdelete(n);
+    // the main thread's cost per model: instantiate() decoding with GLTFDocument, against finishing a prepared one
+    auto stats = [](std::vector<double> v) {
+        std::sort(v.begin(), v.end());
+        double sum = 0;
+        for (double x : v) sum += x;
+        return vformat("mean %.2f ms, median %.2f, max %.2f", sum / double(v.size()), v[v.size() / 2], v.back());
+    };
+    UtilityFunctions::print("kit_runtime_check: main thread per model -- sync instantiate(): ", stats(before),
+                            "; after request(): ", stats(after));
+    double sb = 0, sa = 0;
+    for (double x : before) sb += x;
+    for (double x : after) sa += x;
+    check(sa < sb, "finishing a requested model costs the main thread less than decoding it");
+    // a fallback still loads: a GLB outside the reader's subset (a node with a rotation) comes out as the sync path's
+    lib->clear_cache();
+    const PackedByteArray src = FileAccess::get_file_as_bytes(built_[0]);
+    const uint32_t jlen = src.size() > 20 ? src.decode_u32(12) : 0;
+    std::string js(reinterpret_cast<const char *>(src.ptr()) + 20, jlen);
+    const size_t at = js.rfind("\"name\":\"kit\"");   // the node (the mesh of that name comes first)
+    check(at != std::string::npos, "the built GLB names its main node kit");
+    if (at == std::string::npos) return;
+    js.insert(at + 12, ",\"rotation\":[0,0,0,1]");
+    while (js.size() % 4) js.push_back(' ');
+    PackedByteArray planted;
+    planted.resize(int64_t(20 + js.size()) + src.size() - 20 - jlen);
+    std::memcpy(planted.ptrw(), src.ptr(), 12);
+    planted.encode_u32(8, uint32_t(planted.size()));
+    planted.encode_u32(12, uint32_t(js.size()));
+    std::memcpy(planted.ptrw() + 16, src.ptr() + 16, 4);
+    std::memcpy(planted.ptrw() + 20, js.data(), js.size());
+    std::memcpy(planted.ptrw() + 20 + js.size(), src.ptr() + 20 + jlen, size_t(src.size()) - 20 - jlen);
+    const String rotated = out_dir.path_join("rotated.glb");
+    Ref<FileAccess> f = FileAccess::open(rotated, FileAccess::WRITE);
+    if (f.is_valid()) { f->store_buffer(planted); f->close(); }
+    const auto rp = lib->prepare_model(rotated);
+    check(rp && rp->fallback, "a rotated node is outside the reader's subset: it falls back (" + (rp ? rp->error : String()) + ")");
+    Node3D *fa = lib->finish_model(rp);
+    lib->clear_cache();
+    Node3D *fs = lib->instantiate(rotated);
+    Diff fd;
+    if (fa && fs) diff(fs, fa, fd);
+    check(fa && fs && fd.structure.is_empty() && fd.v == 0, "... and finish_model decodes it the sync way: " + fd.structure);
+    if (fa) memdelete(fa);
+    if (fs) memdelete(fs);
+    const auto missing = lib->prepare_model(out_dir.path_join("no_such.glb"));
+    check(missing && !missing->fallback && !missing->error.is_empty() && lib->finish_model(missing) == nullptr,
+          "a missing file prepares to an error and finishes null, without a crash");
+    lib->clear_cache();
 }
 
 void KitRuntimeCheck::_bind_methods() {}
