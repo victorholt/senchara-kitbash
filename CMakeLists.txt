@@ -51,7 +51,7 @@ set_target_properties(kitbash_core PROPERTIES CXX_VISIBILITY_PRESET hidden VISIB
 # grow_town gives the same bits on every platform: no fused multiply-add contraction there (MSVC's /fp:precise does
 # not contract). A game compiling core/*.cpp in its own target must pass the same flag (docs/plans.md).
 if(NOT MSVC)
-    set_source_files_properties(${CMAKE_SOURCE_DIR}/core/town_layout.cpp PROPERTIES COMPILE_OPTIONS "-ffp-contract=off")
+    set_source_files_properties(${CMAKE_SOURCE_DIR}/core/town_layout.cpp ${CMAKE_SOURCE_DIR}/core/bake.cpp PROPERTIES COMPILE_OPTIONS "-ffp-contract=off")
 endif()
 
 if(EXISTS ${CMAKE_SOURCE_DIR}/cli/kitbash_cli.cpp)
