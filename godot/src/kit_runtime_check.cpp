@@ -3,7 +3,15 @@
 #include "kit_builder.hpp"
 #include "kit_library.hpp"
 
+#include "core/glb_writer.hpp"
+
+#include <godot_cpp/classes/camera3d.hpp>
+#include <godot_cpp/classes/dir_access.hpp>
 #include <godot_cpp/classes/display_server.hpp>
+#include <godot_cpp/classes/file_access.hpp>
+#include <godot_cpp/classes/image.hpp>
+#include <godot_cpp/classes/sub_viewport.hpp>
+#include <godot_cpp/classes/viewport_texture.hpp>
 #include <godot_cpp/classes/mesh_instance3d.hpp>
 #include <godot_cpp/classes/os.hpp>
 #include <godot_cpp/classes/scene_tree.hpp>
@@ -42,9 +50,89 @@ void KitRuntimeCheck::_ready() {
         else if (args[i] == "--out") out_dir = args[++i];
     }
     run(dirs, out_dir);
+    if (!out_dir.is_empty()) many_layers(out_dir);
+    if (view_ == nullptr) finish();   // else _process finishes after the frames are drawn
+}
+
+void KitRuntimeCheck::finish() {
     UtilityFunctions::print(vformat("kit_runtime_check: RESULT: %s (%d passed, %d failed)",
                                     g_failed == 0 && g_passed > 0 ? "OK" : "FAIL", g_passed, g_failed));
     get_tree()->quit(g_failed == 0 && g_passed > 0 ? 0 : 1);
+}
+
+void KitRuntimeCheck::_process(double) {
+    if (view_ == nullptr || ++frames_ < 12) return;   // textures upload and the shader compiles first
+    const Ref<Image> img = view_->get_texture()->get_image();
+    const Color c = img.is_valid() ? img->get_pixel(img->get_width() / 2, img->get_height() / 2) : Color();
+    UtilityFunctions::print("kit_runtime_check: layer 150 drawn as ", c);
+    check(c.r > 0.5f && c.r > 2.0f * c.g && c.r > 2.0f * c.b,
+          "layer 150 draws its own red albedo and emission (a wrong layer is green and unlit)");
+    view_ = nullptr;
+    set_process(false);
+    finish();
+}
+
+// 200 materials (every one green, but t:m150 red with emission 4) in a scratch data dir, and a quad on t:m150 written by
+// the core GLB writer with a known bake (ao 0.25, sky 0.75).
+void KitRuntimeCheck::many_layers(const String &out_dir) {
+    const String root = out_dir + String("/many");
+    DirAccess::make_dir_recursive_absolute(root + String("/kit_materials"));
+    for (int i = 0; i < 200; i++) {
+        const String id = vformat("t:m%03d", i);
+        Ref<FileAccess> f = FileAccess::open(root + vformat("/kit_materials/m%03d.json", i), FileAccess::WRITE);
+        if (f.is_null()) { check(false, "write " + root); return; }
+        f->store_string(vformat(R"({"format": "kit_material", "version": 1, "id": "%s", "tint": "%s", "emission": %d,
+            "recipe": {"nodes": {}, "output": {}}})", id, i == 150 ? "#ff0000" : "#00ff00", i == 150 ? 4 : 0));
+    }
+    Ref<KitLibrary> lib;
+    lib.instantiate();
+    check(lib->load(PackedStringArray({root})), "KitLibrary.load of 200 materials");
+    check(lib->material_count() == 200 && lib->layer_of("t:m150") == 150, "200 layers; t:m150 is layer 150");
+    check(lib->normal_array().is_valid() && lib->normal_array()->get_layers() == lib->albedo_array()->get_layers(),
+          "the normal array has one layer per albedo layer");
+    const Ref<Image> data = lib->layer_data().is_valid() ? lib->layer_data()->get_image() : Ref<Image>();
+    check(data.is_valid() && data->get_width() == 200 && data->get_pixel(150, 0).r == 4.0f &&
+              data->get_pixel(149, 0).r == 0.0f && std::fabs(data->get_pixel(150, 0).g - 0.85f) < 1e-6f,
+          "layer_data: one texel per layer, layer 150's emission 4 and roughness 0.85");
+
+    kitbash::MeshData quad;
+    quad.kit_id = "t:quad";
+    quad.variant = "base";
+    kitbash::Surface s;
+    s.material = "t:m150";
+    s.positions = {-1, -1, 0, 1, -1, 0, 1, 1, 0, -1, 1, 0};
+    s.normals = {0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1};
+    s.uvs = {0, 1, 1, 1, 1, 0, 0, 0};
+    s.indices = {0, 1, 2, 0, 2, 3};
+    s.ao = {0.25f, 0.25f, 0.25f, 0.25f};
+    s.sky = {0.75f, 0.75f, 0.75f, 0.75f};
+    quad.surfaces.push_back(s);
+    const String glb = root + String("/quad.glb");
+    check(bool(kitbash::write_glb_file(quad, glb.utf8().get_data())), "write the quad GLB");
+    Node3D *model = lib->instantiate(glb);
+    check(model != nullptr, "instantiate the quad");
+    if (model == nullptr) return;
+    std::vector<MeshInstance3D *> found;
+    meshes(model, found);
+    const Array arrays = found.empty() ? Array() : found[0]->get_mesh()->surface_get_arrays(0);
+    const PackedColorArray col = arrays.is_empty() ? PackedColorArray() : PackedColorArray(arrays[Mesh::ARRAY_COLOR]);
+    const PackedVector2Array uv2 = arrays.is_empty() ? PackedVector2Array() : PackedVector2Array(arrays[Mesh::ARRAY_TEX_UV2]);
+    check(uv2.size() == 4 && uv2[0].x == 150.0f, "the quad's UV2.x is layer 150");
+    check(col.size() == 4 && std::fabs(col[0].r - 0.25f) < 0.01f && std::fabs(col[0].a - 0.75f) < 0.01f,
+          vformat("COLOR_0 reaches the merged mesh as written: (ao, sky) = (%f, %f), want (0.25, 0.75)",
+                  col.is_empty() ? -1.0 : col[0].r, col.is_empty() ? -1.0 : col[0].a));
+    if (DisplayServer::get_singleton()->get_name() == "headless") { memdelete(model); return; }
+    view_ = memnew(SubViewport);
+    view_->set_size(Vector2i(64, 64));
+    view_->set_use_own_world_3d(true);
+    view_->set_update_mode(SubViewport::UPDATE_ALWAYS);
+    add_child(view_);
+    view_->add_child(model);
+    Camera3D *cam = memnew(Camera3D);
+    view_->add_child(cam);
+    cam->set_position(Vector3(0, 0, 2));
+    cam->make_current();
+    set_process(true);
 }
 
 void KitRuntimeCheck::run(const PackedStringArray &dirs, const String &out_dir) {
@@ -65,8 +153,8 @@ void KitRuntimeCheck::run(const PackedStringArray &dirs, const String &out_dir) 
         const String img = lib->material_info(id).get("image", "");
         if (img.ends_with(".png")) human_png++;
     }
-    check(human == 11, vformat("11 human:* materials (got %d)", human));
-    check(human_png == 11, vformat("all 11 human:* layers come from their PNG (got %d)", human_png));
+    check(human >= 11, vformat("at least 11 human:* materials (got %d)", human));
+    check(human_png == human, vformat("every human:* layer comes from its PNG (%d of %d)", human_png, human));
     check(lib->material_count() == ids.size() && lib->material_count() > 11, "material_count() covers every id");
     check(lib->albedo_array().is_valid() && lib->albedo_array()->get_layers() == lib->material_count(),
           "ONE Texture2DArray, one layer per material");
@@ -80,7 +168,7 @@ void KitRuntimeCheck::run(const PackedStringArray &dirs, const String &out_dir) 
         const Ref<Shader> s = lib->shared_material()->get_shader();
         check(s.is_valid() && s->get_shader_uniform_list().size() >= 3, "kit_surface shader compiled");
         const Ref<Shader> g = lib->glass_material()->get_shader();
-        check(g.is_valid() && g->get_shader_uniform_list().size() >= 5, "kit_surface_glass shader compiled");
+        check(g.is_valid() && g->get_shader_uniform_list().size() >= 2, "kit_surface_glass shader compiled");
     }
 
     Ref<KitBuilder> builder;

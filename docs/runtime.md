@@ -25,7 +25,9 @@ initializer) and link `kitbash_core`; see `docs/LESSONS.md` on the two-Lua rule.
 |---|---|
 | `load(data_dirs: PackedStringArray) -> bool` | the catalog under the dirs (later override by id); every kit material becomes one 512x512 RGBA8 layer of ONE `Texture2DArray`, in id order. The layer is the material's `image` PNG (or a rendered recipe's `outputs.albedo`, when the file exists), resized to 512 if needed and multiplied by `tint`; with no PNG, a swatch of `tint` (white when none). A missing `image` file is a printerr, not a failure |
 | `material_count()`, `material_ids()`, `layer_of(id)` (-1 = unknown) | |
-| `material_info(id) -> {layer, image, tint, roughness, emission, opacity, soft}` | `image` is the PNG actually loaded ("" = a swatch) |
+| `material_info(id) -> {layer, image, tint, roughness, emission, opacity, soft, normal_image, normal_strength}` | `image` / `normal_image` are the PNGs actually loaded ("" = a swatch / a derived normal map) |
+| `normal_array()` | one RG8 tangent-space normal layer per albedo layer, same order (below) |
+| `layer_data()` | a `count` x 1 RGBAF texture, one texel per layer: (emission, roughness, opacity, soft) |
 | `albedo_array()`, `shared_material()`, `glass_material()` | the one array; the one `ShaderMaterial` every kit model draws with; its glass twin |
 | `instantiate(glb_path) -> Node3D` | a copy of the kit model (absolute path or `res://`; `GLTFDocument` at run time). Decoded and converted once per path; copies share the meshes. Null + printerr on a bad path or file |
 | `clear_cache()` | forget the decoded models (also on `load`) |
@@ -47,11 +49,35 @@ failure), `last_error()`. One Lua state: main thread only.
 
 ## The shader
 
-`kit_surface`: `albedo_array` (sampler2DArray), `layer_emission[128]`, `layer_roughness[128]`; per instance `kit_glow`
-(1), `kit_glow_day` (-1), `kit_swap` (vec4(-1)); global `kitbash_night`. ALBEDO = the layer at (UV, UV2.x after the
-swap), ROUGHNESS = the layer's, EMISSION = ALBEDO x the layer's emission x the glow. `kit_surface_glass` adds
-`layer_opacity[128]`, `layer_soft[128]` (premultiplied blend, no depth write, both faces; a `soft` layer is an additive
-light shaft or mist). Past 128 materials a layer still draws, without emission, roughness or opacity (a warning).
+`kit_surface`: `albedo_array`, `normal_array` (sampler2DArrays), `layer_data` (sampler2D, read with `texelFetch`); per
+instance `kit_glow` (1), `kit_glow_day` (-1), `kit_swap` (vec4(-1)); global `kitbash_night`. ALBEDO = the layer at
+(UV, UV2.x after the swap), ROUGHNESS = the layer's, EMISSION = ALBEDO x the layer's emission x the glow + the sky
+term. `kit_surface_glass` reads opacity and soft from the same `layer_data` (premultiplied blend, no depth write, both
+faces; a `soft` layer is an additive light shaft or mist); it takes no AO or normal map.
+
+**The material cap is 2048** (`KitLibrary.MAX_LAYERS`, the common GPU limit on texture array layers); `load` fails past
+it with a printerr. It was 128: the per-layer values were `uniform float[128]` arrays (and past 128 a layer read layer
+127's values, through a clamp). Memory, not the cap, is the real limit: a layer costs ~1.33 MB of albedo + ~0.67 MB of
+normals with mipmaps (200 materials: ~400 MB of VRAM).
+
+**Baked shading** (the GLB's `COLOR_0`, docs/format.md "Baked shading"): `COLOR.r` = ambient occlusion, `COLOR.a` = sky
+visibility; a GLB without it converts with white (no AO, full sky). Tunables, set on `shared_material()`:
+
+| uniform | default | |
+|---|---|---|
+| `kit_ao_strength` | 1 | `AO = mix(1, ao, strength)`: Godot multiplies it into the ambient light |
+| `kit_ao_light_affect` | 0.5 | Godot's `AO_LIGHT_AFFECT`: how much the AO darkens direct (diffuse and specular) light too |
+| `kit_sky_strength`, `kit_sky_color` | 0.12, (0.55, 0.62, 0.75) | a soft hemisphere light: EMISSION += ALBEDO x colour x sky x strength x AO, so roofs and open walls read at dusk; 0 = off |
+| `kit_normal_depth` | 1 | scales every layer's normal map (Godot's `NORMAL_MAP_DEPTH`); 0 = flat |
+
+**Normal maps.** Each layer's normal map is the material's `normal_image` (a tangent-space PNG, OpenGL convention: green
+up, Godot's and Blender's) when it loads, else derived at `load` from the layer's final albedo: luminance as height, a
+wrapping 3x3 Sobel, slope x 24 x `normal_strength` (default 1, modest; 0 = flat). Stored RG8 (the shader rebuilds z),
+half the memory of RGBA. The tangent frame is not in the GLB: the shader derives it per pixel from screen derivatives
+of the box-projected UVs (a cotangent frame, with `sign(det)` so it holds whichever way the screen's y runs). Chosen
+over GLB tangents because kit UVs are planar per face, so the derived frame is exact on every flat face; old GLBs and
+non-kit meshes get normal maps with no rebuild; and the merge in `convert` stays position/normal/uv/colour. Cost: a
+few ALU per pixel, and on a smooth-shaded curved part the frame is per triangle (a faint facet in the bumps).
 
 ## Swap
 
