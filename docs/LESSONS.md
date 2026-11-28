@@ -190,3 +190,14 @@ Inventory by grep over the 16 copied Lua files (no `require`: senchara's boot `d
   meshes are not bit-exact to the file; the async reader's are. Compare by structure exactly and attributes by size of
   difference.
 
+
+## A grey window is the app never starting — and it waits forever (2026-11-28)
+Godot opens a window even when the GDExtension fails to load, and with no extension nothing runs: no UI, no
+`--shot`, no quit. One scripted shot launched from a worktree whose library was never built/imported sat as a
+grey window for ~3 hours, and the owner took it for the kit app hanging. Guards now:
+- `bin/app.sh` refuses to launch without the built library, re-imports the project whenever the library is newer
+  than the import, and runs a watchdog: no `kit_app: first frame` within `KITAPP_START_TIMEOUT` (60 s) means the
+  extension did not load — it prints `kit app: NOT STARTED`, the log's errors, and closes the window (proved by
+  hiding `kit_app.gdextension`: caught in 15 s, rc 1).
+- Every scripted Godot run in `bin/build.sh` carries `--quit-after 3600`, so a run that never starts still ends.
+- Diagnose a stuck window with `sample <pid>`: no kitbash frames on any thread = the extension never loaded.

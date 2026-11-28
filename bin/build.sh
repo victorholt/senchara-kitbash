@@ -37,7 +37,7 @@ if [[ "${1:-}" == "app" ]]; then
         local name="$1"; shift
         local png="$OUT/$name.png" log="$OUT/$name.log"
         # shellcheck disable=SC2086  # GARGS: Godot's own flags (a window size), split on purpose
-        "$G" ${GARGS:-} --path "$P" -- --data="$ROOT/data/core" --cache="$ABUILD/kit_cache" --shot="$png" "$@" >"$log" 2>&1 || true
+        "$G" --quit-after 3600 ${GARGS:-} --path "$P" -- --data="$ROOT/data/core" --cache="$ABUILD/kit_cache" --shot="$png" "$@" >"$log" 2>&1 || true
         local why=""
         grep -q "^kit_app: shot $png [0-9]*x[0-9]*$" "$log" || why="no 'kit_app: shot' line"
         [[ -z "$why" && ! -s "$png" ]] && why="no PNG"
@@ -88,7 +88,7 @@ PY
     T="${TAPESTRY_KIT:-$(cd "$ROOT/.." && pwd)/tapestry/mods/core/kit}"
     if [[ -d "$T" ]]; then
         rm -rf "$OUT/startup_cache"
-        "$G" --resolution 1906x1068 --path "$P" -- --data="$ROOT/data/core" --data="$T" --cache="$OUT/startup_cache" \
+        "$G" --quit-after 3600 --resolution 1906x1068 --path "$P" -- --data="$ROOT/data/core" --data="$T" --cache="$OUT/startup_cache" \
             --kit=core:bandit_banner --panel --shot="$OUT/startup.png" >"$OUT/startup.log" 2>&1 || true
         ff="$(sed -n 's/^kit_app: first frame \([0-9]*\) ms$/\1/p' "$OUT/startup.log" | head -1)"
         kr="$(sed -n 's/^kit_app: kit ready core:bandit_banner \([0-9]*\) ms$/\1/p' "$OUT/startup.log" | head -1)"
@@ -103,7 +103,7 @@ PY
         else echo "FAILED kit_app startup: $why"; tail -10 "$OUT/startup.log"; bad=1; fi
     else echo "kit_app startup: SKIPPED (no $T)"; fi
     # the Move and Rotate drags, sent as mouse events (judged by the app's own line)
-    "$G" --resolution 1906x1068 --path "$P" -- --data="$ROOT/data/core" --cache="$ABUILD/kit_cache" --kit=core:bandit_banner --check-drag \
+    "$G" --quit-after 3600 --resolution 1906x1068 --path "$P" -- --data="$ROOT/data/core" --cache="$ABUILD/kit_cache" --kit=core:bandit_banner --check-drag \
         >"$OUT/drag.log" 2>&1 || true
     if grep -q '^kit_app: drag check OK$' "$OUT/drag.log"; then echo "kit_app drag: OK ($(grep 'drag check: moved' "$OUT/drag.log" | sed 's/^kit_app: drag check: //'))"
     else echo "FAILED kit_app drag"; grep 'drag check\|ERROR' "$OUT/drag.log" | tail -5; bad=1; fi
@@ -135,7 +135,7 @@ if [[ "${1:-}" == "godot" ]]; then
     # Godot exits 0 even when the extension fails to load: only the check's own RESULT line counts.
     "$G" --headless --path "$P" --import >"$GBUILD/import.log" 2>&1 || true   # writes .godot/extension_list.cfg
     for mode in "${modes[@]}"; do
-        out="$("$G" $mode --path "$P" -- --data "$ROOT/data/core" --data "$HUMAN" --out "$GBUILD/check_out" "${glbs[@]}" 2>&1)" || true
+        out="$("$G" --quit-after 3600 $mode --path "$P" -- --data "$ROOT/data/core" --data "$HUMAN" --out "$GBUILD/check_out" "${glbs[@]}" 2>&1)" || true
         line="$(printf '%s\n' "$out" | grep -E '^kit_runtime_check: RESULT: ' | tail -1 || true)"
         n="$(printf '%s' "$line" | sed -nE 's/^kit_runtime_check: RESULT: OK \(([0-9]+) passed, 0 failed\)$/\1/p')"
         if [[ -z "$n" || "$n" -eq 0 ]]; then

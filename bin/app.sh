@@ -21,8 +21,15 @@ cmake --build "$ABUILD" --target kitbash_app -j "$(sysctl -n hw.ncpu 2>/dev/null
 
 cp "$P/project.godot" "$ABUILD/project.godot.keep"   # Godot rewrites it when it runs: put it back afterwards
 trap 'cp "$ABUILD/project.godot.keep" "$P/project.godot"' EXIT
-# a fresh project loads no extension until it has been imported once
-[ -f "$P/.godot/extension_list.cfg" ] || "$G" --headless --path "$P" --import >"$ABUILD/import.log" 2>&1 || true
+# A project loads no extension until it has been imported, and an import made before the library was rebuilt
+# can leave Godot with NO extension: an empty grey window that never draws (it happened, for hours). So:
+# the built library must exist, and the project is re-imported whenever the library is newer than the import.
+LIB="$(ls "$P"/bin/libkitbash_app.* 2>/dev/null | head -1)"
+[ -n "$LIB" ] || { echo "kit app: the app library was not built into app/bin (see build-app/app-build.log)" >&2; exit 1; }
+if [ ! -f "$P/.godot/extension_list.cfg" ] || [ "$LIB" -nt "$P/.godot/extension_list.cfg" ]; then
+    "$G" --headless --path "$P" --import >"$ABUILD/import.log" 2>&1 || true
+    touch "$P/.godot/extension_list.cfg" 2>/dev/null || true
+fi
 
 if [[ "${1:-}" == "--mcp-check" ]]; then
     shift
@@ -41,7 +48,25 @@ for a in "$@"; do
     esac
 done
 if [[ $mcp == 0 ]]; then
-    "$G" --path "$P" -- "${args[@]}"
+    # Watchdog: the app prints "kit_app: first frame" once it draws. Godot opens a window (grey, forever) even when
+    # the extension failed to load, so no line within the deadline means it never started: say so and close it.
+    RUNLOG="$ABUILD/app-run.log"
+    : >"$RUNLOG"
+    "$G" --path "$P" -- "${args[@]}" > >(tee -a "$RUNLOG") 2>&1 &
+    pid=$!
+    for _ in $(seq 1 ${KITAPP_START_TIMEOUT:-60}); do
+        grep -q "kit_app: first frame" "$RUNLOG" && break
+        kill -0 "$pid" 2>/dev/null || break
+        sleep 1
+    done
+    if kill -0 "$pid" 2>/dev/null && ! grep -q "kit_app: first frame" "$RUNLOG"; then
+        echo "kit app: NOT STARTED after ${KITAPP_START_TIMEOUT:-60}s -- the extension did not load (an empty grey window). Closing it." >&2
+        grep -iE "error|extension|gdextension" "$RUNLOG" | head -20 >&2
+        echo "full log: $RUNLOG" >&2
+        kill "$pid" 2>/dev/null; sleep 1; kill -9 "$pid" 2>/dev/null
+        exit 1
+    fi
+    wait "$pid"
     exit
 fi
 # MCP: the client's pipe is Godot's stdin (EOF ends the app); only `MCP| ` lines reach stdout, unprefixed.
