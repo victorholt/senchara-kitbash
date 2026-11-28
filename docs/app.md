@@ -22,7 +22,7 @@ same: game + `loom_godot` in one dylib).
 ```sh
 git submodule update --init third_party/loomui   # build.sh does this when it is missing
 ./bin/build.sh app            # build-app/ -> app/bin/libkitbash_app.<platform>.template_debug.<arch>.dylib
-./bin/build.sh app --test     # + two windowed shots (a wall, a plan), each judged (below)
+./bin/build.sh app --test     # + four windowed shots (a wall, a plan, a town, the whole window), the drag check, the MCP smoke
 GODOT=~/Applications/Godot.app/Contents/MacOS/Godot
 $GODOT --headless --path app --import   # once, on a fresh checkout: a project loads no extension before it
 $GODOT --path app -- --data=data/core --data=../tapestry/mods/core/kit
@@ -33,27 +33,38 @@ manual run if git shows it changed). Godot exits 0 even when the extension fails
 
 ## The window
 
-The Duskwind kitbash screen's arrangement, in LoomUI (`app/src/kit_app_ui.cpp`, `app/ui/app.css`): one document tree
-over the whole window, the middle a `pointer-events: none` hole the 3D view shows through.
+The Duskwind editor's **KITBASH workspace**, in LoomUI (`app/src/kit_app_ui.cpp`, `app/ui/app.css`): senchara's
+editor shell (`game/data/mods/editor/ui/components`: EdShell, EdTop, EdRail, EdToolbar, EdViewport, EdDock, EdOutline,
+EdInspector, EdStatus), its colours (`docs/claude-design/.../duskwind-editor.css` tokens as the owner's screenshot shows
+them) and its icons (`app/ui/icons`, copied from `game/data/mods/editor/icons`). One document tree over the whole
+window; the viewport is a `pointer-events: none` hole the 3D view shows through. The reference is
+`docs/ref/duskwind_kitbash_editor.png`; `docs/ref/port_compare.png` sets it beside this app at the same kit and size
+(`--resolution 1906x1068 ... --kit=core:bandit_banner --panel --shot=...`, over a copy of `data/core` whose
+`assets/kit_materials` is senchara's baked PNGs: `data/core` ships the material recipes only, so here every material
+falls back to its tint and kits render pale).
+
+![](ref/port_compare.png)
 
 | Duskwind (senchara) | here | |
 |---|---|---|
-| toolbar (Select / Move / Rotate modes, grid `0.05 0.1 0.25 0.5`, Mirror, Duplicate, Delete, Turntable, Frame / views) | **toolbar**: Save, Undo, Redo, Rebuild, Mirror, Duplicate, Delete, the grid step chips, Frame, Front / Side / Top, Turntable, the day/night slider | ported; the Select / Move / Rotate modes are dropped (no drag tools, below) |
-| document tabs (one per open kit, a dirty dot) | **Documents** at the top of the outline: the shown kit and every kit with unsaved edits (`*`) | adapted: a list, not tabs |
-| Outline (mods -> kits -> the selected kit's parts with their kind) | **outline**: data dirs, style packs, the kit filter and list with the open kit's **part tree** under it (`id  kind`), town plans, room plans | ported; grouped by data dir order, not by mod |
-| Inspector: Kit group (id, mod, file, parts, triangles, outputs, materials), Part group (`at`, `rot`, `material`, one row per schema param), Template group (an instance's template params) | **inspector**: the same three groups; a number / string / colour param is a field, a bool a toggle, an enum chips, a vec2 / vec3 one field per component, a list read-only | ported; no material list in the Kit group, `material` is a text field (the op checks it) |
-| Asset dock (Kits / Pieces / Materials / Primitives / Generators / Effects tabs, 3D thumbnails, arm a tile and click to place, drag a material onto a part) | **Add part** at the foot of the inspector: one chip per primitive, generator and piece; a press adds it at the origin with the selection's material and Duskwind's starter params, selected | adapted: no thumbnail renderer and no click-to-place (move it with the keys or the fields after); Materials and Effects tabs left out |
-| Viewport (`KitViewport` + `KitOverlay`): orbit camera, picking, selected part's box in amber, socket markers, drag move / rotate, socket snap by clicking markers | **viewport**: orbit (left or right drag), wheel zoom, a left CLICK (< 4 px of travel) picks the part whose box the camera ray enters first (`KitBash.part_bounds`), the selection's box drawn amber on top | ported: picking and the box; left out: socket markers, drag move / rotate, click-to-snap (snapping is the `snap_to_socket` op, reachable through `kb_edit`) |
-| status bar (refusals, `saved + built N outputs`, `saves into <mod>`) | **status bar**: the last message (a refusal shows its positioned error), the grid step, the selection, `unsaved`, `MCP` | ported |
-| Particles panel, modular run preview, Save into another mod, live reload of game watchers | -- | left out: the library ignores `particles` (docs/LESSONS.md), a run needs the game's `modular` previewer, the app writes only the file a kit came from |
+| **header** (EdTop): brand + `EDITOR` badge, crumb (mod / version), document tabs (file name, dirty dot, ×, ‹ › slide), search, Hot-reload `F5`, Play in game | brand `KITBASH` + `EDITOR`, crumb `Data / <data dir> <library version>`, one tab per kit or plan shown this session (× closes; an unsaved document keeps its edits), ‹ › when they overflow, search (typing filters the KITS tree, Enter opens the first kit or plan that matches), Hot-reload (`F5`: re-read every data dir) | ported; **Play in game dropped**: the app has no game to hand a kit to |
+| **rail** (EdRail): one button per editor | the same seven icons; only Kitbash is live, the others are dimmed and say so | adapted |
+| **toolbar** (`editors/kitbash.lua` tools): `KITBASH`; Select `V` / Move `G` / Rotate `R`; grid `0.05 0.1 0.25 0.5`; Mirror X `M`, Duplicate, Delete; Turntable `T`; Undo / Redo / Save | the same buttons, icons and keys | ported |
+| **viewport** (KitViewport, KitStage, KitCamera): the dark stage (32 m floor, a line every 0.5 m, warm key light with shadows, cool fill), 40 degree camera at yaw 35 / pitch 35, framed on the kit's bounding sphere; chips `Kit`, `Part`, `Grid`; click picks; a press on a part with Move / Rotate (or on the selection with any tool) drags it -- Move on the horizontal plane through the point grabbed, by grid steps; Rotate about Y, 0.5 degree per px snapped to 15 -- one undo step per drag | the same (the window's camera is widened so the hole spans 40 degrees and shifted to centre on the hole); orbit is a drag elsewhere (left or right), wheel zooms | ported; left out: socket markers and click-to-snap (`snap_to_socket` through `kb_edit`), panning |
+| **asset dock** (KitAssetDock, kit_dock.lua, KitThumbnails): Kits / Pieces / Materials / Primitives / Generators / Effects, search, tiles grouped by category; a kit opens, a piece / primitive / generator ARMS (the next view click places it, grid-snapped; Esc or a right click drops it), a material paints the selection | the same tabs, search and grouping (kits by `category`, `Other` last; pieces by category; materials and primitives / generators by mod). Kit tiles show a 3D thumbnail (`app/src/kit_app_thumbs.cpp`: an offscreen 192 px SubViewport, KitStage's lights, a fixed yaw 35 / elevation 35 camera fitted to the box, cached as `<cache>/thumbs/<kit>.png`, re-rendered when the kit file is newer; `bin/app.sh` puts the cache under `build-app/`); a material shows its baked albedo when the data dir has it | ported; pieces / primitives / generators show an icon, not a render; Effects is empty (the library ignores particles); no drag-a-material-onto-a-part |
+| **KITS tree** (EdOutline, kit_providers.lua): filter; a folder per mod with its kit count; kits with their part count; the open kit expanded to its parts with `kind · material` | the same, then folders for town plans, town layouts and room plans (collapsed) | ported; the tree does not scroll itself to the open kit |
+| **INSPECTOR** (EdInspector): `Properties`; header (icon, id, `KIT`, mod/path); groups Kit (id, mod, file, parts, triangles, Save into), a selected part's group, Outputs, Materials (used), Particles | the same groups and order; the Part group (`at`, `rot`, `material`, one row per schema param: a bool a toggle, an enum a segmented choice, a vec one field per component, a list read-only) or an instance's Template group; plus Style (the style pack) | ported; Save into is fixed to the owning file's mod (the app writes only the file a kit came from) |
+| **status bar** (EdStatus) `<N> kits · <kit>` ... `Editors · N` | `<N> kits · <kit or plan>`, the last message (a refusal shows its positioned error); grid, `unsaved`, `MCP`, the night slider, `Editors · 1` | ported |
+| splitters (side width, dock height, outline height), modular run preview, particle panel | -- | left out: fixed sizes (header 46, rail 54, toolbar 42, dock 330, side 516, status 22 px; `KitApp::LEFT_W` / `RIGHT_W` / `TOP_H` / `BOTTOM_H`), the run needs the game's previewer, the library ignores particles |
 
 Keys (Duskwind's, on the selection; each press is one undo step; while a text field has focus it gets the keys):
-arrows = move one grid step along -X / +X / -Z / +Z, PageUp / PageDown = +Y / -Y, `Q` / `E` = rotate +90 / -90 about Y
-(`Shift` 15), `M` = mirror across X, `Ctrl/Cmd+D` = duplicate, `Delete` / `Backspace` = remove, `Ctrl/Cmd+Z` = undo,
-`Ctrl/Cmd+Shift+Z` / `Ctrl+Y` = redo, `Ctrl/Cmd+S` = save, `Esc` = deselect, `F` = frame the selection (else the
-kit), `1` / `3` / `7` = front / side / top, `T` = turntable (14 deg/s).
+`V` / `G` / `R` = Select / Move / Rotate, arrows = move one grid step along -X / +X / -Z / +Z, PageUp / PageDown = +Y /
+-Y, `Q` / `E` = rotate +90 / -90 about Y (`Shift` 15), `M` = mirror across X, `Ctrl/Cmd+D` = duplicate, `Delete` /
+`Backspace` = remove, `Ctrl/Cmd+Z` = undo, `Ctrl/Cmd+Shift+Z` / `Ctrl+Y` = redo, `Ctrl/Cmd+S` = save, `Esc` = drop an
+armed tile, else deselect, `F` = frame the selection (else the kit), `1` / `3` / `7` = front / side / top, `T` =
+turntable (14 deg/s), `F5` = Hot-reload.
 
-- **Preview**: a 1 m grid (every 10th line brighter), a sun with shadows, a procedural sky. A kit is built with
+- **Preview**: Duskwind's stage (above; under a plan the floor stretches to cover it). A kit is built with
   `KitBuilder` into the cache dir and shown through `KitLibrary.instantiate`; its `straight` output, else `base`, else
   the first. A **template** (a kit that builds nothing, e.g. `core:palisade`) shows its first instance
   (`core:palisade_stakes`). The camera aims at the middle of the hole the panels leave.
@@ -174,11 +185,12 @@ commands left out (game-specific): `map.*`, `character.*`, `rig.*`, `painted.*`,
 | `--data=<dir>` | a data dir, repeatable, later overrides by id; relative to the shell's directory. Default: `data/core` |
 | `--kit=<id>`, `--plan=<id>`, `--style=<id>` | what to show first (default `core:wood_wall`) |
 | `--layout=<id> [--seed=N] [--site=<json or file>] [--level=1..3]` | grow and show a town layout (`--plan=` takes a layout id too); `--site` is inline JSON (starting `{`) or a file |
-| `--yaw=<deg> --pitch=<deg> --dist=<m>` | the camera (default 45, -30, fitted to the model) |
+| `--yaw=<deg> --pitch=<deg> --dist=<m>` | the camera (default 35, -35, fitted to the model) |
 | `--night=<0..1>` | the night |
 | `--cache=<dir>` | where built GLBs go (default `user://kit_cache`) |
 | `--shot=<png>` | render one frame (after 12 frames, so textures upload and shaders compile), print `kit_app: shot <png> <w>x<h>`, quit 0. The panels are hidden unless `--panel` |
 | `--mcp` | serve MCP on stdin / stdout (use `bin/app.sh --mcp`, which filters stdout) |
+| `--check-drag` | the drag check (below): print `kit_app: drag check OK` or `kit_app: ERROR ...`, quit 0 / 1 |
 | `--sheet=<png> --kit=<id> --concept=<image>` | a side-by-side PNG: the concept image (scaled to the window height) on the left, the model at a three-quarter view (yaw 45, pitch -35 unless given) cropped square on the right |
 
 A shot whose data, kit or plan kit fails prints `kit_app: ERROR ...` and quits 1 without a PNG. Shots need a window
@@ -199,11 +211,17 @@ against the concept, edit, run again. For an interactive loop, run the app and p
 
 ## The check (`bin/build.sh app --test`)
 
-Three windowed shots, `core:wood_wall`, `core:hamlet_crossroads` in `core:plain_timber`, and `core:town_grown` grown
-on a river site (seed 3), into `build-app/shots/`.
-Each fails unless its log has the `kit_app: shot <png>` line, the PNG exists, 64 sampled pixels hold at least 4
-colours (not one flat fill), and the log has no `ERROR` / `kit_app: ERROR` / `KitBuilder:` line. Proved failing with
-`GODOT=/usr/bin/true` (no shot line) and with a plan whose kit built nothing (an ERROR line).
+Four windowed shots into `build-app/shots/`: `core:wood_wall`, `core:hamlet_crossroads` in `core:plain_timber`,
+`core:town_grown` grown on a river site (seed 3), and **`panel`**: the whole window (`--panel`, 1906 x 1068,
+`core:bandit_banner`), taken after the dock's thumbnails are rendered. Each fails unless its log has the
+`kit_app: shot <png>` line, the PNG exists, 64 sampled pixels hold at least 4 colours (not one flat fill), and the log
+has no `ERROR` / `kit_app: ERROR` / `KitBuilder:` line. Proved failing with `GODOT=/usr/bin/true` (no shot line) and
+with a plan whose kit built nothing (an ERROR line).
+
+Then the **drag check** (`--check-drag` on `core:bandit_banner`): a Move drag and a Rotate drag sent as mouse events
+through the viewport's own input handler; each must change the part by whole grid steps (Y untouched) / by -30 degrees
+for 60 px, add exactly ONE undo step, and two undos must restore the document. Proved failing with a drag that
+committed every frame (`Move left 10 undo steps, not 1`). Then the MCP smoke (below).
 
 ## The MCP smoke (`bin/app.sh --mcp-check`)
 
@@ -215,5 +233,4 @@ byte-identical), `kb_edit` + `kb_save` (the part moved 0.1 m, the anvil copy unt
 `kit_validate`, an unknown parameter refused, `kit_describe`, `kit_edit` into `out` (the source untouched),
 `set_instance_param` on `core:wood_wall` (in memory, never saved), `kb_state`, `kb_open` of a plan; then it closes
 stdin and needs exit 0 and a log with no `ERROR`, `kit_app: ERROR` or `leaked` line. It prints
-`RESULT: OK (N passed, 0 failed)`. Not wired into `bin/build.sh app --test` (that file is outside the app's scope):
-run both.
+`RESULT: OK (N passed, 0 failed)`; `bin/build.sh app --test` runs it last.
