@@ -5,6 +5,7 @@
 #include <godot_cpp/classes/array_mesh.hpp>
 #include <godot_cpp/classes/gltf_document.hpp>
 #include <godot_cpp/classes/gltf_state.hpp>
+#include <godot_cpp/classes/file_access.hpp>
 #include <godot_cpp/classes/image.hpp>
 #include <godot_cpp/classes/image_texture.hpp>
 #include <godot_cpp/classes/plane_mesh.hpp>
@@ -12,11 +13,13 @@
 #include <godot_cpp/classes/rendering_server.hpp>
 #include <godot_cpp/classes/shader.hpp>
 #include <godot_cpp/classes/time.hpp>
+#include <godot_cpp/classes/worker_thread_pool.hpp>
 #include <godot_cpp/core/class_db.hpp>
 #include <godot_cpp/variant/typed_array.hpp>
 #include <godot_cpp/variant/utility_functions.hpp>
 
 #include <algorithm>
+#include <cstring>
 #include <filesystem>
 #include <vector>
 
@@ -240,6 +243,187 @@ Ref<Image> normal_from_height(const Ref<Image> &albedo, float strength) {
     return Image::create_from_data(n, n, false, Image::FORMAT_RG8, out);
 }
 
+// ---- our own GLB reader (prepare_model): the subset core/glb_writer.cpp writes -- one binary buffer, float
+// attributes, unsigned indices, triangles, nodes moved by `translation` only. Pure C++ over the bytes plus Packed
+// arrays, so it runs on any thread. The json is built without exceptions (the extension has none): every read checks
+// its type first. Returns "" or why the file is outside the subset (then the GLTFDocument path decodes it).
+using nlohmann::json;
+const json *field(const json &o, const char *k) {
+    if (!o.is_object()) return nullptr;
+    auto it = o.find(k);
+    return it == o.end() ? nullptr : &*it;
+}
+bool index_of(const json *v, size_t &out) {
+    if (v == nullptr || !v->is_number_unsigned()) return false;
+    out = v->get<size_t>();
+    return true;
+}
+const json *item(const json &o, const char *k, size_t i) {
+    const json *a = field(o, k);
+    return a != nullptr && a->is_array() && i < a->size() ? &(*a)[i] : nullptr;
+}
+
+struct Acc { const uint8_t *p = nullptr; size_t count = 0, stride = 0; int type = 0, comps = 0; };
+bool accessor(const json &doc, const uint8_t *bin, size_t bin_len, const json *ref, Acc &a) {
+    size_t i = 0, vi = 0;
+    if (!index_of(ref, i)) return false;
+    const json *x = item(doc, "accessors", i);
+    if (x == nullptr || field(*x, "sparse") || !index_of(field(*x, "bufferView"), vi)) return false;
+    const json *norm = field(*x, "normalized"), *ty = field(*x, "type"), *ct = field(*x, "componentType"), *n = field(*x, "count");
+    if ((norm && !(norm->is_boolean() && !norm->get<bool>())) || !ty || !ty->is_string() || !ct || !ct->is_number_unsigned() ||
+        !index_of(n, a.count))
+        return false;
+    const std::string t = ty->get<std::string>();
+    a.comps = t == "SCALAR" ? 1 : t == "VEC2" ? 2 : t == "VEC3" ? 3 : t == "VEC4" ? 4 : 0;
+    a.type = ct->get<int>();
+    const size_t csize = a.type == 5126 || a.type == 5125 ? 4 : a.type == 5123 ? 2 : a.type == 5121 ? 1 : 0;
+    const json *bv = item(doc, "bufferViews", vi);
+    size_t buf = 0, off = 0, aoff = 0, stride = 0, blen = 0;
+    if (a.comps == 0 || csize == 0 || bv == nullptr || (field(*bv, "buffer") && (!index_of(field(*bv, "buffer"), buf) || buf != 0)) ||
+        (field(*bv, "byteOffset") && !index_of(field(*bv, "byteOffset"), off)) ||
+        (field(*x, "byteOffset") && !index_of(field(*x, "byteOffset"), aoff)) ||
+        (field(*bv, "byteStride") && !index_of(field(*bv, "byteStride"), stride)) || !index_of(field(*bv, "byteLength"), blen))
+        return false;
+    a.stride = stride != 0 ? stride : csize * size_t(a.comps);
+    const size_t end = a.count == 0 ? 0 : aoff + (a.count - 1) * a.stride + csize * size_t(a.comps);
+    if (off + blen > bin_len || end > blen) return false;
+    a.p = bin + off + aoff;
+    return true;
+}
+float f32(const uint8_t *p) { float f; std::memcpy(&f, p, 4); return f; }   // GLB is little-endian, as every target is
+
+String read_glb(const PackedByteArray &bytes, const HashMap<String, int64_t> &layers, const PackedFloat32Array &opacity,
+                KitLibrary::PreparedModel &out) {
+    const uint8_t *b = bytes.ptr();
+    const size_t len = size_t(bytes.size());
+    auto u32 = [&](size_t at) { uint32_t v; std::memcpy(&v, b + at, 4); return v; };
+    if (len < 28 || u32(0) != 0x46546C67 || u32(4) != 2) return "not a binary glTF 2";
+    const size_t jlen = u32(12);
+    if (u32(16) != 0x4E4F534A || 20 + jlen + 8 > len) return "no JSON chunk";
+    const size_t bin_at = 20 + jlen + 8, bin_len = u32(20 + jlen);
+    if (u32(20 + jlen + 4) != 0x004E4942 || bin_at + bin_len > len) return "no BIN chunk";
+    const json doc = json::parse(b + 20, b + 20 + jlen, nullptr, false);
+    if (doc.is_discarded() || !doc.is_object()) return "unreadable JSON";
+    for (const char *k : {"textures", "images", "skins", "animations", "cameras", "extensionsUsed"})
+        if (field(doc, k)) return String("has ") + k;
+    size_t scene = 0;
+    if (field(doc, "scene") && !index_of(field(doc, "scene"), scene)) return "bad scene";
+    const json *sc = item(doc, "scenes", scene), *roots = sc ? field(*sc, "nodes") : nullptr;
+    if (roots == nullptr || !roots->is_array()) return "no scene nodes";
+    const uint8_t *bin = b + bin_at;
+    // nodes depth first, parents before children, as GLTFDocument makes them (under a root named after the file)
+    std::vector<std::pair<size_t, int>> todo;
+    for (size_t k = roots->size(); k-- > 0;) {
+        size_t r = 0;
+        if (!index_of(&(*roots)[k], r)) return "bad scene node";
+        todo.push_back({r, -1});
+    }
+    out.root = out.path.get_file().get_basename();
+    if (out.root.is_empty() || out.root.validate_node_name() != out.root) return "a file name GLTFDocument would change";
+    std::vector<String> names = {out.root};
+    while (!todo.empty()) {
+        const auto [ni, parent] = todo.back();
+        todo.pop_back();
+        const json *n = item(doc, "nodes", ni);
+        if (n == nullptr || out.nodes.size() > 4096) return "bad node";
+        for (const char *k : {"rotation", "scale", "matrix", "skin", "camera", "weights", "extensions"})
+            if (field(*n, k)) return String("a node with ") + k;
+        KitLibrary::PreparedModel::Node node;
+        node.parent = parent;
+        const json *nm = field(*n, "name");
+        if (nm == nullptr || !nm->is_string()) return "a node without a name";
+        node.name = String::utf8(nm->get<std::string>().c_str());
+        // GLTFDocument rewrites names it cannot use and numbers repeats: leave those to it
+        if (node.name.is_empty() || node.name.validate_node_name() != node.name || node.name.contains("%") ||
+            std::find(names.begin(), names.end(), node.name) != names.end())
+            return "a node name GLTFDocument would change";
+        names.push_back(node.name);
+        if (const json *t = field(*n, "translation")) {
+            if (!t->is_array() || t->size() != 3 || !(*t)[0].is_number() || !(*t)[1].is_number() || !(*t)[2].is_number())
+                return "bad translation";
+            node.at = Vector3((*t)[0].get<double>(), (*t)[1].get<double>(), (*t)[2].get<double>());
+        }
+        if (const json *mref = field(*n, "mesh")) {
+            size_t mi = 0;
+            const json *m = index_of(mref, mi) ? item(doc, "meshes", mi) : nullptr;
+            const json *prims = m ? field(*m, "primitives") : nullptr;
+            if (prims == nullptr || !prims->is_array() || prims->empty()) return "bad mesh";
+            node.mesh = true;
+            KitLibrary::PreparedModel::Surface solid, glass;
+            glass.glass = true;
+            for (const json &pr : *prims) {
+                const json *mode = field(pr, "mode"), *attrs = field(pr, "attributes");
+                size_t mat = 0;
+                if ((mode && !(mode->is_number_unsigned() && mode->get<int>() == 4)) || attrs == nullptr || field(pr, "targets") ||
+                    !index_of(field(pr, "material"), mat))
+                    return "not a plain triangle primitive";
+                const json *md = item(doc, "materials", mat), *ex = md ? field(*md, "extras") : nullptr;
+                const json *km = ex ? field(*ex, "kit_material") : nullptr;
+                if (km == nullptr || !km->is_string()) return "an untagged material";
+                const int64_t *layer = layers.getptr(String::utf8(km->get<std::string>().c_str()));
+                if (layer == nullptr) return "an unknown kit material";
+                for (auto it = attrs->begin(); it != attrs->end(); ++it)
+                    if (it.key() != "POSITION" && it.key() != "NORMAL" && it.key() != "TEXCOORD_0" && it.key() != "COLOR_0")
+                        return String("an attribute ") + it.key().c_str();
+                Acc P, Nm, U, C, I;
+                if (!accessor(doc, bin, bin_len, field(*attrs, "POSITION"), P) || P.type != 5126 || P.comps != 3) return "bad POSITION";
+                const size_t nv = P.count;
+                const bool has_n = field(*attrs, "NORMAL"), has_u = field(*attrs, "TEXCOORD_0"), has_c = field(*attrs, "COLOR_0");
+                if (has_n && (!accessor(doc, bin, bin_len, field(*attrs, "NORMAL"), Nm) || Nm.type != 5126 || Nm.comps != 3 || Nm.count != nv))
+                    return "bad NORMAL";
+                if (!has_n) return "no NORMAL (GLTFDocument would make them)";
+                if (has_u && (!accessor(doc, bin, bin_len, field(*attrs, "TEXCOORD_0"), U) || U.type != 5126 || U.comps != 2 || U.count != nv))
+                    return "bad TEXCOORD_0";
+                if (has_c && (!accessor(doc, bin, bin_len, field(*attrs, "COLOR_0"), C) || C.type != 5126 || C.comps < 3 || C.count != nv))
+                    return "bad COLOR_0";
+                if (!accessor(doc, bin, bin_len, field(pr, "indices"), I) || I.comps != 1 || I.type == 5126 || I.count % 3 != 0)
+                    return "bad indices";
+                KitLibrary::PreparedModel::Surface &s = opacity[*layer] < 1.0f ? glass : solid;
+                const int base = int(s.v.size());
+                s.v.resize(base + int64_t(nv));
+                s.n.resize(base + int64_t(nv));
+                s.u.resize(base + int64_t(nv));
+                s.u2.resize(base + int64_t(nv));
+                s.c.resize(base + int64_t(nv));
+                Vector3 *v = s.v.ptrw(), *nn = s.n.ptrw();
+                Vector2 *u = s.u.ptrw(), *u2 = s.u2.ptrw();
+                Color *c = s.c.ptrw();
+                for (size_t k = 0; k < nv; ++k) {
+                    const uint8_t *pp = P.p + k * P.stride, *np = Nm.p + k * Nm.stride;
+                    v[base + k] = Vector3(f32(pp), f32(pp + 4), f32(pp + 8));
+                    nn[base + k] = Vector3(f32(np), f32(np + 4), f32(np + 8));
+                    u[base + k] = has_u ? Vector2(f32(U.p + k * U.stride), f32(U.p + k * U.stride + 4)) : Vector2();
+                    u2[base + k] = Vector2(float(*layer), 0.0f);
+                    const uint8_t *cp = has_c ? C.p + k * C.stride : nullptr;
+                    c[base + k] = cp ? Color(f32(cp), f32(cp + 4), f32(cp + 8), C.comps == 4 ? f32(cp + 12) : 1.0f) : Color(1, 1, 1, 1);
+                }
+                const int64_t at = s.i.size();
+                s.i.resize(at + int64_t(I.count));
+                int32_t *ix = s.i.ptrw();
+                for (size_t k = 0; k < I.count; ++k) {
+                    const uint8_t *q = I.p + k * I.stride;
+                    uint32_t x = I.type == 5125 ? u32(size_t(q - b)) : I.type == 5123 ? uint32_t(q[0] | (q[1] << 8)) : q[0];
+                    if (x >= nv) return "an index past its vertices";
+                    // GLTFDocument turns glTF's counter-clockwise front faces into Godot's clockwise ones: (a, c, b)
+                    ix[at + int64_t(k - k % 3 + (k % 3 == 0 ? 0 : 3 - k % 3))] = base + int32_t(x);
+                }
+            }
+            for (KitLibrary::PreparedModel::Surface *sf : {&solid, &glass})
+                if (!sf->i.is_empty()) node.surfaces.push_back(std::move(*sf));
+        }
+        out.nodes.push_back(std::move(node));
+        if (const json *ch = field(*n, "children")) {
+            if (!ch->is_array()) return "bad children";
+            for (size_t k = ch->size(); k-- > 0;) {
+                size_t ci = 0;
+                if (!index_of(&(*ch)[k], ci)) return "bad child";
+                todo.push_back({ci, int(out.nodes.size() - 1)});
+            }
+        }
+    }
+    return "";
+}
+
 Color colour_of(const Variant &v) {
     if (v.get_type() == Variant::COLOR) return v;
     if (v.get_type() == Variant::STRING && Color::html_is_valid(v)) return Color::html(v);
@@ -284,6 +468,14 @@ void KitLight::_bind_methods() {
 KitLibrary::~KitLibrary() { clear_cache(); }
 
 void KitLibrary::clear_cache() {
+    std::vector<int64_t> tasks;   // a worker still reading uses this library: wait for it
+    {
+        std::lock_guard<std::mutex> lock(mutex_);
+        for (const KeyValue<String, Pending> &e : pending_) if (e.value.task >= 0) tasks.push_back(e.value.task);
+    }
+    for (int64_t t : tasks) WorkerThreadPool::get_singleton()->wait_for_task_completion(t);
+    std::lock_guard<std::mutex> lock(mutex_);
+    pending_.clear();
     for (const KeyValue<String, Node3D *> &e : templates_) memdelete(e.value);
     templates_.clear();
 }
@@ -457,13 +649,37 @@ Dictionary KitLibrary::material_info(const String &id) const {
     return e != nullptr ? *e : Dictionary();
 }
 
+Node3D *KitLibrary::cached(const String &glb_path) {
+    std::lock_guard<std::mutex> lock(mutex_);
+    Node3D **t = templates_.getptr(glb_path);
+    return t != nullptr ? *t : nullptr;
+}
+
 Node3D *KitLibrary::instantiate(const String &glb_path) {
     if (material_.is_null()) {
         UtilityFunctions::printerr("KitLibrary.instantiate: ", glb_path, ": load() the library first");
         return nullptr;
     }
-    Node3D **cached = templates_.getptr(glb_path);
-    if (cached == nullptr) {
+    if (Node3D *t = cached(glb_path)) return Object::cast_to<Node3D>(t->duplicate());
+    Pending p;
+    {
+        std::lock_guard<std::mutex> lock(mutex_);
+        if (Pending *e = pending_.getptr(glb_path)) p = *e;
+    }
+    if (p.task >= 0) {   // requested: wait for its worker (if it is still reading), then finish it here
+        WorkerThreadPool::get_singleton()->wait_for_task_completion(p.task);
+        std::lock_guard<std::mutex> lock(mutex_);
+        p = pending_.has(glb_path) ? pending_[glb_path] : Pending();
+        pending_.erase(glb_path);
+    }
+    if (p.result) return finish_model(p.result);
+    Node3D *t = decode(glb_path);
+    return t != nullptr ? Object::cast_to<Node3D>(t->duplicate()) : nullptr;
+}
+
+Node3D *KitLibrary::decode(const String &glb_path) {
+    if (Node3D *t = cached(glb_path)) return t;
+    {
         Ref<GLTFDocument> doc;
         doc.instantiate();
         Ref<GLTFState> state;
@@ -481,10 +697,118 @@ Node3D *KitLibrary::instantiate(const String &glb_path) {
             return nullptr;
         }
         convert(root, glb_path);
+        std::lock_guard<std::mutex> lock(mutex_);
         templates_.insert(glb_path, root);
-        cached = templates_.getptr(glb_path);
+        return root;
     }
-    return Object::cast_to<Node3D>((*cached)->duplicate());
+}
+
+std::shared_ptr<KitLibrary::PreparedModel> KitLibrary::prepare_model(const String &glb_path) const {
+    auto out = std::make_shared<PreparedModel>();
+    out->path = glb_path;
+    if (material_.is_null()) {
+        out->error = "load() the library first";
+        return out;
+    }
+    const PackedByteArray bytes = FileAccess::get_file_as_bytes(glb_path);
+    if (bytes.is_empty()) {
+        out->error = "not a readable file";
+        return out;
+    }
+    const String why = read_glb(bytes, layers_, opacity_, *out);
+    if (!why.is_empty()) {   // outside the subset: GLTFDocument decodes it on the main thread
+        out->nodes.clear();
+        out->fallback = true;
+        out->error = why;
+    }
+    return out;
+}
+
+Node3D *KitLibrary::finish_model(const std::shared_ptr<PreparedModel> &prepared) {
+    if (!prepared) return nullptr;
+    const PreparedModel &p = *prepared;
+    if (Node3D *t = cached(p.path)) return Object::cast_to<Node3D>(t->duplicate());
+    if (material_.is_null()) {
+        UtilityFunctions::printerr("KitLibrary.finish_model: ", p.path, ": load() the library first");
+        return nullptr;
+    }
+    if (p.fallback || !p.error.is_empty()) {
+        if (!p.fallback) {
+            UtilityFunctions::printerr("KitLibrary.instantiate: ", p.path, ": ", p.error);
+            return nullptr;
+        }
+        Node3D *t = decode(p.path);
+        return t != nullptr ? Object::cast_to<Node3D>(t->duplicate()) : nullptr;
+    }
+    Node3D *root = memnew(Node3D);
+    root->set_name(p.root);
+    std::vector<Node3D *> made;
+    for (const PreparedModel::Node &n : p.nodes) {
+        Node3D *node = nullptr;
+        if (n.mesh) {
+            MeshInstance3D *mi = memnew(MeshInstance3D);
+            Ref<ArrayMesh> mesh;
+            mesh.instantiate();
+            for (const PreparedModel::Surface &s : n.surfaces) {
+                Array arrays;
+                arrays.resize(Mesh::ARRAY_MAX);
+                arrays[Mesh::ARRAY_VERTEX] = s.v;
+                arrays[Mesh::ARRAY_NORMAL] = s.n;
+                arrays[Mesh::ARRAY_TEX_UV] = s.u;
+                arrays[Mesh::ARRAY_TEX_UV2] = s.u2;
+                arrays[Mesh::ARRAY_COLOR] = s.c;
+                arrays[Mesh::ARRAY_INDEX] = s.i;
+                mesh->add_surface_from_arrays(Mesh::PRIMITIVE_TRIANGLES, arrays);
+                mesh->surface_set_material(mesh->get_surface_count() - 1, s.glass ? glass_ : material_);
+            }
+            mi->set_mesh(mesh);
+            node = mi;
+        } else {
+            node = memnew(Node3D);
+        }
+        node->set_name(n.name);
+        node->set_position(n.at);
+        (n.parent < 0 ? root : made[size_t(n.parent)])->add_child(node);
+        made.push_back(node);
+    }
+    {
+        std::lock_guard<std::mutex> lock(mutex_);
+        templates_.insert(p.path, root);
+    }
+    return Object::cast_to<Node3D>(root->duplicate());
+}
+
+namespace {
+struct Job { KitLibrary *lib; String path; };
+} // namespace
+
+void KitLibrary::request_task(void *job) {
+    Job *j = static_cast<Job *>(job);
+    std::shared_ptr<PreparedModel> r = j->lib->prepare_model(j->path);
+    {
+        std::lock_guard<std::mutex> lock(j->lib->mutex_);
+        if (Pending *e = j->lib->pending_.getptr(j->path)) e->result = r;
+    }
+    delete j;
+}
+
+void KitLibrary::request(const String &glb_path) {
+    if (material_.is_null()) {
+        UtilityFunctions::printerr("KitLibrary.request: ", glb_path, ": load() the library first");
+        return;
+    }
+    std::lock_guard<std::mutex> lock(mutex_);
+    if (templates_.has(glb_path) || pending_.has(glb_path)) return;
+    Pending &p = pending_[glb_path];   // in before the task starts: the worker fills its result
+    p.task = WorkerThreadPool::get_singleton()->add_native_task(&KitLibrary::request_task, new Job{this, glb_path}, false,
+                                                               "KitLibrary.request");
+}
+
+bool KitLibrary::is_ready(const String &glb_path) {
+    std::lock_guard<std::mutex> lock(mutex_);
+    if (templates_.has(glb_path)) return true;
+    const Pending *p = pending_.getptr(glb_path);
+    return p != nullptr && p->result != nullptr;
 }
 
 // senchara's KitSurface::_convert_mesh: the tagged surfaces merge into ONE surface on the shared material (and one on
@@ -662,6 +986,8 @@ void KitLibrary::_bind_methods() {
     ClassDB::bind_method(D_METHOD("glass_material"), &KitLibrary::glass_material);
     ClassDB::bind_method(D_METHOD("instantiate", "glb_path"), &KitLibrary::instantiate);
     ClassDB::bind_method(D_METHOD("clear_cache"), &KitLibrary::clear_cache);
+    ClassDB::bind_method(D_METHOD("request", "glb_path"), &KitLibrary::request);
+    ClassDB::bind_method(D_METHOD("is_ready", "glb_path"), &KitLibrary::is_ready);
     ClassDB::bind_method(D_METHOD("set_swap", "node", "pairs"), &KitLibrary::set_swap);
     ClassDB::bind_method(D_METHOD("swap_vector", "pairs"), &KitLibrary::swap_vector);
     ClassDB::bind_method(D_METHOD("apply_light", "node", "light"), &KitLibrary::apply_light);
