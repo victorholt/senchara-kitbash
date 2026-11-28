@@ -1,8 +1,11 @@
 // kit_app_thumbs.cpp -- the asset dock's kit thumbnails, as senchara's KitThumbnails renders them: an offscreen
 // SubViewport (192 px, its own world, a transparent background, KitStage's lights) and a fixed three-quarter camera
-// (yaw 35, elevation 35) pulled in until the model's box just fits. One kit per two frames; each PNG is cached under
-// <cache>/thumbs/ and re-rendered only when its kit file is newer. The dock shows a tile's PNG once it exists.
+// (yaw 35, elevation 35) pulled in until the model's box just fits. Only the tiles on screen are built (priority 1 on
+// the workers, kit_jobs.hpp), and one built kit is rendered per two frames; each PNG is cached under <cache>/thumbs/
+// and re-rendered only when its kit file is newer. The dock shows a tile's PNG once it exists.
 #include "kit_app.hpp"
+
+#include "loom_godot/loom_widget_surface.hpp"
 
 #include <godot_cpp/classes/camera3d.hpp>
 #include <godot_cpp/classes/dir_access.hpp>
@@ -22,6 +25,7 @@ namespace {
 std::string cstr(const String &s) { return s.utf8().get_data(); }
 constexpr int SIZE = 192;   // senchara's tile render size
 constexpr int REFRESH_EVERY = 8;   // thumbnails between panel rebuilds while the queue drains
+constexpr int TICK = 6;            // frames between looks at which tiles are on screen
 
 void grow_box(Node *n, AABB &box, bool &any) {
     if (auto *mi = Object::cast_to<MeshInstance3D>(n)) {
@@ -80,18 +84,36 @@ void KitApp::make_thumbs() {
     want_thumbs();
 }
 
+// Which kits have a fresh PNG (a stat each; nothing is built here).
 void KitApp::want_thumbs() {
     if (!thumb_vp_) return;
-    thumb_queue_.clear();
+    thumb_failed_.clear();
     for (const String &k : kits_) {
         const auto e = catalog_.kits.find(cstr(k));
         const String png = thumb_file(k);
         const uint64_t made = FileAccess::file_exists(png) ? FileAccess::get_modified_time(png) : 0;
         const uint64_t src = e == catalog_.kits.end() ? 0 : FileAccess::get_modified_time(String::utf8(e->second.file.c_str()));
         if (made && made >= src) thumb_ready_.insert(k);
-        else thumb_ready_.erase(k), thumb_queue_.push_back(k);
+        else thumb_ready_.erase(k);
     }
-    std::reverse(thumb_queue_.begin(), thumb_queue_.end());   // popped from the back: id order
+    thumb_tick_ = 0;
+}
+
+// The kit tiles whose rect meets the dock's area, top to bottom (a tile scrolled out of the dock lies outside it).
+std::vector<String> KitApp::visible_tiles() const {
+    std::vector<std::pair<Vector2, String>> on;
+    if (!ui_ || !ui_->is_visible() || dock_tab_ != "kits") return {};
+    const Vector2 vs = get_viewport()->get_visible_rect().size;
+    const Rect2 dock(LEFT_W, vs.y - BOTTOM_H, vs.x - LEFT_W - RIGHT_W, BOTTOM_H);
+    for (const auto &r : ui_->press_rects())
+        if (r.dom_key.rfind("tile:kit|", 0) == 0 && r.rect.intersects(dock))
+            on.emplace_back(r.rect.position, String::utf8(r.dom_key.c_str() + 9));
+    std::sort(on.begin(), on.end(), [](const auto &a, const auto &b) {
+        return a.first.y != b.first.y ? a.first.y < b.first.y : a.first.x < b.first.x;
+    });
+    std::vector<String> out;
+    for (const auto &[at, id] : on) out.push_back(id);
+    return out;
 }
 
 void KitApp::pump_thumbs() {
@@ -105,27 +127,42 @@ void KitApp::pump_thumbs() {
         thumb_model_->queue_free();
         thumb_model_ = nullptr;
         thumb_cur_ = String();
-        if (++thumb_since_refresh_ >= REFRESH_EVERY || thumb_queue_.empty()) thumb_since_refresh_ = 0, refresh_ui();
+        --thumb_need_;
+        if (++thumb_since_refresh_ >= REFRESH_EVERY || thumb_need_ <= 0) thumb_since_refresh_ = 0, refresh_ui();
         return;
     }
-    while (!thumb_queue_.empty()) {
-        const String id = thumb_queue_.back();
-        thumb_queue_.pop_back();
+    if (thumb_tick_++ % TICK) return;
+    // the tiles on screen still without a PNG: their builds replace the queued ones (the dock may have scrolled)
+    for (const auto &[kit, style] : jobs_.cancel(1))
+        if (auto it = pending_.find(kit + "|" + style); it != pending_.end() && it->second == 1) pending_.erase(it);
+    const std::vector<String> on = visible_tiles();
+    thumb_seen_ = thumb_seen_ || !on.empty() || dock_tab_ != "kits" || kits_.is_empty() || !ui_->is_visible();
+    thumb_need_ = 0;
+    String ready;
+    for (const String &id : on) {
+        if (thumb_ready_.count(id) || thumb_failed_.count(id)) continue;
         String why;
-        Node3D *n = kit_model(id, why);
-        if (!n) continue;   // never a blank: the tile keeps its placeholder (the kit's error shows when it is opened)
-        thumb_vp_->add_child(n);
-        AABB box;
-        bool any = false;
-        grow_box(n, box, any);
-        if (!any) { n->queue_free(); continue; }
-        frame_tight(thumb_cam_, box);
-        thumb_model_ = n;
-        thumb_cur_ = id;
-        thumb_wait_ = 2;
-        thumb_vp_->set_update_mode(SubViewport::UPDATE_ONCE);
-        return;
+        bool pending = false;
+        const String path = resolve(id, why, nullptr, pending, 1);
+        if (path.is_empty() && !pending) { thumb_failed_.insert(id); continue; }   // the tile keeps its placeholder
+        ++thumb_need_;
+        if (ready.is_empty() && !path.is_empty()) ready = id;
     }
+    if (ready.is_empty()) return;
+    String why;
+    Node3D *n = kit_model(ready, why, nullptr, nullptr, 1);
+    if (!n) { thumb_failed_.insert(ready), --thumb_need_; return; }
+    thumb_vp_->add_child(n);
+    AABB box;
+    bool any = false;
+    grow_box(n, box, any);
+    if (!any) { n->queue_free(), thumb_failed_.insert(ready), --thumb_need_; return; }
+    frame_tight(thumb_cam_, box);
+    thumb_model_ = n;
+    thumb_cur_ = ready;
+    thumb_wait_ = 2;
+    thumb_tick_ = 0;   // look again right after this one is saved
+    thumb_vp_->set_update_mode(SubViewport::UPDATE_ONCE);
 }
 
 } // namespace kitbash_app

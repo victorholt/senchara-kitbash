@@ -105,7 +105,6 @@ void KitApp::after_edit() {
         refresh_ui();
         return;
     }
-    lib_->clear_cache();   // the same GLB path now holds the edit
     show_kit(kit_, false);
 }
 

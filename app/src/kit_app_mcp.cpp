@@ -8,11 +8,15 @@
 
 #include "loom_godot/loom_widget_surface.hpp"
 
+#include "core/styles.hpp"
+
 #include <godot_cpp/classes/os.hpp>
+#include <godot_cpp/classes/time.hpp>
 #include <godot_cpp/variant/utility_functions.hpp>
 
 #include <filesystem>
 #include <fstream>
+#include <set>
 #include <sstream>
 
 namespace kitbash_app {
@@ -28,6 +32,7 @@ json ok(json extra = json::object()) {
     extra["errors"] = json::array();
     return extra;
 }
+constexpr uint64_t WAIT_MS = 120000;   // how long a call waits for its build
 json str(const char *d) { return {{"type", "string"}, {"description", d}}; }
 json num(const char *d) { return {{"type", "number"}, {"description", d}}; }
 
@@ -69,8 +74,9 @@ void KitApp::start_mcp() {
         {"kit_build", "Build a kit file of a loaded data dir into the app's cache: `built` = {variant: GLB path}.",
          {{"file", str("the kit JSON file (inside a --data dir)")}, {"style", str("the style pack (default: the shown one)")}}, {"file"}},
         {"kb_list", "Every loaded kit, style pack, town plan and room plan.", json::object(), {}},
-        {"kb_open", "Show a kit (and open it for editing) or a plan; optionally switch the style pack first.",
-         {{"kit", str("a kit id")}, {"plan", str("a town or room plan id, or a town layout id (grown with the app's --seed / --site / --level)")}, {"style", str("a style pack id; \"\" = default")}}, {}},
+        {"kb_open", "Show a kit (and open it for editing) or a plan; optionally switch the style pack first. Answers once it is built (wait=false: at once, `pending` true while it builds).",
+         {{"kit", str("a kit id")}, {"plan", str("a town or room plan id, or a town layout id (grown with the app's --seed / --site / --level)")}, {"style", str("a style pack id; \"\" = default")},
+          {"wait", {{"type", "boolean"}, {"description", "answer after the build (default true)"}}}}, {}},
         {"kb_select", "Select a part of the open kit (\"\" = the kit).", {{"part", str("a part id")}}, {"part"}},
         {"kb_edit", "Apply KitEdit ops to the open kit as one undo step; the viewport shows the unsaved result.", {{"ops", OPS_DOC}}, {"ops"}},
         {"kb_undo", "Undo the last edit of the open kit.", json::object(), {}},
@@ -86,26 +92,53 @@ void KitApp::start_mcp() {
         {"kb_state", "What is shown: kit or plan, style, selection, file, dirty, parts, triangles; doc=true adds the document.",
          {{"doc", {{"type", "boolean"}, {"description", "include the kit document"}}}}, {}},
     };
-    mcp_.start(std::move(tools), [this](const std::string &n, const json &a, const json &id) { return mcp_call(n, a, id); });
+    // A call that changes what the view shows answers once the workers have built it (or after WAIT_MS: refused).
+    mcp_.start(std::move(tools), [this](const std::string &n, const json &a, const json &id) {
+        static const std::set<std::string> waits = {"kb_open", "kb_edit", "kb_undo", "kb_redo", "kb_save", "kb_rebuild", "kb_frame"};
+        json r = mcp_call(n, a, id);
+        if (r.is_null() || !r.value("ok", false) || !view_pending_ || !waits.count(n) || (n == "kb_open" && !a.value("wait", true)))
+            return r;
+        mcp_wait_id_ = id.is_null() ? json(0) : id;
+        mcp_wait_tool_ = n;
+        mcp_wait_answer_ = r;
+        mcp_wait_until_ = Time::get_singleton()->get_ticks_msec() + WAIT_MS;
+        return json();   // answered from pump_mcp
+    });
     UtilityFunctions::print("kit_app: MCP on stdin / stdout");
+}
+
+// `shown`: the kit whose model is on screen ("" while it builds, or for a plan); `pending`: the view waits for builds.
+json KitApp::state_of(bool with_doc) {
+    KitDoc *d = plan_.is_empty() ? doc() : nullptr;
+    json s = ok({{"kit", cstr(kit_)}, {"plan", cstr(plan_)}, {"style", cstr(style_)}, {"status", cstr(status_)},
+                 {"triangles", triangles_}, {"failed", failed_}, {"shown", cstr(shown_)}, {"pending", view_pending_}});
+    if (d) {
+        s["file"] = d->file;
+        s["selected"] = d->selected;
+        s["dirty"] = d->dirty();
+        s["parts"] = json::array();
+        for (const json &p : d->doc.value("parts", json::array())) s["parts"].push_back(p.value("id", ""));
+        if (with_doc) s["doc"] = d->doc;
+    }
+    return s;
+}
+
+void KitApp::pump_mcp() {
+    if (mcp_wait_id_.is_null()) return;
+    const bool late = Time::get_singleton()->get_ticks_msec() > mcp_wait_until_;
+    if (!late && (mcp_wait_job_ || view_pending_)) return;   // kit_build's answer comes from pump_builds
+    json answer = mcp_wait_answer_;
+    if (late) answer = refused("", "timed out waiting for the build (" + std::to_string(WAIT_MS / 1000) + " s)");
+    else if (mcp_wait_tool_ == "kb_open" || mcp_wait_tool_ == "kb_rebuild")
+        answer = failed_ ? refused(plan_.is_empty() ? "kit" : "plan", cstr(status_)) : state_of(false);
+    const json id = mcp_wait_id_;
+    mcp_wait_id_ = json(), mcp_wait_job_ = 0;
+    mcp_.reply_tool(id, answer);
 }
 
 json KitApp::mcp_call(const std::string &name, const json &a, const json &id) {
     if (!edit_) return refused("", "the data did not load: " + cstr(status_));
-    auto state = [&](bool with_doc) {
-        KitDoc *d = plan_.is_empty() ? doc() : nullptr;
-        json s = ok({{"kit", cstr(kit_)}, {"plan", cstr(plan_)}, {"style", cstr(style_)}, {"status", cstr(status_)},
-                     {"triangles", triangles_}, {"failed", failed_}});
-        if (d) {
-            s["file"] = d->file;
-            s["selected"] = d->selected;
-            s["dirty"] = d->dirty();
-            s["parts"] = json::array();
-            for (const json &p : d->doc.value("parts", json::array())) s["parts"].push_back(p.value("id", ""));
-            if (with_doc) s["doc"] = d->doc;
-        }
-        return s;
-    };
+    auto state = [&](bool with_doc) { return state_of(with_doc); };
     if (name == "kit_validate" || name == "kit_describe" || name == "kit_edit") {
         json kit, err;
         const std::string file = abs_path(a.value("file", ""));
@@ -135,13 +168,13 @@ json KitApp::mcp_call(const std::string &name, const json &a, const json &id) {
             if (std::filesystem::u8path(e.file).lexically_normal() == std::filesystem::u8path(file)) kid = k;
         if (kid.empty()) return refused("file", file + " is not a kit of a loaded data dir");
         String style = a.contains("style") ? gstr(a["style"].get<std::string>()) : style_;
-        if (builder_->needs_style(gstr(kid)) && style.is_empty() && !styles_.is_empty()) style = styles_[0];
-        const Dictionary out = builder_->build(gstr(kid), style, cache_dir_);
-        if (out.is_empty()) return refused("", builder_->last_error().is_empty() ? "it has no outputs (a template)" : cstr(builder_->last_error()));
-        json built = json::object();
-        const Array keys = out.keys();
-        for (int i = 0; i < keys.size(); ++i) built[cstr(keys[i])] = cstr(out[keys[i]]);
-        return ok({{"id", kid}, {"built", built}});
+        if (kitbash::needs_style(catalog_.kits[kid].def) && style.is_empty() && !styles_.is_empty()) style = styles_[0];
+        // on a worker, ahead of the view (priority -1, never cancelled); answered from pump_builds
+        mcp_wait_job_ = jobs_.submit(-1, kid, cstr(style));
+        mcp_wait_id_ = id.is_null() ? json(0) : id;
+        mcp_wait_tool_ = name;
+        mcp_wait_until_ = Time::get_singleton()->get_ticks_msec() + WAIT_MS;
+        return json();
     }
     if (name == "kb_list") {
         json r = ok({{"kits", json::array()}, {"styles", json::array()}, {"town_plans", json::array()}, {"room_plans", json::array()}});

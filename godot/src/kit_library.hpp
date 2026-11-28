@@ -6,8 +6,9 @@
 // RGBA8 layer each: its PNG, tinted, or a swatch of its `tint`) and makes the ONE ShaderMaterial every kit model draws
 // with (plus its glass twin for materials with `opacity` < 1). instantiate(glb) loads a kit GLB once (cached by path),
 // merges the surfaces tagged `extras.kit_material` into one surface whose UV2.x is the layer, and returns a copy.
-// Main thread only.
+// Main thread only, except prepare() (below).
 #pragma once
+#include <godot_cpp/classes/image.hpp>
 #include <godot_cpp/classes/mesh_instance3d.hpp>
 #include <godot_cpp/classes/node3d.hpp>
 #include <godot_cpp/classes/omni_light3d.hpp>
@@ -18,6 +19,9 @@
 #include <godot_cpp/templates/hash_map.hpp>
 #include <godot_cpp/variant/dictionary.hpp>
 #include <godot_cpp/variant/packed_string_array.hpp>
+#include <godot_cpp/variant/typed_array.hpp>
+
+#include <memory>
 
 namespace kitbash_godot {
 using namespace godot;
@@ -46,7 +50,20 @@ public:
     static constexpr int MAX_LAYERS = 2048;   // a Texture2DArray's layer limit on common GPUs (Vulkan/Metal: 2048)
 
     ~KitLibrary() override;
-    bool load(const PackedStringArray &data_dirs);
+    bool load(const PackedStringArray &data_dirs);   // finish(*prepare(data_dirs))
+    /// load() in two halves, for a host that loads off the main thread (the kit app): prepare() reads and decodes
+    /// every material image (Images only: no RenderingServer, no scene, safe on any thread); finish() uploads them and
+    /// makes the materials (main thread). `ok` false = prepare() already printed why.
+    struct Prepared {
+        bool ok = false;
+        TypedArray<Image> images, normals;
+        PackedFloat32Array glow, rough, soft, opacity;
+        PackedStringArray ids;
+        HashMap<String, int64_t> layers;
+        HashMap<String, Dictionary> info;
+    };
+    static std::shared_ptr<Prepared> prepare(const PackedStringArray &data_dirs);
+    bool finish(const Prepared &p);
     int64_t material_count() const { return ids_.size(); }
     int64_t layer_of(const String &id) const;
     PackedStringArray material_ids() const { return ids_; }

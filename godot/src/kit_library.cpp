@@ -288,24 +288,22 @@ void KitLibrary::clear_cache() {
     templates_.clear();
 }
 
-bool KitLibrary::load(const PackedStringArray &data_dirs) {
-    clear_cache();
-    ids_.clear();
-    layers_.clear();
-    info_.clear();
-    warned_.clear();
-    opacity_.clear();
+bool KitLibrary::load(const PackedStringArray &data_dirs) { return finish(*prepare(data_dirs)); }
+
+std::shared_ptr<KitLibrary::Prepared> KitLibrary::prepare(const PackedStringArray &data_dirs) {
+    auto out = std::make_shared<Prepared>();
+    Prepared &prep = *out;
     std::vector<std::string> dirs;
     for (const String &d : data_dirs) dirs.push_back(d.utf8().get_data());
     auto cat = kitbash::Catalog::load(dirs);
     if (!cat) {
         UtilityFunctions::printerr("KitLibrary.load: ", gstr(cat.error()));
-        return false;
+        return out;
     }
     for (const auto &w : cat->warnings) UtilityFunctions::push_warning("KitLibrary.load: ", gstr(w));
 
-    TypedArray<Image> images, normals;
-    PackedFloat32Array glow, rough, soft;
+    TypedArray<Image> &images = prep.images, &normals = prep.normals;
+    PackedFloat32Array &glow = prep.glow, &rough = prep.rough, &soft = prep.soft;
     for (const auto &[id_s, entry] : cat->materials) {   // std::map: layers in id order, the same on every run
         const nlohmann::json &d = entry.def;
         const String id = gstr(id_s);
@@ -390,9 +388,9 @@ bool KitLibrary::load(const PackedStringArray &data_dirs) {
         glow.append(em);
         rough.append(ro);
         soft.append(so);
-        opacity_.append(op);
-        ids_.append(id);
-        layers_.insert(id, layer);
+        prep.opacity.append(op);
+        prep.ids.append(id);
+        prep.layers.insert(id, layer);
         Dictionary info;
         info["layer"] = layer;
         info["image"] = loaded;
@@ -403,17 +401,31 @@ bool KitLibrary::load(const PackedStringArray &data_dirs) {
         info["soft"] = so;
         info["normal_image"] = normal_loaded;
         info["normal_strength"] = strength;
-        info_.insert(id, info);
+        prep.info.insert(id, info);
     }
     if (images.is_empty()) {
         UtilityFunctions::printerr("KitLibrary.load: no kit materials under ", data_dirs);
-        return false;
+        return out;
     }
     if (images.size() > MAX_LAYERS) {
         UtilityFunctions::printerr(vformat("KitLibrary.load: %d kit materials; at most %d fit one texture array",
                                            images.size(), MAX_LAYERS));
-        return false;
+        return out;
     }
+    prep.ok = true;
+    return out;
+}
+
+bool KitLibrary::finish(const Prepared &p) {
+    clear_cache();
+    warned_.clear();
+    ids_ = p.ids;
+    layers_ = p.layers;
+    info_ = p.info;
+    opacity_ = p.opacity;
+    if (!p.ok) return false;
+    const TypedArray<Image> &images = p.images, &normals = p.normals;
+    const PackedFloat32Array &glow = p.glow, &rough = p.rough, &soft = p.soft;
     albedo_.instantiate();
     albedo_->create_from_images(images);
     normal_.instantiate();

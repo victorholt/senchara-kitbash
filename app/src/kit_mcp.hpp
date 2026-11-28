@@ -30,7 +30,8 @@ public:
 
     ~KitMcp();
     void start(std::vector<Tool> tools, Call call);
-    /// Answer every queued line; true once stdin has ended (the app quits).
+    /// Answer the queued lines in order; while a call's answer is deferred the rest wait (a client never sees a later
+    /// call race an earlier one). True once stdin has ended and nothing is left to answer (the app quits).
     bool poll();
     /// One request line -> the reply line ("" for a notification, a response, or a deferred call).
     std::string handle(const std::string &raw);
@@ -47,6 +48,7 @@ private:
     std::mutex mutex_;
     std::vector<std::string> queue_;
     std::atomic<bool> eof_{false};
+    bool waiting_ = false;   // a deferred call has not been answered yet (main thread only)
 };
 
 } // namespace kitbash_app

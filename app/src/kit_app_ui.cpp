@@ -73,9 +73,10 @@ Dictionary input(const String &cls, const String &value, const String &ev, const
 }
 // The design's 2px accent bar (the ::before / ::after of a selected row, an active tab, the rail's active editor)
 Dictionary bar(const String &cls) { return div("bar " + cls); }
-// Keys are paths, so a widget keeps its identity across rebuilds.
+// Keys are paths, so a widget keeps its identity across rebuilds; a node that names its own key keeps it (a dock tile:
+// `tile:<kind>|<id>`, which the thumbnails look up on screen).
 void keys(Dictionary &n, const String &path) {
-    n["key"] = path;
+    if (!n.has("key")) n["key"] = path;
     Array kids = n["children"];
     for (int i = 0; i < kids.size(); i++) {
         Dictionary c = kids[i];
@@ -164,6 +165,8 @@ void KitApp::make_ui() {
 }
 
 void KitApp::_exit_tree() {
+    jobs_.stop();   // running builds finish, then every worker is joined
+    if (lib_load_.valid()) lib_load_.wait();
     // Loom detaches a host control and never frees it: the slider is ours
     if (night_slider_ && !night_slider_->get_parent()) memdelete(night_slider_);
     night_slider_ = nullptr;
@@ -269,6 +272,7 @@ void KitApp::refresh_ui() {
     else hud.push_back(chip("Kit", kit_.is_empty() ? String::utf8("—") : kit_));
     if (plan_.is_empty()) hud.push_back(chip("Part", d && !d->selected.empty() ? gstr(d->selected) : String::utf8("—")));
     hud.push_back(chip("Grid", vformat("%s m", grid_)));
+    if (view_pending_) hud.push_back(chip("Loading", String::utf8("building…")));   // the view waits for the workers
     if (!armed_id_.is_empty()) hud.push_back(chip("Place", armed_id_ + String::utf8(" — click the ground, Esc drops")));
 
     // ---- asset dock (senchara kitbash/kit_dock.lua): six tabs, a search, the active tab's tiles grouped by category
@@ -333,7 +337,9 @@ void KitApp::refresh_ui() {
             const Tile &t = shown_tiles[i];
             const bool on = (t.kind == "kit" && t.key == kit_) || (t.key == armed_id_ && t.kind == armed_kind_);
             Dictionary pic = t.image.is_empty() ? div("ph", Array::make(icon(t.glyph, "ic xl"))) : prop(el("img", "thumb"), "src", t.image);
-            cards.push_back(btn(on ? "card on" : "card", Array::make(pic, span("name", t.label)), "tile", t.kind + String("|") + t.key, t.key));
+            Dictionary card = btn(on ? "card on" : "card", Array::make(pic, span("name", t.label)), "tile", t.kind + String("|") + t.key, t.key);
+            card["key"] = "tile:" + t.kind + "|" + t.key;
+            cards.push_back(card);
         }
         dbody.push_back(span("dock-head", group));
         dbody.push_back(div("cards", cards));

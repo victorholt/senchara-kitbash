@@ -51,7 +51,7 @@ falls back to its tint and kits render pale).
 | **rail** (EdRail): one button per editor | the same seven icons; only Kitbash is live, the others are dimmed and say so | adapted |
 | **toolbar** (`editors/kitbash.lua` tools): `KITBASH`; Select `V` / Move `G` / Rotate `R`; grid `0.05 0.1 0.25 0.5`; Mirror X `M`, Duplicate, Delete; Turntable `T`; Undo / Redo / Save | the same buttons, icons and keys | ported |
 | **viewport** (KitViewport, KitStage, KitCamera): the dark stage (32 m floor, a line every 0.5 m, warm key light with shadows, cool fill), 40 degree camera at yaw 35 / pitch 35, framed on the kit's bounding sphere; chips `Kit`, `Part`, `Grid`; click picks; a press on a part with Move / Rotate (or on the selection with any tool) drags it -- Move on the horizontal plane through the point grabbed, by grid steps; Rotate about Y, 0.5 degree per px snapped to 15 -- one undo step per drag | the same (the window's camera is widened so the hole spans 40 degrees and shifted to centre on the hole); orbit is a drag elsewhere (left or right), wheel zooms | ported; left out: socket markers and click-to-snap (`snap_to_socket` through `kb_edit`), panning |
-| **asset dock** (KitAssetDock, kit_dock.lua, KitThumbnails): Kits / Pieces / Materials / Primitives / Generators / Effects, search, tiles grouped by category; a kit opens, a piece / primitive / generator ARMS (the next view click places it, grid-snapped; Esc or a right click drops it), a material paints the selection | the same tabs, search and grouping (kits by `category`, `Other` last; pieces by category; materials and primitives / generators by mod). Kit tiles show a 3D thumbnail (`app/src/kit_app_thumbs.cpp`: an offscreen 192 px SubViewport, KitStage's lights, a fixed yaw 35 / elevation 35 camera fitted to the box, cached as `<cache>/thumbs/<kit>.png`, re-rendered when the kit file is newer; `bin/app.sh` puts the cache under `build-app/`); a material shows its baked albedo when the data dir has it | ported; pieces / primitives / generators show an icon, not a render; Effects is empty (the library ignores particles); no drag-a-material-onto-a-part |
+| **asset dock** (KitAssetDock, kit_dock.lua, KitThumbnails): Kits / Pieces / Materials / Primitives / Generators / Effects, search, tiles grouped by category; a kit opens, a piece / primitive / generator ARMS (the next view click places it, grid-snapped; Esc or a right click drops it), a material paints the selection | the same tabs, search and grouping (kits by `category`, `Other` last; pieces by category; materials and primitives / generators by mod). Kit tiles show a 3D thumbnail (`app/src/kit_app_thumbs.cpp`: an offscreen 192 px SubViewport, KitStage's lights, a fixed yaw 35 / elevation 35 camera fitted to the box, cached as `<cache>/thumbs/<kit>.png`, re-rendered when the kit file is newer; only the tiles on screen are built, on the workers (Threading below); `bin/app.sh` puts the cache under `build-app/`); a material shows its baked albedo when the data dir has it | ported; pieces / primitives / generators show an icon, not a render; Effects is empty (the library ignores particles); no drag-a-material-onto-a-part |
 | **KITS tree** (EdOutline, kit_providers.lua): filter; a folder per mod with its kit count; kits with their part count; the open kit expanded to its parts with `kind · material` | the same, then folders for town plans, town layouts and room plans (collapsed) | ported; the tree does not scroll itself to the open kit |
 | **INSPECTOR** (EdInspector): `Properties`; header (icon, id, `KIT`, mod/path); groups Kit (id, mod, file, parts, triangles, Save into), a selected part's group, Outputs, Materials (used), Particles | the same groups and order; the Part group (`at`, `rot`, `material`, one row per schema param: a bool a toggle, an enum a segmented choice, a vec one field per component, a list read-only) or an instance's Template group; plus Style (the style pack) | ported; Save into is fixed to the owning file's mod (the app writes only the file a kit came from) |
 | **status bar** (EdStatus) `<N> kits · <kit>` ... `Editors · N` | `<N> kits · <kit or plan>`, the last message (a refusal shows its positioned error); grid, `unsaved`, `MCP`, the night slider, `Editors · 1` | ported |
@@ -64,9 +64,9 @@ Keys (Duskwind's, on the selection; each press is one undo step; while a text fi
 armed tile, else deselect, `F` = frame the selection (else the kit), `1` / `3` / `7` = front / side / top, `T` =
 turntable (14 deg/s), `F5` = Hot-reload.
 
-- **Preview**: Duskwind's stage (above; under a plan the floor stretches to cover it). A kit is built with
-  `KitBuilder` into the cache dir and shown through `KitLibrary.instantiate`; its `straight` output, else `base`, else
-  the first. A **template** (a kit that builds nothing, e.g. `core:palisade`) shows its first instance
+- **Preview**: Duskwind's stage (above; under a plan the floor stretches to cover it). A kit is built on a worker
+  (Threading below) into the cache dir and shown through `KitLibrary.instantiate`; its `base` output, else `straight`,
+  else the first. Until it is built the viewport shows a `Loading` chip (an edit keeps the old model up meanwhile). A **template** (a kit that builds nothing, e.g. `core:palisade`) shows its first instance
   (`core:palisade_stakes`). The camera aims at the middle of the hole the panels leave.
 - **A plan**: its bounds (white), walls / pieces as their kits at `x, z, rotation`, streets as flat ribbons, plots as
   outlines tinted by size (small green, medium yellow, large orange) with a label `id / size w x d / baseline` and a
@@ -113,6 +113,38 @@ plan's edge. Honest limits of the look: plots are flat tiles (the game puts the 
 paving at junctions, the 1 m grid stays at the origin, and on a coast a road that comes in beside the keep can run
 close along the wall.
 
+## Threading
+
+The main thread never builds a kit (owner: "use async/threading and not try to load every model at once").
+
+- **Startup**: `_ready` reads only the catalog, the plans and the edit host (~50 ms over Tapestry's kits), lays out
+  the panels and queues the open kit; the material images decode on a thread (`KitLibrary::prepare`, ~450 ms) and
+  are uploaded on the main thread when they are in (`KitLibrary::finish`: textures and shaders stay main-thread).
+  The log says `kit_app: first frame <ms>` and `kit_app: kit ready <id> <ms>` (both since Godot started). Over data/core
+  + Tapestry's kit dir with an empty cache: first frame ~0.6-0.8 s, the open kit ~0.85-1.0 s (before: 2.1 s for both,
+  then ~47 s of a juddering window while every kit's thumbnail was built on the main thread).
+- **Workers** (`app/src/kit_jobs.cpp`): hardware threads - 1 (at least one) `std::thread`s, each owning its own
+  `kitbash::Builder` (one Lua state per thread; never shared), over one priority queue under a mutex + condvar.
+  Priority -1 = an MCP `kit_build`, 0 = what the view shows (a kit, or a plan's kits), 1 = thumbnails of the dock tiles
+  on screen. Showing something else drops the queued priority-0 jobs; a dock look every 6 frames replaces the queued
+  priority-1 ones (it may have scrolled). Nothing builds the rest. A worker writes each GLB as a temp file and renames
+  it into `<cache>/glb/<generation>/<output path>`, then posts the result to an inbox. Nothing in a worker touches a
+  Godot object. std::thread over Godot's WorkerThreadPool because each worker keeps a Builder (catalog + Lua, ~50 ms to
+  open) for its whole life, and the queue needs priorities and cancelling.
+- **Generations**: the workers' data dirs (the data dirs + the unsaved documents' overlay, Editing below) change on
+  every edit, undo, save and re-read; each change is a new generation. A worker re-opens its Builder when it next
+  picks up a job; a result built for an older generation is dropped. Paths are per generation, so a late build never
+  overwrites the file the view loads. `<cache>/glb` and `<cache>/edit` are wiped at start.
+- **Main thread** (`pump_builds`, each frame): takes the inbox, loads finished GLBs into the library's cache for about
+  4 ms (at least one per frame), then shows the view again once nothing it waits for is left; renders at most one
+  thumbnail per two frames.
+- **MCP**: `kb_open`, `kb_edit`, `kb_undo` / `kb_redo`, `kb_save`, `kb_rebuild`, `kb_frame` answer once the view is
+  built (`kb_open` with `wait: false` answers at once, `pending: true`); `kit_build` answers when its job lands;
+  `kb_shot` waits for the view; a call waits at most 120 s, then is refused. While a call waits, later calls stay
+  queued, so a client never races its own earlier call. `kb_state` says `shown` (the kit whose model is on screen) and
+  `pending`. `--shot` / `--sheet` / `--check-drag` count their frames only once the view is built.
+- **Shutdown**: `_exit_tree` stops the queue, lets running builds finish and joins every worker and the image thread.
+
 ## Editing
 
 Every edit is one of the library's own **KitEdit ops** (`lua/kit_edit.lua`, `kit_edit_instance.lua`: the ops
@@ -125,9 +157,10 @@ a string), empty = back to the default, and a whole number typed over a float st
 
 - **Documents** (`KitDoc`): a kit's file is read on first show and kept for the session, so switching kits keeps its
   edits; Rebuild keeps unsaved documents and re-reads the rest.
-- **Live preview**: an unsaved document is written to an overlay data dir (`<cache>/edit/<n>/<its data dir's
-  name>/kits/<its file>`) added after the data dirs, the builder re-opens over them and the kit rebuilds (one catalog
-  load per edit), so the viewport shows the edit while the file on disk is untouched.
+- **Live preview**: an unsaved document is written to an overlay data dir (`<cache>/edit/<generation>/<n>/<its data
+  dir's name>/kits/<its file>`) added after the data dirs; the next worker to build re-opens over them (one catalog
+  load per edit, off the main thread) and the kit rebuilds, so the viewport shows the edit while the file on disk is
+  untouched.
 - **Save** (`Save`, `Ctrl/Cmd+S`, `kb_save`): refused while the document fails `KitBash.validate` (nothing written).
   Otherwise the kit's **canonical JSON** -- keys sorted, 2-space indent, one value per line, a final newline,
   integers and floats kept apart (`nlohmann::json::dump(2)`; all 97 `data/core` kits are byte-identical to it) --
@@ -187,7 +220,7 @@ commands left out (game-specific): `map.*`, `character.*`, `rig.*`, `painted.*`,
 | `--layout=<id> [--seed=N] [--site=<json or file>] [--level=1..3]` | grow and show a town layout (`--plan=` takes a layout id too); `--site` is inline JSON (starting `{`) or a file |
 | `--yaw=<deg> --pitch=<deg> --dist=<m>` | the camera (default 35, -35, fitted to the model) |
 | `--night=<0..1>` | the night |
-| `--cache=<dir>` | where built GLBs go (default `user://kit_cache`) |
+| `--cache=<dir>` | where built GLBs (`glb/<generation>/`), edit overlays and thumbnails go (default `user://kit_cache`) |
 | `--shot=<png>` | render one frame (after 12 frames, so textures upload and shaders compile), print `kit_app: shot <png> <w>x<h>`, quit 0. The panels are hidden unless `--panel` |
 | `--mcp` | serve MCP on stdin / stdout (use `bin/app.sh --mcp`, which filters stdout) |
 | `--check-drag` | the drag check (below): print `kit_app: drag check OK` or `kit_app: ERROR ...`, quit 0 / 1 |
@@ -218,6 +251,11 @@ Four windowed shots into `build-app/shots/`: `core:wood_wall`, `core:hamlet_cros
 has no `ERROR` / `kit_app: ERROR` / `KitBuilder:` line. Proved failing with `GODOT=/usr/bin/true` (no shot line) and
 with a plan whose kit built nothing (an ERROR line).
 
+Then the **startup check** (skipped without a Tapestry checkout beside this one; `TAPESTRY_KIT=` overrides): the
+window over data/core + Tapestry's kit dir with an empty cache, `core:bandit_banner`, `--panel --shot`; it fails
+unless `kit_app: first frame` is under 3000 ms, the kit becomes ready, the shot is written and the log has no ERROR or
+leak line. It prints `kit_app startup: OK (first frame N ms, kit ready N ms, N thumbnails built of N Tapestry kits)`.
+
 Then the **drag check** (`--check-drag` on `core:bandit_banner`): a Move drag and a Rotate drag sent as mouse events
 through the viewport's own input handler; each must change the part by whole grid steps (Y untouched) / by -30 degrees
 for 60 px, add exactly ONE undo step, and two undos must restore the document. Proved failing with a drag that
@@ -231,6 +269,10 @@ committed every frame (`Move left 10 undo steps, not 1`). Then the MCP smoke (be
 `kb_shot` (a PNG, kept as `build-app/shots/mcp.png`), `kb_undo` (clean), `kb_save` of the clean document (the file is
 byte-identical), `kb_edit` + `kb_save` (the part moved 0.1 m, the anvil copy untouched, canonical text),
 `kit_validate`, an unknown parameter refused, `kit_describe`, `kit_edit` into `out` (the source untouched),
-`set_instance_param` on `core:wood_wall` (in memory, never saved), `kb_state`, `kb_open` of a plan; then it closes
+`set_instance_param` on `core:wood_wall` (in memory, never saved), `kb_state`, `kb_open` of a plan, `kit_build` of the
+anvil copy (GLBs written), and the **stress**: 20 `kb_open` sent at once (19 with `wait: false`, the last
+`core:forge` waiting), which must all be answered, the last only once `core:forge` is on screen, and 2 s later
+`kb_state` must still show `core:forge` (a superseded build landing late must not take the view; proved failing with
+`kb_open` taken out of the calls that wait); then it closes
 stdin and needs exit 0 and a log with no `ERROR`, `kit_app: ERROR` or `leaked` line. It prints
 `RESULT: OK (N passed, 0 failed)`. `bin/build.sh app --test` runs it after the shots (`kit_app mcp: RESULT: ...`).

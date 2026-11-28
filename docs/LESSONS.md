@@ -149,3 +149,19 @@ Inventory by grep over the 16 copied Lua files (no `require`: senchara's boot `d
   merged mesh): no sRGB conversion. `convert`'s merge must carry `ARRAY_COLOR`, or the bake is silently dropped.
 - The godot check pinned "11 human:* materials"; Tapestry's kit now has 24, so the check was red before this round.
   It now asserts >= 11 and that every one loads its PNG.
+
+## The kit app, threaded (2026-11-27, docs/app.md "Threading")
+
+- The "grey window" was not the open kit: startup was ~2 s, then the dock queued EVERY kit without a cached thumbnail
+  and built one per two frames on the main thread -- ~47 s (190 kits over Tapestry's dir) of a window at a few frames a
+  second. Now only the tiles on screen are built, on workers. The next biggest main-thread cost was not Lua but
+  `KitLibrary.load`'s PNG decode, resize, normal derivation and mipmaps (~450 ms): split into `prepare` (Images only,
+  any thread) and `finish` (textures, shaders, the night global: main thread).
+- A worker reads its data dirs when it picks a job up, not when the job was queued, and paths are per generation:
+  with one shared GLB path an older build finishing late overwrote the edit the view was about to load.
+- An MCP call that waits must hold the calls behind it, or a pipelined `kb_select` / `kb_shot` races the `kb_open`
+  before it. The stress check passed at first with the wait removed: its last kit had already been built by an
+  earlier check (`kit_build` of the anvil). A check of "waits for the build" needs a kit nothing built yet.
+- LoomUI's `press_rects()` reports a node scrolled out of its ScrollContainer at its scrolled position, so "on screen"
+  = the rect meets the dock's area; a dock tile names its own key (`tile:kit|<id>`) so it can be found there.
+- The brief said "Tapestry's 173 kits": its kit dir holds 93 kit files; the app lists 190 with data/core's.

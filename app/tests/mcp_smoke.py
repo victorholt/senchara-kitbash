@@ -1,8 +1,8 @@
 # app/tests/mcp_smoke.py -- the MCP smoke (bin/app.sh --mcp-check; docs/app.md "MCP"): a real stdio client starts
 # `bin/app.sh --mcp` on a COPY of data/core, then initialize, tools/list, kb_list, kb_open, kb_select, kb_edit (ok and
 # refused), kb_shot, kb_undo, kb_save (unchanged = byte-identical file), kb_edit + kb_save (changed), kit_validate,
-# closes stdin and checks the app exits 0 with no ERROR or leak lines in its log. Prints `RESULT: OK (N passed, 0 failed)`.
-import json, os, queue, shutil, subprocess, sys, tempfile, threading
+# kit_build (on a worker), the stress (20 kb_open sent at once: the last one is shown, no stale model), closes stdin and checks the app exits 0 with no ERROR or leak lines in its log. Prints `RESULT: OK (N passed, 0 failed)`.
+import json, os, queue, shutil, subprocess, sys, tempfile, threading, time
 
 root = sys.argv[1]
 work = os.path.realpath(tempfile.mkdtemp(prefix="kit_app_mcp_smoke."))
@@ -98,6 +98,31 @@ a, _ = tool("kb_state", {"doc": True})
 check("kb_state", a.get("ok") and a.get("doc", {}).get("params", {}).get("height") == 3.6 and a.get("triangles", 0) > 0, a.get("errors"))
 a, _ = tool("kb_open", {"plan": "core:hamlet_crossroads"})
 check("kb_open plan", a.get("ok") and a.get("plan") == "core:hamlet_crossroads", a)
+
+a, _ = tool("kit_build", {"file": anvil})
+glbs = list(a.get("built", {}).values())
+check("kit_build (a worker builds it)", a.get("ok") and glbs and all(os.path.getsize(g) > 0 for g in glbs), a)
+
+# the stress: 20 kb_open sent at once, all but the last with wait=false; the last one wins, nothing older lands after
+kits = [k for k in tool("kb_list")[0].get("kits", []) if k != "core:forge"][:19] + ["core:forge"]
+first = next_id[0] + 1
+for i, k in enumerate(kits):
+    next_id[0] += 1
+    args = {"kit": k} if i == len(kits) - 1 else {"kit": k, "wait": False}
+    proc.stdin.write(json.dumps({"jsonrpc": "2.0", "id": next_id[0], "method": "tools/call",
+                                 "params": {"name": "kb_open", "arguments": args}}) + "\n")
+proc.stdin.flush()
+got = {}
+while len(got) < len(kits):
+    try: reply = json.loads(lines.get(timeout=120))
+    except queue.Empty: break
+    if isinstance(reply.get("id"), int) and reply["id"] >= first: got[reply["id"]] = reply
+last = got.get(next_id[0], {}).get("result", {}).get("structuredContent", {})
+check("stress: 20 kb_open answered", len(got) == len(kits), len(got))
+check("stress: the last kb_open answers once built", last.get("ok") and last.get("shown") == "core:forge" and not last.get("pending"), last)
+time.sleep(2)   # a superseded build that lands late must not take the view
+a, _ = tool("kb_state")
+check("stress: no stale model", a.get("kit") == "core:forge" and a.get("shown") == "core:forge" and a.get("triangles", 0) > 0, a)
 
 proc.stdin.close()
 try: code = proc.wait(timeout=60)

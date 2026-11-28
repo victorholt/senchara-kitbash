@@ -4,7 +4,10 @@
 
 #include "loom_godot/loom_widget_surface.hpp"
 
+#include "core/styles.hpp"
+
 #include <godot_cpp/classes/dir_access.hpp>
+#include <godot_cpp/classes/engine.hpp>
 #include <godot_cpp/classes/image.hpp>
 #include <godot_cpp/classes/immediate_mesh.hpp>
 #include <godot_cpp/classes/input_event_mouse_button.hpp>
@@ -17,6 +20,7 @@
 #include <godot_cpp/classes/scene_tree.hpp>
 #include <godot_cpp/classes/sphere_mesh.hpp>
 #include <godot_cpp/classes/standard_material3d.hpp>
+#include <godot_cpp/classes/time.hpp>
 #include <godot_cpp/classes/viewport.hpp>
 #include <godot_cpp/classes/viewport_texture.hpp>
 #include <godot_cpp/classes/world_environment.hpp>
@@ -24,10 +28,12 @@
 #include <godot_cpp/variant/utility_functions.hpp>
 
 #include <algorithm>
+#include <chrono>
 #include <cmath>
 #include <filesystem>
 #include <fstream>
 #include <sstream>
+#include <thread>
 
 namespace kitbash_app {
 
@@ -166,6 +172,9 @@ void KitApp::parse_args() {
 
 void KitApp::_ready() {
     parse_args();
+    std::error_code ec;   // an earlier run's GLBs and edit overlays (both are per generation, kit_jobs.hpp)
+    for (const char *sub : {"glb", "edit"}) std::filesystem::remove_all(std::filesystem::u8path(cstr(cache_dir_)) / sub, ec);
+    jobs_.start(std::max(1, (int)std::thread::hardware_concurrency() - 1));
     make_scene();
     if (!reload()) failed_ = true, UtilityFunctions::printerr("kit_app: ERROR loading the data dirs: ", status_);
     set_night(night_);
@@ -250,8 +259,7 @@ void KitApp::make_scene() {
 
 bool KitApp::reload() {
     lib_.instantiate();
-    built_.clear();
-    built_variant_.clear();
+    lib_ready_ = false;
     PackedStringArray dirs;
     for (const std::string &d : dirs_) dirs.append(gstr(d));
     kits_ = PackedStringArray();
@@ -264,9 +272,11 @@ bool KitApp::reload() {
     for (auto it = docs_.begin(); it != docs_.end();)   // unsaved documents survive a re-read; clean ones re-open
         it = it->second.dirty() ? std::next(it) : docs_.erase(it);
     if (!open_builder()) return false;
-    if (!lib_->load(dirs)) { status("the kit library did not load (see the log)"); return false; }
-    kits_ = builder_->kit_ids();
-    styles_ = builder_->style_ids();
+    // the library's images decode on a thread; pump_builds uploads them (KitLibrary::finish) when they are in
+    if (lib_load_.valid()) lib_load_.wait();
+    lib_load_ = std::async(std::launch::async, [dirs] { return kitbash_godot::KitLibrary::prepare(dirs); });
+    for (const auto &[id, e] : catalog_.kits) kits_.append(gstr(id));
+    for (const auto &[id, e] : catalog_.styles) styles_.append(gstr(id));
     auto host = KitEditHost::open(catalog_);
     if (!host) { status("the edit host did not open: " + gstr(host.error())); return false; }
     edit_ = std::move(host.value());
@@ -285,14 +295,14 @@ bool KitApp::reload() {
     return true;
 }
 
-// The data dirs, then one overlay dir per unsaved document: `<cache>/edit/<n>/<its mod dir>/kits/<its file>`, so the
-// preview builds the edit (a later dir overrides by id) and the file on disk is untouched until Save.
+// The data dirs, then one overlay dir per unsaved document: `<cache>/edit/<gen>/<n>/<its mod dir>/kits/<its file>`, so
+// the preview builds the edit (a later dir overrides by id) and the file on disk is untouched until Save. A new
+// generation for the workers: what was built for the old one is forgotten (a late result of it is dropped).
+// shortcut: one overlay dir per edit, kept until the next start; prune old generations if a session's edits pile up.
 bool KitApp::open_builder() {
-    PackedStringArray dirs;
-    for (const std::string &d : dirs_) dirs.append(gstr(d));
-    const std::filesystem::path root = std::filesystem::u8path(cstr(cache_dir_)) / "edit";
+    std::vector<std::string> dirs = dirs_;
+    const std::filesystem::path root = std::filesystem::u8path(cstr(cache_dir_)) / "edit" / std::to_string(gen_ + 1);
     std::error_code ec;
-    std::filesystem::remove_all(root, ec);
     int n = 0;
     for (const auto &[id, d] : docs_) {
         if (!d.dirty()) continue;
@@ -303,12 +313,14 @@ bool KitApp::open_builder() {
         f << canonical(d.doc);
         if (!f) { status("cannot write the preview overlay under " + cache_dir_); return false; }
         const auto u8 = dir.u8string();
-        dirs.append(gstr(std::string(u8.begin(), u8.end())));
+        dirs.push_back(std::string(u8.begin(), u8.end()));
     }
-    builder_.instantiate();
+    gen_ = jobs_.set_dirs(std::move(dirs), cstr(cache_dir_.path_join("glb")));
     built_.clear();
-    built_variant_.clear();
-    if (!builder_->open(dirs)) { status(builder_->last_error()); return false; }
+    pending_.clear();
+    warm_.clear();
+    warmed_.clear();
+    if (lib_ready_) lib_->clear_cache();
     return true;
 }
 
@@ -317,30 +329,105 @@ void KitApp::status(const String &s) {
     UtilityFunctions::print("kit_app: ", s);
 }
 
-Node3D *KitApp::kit_model(const String &id, String &why, String *variant) {
+void KitApp::request(const std::string &kit, const std::string &style, int prio) {
+    const std::string key = kit + "|" + style;
+    auto it = pending_.find(key);
+    if (it != pending_.end() && it->second <= prio) return;
+    jobs_.submit(prio, kit, style);
+    pending_[key] = prio;
+}
+
+String KitApp::resolve(const String &id, String &why, String *variant, bool &pending, int prio) {
     String style;
-    if (builder_->needs_style(id)) style = !style_.is_empty() ? style_ : (styles_.is_empty() ? String() : styles_[0]);
-    const std::string key = cstr(id) + "|" + cstr(style);
-    auto it = built_.find(key);
+    auto doc_it = docs_.find(id);
+    auto e = catalog_.kits.find(cstr(id));
+    const json *def = doc_it != docs_.end() ? &doc_it->second.doc : e != catalog_.kits.end() ? &e->second.def : nullptr;
+    if (def && kitbash::needs_style(*def)) style = !style_.is_empty() ? style_ : (styles_.is_empty() ? String() : styles_[0]);
+    auto it = built_.find(cstr(id) + "|" + cstr(style));
     if (it == built_.end()) {
-        const Dictionary out = builder_->build(id, style, cache_dir_);
-        if (out.is_empty() && builder_->last_error().is_empty() && instance_of_.count(id))
-            return kit_model(instance_of_[id], why, variant);   // a template: show its first instance
-        if (out.is_empty()) {
-            why = builder_->last_error().is_empty() ? String("it has no outputs") : builder_->last_error();
-            return nullptr;
-        }
-        const Array keys = out.keys();
-        String pick = keys[0];
-        for (const char *pref : {"straight", "base"})
-            if (out.has(pref)) pick = pref;
-        it = built_.emplace(key, String(out[pick])).first;
-        built_variant_[key] = pick;
+        request(cstr(id), cstr(style), prio);
+        pending = true;
+        return String();
     }
-    if (variant) *variant = built_variant_[key];
-    Node3D *n = lib_->instantiate(it->second);
-    if (!n) why = "cannot load " + it->second;
+    const Built &b = it->second;
+    if (!b.error.is_empty()) { why = b.error; return String(); }
+    if (b.path.is_empty()) {
+        if (instance_of_.count(id)) return resolve(instance_of_[id], why, variant, pending, prio);   // a template
+        why = "it has no outputs";
+        return String();
+    }
+    if (!lib_ready_ || !warmed_.count(b.path)) { pending = true; return String(); }
+    if (variant) *variant = b.variant;
+    return b.path;
+}
+
+Node3D *KitApp::kit_model(const String &id, String &why, String *variant, bool *pending, int prio) {
+    bool wait = false;
+    const String path = resolve(id, why, variant, wait, prio);
+    if (pending) *pending = wait;
+    if (path.is_empty()) return nullptr;
+    Node3D *n = lib_->instantiate(path);
+    if (!n) why = "cannot load " + path;
     return n;
+}
+
+void KitApp::clear_content() {
+    for (int i = content_->get_child_count() - 1; i >= 0; --i) content_->get_child(i)->queue_free();
+    shown_ = String();
+}
+
+// Each frame: the library once its images are decoded; the workers' results (a late one for older dirs is dropped);
+// then built GLBs into the library's cache, ~4 ms of them (at least one); then the view again once nothing it waits
+// for is left.
+void KitApp::pump_builds() {
+    using namespace std::chrono_literals;
+    if (!lib_ready_ && lib_load_.valid() && lib_load_.wait_for(0s) == std::future_status::ready) {
+        if (lib_->finish(*lib_load_.get())) lib_ready_ = true;
+        else {
+            UtilityFunctions::printerr("kit_app: ERROR the kit library did not load (see the log)");
+            status("the kit library did not load (see the log)");
+            failed_ = true;
+        }
+    }
+    for (KitJobs::Result &r : jobs_.take()) {
+        if (mcp_wait_job_ && r.job == mcp_wait_job_) {   // kit_build's answer
+            json answer;
+            if (!r.error.empty()) answer = {{"ok", false}, {"errors", json::array({{{"path", ""}, {"message", r.error}}})}};
+            else if (r.outputs.empty()) answer = {{"ok", false}, {"errors", json::array({{{"path", ""}, {"message", "it has no outputs (a template)"}}})}};
+            else {
+                json built = json::object();
+                for (const auto &[v, path] : r.outputs) built[v] = path;
+                answer = {{"ok", true}, {"errors", json::array()}, {"id", r.kit}, {"built", built}};
+            }
+            const json id = mcp_wait_id_;
+            mcp_wait_id_ = json(), mcp_wait_job_ = 0;
+            mcp_.reply_tool(id, answer);
+        }
+        if (r.gen != gen_) continue;
+        const std::string key = r.kit + "|" + r.style;
+        pending_.erase(key);   // built_ has it now: a duplicate still running just lands again
+        Built b;
+        b.error = gstr(r.error);
+        if (!r.outputs.empty()) {   // the output shown: `base`, else `straight`, else the first
+            auto pick = r.outputs.front();
+            for (const char *pref : {"straight", "base"})
+                for (const auto &o : r.outputs) if (o.first == pref) pick = o;
+            b.variant = gstr(pick.first), b.path = gstr(pick.second);
+            warm_.push_back(b.path);
+        }
+        built_[key] = b;
+    }
+    if (!lib_ready_) return;
+    const uint64_t t0 = Time::get_singleton()->get_ticks_usec();
+    while (!warm_.empty() && Time::get_singleton()->get_ticks_usec() - t0 < 4000) {
+        const String path = warm_.front();
+        warm_.pop_front();
+        if (Node3D *n = lib_->instantiate(path)) memdelete(n);   // the library keeps its converted copy
+        warmed_.insert(path);
+    }
+    if (!view_pending_ || !warm_.empty()) return;
+    for (const auto &[key, prio] : pending_) if (prio <= 0) return;
+    show_current(view_reframe_);
 }
 
 namespace {
@@ -361,13 +448,37 @@ int count_triangles(Node *n) {
 } // namespace
 
 void KitApp::show_kit(String id, bool reframe) {
-    for (int i = content_->get_child_count() - 1; i >= 0; --i) content_->get_child(i)->queue_free();
     if (id != kit_) bounds_ = json::object();
+    const bool same = id == kit_ && plan_.is_empty() && shown_ == id;
     kit_ = id;
     plan_ = String();
-    triangles_ = 0;
+    for (const auto &[kit, style] : jobs_.cancel(0))   // what the view waited for before: superseded
+        if (auto it = pending_.find(kit + "|" + style); it != pending_.end() && it->second == 0) pending_.erase(it);
     String why, variant;
-    Node3D *n = kit_model(id, why, &variant);
+    bool pending = false;
+    Node3D *n = kit_model(id, why, &variant, &pending);
+    open_tab(id);
+    auto part_bounds = [&](const String &shown) {   // the part boxes for picking and the selection, for that output
+        KitDoc *d = doc();
+        if (!d) return;
+        const bool has_variant = d->doc.contains("outputs") && d->doc["outputs"].contains(cstr(shown)) && shown != "base";
+        bounds_ = edit_->part_bounds(d->doc, has_variant ? cstr(shown) : std::string());
+    };
+    if (pending) {   // the old model stays while the same kit rebuilds (an edit); another kit shows "building"
+        if (!same) clear_content(), triangles_ = 0;
+        view_pending_ = true;
+        view_reframe_ = view_reframe_ || reframe || !same;
+        part_bounds(variant_of_.count(id) ? variant_of_[id] : String());
+        status("building " + id + String::utf8("…"));
+        draw_selection();
+        refresh_ui();
+        return;
+    }
+    view_pending_ = false;
+    reframe = reframe || view_reframe_;
+    view_reframe_ = false;
+    clear_content();
+    triangles_ = 0;
     if (!n) {
         UtilityFunctions::printerr("kit_app: ERROR kit ", id, ": ", why);
         status("kit " + id + " failed: " + why);
@@ -377,18 +488,17 @@ void KitApp::show_kit(String id, bool reframe) {
         return;
     }
     content_->add_child(n);
-    open_tab(id);
+    shown_ = id;
+    variant_of_[id] = variant;
     triangles_ = count_triangles(n);
-    if (KitDoc *d = doc()) {   // the part boxes for picking and the selection, for the output on screen
-        const bool has_variant = d->doc.contains("outputs") && d->doc["outputs"].contains(cstr(variant)) && variant != "base";
-        bounds_ = edit_->part_bounds(d->doc, has_variant ? cstr(variant) : std::string());
-    }
+    part_bounds(variant);
     if (reframe) {
         AABB box;
         bool any = false;
         grow(n, box, any);
         frame(any ? box : AABB(Vector3(-0.5, 0, -0.5), Vector3(1, 1, 1)));
     }
+    UtilityFunctions::print("kit_app: kit ready ", id, " ", (int64_t)Time::get_singleton()->get_ticks_msec(), " ms");
     status("kit " + id + (style_.is_empty() ? String() : " style " + style_));
     draw_selection();
     refresh_ui();
@@ -401,7 +511,11 @@ void KitApp::show_current(bool reframe) {
 }
 
 void KitApp::show_plan(String id) {
-    for (int i = content_->get_child_count() - 1; i >= 0; --i) content_->get_child(i)->queue_free();
+    clear_content();
+    for (const auto &[kit, style] : jobs_.cancel(0))
+        if (auto it = pending_.find(kit + "|" + style); it != pending_.end() && it->second == 0) pending_.erase(it);
+    view_pending_ = false;   // set again below while a placed kit is still building
+    view_reframe_ = false;
     plan_ = id;
     kit_ = String();
     bounds_ = json::object();
@@ -434,7 +548,9 @@ void KitApp::show_plan(String id) {
     int failed = 0;
     auto place = [&](const kitbash::PlacedKit &p) {
         String why;
-        Node3D *n = kit_model(gstr(p.kit), why);
+        bool pending = false;
+        Node3D *n = kit_model(gstr(p.kit), why, nullptr, &pending);
+        if (pending) { view_pending_ = true; return; }
         if (!n) {
             UtilityFunctions::printerr("kit_app: ERROR plan ", id, " kit ", gstr(p.kit), ": ", why);
             ++failed;
@@ -520,7 +636,8 @@ void KitApp::show_plan(String id) {
     }
     lines->surface_end();
     frame(AABB(Vector3(0, 0, 0), Vector3(w, std::max(w, d) * 0.1, d)), 1.15);
-    status(vformat("plan %s (%sx%s m)%s", id, w, d, failed ? vformat(", %d kits failed", failed) : String()));
+    status(vformat("plan %s (%sx%s m)%s%s", id, w, d, failed ? vformat(", %d kits failed", failed) : String(),
+                   view_pending_ ? String::utf8(", building its kits…") : String()));
     refresh_ui();
 }
 
@@ -624,7 +741,9 @@ void KitApp::show_layout(const kitbash::TownLayout &lay) {
     for (const auto &w : t.walls) {
         if (w.opens_at > level_) continue;
         String why;
-        Node3D *n = kit_model(gstr(w.kit), why);
+        bool pending = false;
+        Node3D *n = kit_model(gstr(w.kit), why, nullptr, &pending);
+        if (pending) { view_pending_ = true; continue; }
         if (!n) {
             if (!failed) UtilityFunctions::printerr("kit_app: ERROR layout ", id, " kit ", gstr(w.kit), ": ", why);
             ++failed;
@@ -639,9 +758,10 @@ void KitApp::show_layout(const kitbash::TownLayout &lay) {
     frame(AABB(Vector3(0, 0, 0), Vector3(t.w, std::max(t.w, t.d) * 0.1, t.d)), 1.0);
     int plots = 0;
     for (const auto &p : t.plots) plots += p.opens_at <= level_;
-    status(vformat("layout %s seed %d level %d: %d plots, %d streets, %d bridges%s", id, (int64_t)seed_, level_, plots,
+    status(vformat("layout %s seed %d level %d: %d plots, %d streets, %d bridges%s%s", id, (int64_t)seed_, level_, plots,
                    (int64_t)t.streets.size(), (int64_t)t.bridges.size(),
-                   failed ? vformat(", %d wall kits failed", failed) : String()));
+                   failed ? vformat(", %d wall kits failed", failed) : String(),
+                   view_pending_ ? String::utf8(", building its kits…") : String()));
     refresh_ui();
 }
 
@@ -730,6 +850,9 @@ void KitApp::_unhandled_input(const Ref<InputEvent> &event) {
 }
 
 void KitApp::_process(double delta) {
+    static bool drawn = false;   // the first frame is on screen
+    if (!drawn && Engine::get_singleton()->get_frames_drawn() > 0)
+        drawn = true, UtilityFunctions::print("kit_app: first frame ", (int64_t)Time::get_singleton()->get_ticks_msec(), " ms");
     if (ui_) {
         const Vector2 s = get_viewport()->get_visible_rect().size;
         if (s != last_size_) {
@@ -748,15 +871,22 @@ void KitApp::_process(double delta) {
         get_tree()->quit(0);
         return;
     }
-    if (check_frames_ > 0 && --check_frames_ == 0) {
+    pump_builds();
+    if (mcp_on_) pump_mcp();
+    if (failed_ && shot_frames_ > 0 && shot_id_.is_null()) {   // a kit of the shot failed to build
+        UtilityFunctions::printerr("kit_app: ERROR no shot: ", status_);
+        get_tree()->quit(1);
+        return;
+    }
+    if (check_frames_ > 0 && !view_pending_ && --check_frames_ == 0) {
         const bool ok = check_drag();
         UtilityFunctions::print(ok ? "kit_app: drag check OK" : "kit_app: ERROR drag check failed");
         get_tree()->quit(ok ? 0 : 1);
         return;
     }
     if (thumb_vp_) pump_thumbs();
-    const bool thumbs_busy = thumb_vp_ && (!thumb_queue_.empty() || !thumb_cur_.is_empty());
-    if (shot_frames_ > 0 && !(thumbs_busy && shot_id_.is_null()) && --shot_frames_ == 0) take_shot();
+    const bool thumbs_busy = thumb_vp_ && (!thumb_cur_.is_empty() || thumb_need_ > 0 || !thumb_seen_);
+    if (shot_frames_ > 0 && !view_pending_ && !(thumbs_busy && shot_id_.is_null()) && --shot_frames_ == 0) take_shot();
 }
 
 void KitApp::take_shot() {
