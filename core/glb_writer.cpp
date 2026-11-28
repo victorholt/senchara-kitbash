@@ -90,7 +90,14 @@ Result<std::vector<uint8_t>> write_glb(const MeshData &mesh, const Catalog *cata
             const int nrm = bin.add(s->normals, 3, FLOAT, "VEC3", ARRAY_BUFFER);
             const int uv = bin.add(s->uvs, 2, FLOAT, "VEC2", ARRAY_BUFFER);
             const int idx = bin.add(s->indices, 1, UINT32, "SCALAR", ELEMENT_ARRAY_BUFFER);
-            prims.push_back({{"attributes", {{"POSITION", pos}, {"NORMAL", nrm}, {"TEXCOORD_0", uv}}},
+            json attrs = {{"POSITION", pos}, {"NORMAL", nrm}, {"TEXCOORD_0", uv}};
+            const size_t nv = s->positions.size() / 3;
+            if (s->ao.size() == nv && s->sky.size() == nv) {   // baked shading: COLOR_0 = (ao, ao, ao, sky)
+                std::vector<float> c(nv * 4);
+                for (size_t v = 0; v < nv; ++v) c[v * 4] = c[v * 4 + 1] = c[v * 4 + 2] = s->ao[v], c[v * 4 + 3] = s->sky[v];
+                attrs["COLOR_0"] = bin.add(c, 4, FLOAT, "VEC4", ARRAY_BUFFER);
+            }
+            prims.push_back({{"attributes", attrs},
                              {"indices", idx},
                              {"material", mat_index[s->material]},
                              {"mode", 4},

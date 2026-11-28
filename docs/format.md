@@ -669,6 +669,31 @@ prints `built <path>` (a GLB adds its triangle count); errors print `path: messa
   `baseColorFactor`, the mean colour of the material's albedo PNG, so a plain glTF viewer shows the model in roughly
   the right colours. See **Textures** below.
 
+### Baked shading (2026-11-27, this library)
+
+Every built output carries **per-vertex ambient occlusion and sky visibility** as glTF `COLOR_0` (FLOAT VEC4) =
+`(ao, ao, ao, sky)` (`core/bake.hpp`): rgb darkens corners in a plain glTF viewer too; the runtime reads `r` and `a`
+(docs/runtime.md). From each vertex, 64 rays over its hemisphere (a fixed, trig-free direction set: the same bits on
+every platform; `bake.cpp` builds with `-ffp-contract=off`) are cast against the output's own triangles in a BVH:
+
+- `ao`: 1 minus the cosine-weighted share of rays that hit within the AO length (0.1 x the output's bounding diagonal,
+  0.25..1.5 m), each hit weighted `1 - t / length`. Either face of a triangle blocks (kit parts overlap: a board sunk
+  in a post is blocked by the post); a vertex lying on another part's face is blocked by it only where the ray enters
+  that face's front (a floor corner at a wall's foot is ~0.5, not 0). Materials with `opacity` < 1 cast nothing.
+- `sky`: the share of the sky the vertex sees past the whole model, cosine-weighted (1 = open and facing up, ~0.5 an
+  open wall, 0 under an eave or facing down).
+- **Pieces that tile** bake as if their neighbour were there: a `modular` kit's output is baked with copies of itself
+  at +-its length along x (`start_length` / `step` / `end_length`); a kit with `connections` or a `template` (walls,
+  fences, paths, joined tables: 1 m cells) with copies at +-1 m in x and z. So a joint gets the same AO on both sides
+  (no dark line where pieces meet), and a **joining face** -- one on a joint plane (x = 0 or the period, z likewise)
+  facing along that axis -- stays open (ao 1): it is hidden inside a run and seen only at its end. Limit: the copy is
+  the piece itself, so a corner next to a straight bakes against a corner.
+- Cost: core's 366 GLBs build in ~26 s instead of ~7 s (`kitbash build --check`), +16 bytes per vertex in the GLB.
+
+Kit materials take two fields for the runtime's normal maps: `normal_image` (a mod-relative tangent-space `.png`,
+OpenGL convention) and `normal_strength` (0..8, default 1; 0 = flat). Without `normal_image` the runtime derives the
+map from the albedo (docs/runtime.md "Normal maps").
+
 ### Textures: stored once, never in a GLB (2026-11-19)
 
 A kit material's pixels live in exactly one place: its PNG in `<mod>/assets/kit_materials/` (`image`, or the recipe's
@@ -1491,7 +1516,7 @@ The first kit model loaded packs every enabled mod's kit material (the published
 `render.kit.materials`) into one texture array: one 512x512 RGBA8 layer per material, a PNG of another size is resized
 with a warning, and a non-white `tint` is baked into the layer. `roughness` fills the roughness layer when there is no
 roughness image. All kit models then draw with **one shared material**. A material's `emission` is a per-layer
-glow (`layer_emission`, at most 128 glowing layers); each model scales it by its `kit_glow` instance uniform (default 1),
+glow (the layer's emission in `layer_data`; at most 2048 layers); each model scales it by its `kit_glow` instance uniform (default 1),
 which `structure_light.cpp` sets from the structure's light row `emission` (`emission_boost`; 0 while a blueprint or
 unpowered).
 

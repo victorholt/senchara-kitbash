@@ -19,6 +19,7 @@ struct Surface {
     std::string node;       // "" = the kit's main mesh
     std::vector<float> positions, normals, uvs;   // xyz, xyz, uv per vertex
     std::vector<uint32_t> indices;                // triangles
+    std::vector<float> ao, sky;                   // baked shading per vertex (core/bake.hpp); empty = not baked
 };
 
 struct MeshNode {

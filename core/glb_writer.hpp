@@ -5,7 +5,8 @@
 //   - NO images, textures or samplers: a kit material's pixels live in its PNG, once (docs/LESSONS.md);
 //   - a material's flat baseColorFactor is the kit material's `tint` and its roughness the kit material's;
 //   - a named node ("door_leaf") sits at its pivot, its vertices moved by -pivot, so it turns about its hinge;
-//   - triangles stay counter-clockwise (glTF's front face), as the Lua builder emits them.
+//   - triangles stay counter-clockwise (glTF's front face), as the Lua builder emits them;
+//   - a baked surface (core/bake.hpp) adds COLOR_0 = (ao, ao, ao, sky), FLOAT VEC4.
 #pragma once
 #include "core/catalog.hpp"
 #include "core/mesh.hpp"

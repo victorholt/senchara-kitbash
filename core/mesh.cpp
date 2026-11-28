@@ -1,4 +1,5 @@
 #include "core/mesh.hpp"
+#include "core/bake.hpp"
 #include "core/styles.hpp"
 
 extern "C" {
@@ -183,6 +184,10 @@ Result<std::vector<MeshData>> Builder::build_resolved(const std::string &kit_id,
     }
     lua_settop(L, res - 1);
     if (!bad.empty()) return R::fail(bad);
+    const auto kit = catalog_.kits.find(kit_id);
+    for (auto &m : out)
+        bake_shading(m, bake_options(kit != catalog_.kits.end() ? kit->second.def : nlohmann::json::object(), m.variant,
+                                     catalog_));
     return R::ok(std::move(out));
 }
 

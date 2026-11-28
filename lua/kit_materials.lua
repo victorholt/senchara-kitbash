@@ -81,7 +81,7 @@ function M.validate(def)
     if type(def) ~= 'table' then err(errors, '', 'expected an object') return errors end
     for _, k in ipairs(sorted_keys(def)) do
         if not ({ format = 1, version = 1, id = 1, texel_density = 1, roughness = 1, emission = 1, opacity = 1, soft = 1, tint = 1, recipe = 1, image = 1,
-                   roughness_image = 1, outputs = 1, _source_mod = 1 })[k] then err(errors, tostring(k), 'unknown field') end
+                   roughness_image = 1, normal_image = 1, normal_strength = 1, outputs = 1, _source_mod = 1 })[k] then err(errors, tostring(k), 'unknown field') end
     end
     if def.format ~= 'kit_material' then err(errors, 'format', 'must be "kit_material"') end
     if def.version ~= 1 then err(errors, 'version', 'must be 1') end
@@ -95,7 +95,11 @@ function M.validate(def)
     -- ⚑ `soft` (0..1, 2026-11-19, dungeon light shafts): a translucent layer's faces fade at grazing angles, its flat caps
     -- hide, and it fades in from the floor and out with height: a volume of light or mist, not a hard glass cone.
     if def.soft ~= nil then KitSchema.check_value({ type = 'number', min = 0, max = 1 }, def.soft, 'soft', errors) end
+    -- `normal_strength` (0..8, default 1) scales the normal map the runtime derives from the albedo (or `normal_image`,
+    -- a tangent-space PNG in the OpenGL convention, green up); 0 = flat. docs/runtime.md "Normal maps".
+    if def.normal_strength ~= nil then KitSchema.check_value({ type = 'number', min = 0, max = 8 }, def.normal_strength, 'normal_strength', errors) end
     local png = function(p, path) if not KitBash.safe_rel(p) or not p:match('%.png$') then err(errors, path, 'must be a mod-relative .png path') end end
+    if present(def.normal_image) then png(def.normal_image, 'normal_image') end
     if present(def.recipe) == present(def.image) then err(errors, 'recipe', 'needs exactly one of recipe or image') return errors end
     if present(def.image) then
         png(def.image, 'image')

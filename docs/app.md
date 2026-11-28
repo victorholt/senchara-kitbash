@@ -215,5 +215,4 @@ byte-identical), `kb_edit` + `kb_save` (the part moved 0.1 m, the anvil copy unt
 `kit_validate`, an unknown parameter refused, `kit_describe`, `kit_edit` into `out` (the source untouched),
 `set_instance_param` on `core:wood_wall` (in memory, never saved), `kb_state`, `kb_open` of a plan; then it closes
 stdin and needs exit 0 and a log with no `ERROR`, `kit_app: ERROR` or `leaked` line. It prints
-`RESULT: OK (N passed, 0 failed)`. Not wired into `bin/build.sh app --test` (that file is outside the app's scope):
-run both.
+`RESULT: OK (N passed, 0 failed)`. `bin/build.sh app --test` runs it after the shots (`kit_app mcp: RESULT: ...`).

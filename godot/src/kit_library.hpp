@@ -13,6 +13,7 @@
 #include <godot_cpp/classes/omni_light3d.hpp>
 #include <godot_cpp/classes/ref_counted.hpp>
 #include <godot_cpp/classes/shader_material.hpp>
+#include <godot_cpp/classes/texture2d.hpp>
 #include <godot_cpp/classes/texture2d_array.hpp>
 #include <godot_cpp/templates/hash_map.hpp>
 #include <godot_cpp/variant/dictionary.hpp>
@@ -42,16 +43,21 @@ class KitLibrary : public RefCounted {
     GDCLASS(KitLibrary, RefCounted)
 public:
     static constexpr int LAYER = 512;
-    static constexpr int MAX_LAYERS = 128;   // the shaders' per-layer uniform arrays
+    static constexpr int MAX_LAYERS = 2048;   // a Texture2DArray's layer limit on common GPUs (Vulkan/Metal: 2048)
 
     ~KitLibrary() override;
     bool load(const PackedStringArray &data_dirs);
     int64_t material_count() const { return ids_.size(); }
     int64_t layer_of(const String &id) const;
     PackedStringArray material_ids() const { return ids_; }
-    /// { layer, image (the PNG actually loaded, "" = a tint swatch), tint, roughness, emission, opacity, soft }.
+    /// { layer, image (the PNG actually loaded, "" = a tint swatch), tint, roughness, emission, opacity, soft,
+    /// normal_image (the PNG loaded, "" = derived from the albedo), normal_strength }.
     Dictionary material_info(const String &id) const;
     Ref<Texture2DArray> albedo_array() const { return albedo_; }
+    /// One RG8 tangent-space normal layer per albedo layer (same order): `normal_image`, or derived from the albedo.
+    Ref<Texture2DArray> normal_array() const { return normal_; }
+    /// count x 1 RGBAF: per layer (emission, roughness, opacity, soft), the shaders' per-layer values.
+    Ref<Texture2D> layer_data() const { return data_; }
     Ref<ShaderMaterial> shared_material() const { return material_; }
     Ref<ShaderMaterial> glass_material() const { return glass_; }
     /// A fresh copy of the kit model at `glb_path` (absolute, or res://); null (and a printerr) when it cannot load.
@@ -79,7 +85,8 @@ private:
     HashMap<String, int64_t> layers_;
     HashMap<String, Dictionary> info_;
     PackedFloat32Array opacity_;            // per layer
-    Ref<Texture2DArray> albedo_;
+    Ref<Texture2DArray> albedo_, normal_;
+    Ref<Texture2D> data_;
     Ref<ShaderMaterial> material_, glass_, pool_;
     HashMap<String, Node3D *> templates_;   // path -> the converted model, never in the tree
     HashMap<String, bool> warned_;

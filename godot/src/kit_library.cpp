@@ -6,6 +6,7 @@
 #include <godot_cpp/classes/gltf_document.hpp>
 #include <godot_cpp/classes/gltf_state.hpp>
 #include <godot_cpp/classes/image.hpp>
+#include <godot_cpp/classes/image_texture.hpp>
 #include <godot_cpp/classes/plane_mesh.hpp>
 #include <godot_cpp/classes/project_settings.hpp>
 #include <godot_cpp/classes/rendering_server.hpp>
@@ -28,12 +29,19 @@ const char *NIGHT = "kitbash_night";
 double g_night = 0.0;
 
 // senchara's kit_surface.gdshader (+ kit_swap.gdshaderinc), minus its game-only includes (construction clip, see-
-// through dither). Roughness is one value per layer (senchara: a second texture array of flat fills).
+// through dither). Per-layer values live in a data texture (one texel per layer: emission, roughness, opacity, soft),
+// not uniform arrays: the 128-entry arrays capped the material count (docs/LESSONS.md "Baked shading").
 const char *SURFACE_SHADER = R"(shader_type spatial;
-// KitLibrary's one material for every kit model. UV2.x is the vertex's layer in albedo_array.
+// KitLibrary's one material for every kit model. UV2.x is the vertex's layer in albedo_array / normal_array.
+// COLOR = the builder's baked shading: rgb = ambient occlusion, a = sky visibility (white on an unbaked GLB).
 uniform sampler2DArray albedo_array : source_color, filter_linear_mipmap, repeat_enable;
-uniform float layer_emission[128];    // a kit material's `emission` (0 = no glow)
-uniform float layer_roughness[128];
+uniform sampler2DArray normal_array : hint_normal, filter_linear_mipmap, repeat_enable;   // RG: tangent-space xy
+uniform sampler2D layer_data : filter_nearest, repeat_disable;   // x = layer: (emission, roughness, opacity, soft)
+uniform float kit_ao_strength : hint_range(0.0, 1.0) = 1.0;      // 0 = ignore the baked AO
+uniform float kit_ao_light_affect : hint_range(0.0, 1.0) = 0.5;  // how much AO darkens direct light too (Godot's AO_LIGHT_AFFECT)
+uniform float kit_normal_depth : hint_range(0.0, 4.0) = 1.0;     // scales every layer's normal map; 0 = flat
+uniform vec3 kit_sky_color : source_color = vec3(0.55, 0.62, 0.75);
+uniform float kit_sky_strength : hint_range(0.0, 2.0) = 0.12;    // the soft hemisphere light: albedo x sky colour x sky visibility
 instance uniform float kit_glow = 1.0;        // per model: a lamp's emission
 instance uniform float kit_glow_day = -1.0;   // >= 0: a night_only lamp's glow by day; kitbash_night mixes to kit_glow
 instance uniform vec4 kit_swap = vec4(-1.0);  // (from0, to0, from1, to1): a layer remap per model; -1 matches none
@@ -41,11 +49,29 @@ global uniform float kitbash_night;
 #define KIT_SWAP_LAYER(l) ((l) == kit_swap.x ? kit_swap.y : ((l) == kit_swap.z ? kit_swap.w : (l)))
 void fragment() {
 	float layer = KIT_SWAP_LAYER(floor(UV2.x + 0.5));
-	int li = clamp(int(layer), 0, 127);
+	vec4 data = texelFetch(layer_data, ivec2(int(layer), 0), 0);
 	ALBEDO = texture(albedo_array, vec3(UV, layer)).rgb;
-	ROUGHNESS = layer_roughness[li];
+	ROUGHNESS = data.y;
+	float ao = mix(1.0, COLOR.r, kit_ao_strength);
+	AO = ao;
+	AO_LIGHT_AFFECT = kit_ao_light_affect;
+	// The tangent frame from screen derivatives of the box-projected UVs (a cotangent frame): exact on each flat face,
+	// and no tangents in the GLB. sign(det) keeps it right whichever way the screen's y runs.
+	vec3 dp1 = dFdx(VERTEX), dp2 = dFdy(VERTEX);
+	vec2 duv1 = dFdx(UV), duv2 = dFdy(UV);
+	vec3 dp2perp = cross(dp2, NORMAL), dp1perp = cross(NORMAL, dp1);
+	vec3 t = dp2perp * duv1.x + dp1perp * duv2.x;
+	vec3 b = dp2perp * duv1.y + dp1perp * duv2.y;
+	float m = max(dot(t, t), dot(b, b));
+	if (m > 0.0) {
+		float k = inversesqrt(m) * sign(dot(dp1, dp2perp));
+		TANGENT = t * k;
+		BINORMAL = -b * k;   // Godot's normal maps (OpenGL convention): +y runs toward -v
+		NORMAL_MAP = vec3(texture(normal_array, vec3(UV, layer)).rg, 0.0);
+		NORMAL_MAP_DEPTH = kit_normal_depth;
+	}
 	float glow = kit_glow_day < 0.0 ? kit_glow : mix(kit_glow_day, kit_glow, kitbash_night);
-	EMISSION = ALBEDO * layer_emission[li] * glow;
+	EMISSION = ALBEDO * data.x * glow + ALBEDO * kit_sky_color * (COLOR.a * kit_sky_strength * ao);
 }
 )";
 
@@ -53,10 +79,7 @@ void fragment() {
 const char *GLASS_SHADER = R"(shader_type spatial;
 render_mode blend_premul_alpha, depth_draw_never, cull_disabled;
 uniform sampler2DArray albedo_array : source_color, filter_linear_mipmap, repeat_enable;
-uniform float layer_emission[128];
-uniform float layer_roughness[128];
-uniform float layer_opacity[128];
-uniform float layer_soft[128];
+uniform sampler2D layer_data : filter_nearest, repeat_disable;   // x = layer: (emission, roughness, opacity, soft)
 instance uniform float kit_glow = 1.0;
 instance uniform float kit_glow_day = -1.0;
 instance uniform vec4 kit_swap = vec4(-1.0);
@@ -70,12 +93,12 @@ void vertex() {
 }
 void fragment() {
 	float layer = KIT_SWAP_LAYER(floor(UV2.x + 0.5));
-	int li = clamp(int(layer), 0, 127);
+	vec4 data = texelFetch(layer_data, ivec2(int(layer), 0), 0);
 	ALBEDO = texture(albedo_array, vec3(UV, layer)).rgb;
-	ROUGHNESS = layer_roughness[li];
-	EMISSION = ALBEDO * layer_emission[li] * (kit_glow_day < 0.0 ? kit_glow : mix(kit_glow_day, kit_glow, kitbash_night));
-	float a = layer_opacity[li];
-	float soft = layer_soft[li];
+	ROUGHNESS = data.y;
+	EMISSION = ALBEDO * data.x * (kit_glow_day < 0.0 ? kit_glow : mix(kit_glow_day, kit_glow, kitbash_night));
+	float a = data.z;
+	float soft = data.w;
 	if (soft > 0.0) {
 		if (abs(v_model_ny) > 0.85) discard;
 		float facing = abs(dot(NORMAL, VIEW));
@@ -148,6 +171,7 @@ String dict_id(const Ref<Material> &m) {
 struct Bucket {
     PackedVector3Array v, n;
     PackedVector2Array u, u2;
+    PackedColorArray c;   // the baked shading (COLOR_0); white where a GLB has none
     PackedInt32Array i;
 };
 
@@ -163,6 +187,9 @@ void append(Bucket &b, const Array &arrays, float layer) {
     const Variant uv = arrays[Mesh::ARRAY_TEX_UV];
     if (uv.get_type() == Variant::PACKED_VECTOR2_ARRAY && PackedVector2Array(uv).size() == count) b.u.append_array(uv);
     else b.u.resize(b.u.size() + count);
+    const Variant cv = arrays[Mesh::ARRAY_COLOR];
+    if (cv.get_type() == Variant::PACKED_COLOR_ARRAY && PackedColorArray(cv).size() == count) b.c.append_array(cv);
+    else for (int k = 0; k < count; k++) b.c.append(Color(1, 1, 1, 1));
     const int at2 = b.u2.size();
     b.u2.resize(at2 + count);
     for (int k = 0; k < count; k++) b.u2.set(at2 + k, Vector2(layer, 0.0f));
@@ -185,6 +212,32 @@ Transform3D relative(Node *n, Node *root) {
     for (Node *p = n; p != nullptr && p != root; p = p->get_parent())
         if (auto *s = Object::cast_to<Node3D>(p)) t = s->get_transform() * t;
     return t;
+}
+
+// A tangent-space normal map (RG8: x, y; the shader rebuilds z) from a layer's luminance as height: a wrapping Sobel,
+// slope x `strength` (the layers tile, so their normal maps do too). +y runs toward -v (rows up), the OpenGL
+// convention Godot uses, the same as a supplied `normal_image`.
+Ref<Image> normal_from_height(const Ref<Image> &albedo, float strength) {
+    const int n = KitLibrary::LAYER;
+    const PackedByteArray px = albedo->get_data();   // RGBA8, n x n, no mipmaps yet
+    std::vector<float> h(size_t(n) * n);
+    for (int i = 0; i < n * n; i++) h[size_t(i)] = (0.2126f * px[i * 4] + 0.7152f * px[i * 4 + 1] + 0.0722f * px[i * 4 + 2]) / 255.0f;
+    PackedByteArray out;
+    out.resize(int64_t(n) * n * 2);
+    uint8_t *o = out.ptrw();
+    auto at = [&](int x, int y) { return h[size_t(((y + n) % n) * n + (x + n) % n)]; };
+    for (int y = 0; y < n; y++) {
+        for (int x = 0; x < n; x++) {
+            const float gx = (at(x + 1, y - 1) + 2 * at(x + 1, y) + at(x + 1, y + 1) - at(x - 1, y - 1) - 2 * at(x - 1, y) - at(x - 1, y + 1)) / 8;
+            const float gy = (at(x - 1, y + 1) + 2 * at(x, y + 1) + at(x + 1, y + 1) - at(x - 1, y - 1) - 2 * at(x, y - 1) - at(x + 1, y - 1)) / 8;
+            // height slope per texel -> normal; 24 texels of run per unit of height keeps the default modest
+            Vector3 nm(-gx * strength * 24.0f, gy * strength * 24.0f, 1.0f);
+            nm.normalize();
+            o[(y * n + x) * 2] = uint8_t(CLAMP(nm.x * 127.5f + 128.0f, 0.0f, 255.0f));
+            o[(y * n + x) * 2 + 1] = uint8_t(CLAMP(nm.y * 127.5f + 128.0f, 0.0f, 255.0f));
+        }
+    }
+    return Image::create_from_data(n, n, false, Image::FORMAT_RG8, out);
 }
 
 Color colour_of(const Variant &v) {
@@ -251,7 +304,7 @@ bool KitLibrary::load(const PackedStringArray &data_dirs) {
     }
     for (const auto &w : cat->warnings) UtilityFunctions::push_warning("KitLibrary.load: ", gstr(w));
 
-    TypedArray<Image> images;
+    TypedArray<Image> images, normals;
     PackedFloat32Array glow, rough, soft;
     for (const auto &[id_s, entry] : cat->materials) {   // std::map: layers in id order, the same on every run
         const nlohmann::json &d = entry.def;
@@ -300,6 +353,33 @@ bool KitLibrary::load(const PackedStringArray &data_dirs) {
             img = Image::create_empty(LAYER, LAYER, false, Image::FORMAT_RGBA8);
             img->fill(tint);
         }
+        // The normal map: `normal_image` (OpenGL convention) when it loads, else derived from this albedo.
+        const float strength = CLAMP(num(d, "normal_strength", 1.0f), 0.0f, 8.0f);
+        Ref<Image> nrm;
+        String normal_loaded;
+        if (const std::string nrel = str(d, "normal_image"); !nrel.empty()) {
+            const auto u8 = (root / std::filesystem::u8path(nrel)).u8string();
+            const String path = gstr(std::string(u8.begin(), u8.end()));
+            nrm.instantiate();
+            if (nrm->load(path) != OK) {
+                UtilityFunctions::printerr("KitLibrary.load: ", id, ": normal_image ", path, " is not readable; deriving it");
+                nrm.unref();
+            } else {
+                normal_loaded = path;
+                nrm->convert(Image::FORMAT_RGBA8);
+                if (nrm->get_width() != LAYER || nrm->get_height() != LAYER) nrm->resize(LAYER, LAYER, Image::INTERPOLATE_CUBIC);
+                PackedByteArray src = nrm->get_data(), rg;
+                rg.resize(int64_t(LAYER) * LAYER * 2);
+                for (int64_t k = 0; k < int64_t(LAYER) * LAYER; k++) {   // xy scaled by the strength about the flat 128
+                    rg.set(k * 2, uint8_t(CLAMP(128.0f + (float(src[k * 4]) - 128.0f) * strength, 0.0f, 255.0f)));
+                    rg.set(k * 2 + 1, uint8_t(CLAMP(128.0f + (float(src[k * 4 + 1]) - 128.0f) * strength, 0.0f, 255.0f)));
+                }
+                nrm = Image::create_from_data(LAYER, LAYER, false, Image::FORMAT_RG8, rg);
+            }
+        }
+        if (nrm.is_null()) nrm = normal_from_height(img, strength);
+        nrm->generate_mipmaps();
+        normals.append(nrm);
         img->generate_mipmaps();
         const int64_t layer = images.size();
         images.append(img);
@@ -321,29 +401,36 @@ bool KitLibrary::load(const PackedStringArray &data_dirs) {
         info["emission"] = em;
         info["opacity"] = op;
         info["soft"] = so;
+        info["normal_image"] = normal_loaded;
+        info["normal_strength"] = strength;
         info_.insert(id, info);
     }
     if (images.is_empty()) {
         UtilityFunctions::printerr("KitLibrary.load: no kit materials under ", data_dirs);
         return false;
     }
-    if (images.size() > MAX_LAYERS)
-        UtilityFunctions::push_warning(vformat("KitLibrary.load: %d kit materials; layers past %d draw without their "
-                                               "emission, roughness and opacity", images.size(), MAX_LAYERS));
+    if (images.size() > MAX_LAYERS) {
+        UtilityFunctions::printerr(vformat("KitLibrary.load: %d kit materials; at most %d fit one texture array",
+                                           images.size(), MAX_LAYERS));
+        return false;
+    }
     albedo_.instantiate();
     albedo_->create_from_images(images);
-    PackedFloat32Array alpha = opacity_;
-    for (PackedFloat32Array *a : {&glow, &rough, &soft, &alpha}) a->resize(MAX_LAYERS);
+    normal_.instantiate();
+    normal_->create_from_images(normals);
+    // One RGBAF texel per layer: (emission, roughness, opacity, soft), read with texelFetch by the shaders.
+    PackedFloat32Array data;
+    for (int64_t k = 0; k < images.size(); k++) data.append_array(PackedFloat32Array({glow[k], rough[k], opacity_[k], soft[k]}));
+    data_ = ImageTexture::create_from_image(Image::create_from_data(images.size(), 1, false, Image::FORMAT_RGBAF,
+                                                                    data.to_byte_array()));
     ensure_night_global();   // before the shaders compile: they read it
     material_ = make_material(SURFACE_SHADER);
     glass_ = make_material(GLASS_SHADER);
     for (const Ref<ShaderMaterial> &m : {material_, glass_}) {
         m->set_shader_parameter("albedo_array", albedo_);
-        m->set_shader_parameter("layer_emission", glow);
-        m->set_shader_parameter("layer_roughness", rough);
+        m->set_shader_parameter("layer_data", data_);
     }
-    glass_->set_shader_parameter("layer_opacity", alpha);
-    glass_->set_shader_parameter("layer_soft", soft);
+    material_->set_shader_parameter("normal_array", normal_);
     pool_ = make_material(POOL_SHADER);
     return true;
 }
@@ -428,6 +515,7 @@ void KitLibrary::convert(Node *node, const String &path) {
         merged[Mesh::ARRAY_NORMAL] = b.n;
         merged[Mesh::ARRAY_TEX_UV] = b.u;
         merged[Mesh::ARRAY_TEX_UV2] = b.u2;
+        merged[Mesh::ARRAY_COLOR] = b.c;
         merged[Mesh::ARRAY_INDEX] = b.i;
         out->add_surface_from_arrays(Mesh::PRIMITIVE_TRIANGLES, merged);
         out->surface_set_material(out->get_surface_count() - 1, g == 1 ? glass_ : material_);
@@ -556,6 +644,8 @@ void KitLibrary::_bind_methods() {
     ClassDB::bind_method(D_METHOD("material_ids"), &KitLibrary::material_ids);
     ClassDB::bind_method(D_METHOD("material_info", "id"), &KitLibrary::material_info);
     ClassDB::bind_method(D_METHOD("albedo_array"), &KitLibrary::albedo_array);
+    ClassDB::bind_method(D_METHOD("normal_array"), &KitLibrary::normal_array);
+    ClassDB::bind_method(D_METHOD("layer_data"), &KitLibrary::layer_data);
     ClassDB::bind_method(D_METHOD("shared_material"), &KitLibrary::shared_material);
     ClassDB::bind_method(D_METHOD("glass_material"), &KitLibrary::glass_material);
     ClassDB::bind_method(D_METHOD("instantiate", "glb_path"), &KitLibrary::instantiate);

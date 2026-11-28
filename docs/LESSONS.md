@@ -129,3 +129,23 @@ Inventory by grep over the 16 copied Lua files (no `require`: senchara's boot `d
 - Tapestry's game compiles only `core/catalog.cpp` and `core/plans.cpp` (game/CMakeLists.txt there): the layout
   parser lives in plans.cpp so `load_plans` links without `town_layout.cpp` (proved by linking a `load_plans` caller
   against those two files alone). Growing a town needs `town_layout.cpp` added there, with `-ffp-contract=off`.
+
+## Baked shading, normal maps, the layer cap (2026-11-27, docs/format.md "Baked shading", docs/runtime.md)
+
+- The "128-material cap" was not a hard cap: the shaders' per-layer values were `uniform float[128]` arrays, so past
+  128 a layer still drew its albedo but read layer 127's emission / roughness / opacity (a `clamp`), not none as the
+  docs said. Now one RGBAF texel per layer in a data texture (`texelFetch`), cap 2048 (the GPU's array-layer limit),
+  `load` fails past it. Proved: the check draws layer 150 of 200 (red, emissive) in a SubViewport and reads the pixel;
+  with the shader's layer clamped to 127 the pixel came back green and unlit and the check failed.
+- AO rays: a vertex usually lies ON other faces (a floor corner at a wall's foot), so a ray-plane hit at t = 0 is
+  every direction's or none's. The rule that works: within 1e-4 of the origin, a face blocks only where the ray enters
+  its front; beyond, either face blocks. Front-faces-only made a vertex inside an overlapping part (a buttress against
+  a wall) read fully open; any face at t >= 0 made the floor corner read 0. The fixture tests pin both.
+- Per-vertex AO on a kit's big quads spreads one corner's darkness over the whole face (a plaster panel greys toward
+  its eave). That reads as weathering at the tavern's scale; finer AO would need the builder to tessellate.
+- Seams: a tiling piece bakes against copies of itself at +-its period, and its joint-plane faces stay open. Fading AO
+  to 1 near the footprint edge (the other option) would have drawn LIGHT stripes at every joint instead of dark ones.
+- `COLOR_0` survives Godot's glTF import as written (the check writes ao 0.25 / sky 0.75 and reads them back from the
+  merged mesh): no sRGB conversion. `convert`'s merge must carry `ARRAY_COLOR`, or the bake is silently dropped.
+- The godot check pinned "11 human:* materials"; Tapestry's kit now has 24, so the check was red before this round.
+  It now asserts >= 11 and that every one loads its PNG.
