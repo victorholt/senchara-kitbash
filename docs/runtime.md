@@ -24,6 +24,7 @@ initializer) and link `kitbash_core`; see `docs/LESSONS.md` on the two-Lua rule.
 | method | |
 |---|---|
 | `load(data_dirs: PackedStringArray) -> bool` | the catalog under the dirs (later override by id); every kit material becomes one 512x512 RGBA8 layer of ONE `Texture2DArray`, in id order. The layer is the material's `image` PNG (or a rendered recipe's `outputs.albedo`, when the file exists), resized to 512 if needed and multiplied by `tint`; with no PNG, a swatch of `tint` (white when none). A missing `image` file is a printerr, not a failure |
+| C++ only: `prepare(data_dirs)` / `finish(prepared)` | `load` in two halves: `prepare` reads and decodes every image (Images only, safe on any thread), `finish` uploads them and makes the materials (main thread). The kit app runs `prepare` on a thread at start |
 | `material_count()`, `material_ids()`, `layer_of(id)` (-1 = unknown) | |
 | `material_info(id) -> {layer, image, tint, roughness, emission, opacity, soft, normal_image, normal_strength}` | `image` / `normal_image` are the PNGs actually loaded ("" = a swatch / a derived normal map) |
 | `normal_array()` | one RG8 tangent-space normal layer per albedo layer, same order (below) |

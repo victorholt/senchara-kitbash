@@ -58,21 +58,26 @@ void KitMcp::start(std::vector<Tool> tools, Call call) {
 }
 
 bool KitMcp::poll() {
-    std::vector<std::string> lines;
-    bool eof;
-    {
-        std::lock_guard<std::mutex> lock(mutex_);
-        lines.swap(queue_);
-        eof = eof_;   // read under the lock: every line queued before EOF is in `lines`
-    }
-    for (const std::string &l : lines) {
+    bool eof = false, wrote = false;
+    while (!waiting_) {
+        std::string l;
+        {
+            std::lock_guard<std::mutex> lock(mutex_);
+            if (queue_.empty()) {
+                eof = eof_;   // read under the lock: every line queued before EOF has been taken
+                break;
+            }
+            l = std::move(queue_.front());
+            queue_.erase(queue_.begin());
+        }
         const std::string reply = handle(l);
         if (!reply.empty()) {
             std::fputs(reply.c_str(), stdout);
             std::fputc('\n', stdout);
+            wrote = true;
         }
     }
-    if (!lines.empty()) std::fflush(stdout);
+    if (wrote) std::fflush(stdout);
     if (eof && reader_.joinable()) reader_.join();
     return eof;
 }
@@ -85,6 +90,7 @@ void KitMcp::emit(const json &reply) {
 }
 
 void KitMcp::reply_tool(const json &id, const json &answer) {
+    waiting_ = false;
     json out = {{"jsonrpc", "2.0"}, {"id", id}};
     out.update(tool_result(answer));
     emit(out);
@@ -153,7 +159,7 @@ json KitMcp::dispatch(const json &msg, bool &deferred) {
             if (!tool->schema.contains(it.key()))
                 return tool_result({{"ok", false}, {"errors", json::array({{{"path", "params." + it.key()}, {"message", "unknown parameter"}}})}});
         const json answer = call_(name, args, msg.value("id", json()));
-        if (answer.is_null()) { deferred = true; return json(); }
+        if (answer.is_null()) { deferred = waiting_ = true; return json(); }
         return tool_result(answer);
     }
     return error_of(-32601, "Method not found: " + method);

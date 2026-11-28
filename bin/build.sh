@@ -81,6 +81,26 @@ PY
     shot layout --layout=core:town_grown --seed=3 --site='{"roads":[180,90,290],"river":{"points":[[165,0],[176,66],[163,132],[181,220]],"width":12}}'
     # the full window (docs/app.md "The window"): every panel, the dock's thumbnails rendered first, at the reference size
     GARGS="--resolution 1906x1068" shot panel --kit=core:bandit_banner --panel
+    # startup (docs/app.md "Threading"): over Tapestry's kits with an empty cache the first frame must come within 3 s of
+    # Godot's start (no kit is built on the main thread), then the open kit; the window shot after the dock's visible
+    # thumbnails. Skipped when there is no Tapestry checkout beside this one (TAPESTRY_KIT= overrides).
+    T="${TAPESTRY_KIT:-$(cd "$ROOT/.." && pwd)/tapestry/mods/core/kit}"
+    if [[ -d "$T" ]]; then
+        rm -rf "$OUT/startup_cache"
+        "$G" --resolution 1906x1068 --path "$P" -- --data="$ROOT/data/core" --data="$T" --cache="$OUT/startup_cache" \
+            --kit=core:bandit_banner --panel --shot="$OUT/startup.png" >"$OUT/startup.log" 2>&1 || true
+        ff="$(sed -n 's/^kit_app: first frame \([0-9]*\) ms$/\1/p' "$OUT/startup.log" | head -1)"
+        kr="$(sed -n 's/^kit_app: kit ready core:bandit_banner \([0-9]*\) ms$/\1/p' "$OUT/startup.log" | head -1)"
+        thumbs="$(ls "$OUT/startup_cache/thumbs" 2>/dev/null | wc -l | tr -d ' ')"
+        why=""
+        [[ -n "$ff" ]] || why="no 'kit_app: first frame' line"
+        [[ -z "$why" && "$ff" -ge 3000 ]] && why="first frame at $ff ms (limit 3000)"
+        [[ -z "$why" && -z "$kr" ]] && why="the kit never became ready"
+        [[ -z "$why" ]] && ! grep -q '^kit_app: shot ' "$OUT/startup.log" && why="no shot line"
+        [[ -z "$why" ]] && grep -qE '^(ERROR|SCRIPT ERROR)|kit_app: ERROR|^KitBuilder:|leaked' "$OUT/startup.log" && why="ERROR / leak lines in the log"
+        if [[ -z "$why" ]]; then echo "kit_app startup: OK (first frame $ff ms, kit ready $kr ms, $thumbs thumbnails built of $(grep -c '' <(ls "$T/kits")) Tapestry kits)"
+        else echo "FAILED kit_app startup: $why"; tail -10 "$OUT/startup.log"; bad=1; fi
+    else echo "kit_app startup: SKIPPED (no $T)"; fi
     # the Move and Rotate drags, sent as mouse events (judged by the app's own line)
     "$G" --resolution 1906x1068 --path "$P" -- --data="$ROOT/data/core" --cache="$ABUILD/kit_cache" --kit=core:bandit_banner --check-drag \
         >"$OUT/drag.log" 2>&1 || true

@@ -5,10 +5,11 @@
 // picking, drag move / rotate and a selection box; kit editing through the library's KitEdit ops (kit_edit_host.hpp)
 // with undo / redo and a canonical save; scripted shots (--shot / --sheet); an MCP server over stdio (--mcp).
 // kit_app.cpp: scene, preview, camera, shots; kit_app_edit.cpp: documents, ops, picking, drags, keys;
-// kit_app_ui.cpp: the panels; kit_app_thumbs.cpp: the dock's thumbnails; kit_app_mcp.cpp: the MCP tools.
+// kit_app_ui.cpp: the panels; kit_app_thumbs.cpp: the dock's thumbnails; kit_app_mcp.cpp: the MCP tools;
+// kit_jobs.cpp: the build workers (docs/app.md "Threading": the main thread never builds a kit).
 #pragma once
-#include "kit_builder.hpp"
 #include "kit_edit_host.hpp"
+#include "kit_jobs.hpp"
 #include "kit_library.hpp"
 #include "kit_mcp.hpp"
 
@@ -25,6 +26,8 @@
 #include <godot_cpp/classes/sub_viewport.hpp>
 #include <godot_cpp/variant/dictionary.hpp>
 
+#include <deque>
+#include <future>
 #include <map>
 #include <memory>
 #include <set>
@@ -63,12 +66,18 @@ private:
     void parse_args();
     void make_scene();
     bool reload();                     // re-read the data dirs: catalog, builder, library, plans, the edit host
-    bool open_builder();               // the builder over the data dirs + every unsaved document (an overlay)
+    bool open_builder();               // the workers' dirs: the data dirs + every unsaved document (an overlay)
     void show_kit(String id, bool reframe = true);   // by value: called with kit_ itself (a String self-assignment empties it)
     void show_plan(String id);         // a town or room plan, or a town layout (grown with seed_, site_, level_)
     void show_layout(const kitbash::TownLayout &layout);
     void show_current(bool reframe);   // the kit or plan on screen again (after a rebuild or an edit)
-    Node3D *kit_model(const String &id, String &why, String *variant = nullptr);
+    // A kit's model for the current dirs, or null: `pending` = its build (queued at `prio` if not yet) or the library
+    // is not in yet; else `why` says why it has none. resolve() is the same without instantiating: its GLB path.
+    Node3D *kit_model(const String &id, String &why, String *variant = nullptr, bool *pending = nullptr, int prio = 0);
+    String resolve(const String &id, String &why, String *variant, bool &pending, int prio);
+    void request(const std::string &kit, const std::string &style, int prio);
+    void pump_builds();                // each frame: the library's load, the workers' inbox, GLB loads under a budget
+    void clear_content();
     // aim at the box: KitCamera::frame's distance (its bounding sphere fits the 40 degree view), or with `fit` the
     // longest side x fit (plans)
     void frame(const AABB &box, double fit = 0);
@@ -104,12 +113,15 @@ private:
     // kit_app_thumbs.cpp
     void make_thumbs();                // the offscreen SubViewport (a fixed three-quarter camera)
     void want_thumbs();                // queue every kit whose cached PNG is missing or older than its file
-    void pump_thumbs();                // one step per frame: build + frame a kit, render it, save the PNG
+    void pump_thumbs();                // each frame: queue the visible tiles' builds; render one built kit, save the PNG
+    std::vector<String> visible_tiles() const;   // the dock's kit tiles on screen, top to bottom
     String thumb_file(const String &kit) const;   // <cache>/thumbs/<kit>.png
 
     // kit_app_mcp.cpp
     void start_mcp();
     json mcp_call(const std::string &name, const json &args, const json &id);
+    void pump_mcp();                   // answer a call that waited for the view (or a kit_build) once it is ready
+    json state_of(bool with_doc);      // kb_state's answer
 
     // arguments
     std::vector<std::string> dirs_;
@@ -121,13 +133,23 @@ private:
 
     // runtime
     Ref<kitbash_godot::KitLibrary> lib_;
-    Ref<kitbash_godot::KitBuilder> builder_;
     kitbash::Catalog catalog_;
     std::unique_ptr<KitEditHost> edit_;
     std::map<String, KitDoc> docs_;    // every kit opened this session (edits survive switching kits)
     kitbash::Plans plans_;
-    std::map<std::string, String> built_;   // "<kit>|<style>" -> GLB path
-    std::map<std::string, String> built_variant_;   // the same key -> the output shown
+    // builds (kit_jobs.hpp): what the main thread knows of the workers' results for the current dirs (`gen_`)
+    KitJobs jobs_;
+    uint64_t gen_ = 0;
+    struct Built { String path, variant, error; };   // path "" + no error = a template (builds nothing)
+    std::map<std::string, Built> built_;   // "<kit>|<style>"
+    std::map<std::string, int> pending_;   // the same key -> the priority it is queued at
+    std::deque<String> warm_;              // built GLBs not yet loaded into the library (a few per frame)
+    std::set<String> warmed_;
+    std::map<String, String> variant_of_;  // kit -> the output last shown (part bounds while it rebuilds)
+    std::future<std::shared_ptr<kitbash_godot::KitLibrary::Prepared>> lib_load_;   // the library's images, decoding
+    bool lib_ready_ = false;
+    bool view_pending_ = false, view_reframe_ = false;   // the kit / plan on screen waits for builds
+    String shown_;                         // the kit whose model is on screen ("" = none, or a plan)
     std::map<String, String> instance_of_;   // template -> its first instance (a template builds nothing)
     PackedStringArray kits_, styles_;
     json bounds_ = json::object();     // the shown kit's part bounds (kit space)
@@ -150,6 +172,11 @@ private:
     int shot_frames_ = -1, check_frames_ = -1;
     bool failed_ = false;   // the data, the kit or a plan kit did not load: a shot quits 1 without a PNG
     double grid_ = 0.1;     // the nudge step in metres
+
+    // an MCP call waiting for the view (kb_open, kb_edit...) or for its build (kit_build)
+    json mcp_wait_id_, mcp_wait_answer_;
+    std::string mcp_wait_tool_;
+    uint64_t mcp_wait_job_ = 0, mcp_wait_until_ = 0;   // kit_build's job; the deadline (ticks ms)
 
     // an MCP shot waiting for frames
     json shot_id_;
@@ -179,10 +206,11 @@ private:
     SubViewport *thumb_vp_ = nullptr;
     Camera3D *thumb_cam_ = nullptr;
     Node3D *thumb_model_ = nullptr;
-    std::vector<String> thumb_queue_;
     String thumb_cur_;
-    int thumb_wait_ = 0, thumb_since_refresh_ = 0;
+    int thumb_wait_ = 0, thumb_since_refresh_ = 0, thumb_tick_ = 0, thumb_need_ = 0;
+    bool thumb_seen_ = false;          // the dock's tiles have been laid out (a panel shot waits for them)
     std::set<String> thumb_ready_;     // kits with a fresh PNG on disk
+    std::set<String> thumb_failed_;    // kits that build nothing to show (until the next re-read)
 
     KitMcp mcp_;
 };
