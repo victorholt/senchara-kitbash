@@ -120,7 +120,8 @@ A **bearing** is degrees in the `facing` sense: 0 = -z, 90 = +x, 180 = +z, 270 =
   street's edge.
 - `baselines`: `id` (unique), `baseline` (a game's building kind; `harbour` is the generator's own), `size`, optional
   `w` / `d`, `near` -- `square`, `gate` (the main gate: the one nearest the front), `back`, or absent (nearest the
-  square) -- and `opens_at`.
+  square) -- and `opens_at`. The keep (the first `back` baseline) may carry `"yard": true`: the generator walls its
+  yard (below). `yard` on any other baseline is refused (`baselines[1].yard: only the keep (a back baseline) has a yard`).
 
 Validation names the first problem like a plan's: `plan core:town_grown: rings[1]: opens_at and radius must grow ring
 by ring`, `walls.segment: unknown kit core:no_such`, `baselines[1].near: unknown near moon (square, gate or back)`, ...
@@ -144,7 +145,19 @@ The concrete data a game places, every element with `opens_at`:
 
 - `walls` (`PlacedKit`): segments and gates are chords of the wall's curve, origin at the piece's start, local +x
   along the wall (`rotation` degrees about +Y, as in a town plan); towers centred on a joint (at the start, at turns
-  over 22 degrees, beside each gate, every `tower_every` metres).
+  over 22 degrees, beside each gate, every `tower_every` metres). Ring by ring (each ring's pieces together, in
+  order). **Every ring is one closed loop, broken only by gates and the water**: the last piece is laid back so it
+  ends on the ring's start (it overlaps the one before), a chord whose middle is wet is left out (so both ends of that
+  break are on the water), and no ring comes within 8 m of another or crosses itself.
+- `dropped_rings` (`DroppedRing`: `opens_at`, `reason`): a walled ring the generator could not close (it would leave
+  the plan, or come within 8 m of a ring inside it) is left out whole -- never a fragment ending in open ground -- and
+  listed here so a game can log it. JSON `"dropped_rings"`, only when there are any.
+- `yard` (`PlacedKit`s like `walls`, opening with the keep) and `yard_merged`: the keep's yard wall when the keep has
+  `yard: true`. The keep plot's rectangle when it stands 8 m clear inside the core wall; otherwise (`yard_merged`) its
+  two sides run on from the plot's front corners back to the core wall, and the yard shares that run of the core wall.
+  Towers at its corners; the front's middle piece is a gate (or an opening with no gate kit) onto the square -- the one
+  gate no street crosses. Streets keep off the yard, lanes stop at it, plots stay off it. JSON
+  `"yard": {"merged": bool, "walls": [...]}`, only when there is one.
 - `streets` (`Street`): polylines with a width and kit; main streets (the arriving roads, opens_at = the first ring)
   first, then the wall fragments, radials, lanes, quays. A street is split where its level changes.
 - `bridges`: `a -> b` where a main street crosses the river, with the bridge kit and width.
@@ -164,7 +177,12 @@ The concrete data a game places, every element with `opens_at`:
    (bearings away from the back, toward dry land in the plan) bulge the outer rings out as lobes, so the outer ring is
    a whole district deep on one side and a thin strip on another. The core wall clears the keep; each ring stays 12 m
    outside the last. The wall's radius is pressed in to stay inside the plan and off the water (it then follows the
-   bank or the plan's edge; on a coast it leaves room for a quay street).
+   bank or the plan's edge; on a coast it leaves room for a quay street); against the plan's edge a walled ring keeps
+   10.5 m for each walled ring outside it. Where that pressing brings a walled ring within 9.5 m of the walled ring
+   inside it (both follow the same bank), it is pushed back out -- radially, then until every sample is 9.5 m clear --
+   into the water, where it ends (a push over the water stops in it: a wall never hops to the far bank); pushed onto a
+   coast's quay strip it goes on into the sea, so it ends on the shore and the quay stays. Then each walled ring's
+   chords are walked and checked; one that would leave the plan or come within 8 m of a kept ring is dropped whole.
 3. The keep (the first `back` baseline) fronts the square at the back, near the core's back wall.
 4. Main streets: from the square toward the plan's edge on each gate's bearing, 4 m steps that turn toward the target
    while a slow random wobble bends them; they steer round the keep and the sea, and cross a river square to its banks
@@ -195,13 +213,18 @@ last bit between platforms); `sqrt`/`floor` are exact; containers are vectors wa
 `core/town_layout.cpp` compiles with `-ffp-contract=off` (an FMA changes the last bit: an arm64 build with
 `-ffp-contract=fast` grows a different town, an x86_64 build without it the same bytes as arm64). **A game that
 compiles `core/*.cpp` in its own target must pass that flag for this file.** `tests/town_layout_tests.cpp` pins the
-hash of seed 42's town; re-pin it only for a deliberate change to the generator.
+hash of seed 42's town; re-pin it only for a deliberate change to the generator (last: 2026-11-27, closed rings).
 
 The checks (`tests/town_layout_tests.cpp`, five sites x six seeds): same inputs, same bytes; six seeds, six towns; no
 plot overlaps another plot, a street, a wall piece or the water; every plot fronts a street already open at its level
 (or the square); each level's free plots fall in the layout's range; every baseline placed; a river site gets a
 bridge that starts and ends on dry land and spans the river; a coast site gets harbour plots on the water side of their
-quay, facing away from the sea.
+quay, facing away from the sea. The wall rule, over the five sites plus a wide-river citadel site (a game's) x 40 seeds,
+on core's layout and on an all-walled citadel (8 m pieces, 3 m thick, a gate kit): every ring closed but at gates (a
+main street through each) and water, in the plan, never on the far bank, no self or ring crossings, rings >= 8 m
+apart; with `yard: true` the yard is whole with one gate, closed 8 m inside or both ends on the core wall, crossing no
+ring or street, no plot on it. Planted defects red: a partial arc, a gate on plain wall, a yard piece gone. A cramped
+citadel drops rings whole.
 
 `data/examples/tapestry_town/plans/town_human.json` is the same layout with Tapestry's town wall, tower and gate kits
 (load it with Tapestry's kit dir). Shots: `docs/app.md`.

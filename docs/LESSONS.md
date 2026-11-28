@@ -165,3 +165,28 @@ Inventory by grep over the 16 copied Lua files (no `require`: senchara's boot `d
 - LoomUI's `press_rects()` reports a node scrolled out of its ScrollContainer at its scrolled position, so "on screen"
   = the rect meets the dock's area; a dock tile names its own key (`tile:kit|<id>`) so it can be found there.
 - The brief said "Tapestry's 173 kits": its kit dir holds 93 kit files; the app lists 190 with data/core's.
+
+## Closed wall rings, the keep's yard, models off the main thread (2026-11-27, docs/plans.md, docs/runtime.md)
+
+- The outer-ring gaps had two causes, not one: `walls()` left out chords within thickness + 12 m of the inner ring
+  (the brief's), and it also skipped a closing chord shorter than 0.4 x the wall length -- a gap of up to 3.2 m at
+  every ring's start with 8 m pieces. A wall-rule test that walks each ring's pieces end to start found the second
+  on seed 1 of the plain site before any water was involved.
+- "Push the outer ring out" needs a signed test: measured as the unsigned distance to the inner curve, a sample pressed
+  to the bank *inside* the inner ring by 9.5 m read as clear. Push radially to inner + 9.5 first, then by distance.
+- Pushing into a 12 m river put the outer ring on the far bank (a fragment "ending on water" at both ends, so the rule
+  passed): the push stops at the first wet sample, and the rule now reds any piece across the river from the square.
+- Collinear wall pieces "crossed" in the self-intersection test (cross products of opposite sign at 1e-17): a proper
+  crossing needs a tolerance (products < -1e-9), or every straight run reds.
+- The plan's edge was the one press a push cannot undo (out of the plan is not allowed); reserving 10.5 m per outer
+  walled ring at the edge for the inner ones made drops vanish (0 of 480 towns; a 70 m plan still drops, so the drop
+  path is tested).
+- The coast's harbours: an outer ring pushed onto the quay strip ran along the whole harbour (128 -> 81 harbour plots
+  over six seeds); sending it on into the sea, so it ends on the shore, gave 95 back.
+- Headless Godot's dummy renderer makes mesh creation nearly free: `instantiate` cost 1.1 ms there and 4.3-4.7 ms
+  windowed on Metal. Measure main-thread cost windowed. The game's ~85 ms spikes were not reproduced here (the
+  check's 50 kits peak at 9.5 ms); they likely include the game's own instancing -- measure in the game.
+- GLTFDocument quantises positions (16 bits over the box), normals (octahedral) and UVs on import, so the sync path's
+  meshes are not bit-exact to the file; the async reader's are. Compare by structure exactly and attributes by size of
+  difference.
+

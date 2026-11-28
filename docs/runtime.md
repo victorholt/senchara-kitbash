@@ -30,8 +30,10 @@ initializer) and link `kitbash_core`; see `docs/LESSONS.md` on the two-Lua rule.
 | `normal_array()` | one RG8 tangent-space normal layer per albedo layer, same order (below) |
 | `layer_data()` | a `count` x 1 RGBAF texture, one texel per layer: (emission, roughness, opacity, soft) |
 | `albedo_array()`, `shared_material()`, `glass_material()` | the one array; the one `ShaderMaterial` every kit model draws with; its glass twin |
-| `instantiate(glb_path) -> Node3D` | a copy of the kit model (absolute path or `res://`; `GLTFDocument` at run time). Decoded and converted once per path; copies share the meshes. Null + printerr on a bad path or file |
-| `clear_cache()` | forget the decoded models (also on `load`) |
+| `instantiate(glb_path) -> Node3D` | a copy of the kit model (absolute path or `res://`; `GLTFDocument` at run time). Decoded and converted once per path; copies share the meshes. A `request`ed path is finished from its prepared arrays instead (waiting for its worker if it is still reading). Null + printerr on a bad path or file |
+| `request(glb_path)`, `is_ready(glb_path) -> bool` | the async API: `request` reads and converts the model on a `WorkerThreadPool` task (a cached or pending path: nothing); `is_ready` = the next `instantiate` costs only the finish (about 0.1 ms) or a copy |
+| C++ only: `prepare_model(path)` / `finish_model(prepared)` | the same in two halves for a host with its own threads: `prepare_model` (any thread, after `load`, never during it) returns a `std::shared_ptr<PreparedModel>`; `finish_model` (main thread) makes the meshes and nodes, caches the model, returns a copy |
+| `clear_cache()` | forget the decoded models (also on `load`); waits for requests still reading |
 | `set_swap(node, ["from", "to", ...])`, `swap_vector(pairs)` | per-instance layer remap, two pairs at most |
 | `apply_light(node, light: Dictionary)` | a lamp (below); `{}` removes it |
 | static `set_night(0..1)`, `get_night()` | the night |
@@ -41,6 +43,22 @@ initializer) and link `kitbash_core`; see `docs/LESSONS.md` on the two-Lua rule.
 the shared material, every vertex's UV2.x = its layer; faces of a material with `opacity` < 1 go into one more surface
 on the glass material. An untagged surface, or one naming an unknown material (printerr once per id), keeps its own.
 Named parts (`node` in the kit: a door leaf, an orb) are their own child `MeshInstance3D`s, converted alike.
+
+**Loading models off the main thread.** `prepare_model` does not use `GLTFDocument`: it reads the GLB itself -- the
+subset `core/glb_writer` writes (one binary buffer, float attributes, unsigned indices, triangles, nodes moved by
+`translation` only, every primitive on a known kit material) -- and merges each mesh's surfaces into the solid and
+glass arrays as the conversion above does, with GLTFDocument's winding swap (a, c, b) and its tree (a root `Node3D`
+named after the file, the GLB's nodes under it). Only Packed arrays and Strings: safe on any thread. A file outside the
+subset (rotation/scale/matrix, textures, skins, an untagged or unknown material, a name GLTFDocument would rewrite)
+comes back `fallback` with the reason in `error`, and `finish_model` decodes it the `instantiate` way. The result
+equals the sync path's in nodes, names, transforms, surfaces, materials, indices and layers; positions, normals and UVs
+differ by the sync path's import quantisation (GLTFDocument compresses them: up to 0.33 mm, 2.6e-4 and 5.3e-4 on
+Tapestry's kits), the bake colours not at all. The template cache and the pending requests sit behind a mutex.
+
+The godot check proves it on 50 of Tapestry's built kits (`--glbs`, from `KITBASH_GLBS`, default
+`../tapestry/game/project/assets/kit/human`; without it, the check's own kits under 50 names), through `request` and
+through `prepare_model` on 8 plain threads, and prints the main thread's cost per model: windowed (Metal, M-series),
+`instantiate` mean 4.3-4.7 ms (max 9.5) against 0.10 ms (max 0.9) to finish a requested one.
 
 **`KitBuilder`** (RefCounted): `open(data_dirs) -> bool`, `kit_ids()`, `style_ids()`, `needs_style(kit_id)`,
 `build(kit_id, style_id, out_dir) -> {variant: path}` (each output written to `<out_dir>/<output path>`; empty on
