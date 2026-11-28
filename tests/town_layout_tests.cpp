@@ -127,6 +127,11 @@ std::string wall_rule(const TownLayout &L, const Site &site, const GrownTown &t)
         for (const Piece &p : R)
             for (const Point &e : p)
                 if (e[0] < -0.01 || e[1] < -0.01 || e[0] > L.w + 0.01 || e[1] > L.d + 0.01) return tag + "a piece leaves the plan";
+        for (const Piece &p : R) {   // walls stop at the near bank: none hops the river
+            const Point mid{(p[0][0] + p[1][0]) / 2, (p[0][1] + p[1][1]) / 2};
+            for (size_t i = 0; i + 1 < site.river.size(); ++i)
+                if (crosses({t.square_x, t.square_z}, mid, site.river[i], site.river[i + 1])) return tag + "a piece across the river";
+        }
         for (size_t k = 0; k < R.size(); ++k) {
             if (gates[r][k] && !main_crosses(R[k][0], R[k][1])) return tag + "a gate where no main street crosses";
             // the break after piece k: none when the next piece starts where this one ends, or (the short closing chord's
@@ -246,6 +251,54 @@ void judge(const TownLayout &L, const Case &cs, uint64_t seed, int &bridges, int
     }
 }
 
+bool proper_cross(Point a, Point b, Point c, Point d) {   // crossing, past rounding (touching is not)
+    return cross(a, b, c) * cross(a, b, d) < -1e-9 && cross(c, d, a) * cross(c, d, b) < -1e-9;
+}
+
+// the keep's yard: one run of pieces with a single gate (or opening); closed and 8 m inside every ring, or (merged)
+// both ends on the core wall; it crosses no ring, no street, and no plot but the keep's stands on it
+std::string yard_rule(const TownLayout &L, const GrownTown &t) {
+    const double Lw = L.wall_length;
+    std::vector<Piece> Y, ring;
+    int gates = 0;
+    for (const PlacedKit &w : t.yard) {
+        if (w.kit == L.wall_kit || w.kit == L.gate_kit) Y.push_back(piece(w, Lw));
+        gates += w.kit == L.gate_kit && !L.gate_kit.empty();
+    }
+    for (const PlacedKit &w : t.walls) if (w.kit == L.wall_kit || w.kit == L.gate_kit) ring.push_back(piece(w, Lw));
+    if (Y.empty()) return "no yard";
+    int openings = 0;
+    for (size_t k = 0; k + 1 < Y.size(); ++k) {
+        const Point end = Y[k][1], next = Y[k + 1][0];
+        if (dist(end, next) < 0.01 || pt_seg(next, Y[k][0], Y[k][1]) < 0.01) continue;
+        if (L.gate_kit.empty() && dist(end, next) <= Lw + 0.01) { ++openings; continue; }
+        return "the yard is broken between pieces " + std::to_string(k) + " and " + std::to_string(k + 1);
+    }
+    if (gates + openings != 1) return "the yard has " + std::to_string(gates + openings) + " gates (want 1)";
+    auto on_ring = [&](Point p) {
+        for (const Piece &r : ring) if (pt_seg(p, r[0], r[1]) < 0.05) return true;
+        return false;
+    };
+    if (t.yard_merged) {
+        if (!on_ring(Y.front()[0]) || !on_ring(Y.back()[1])) return "a merged yard's ends are not on the core wall";
+    } else {
+        if (dist(Y.back()[1], Y.front()[0]) > 0.01) return "the yard does not close";
+        for (const Piece &y : Y)
+            for (const Piece &r : ring)
+                if (seg_seg(y[0], y[1], r[0], r[1]) < 8) return "a closed yard within 8 m of a ring";
+    }
+    for (const Piece &y : Y) {
+        for (const Piece &r : ring) if (proper_cross(y[0], y[1], r[0], r[1])) return "the yard crosses a ring";
+        for (const Street &s : t.streets)
+            for (size_t i = 0; i + 1 < s.points.size(); ++i)
+                if (proper_cross(y[0], y[1], s.points[i], s.points[i + 1])) return "a street crosses the yard";
+        for (const GrownPlot &p : t.plots)
+            if (p.baseline != "keep" && quad_seg(p.corners(), y[0], y[1]) < L.wall_thickness / 2)
+                return p.id + " stands on the yard wall";
+    }
+    return "";
+}
+
 void layout_error(const Catalog &c, const json &base, const char *pointer, const json &value, const std::string &expect) {
     json def = base;
     def[json::json_pointer(pointer)] = value;
@@ -315,6 +368,55 @@ int main() {
         std::printf("%s: %d towns, %d rings dropped\n", lay == L ? "core" : "citadel", towns, drops);
     }
 
+    // the keep's yard (a `yard: true` keep), on both layouts over the same sites and seeds
+    for (const TownLayout *base : {L, (const TownLayout *)&cit}) {
+        TownLayout lay = *base;
+        for (LayoutBaseline &b : lay.baselines) if (b.near == "back") { b.yard = true; break; }
+        int towns = 0, merged = 0, closed = 0;
+        std::string bad;
+        for (const Case &cs : wall_cases)
+            for (uint64_t seed = 1; seed <= 40; ++seed) {
+                const Site site = parse_site(cs.site).value();
+                const GrownTown t = grow_town(lay, site, seed);
+                bool keep = false;
+                for (const GrownPlot &p : t.plots) keep = keep || p.baseline == "keep";
+                ++towns;
+                if (!keep) continue;
+                (t.yard_merged ? merged : closed) += 1;
+                std::string why = yard_rule(lay, t);
+                if (why.empty()) why = wall_rule(lay, site, t);
+                if (why.empty() && !town_json(t).contains("yard")) why = "no yard in the JSON";
+                if (!why.empty() && bad.empty()) bad = cs.name + " seed " + std::to_string(seed) + ": " + why;
+            }
+        const std::string name = base == L ? "core" : "citadel";
+        std::printf("%s yards: %d merged into the core wall, %d closed\n", name.c_str(), merged, closed);
+        CHECK(merged + closed >= towns * 3 / 4 && bad.empty(), name + ": every keep has its yard, whole, crossing nothing: " + bad);
+    }
+    {   // a keep plot well inside a big core: the yard stands alone, closed, 8 m in
+        TownLayout lay = cit;
+        for (LayoutBaseline &b : lay.baselines) if (b.near == "back") { b.yard = true; b.w = 12; b.d = 10; break; }
+        lay.rings[0].radius = 52, lay.rings[1].radius = 70, lay.rings[2].radius = 88;
+        int closed = 0;
+        std::string bad;
+        for (uint64_t seed = 1; seed <= 40; ++seed) {
+            const GrownTown t = grow_town(lay, Site{}, seed);
+            if (t.yard.empty() || t.yard_merged) continue;
+            ++closed;
+            const std::string why = yard_rule(lay, t);
+            if (!why.empty() && bad.empty()) bad = "seed " + std::to_string(seed) + ": " + why;
+        }
+        CHECK(closed > 0 && bad.empty(), "a small keep's yard stands closed inside the core (" + std::to_string(closed) + " towns): " + bad);
+    }
+    {   // the planted defect: a yard piece gone reds
+        TownLayout lay = cit;
+        for (LayoutBaseline &b : lay.baselines) if (b.near == "back") { b.yard = true; break; }
+        GrownTown t = grow_town(lay, Site{}, 3);
+        CHECK(yard_rule(lay, t).empty(), "the planted yard starts clean: " + yard_rule(lay, t));
+        t.yard.erase(t.yard.begin() + 3);
+        t.yard.erase(t.yard.begin() + 3);
+        CHECK(!yard_rule(lay, t).empty(), "a yard with pieces gone reds");
+    }
+
     // the rule reds on planted defects: a partial arc (a ring's middle pieces gone), a gate on plain wall
     {
         const Site plain{};
@@ -367,6 +469,9 @@ int main() {
     layout_error(cat.value(), base, "/walls/segment", "core:no_such", "plan core:town_grown: walls.segment: unknown kit core:no_such");
     layout_error(cat.value(), base, "/baselines/1/near", "moon",
                  "plan core:town_grown: baselines[1].near: unknown near moon (square, gate or back)");
+    layout_error(cat.value(), base, "/baselines/0/yard", "yes", "plan core:town_grown: baselines[0].yard: must be true or false");
+    layout_error(cat.value(), base, "/baselines/1/yard", true,
+                 "plan core:town_grown: baselines[1].yard: only the keep (a back baseline) has a yard");
     layout_error(cat.value(), base, "/baselines/1/id", "keep", "plan core:town_grown: baselines[1].id: duplicate id keep");
     layout_error(cat.value(), base, "/plots/mix", json::array({0, 0, 0}),
                  "plan core:town_grown: plots.mix: must be [small, medium, large], shares that are not all 0");

@@ -248,7 +248,10 @@ struct Gen {
     std::vector<std::string> missing;
     std::vector<DroppedRing> dropped;
     int keep = -1;     // the lot index of the keep (the first `back` baseline), or -1
-    Quad keep_q{};
+    Quad keep_q{};     // the keep's plot, or its yard when it has one: what streets keep off
+    std::vector<V> yard_line;   // the keep's yard wall: closed, or core wall -> front corners -> core wall (merged)
+    bool yard_merged = false;
+    int yard_opens = 1;
     double off_in = 0, off_out = 0, off_quay = 0;
 
     Gen(const TownLayout &l, const Site &s, uint64_t seed) : L(l), S(s), rng{plan_hash(l.id + "#" + std::to_string(seed))} {}
@@ -272,7 +275,7 @@ struct Gen {
     }
     bool crosses_wall(V a, V b) const {
         for (const Ring &g : rings) if (g.def.wall && line_crosses(g.curve, a, b)) return true;
-        return false;
+        return line_crosses(yard_line, a, b);
     }
     std::array<double, 2> dims(const std::string &size) const {
         const auto &d = size == "small" ? L.small : size == "medium" ? L.medium : L.large;
@@ -386,17 +389,26 @@ struct Gen {
             for (const Ring &o : rings) if (o.def.wall) in = &o;
             if (def.wall && in) {
                 const double need = CLEAR + 1.5;   // + room for the chords cutting the curve
+                // out to radius r on ray i, but never over the water to its far side (it stops in the water) nor out of
+                // the plan; true when it moved
+                auto push = [&](int i, double r) {
+                    const V u = unit(sample_ang(i));
+                    if (!in_bounds(c + u * r, L.wall_thickness + 1)) return false;
+                    double to = r;
+                    if (water.clear(c + u * r) >= 0)
+                        for (double x = g.wall[i]; x < r; x += 0.5)
+                            if (water.clear(c + u * x) < 0) { to = x; break; }
+                    if (to <= g.wall[i] + 1e-9) return false;
+                    g.wall[i] = to;
+                    return true;
+                };
                 for (int i = 0; i < N; ++i)   // outside it on every ray, then clear of it every way
-                    if (g.wall[i] < in->wall[i] + need && in_bounds(c + unit(sample_ang(i)) * (in->wall[i] + need), L.wall_thickness + 1))
-                        g.wall[i] = in->wall[i] + need;
+                    if (g.wall[i] < in->wall[i] + need) push(i, in->wall[i] + need);
                 for (int it = 0; it < 100; ++it) {
                     bool moved = false;
                     for (int i = 0; i < N; ++i) {
-                        const V u = unit(sample_ang(i));
-                        const double d = line_dist(in->curve, c + u * g.wall[i]);
-                        if (d >= need || !in_bounds(c + u * (g.wall[i] + need - d + 0.25), L.wall_thickness + 1)) continue;
-                        g.wall[i] += need - d + 0.25;
-                        moved = true;
+                        const double d = line_dist(in->curve, c + unit(sample_ang(i)) * g.wall[i]);
+                        if (d < need && push(i, g.wall[i] + need - d + 0.25)) moved = true;
                     }
                     if (!moved) break;
                 }
@@ -449,9 +461,46 @@ struct Gen {
             lot.order = lots.size();
             keep = (int)lots.size();
             keep_q = lot.q;
+            if (b.yard) make_yard(lot);
             lots.push_back(lot);
             return;
         }
+    }
+
+    // the keep's yard: its plot's rectangle when that stands CLEAR inside the core wall; else its sides run on back
+    // from the front corners to the core wall, and the yard shares that run of it
+    void make_yard(const Lot &lot) {
+        const Quad &q = lot.q;   // front-left, front-right, back-right, back-left (the front looks at the square)
+        yard_opens = lot.g.opens_at;
+        const Ring *core = nullptr;
+        for (const Ring &g : rings) if (g.def.wall) { core = &g; break; }
+        bool clear = true;
+        for (int i = 0; core && i < 4 && clear; ++i) {
+            const V v = q[i] - c;
+            clear = len(v) < sample(core->wall, ang(v));
+            for (size_t j = 0; clear && j + 1 < core->chord.size(); ++j)
+                clear = seg_seg(q[i], q[(i + 1) % 4], core->chord[j], core->chord[j + 1]) >= CLEAR;
+        }
+        auto hit = [&](V a, V d, V &at) {   // where the ray a + t d (t > 0) first meets the core wall's chords
+            double best = INF;
+            for (size_t j = 0; j + 1 < core->chord.size(); ++j) {
+                const V p = core->chord[j], e = core->chord[j + 1] - p;
+                const double den = cross(d, e);
+                if (std::fabs(den) < 1e-12) continue;
+                const double t = cross(p - a, e) / den, u = cross(p - a, d) / den;
+                if (t > 0 && u >= 0 && u <= 1) best = std::min(best, t);
+            }
+            at = a + d * best;
+            return best < INF;
+        };
+        V hl, hr;
+        if (clear || !hit(q[0], norm(q[3] - q[0]), hl) || !hit(q[1], norm(q[2] - q[1]), hr)) {
+            yard_line = {q[0], q[1], q[2], q[3], q[0]};
+            return;
+        }
+        yard_line = {hl, q[0], q[1], hr};
+        yard_merged = true;
+        keep_q = {q[0], q[1], hr, hl};
     }
 
     // a main street: from the square toward the plan's edge on a gate's bearing, turning toward it a little each step
@@ -672,6 +721,7 @@ struct Gen {
         }
         for (const Ring &g : rings)
             if (g.def.wall && quad_line(lot.q, g.curve) < L.wall_thickness / 2 + 0.5) return false;
+        if (quad_line(lot.q, yard_line) < L.wall_thickness / 2 + 0.5) return false;
         if (water.quad_clear(lot.q) < 1) return false;
         return true;
     }
@@ -869,6 +919,31 @@ struct Gen {
         }
     }
 
+    // the yard: pieces a wall's length apart along each side (the last laid back to end on the corner), towers at the
+    // corners, the front's middle piece a gate (or an opening) onto the square
+    void yard_walls(GrownTown &out) const {
+        if (yard_line.size() < 2) return;
+        const double Lw = L.wall_length;
+        const size_t f = yard_merged ? 1 : 0;   // the front: yard_line[f] -> [f + 1]
+        const V front = (yard_line[f] + yard_line[f + 1]) * 0.5;
+        size_t gate = SIZE_MAX;
+        double gate_d = INF;
+        for (size_t e = 0; e + 1 < yard_line.size(); ++e) {
+            const V a = yard_line[e], b = yard_line[e + 1], dir = norm(b - a);
+            const double l = len(b - a), rot = deg360(datan2(-dir.z, dir.x));
+            if (!L.tower_kit.empty()) out.yard.push_back({L.tower_kit, a.x, a.z, rot, yard_opens});
+            for (int k = 0; k * Lw < l - 1e-6; ++k) {
+                const V p = a + dir * std::max(0.0, std::min(k * Lw, l - Lw));
+                if (e == f && len(p + dir * (Lw / 2) - front) < gate_d) gate_d = len(p + dir * (Lw / 2) - front), gate = out.yard.size();
+                out.yard.push_back({L.wall_kit, p.x, p.z, rot, yard_opens});
+            }
+        }
+        if (yard_merged && !L.tower_kit.empty()) out.yard.push_back({L.tower_kit, yard_line.back().x, yard_line.back().z, 0, yard_opens});
+        if (gate == SIZE_MAX) return;
+        if (L.gate_kit.empty()) out.yard.erase(out.yard.begin() + (long)gate);
+        else out.yard[gate].kit = L.gate_kit;
+    }
+
     GrownTown run() {
         site_water();
         off_in = L.wall_thickness / 2 + L.setback + L.medium[1] + L.lane_width / 2 + 1.5;
@@ -960,6 +1035,8 @@ struct Gen {
         out.square_z = c.z;
         out.square_r = L.square_r;
         walls(out);
+        yard_walls(out);
+        out.yard_merged = yard_merged;
         for (const Line &l : lines) {   // split where a street's level changes: each piece opens with its level
             if (l.kind == SQUARE) continue;
             Street cur{L.street_kit, {{l.p[0].x, l.p[0].z}}, l.width, l.lv[0]};
@@ -1064,6 +1141,11 @@ json town_json(const GrownTown &t) {
               {"walls", json::array()}, {"streets", json::array()}, {"bridges", json::array()}, {"plots", json::array()}};
     for (const PlacedKit &w : t.walls)
         j["walls"].push_back({{"kit", w.kit}, {"x", mm(w.x)}, {"z", mm(w.z)}, {"rotation", mm(w.rotation)}, {"opens_at", w.opens_at}});
+    if (!t.yard.empty()) {
+        j["yard"] = {{"merged", t.yard_merged}, {"walls", json::array()}};
+        for (const PlacedKit &w : t.yard)
+            j["yard"]["walls"].push_back({{"kit", w.kit}, {"x", mm(w.x)}, {"z", mm(w.z)}, {"rotation", mm(w.rotation)}, {"opens_at", w.opens_at}});
+    }
     for (const Street &s : t.streets) {
         json pts = json::array();
         for (const Point &p : s.points) pts.push_back(pt(p));

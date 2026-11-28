@@ -395,6 +395,11 @@ Result<TownLayout> parse_layout(const json &def, const Catalog &cat) {
             }
             if (b.baseline == "harbour") { r.fail(p + "baseline", "harbour is the generator's own"); return bad(); }
             if (!r.pos(e, "w", p, b.w) || !r.pos(e, "d", p, b.d) || !r.level(e, p, b.opens_at)) return bad();
+            if (e.contains("yard")) {
+                if (!e["yard"].is_boolean()) { r.fail(p + "yard", "must be true or false"); return bad(); }
+                if (b.near != "back") { r.fail(p + "yard", "only the keep (a back baseline) has a yard"); return bad(); }
+                b.yard = e["yard"];
+            }
             for (const LayoutBaseline &o : t.baselines)
                 if (o.id == b.id) { r.fail(p + "id", "duplicate id " + b.id); return bad(); }
             t.baselines.push_back(b);

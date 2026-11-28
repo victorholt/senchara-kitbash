@@ -42,6 +42,10 @@ struct GrownTown {
     double square_x = 0, square_z = 0, square_r = 0;   // the square may move off the water (site)
     std::vector<PlacedKit> walls;    // segments / gates: origin at the piece's start, local +x along the wall
                                      // (rotation about +Y, degrees); towers centred on a joint
+    std::vector<PlacedKit> yard;     // the keep's yard wall (a `yard` baseline), like `walls`, opening with the keep:
+                                     // a closed rectangle round the keep's plot 8 m inside the core wall, or, where it
+                                     // would come closer, its sides run on back to the core wall and share that run
+    bool yard_merged = false;        // the second form
     std::vector<Street> streets;     // main streets first (each arriving road), then wall fragments, radials, lanes, quays
     std::vector<Bridge> bridges;
     std::vector<GrownPlot> plots;    // baselines first, then the free and harbour plots by opens_at
